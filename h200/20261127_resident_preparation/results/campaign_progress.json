@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-28T23:25:57.152818+00:00",
+  "updated_utc": "2026-11-28T23:36:08.518734+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16295410",
@@ -137,7 +137,7 @@
     "request only2H200s; no overlapping replacement allocation",
     "visible squeue checks approximately300s apart"
   ],
-  "current_results": "h200/20261128_job16295410_native_functional_c16384_producer_quant",
+  "current_results": "h200/20261128_job16295410_native_functional_c16384_connector_capture",
   "next_job_id": "16295410",
   "next_job_state": "RUNNING",
   "next_scope": "Fresh current-pair stock/default dualHF/real-model functional gates, fixed3x10producer comparison, then separately admitted optional repaired connector capture; no favorable clock resampling or cross-UUID pooling",
@@ -308,15 +308,15 @@
   "owner_goal_extension": "h200/20261127_resident_preparation/results/owner_goal_extension_20261127.json",
   "last_closed_bootstrap": null,
   "last_scheduler_observation": {
-    "observed_utc": "2026-11-28T23:25:16+00:00",
+    "observed_utc": "2026-11-28T23:35:46+00:00",
     "command": "timeout 25s squeue -h -j 16295410 -o '%i|%T|%l|%Q|%M|%R'",
-    "raw": "16295410|RUNNING|2:00:00|6|45:33|atl1-1-03-019-2-0",
+    "raw": "16295410|RUNNING|2:00:00|6|56:05|atl1-1-03-019-2-0",
     "state": "RUNNING"
   },
   "last_reported_pending_start_estimate": null,
   "pending_forecast_is_not_allocation": true,
   "current_allocation_start": "2026-11-28T22:39:43+00:00",
-  "current_comparison_disposition": "h200/20261128_job16295410_native_functional_c16384_producer_quant/environment/admission.json",
+  "current_comparison_disposition": "Producer comparison100percent captured, original clock gate failed, ratioNA, pure review/archive rehashed. Connector capture loading/initializing;0requests closed asof23:35:46UTC.",
   "next_command": "timeout 25s squeue -h -j 16295410 -o '%i|%T|%l|%Q|%M|%R'",
   "next_experiment_command_after_current_job_closes": "Confirm job16295410terminal, publish/archive completed or partial producer and optional connector evidence, then choose the highest eligible unfinished comparison without overlapping reservation.",
   "next_experiment_command_after_current_job_closes_condition": "Slurm confirms job16295410terminal; preserved evidence reviewed and published",
@@ -327,8 +327,8 @@
     "scope": "all currently eligible two-H200 experiment families including expanded follow-up",
     "counting": "Qualified scientific comparisons count; partial captures, blocked cases and CPU preparation are reported separately",
     "owner_request": "Include percentage in future progress updates",
-    "updated_utc": "2026-11-28T23:08:22.222149+00:00",
-    "latest_basis": "R14full functional core passed and archive rehashed; fixed3x10producer cohort active; first stock-before clock rejected. No new qualified timing comparison."
+    "updated_utc": "2026-11-28T23:32:06.331293+00:00",
+    "latest_basis": "R14 full fixed3x10 comparison complete, exact pure review reproduced and archive destination rehashed; clock-rejected, no qualified performance ratio. Separate instrumented pilot admission is not scientific coverage."
   },
   "rental_strategy": {
     "maximum_request": "02:00:00",
@@ -338,7 +338,7 @@
     "reason": "R7 core passed but artificial58minute cap deferred producer pilot by111.09seconds"
   },
   "first_preemption_eligible": "2026-11-28T23:39:43+00:00",
-  "current_scope": "Fresh current-pair stock/default dualHF/real-model functional gates, fixed3x10producer comparison, then separately admitted optional repaired connector capture; no favorable clock resampling or cross-UUID pooling",
+  "current_scope": "Separate bounded NSYS connector pilot on actual current pair after full clock-rejected3x10producer cohort archived/published; synchronized actor completion repair GPU verification pending",
   "latest_completed_prerequisite": "h200/20261128_job16295410_native_functional_c16384/results/worker_outcome.json",
   "latest_producer_pilot": {
     "root": "h200/20261128_job16280236_native_functional_c16384_producer_timing_pilot",
@@ -351,7 +351,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": "2026-11-28T23:30:20+00:00",
+  "next_scheduler_poll_not_before_utc": "2026-11-28T23:40:50+00:00",
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16295410.json",
     "job_id": "16295410",
@@ -399,7 +399,8 @@
     "stock_after_process_elapsed_s": 185.3744077682495,
     "stock_after_evidence": "h200/20261127_resident_preparation/producer_quant_quality_16295410/results/closed_stock_after_a0.json",
     "completed_acquisitions": 1,
-    "planned_acquisitions": 3
+    "planned_acquisitions": 3,
+    "in_request_diagnostic": "h200/20261127_resident_preparation/producer_clock_diagnostics_16295410/results/diagnosis.json"
   },
   "latest_raw_producer_handoff_timeline": {
     "root": "h200/20261128_job16281263_native_functional_c16384_producer_quant",
@@ -502,18 +503,41 @@
   },
   "latest_completed_reference": "h200/20261127_resident_preparation/results/strict_reference_verification_16295410.json",
   "current_comparison_capture_progress": {
-    "observed_utc": "2026-11-28T23:25:57.152818+00:00",
-    "completed_acquisitions": 2,
+    "observed_utc": "2026-11-28T23:32:06.331293+00:00",
+    "completed_acquisitions": 3,
     "completed_acquisition_ids": [
       0,
-      1
+      1,
+      2
     ],
     "planned_acquisitions": 3,
-    "completed_role_captures": 9,
+    "completed_role_captures": 12,
     "planned_role_captures": 12,
-    "percent_captured": 67,
-    "classification": "Capture progress only; qualification remains separate",
+    "percent_captured": 100,
+    "classification": "Full fixed3x10 captured, reviewed and archived; clock-rejected performance",
     "performance_qualified": false,
     "qualified_producer_ratio": null
+  },
+  "latest_completed_producer_comparison": {
+    "observed_utc": "2026-11-28T23:32:06.331293+00:00",
+    "job_id": "16295410",
+    "classification": "Pure CPU verification of full fixed cohort and archived destination; active parent files unchanged",
+    "review": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261128_job16295410_native_functional_c16384_producer_quant/results/producer_quant_CPU_review.json",
+    "review_sha256": "3eb7da6d59c0434d46ae5b12c4fdeef97f64ec3886667df55024363fcfc95175",
+    "full_review_exactly_reproduced": true,
+    "complete_acquisitions": 3,
+    "completed_role_captures": 12,
+    "timed_requests_per_role": 10,
+    "source_gate": true,
+    "same_physical_pair_gate": true,
+    "clock_gate": false,
+    "pooled_stock_drift": 1.0010285290539607,
+    "performance_qualified": false,
+    "qualified_producer_ratio": null,
+    "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/20261128_job16295410_native_functional_c16384_producer_quant_dbf073186cce.tar.gz",
+    "archive_sha256": "3895df2114c5e2b494f80882c59351405ffd9ffe43e25c9f4985dc724755713c",
+    "destination_and_manifest_rehashed": true,
+    "active_run_modified": false,
+    "parent_scheduler_state_last_confirmed": "RUNNING at23:30:28UTC; separate current polling required"
   }
 }
