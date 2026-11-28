@@ -1,0 +1,32 @@
+{
+  "utc": "2026-11-28T16:52:22.145262+00:00",
+  "classification": "Unapplied future batch-only node-local Python cache candidate; no GPU execution",
+  "patch": "h200/20261127_resident_preparation/node_local_bytecode_cache_integration.patch",
+  "patch_sha256": "6dbfbd28a11855ec33b4a6ebf101f1e4078a0aab4905a4051adc4294d0fb8196",
+  "batch_pins": {
+    "batch/h200_priority_connector_20261128.sbatch": {
+      "baseline_sha256": "e4809bed06f0958317f5725d865aa300de91cb75d771b5d1a8d3939e41b28f75",
+      "candidate_sha256": "53599c0d592f55acfd7acca12126f473fe2e6696c277eb78cf5dc6113213e9e8"
+    },
+    "batch/h200_priority_producer_quant_20261128.sbatch": {
+      "baseline_sha256": "b525983584fd7255694fad018d3ed8a758a3ae18f7ba7365917ba88c6ad8903c",
+      "candidate_sha256": "20e58a8155d545cc99376c4be1e9d34a0dff4ad893c51ac35c1cd39ff803edc0"
+    }
+  },
+  "bash_syntax_passed": [
+    "batch/h200_priority_connector_20261128.sbatch",
+    "batch/h200_priority_producer_quant_20261128.sbatch"
+  ],
+  "git_apply_check_passed": true,
+  "CPU_import_checks": {
+    "bytecode_written_only_to_declared_temporary_prefix": true,
+    "second_import_reused_same_bytecode": true,
+    "source_bytes_unchanged": true,
+    "source_directory_has_no_pycache": true
+  },
+  "CPU_cleanup_success_and_error_exit_checks_passed": true,
+  "patch_applied": false,
+  "current_job_preserved": "16291556; all canonical batch and numerical sources unchanged",
+  "scientific_claim": "No measured startup speedup, timing/clock/output qualification or cache portability established",
+  "activation": "Only after current job terminal; revalidate baseline pins, apply/version batch change, record actual env and runtime, preserve all existing source/model/clock/isolation/correctness gates and bounds. Cache holds only Python bytecode, never model weights or results."
+}
