@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-28T23:16:12.395835+00:00",
+  "updated_utc": "2026-11-28T23:25:57.152818+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16295410",
@@ -307,7 +307,12 @@
   },
   "owner_goal_extension": "h200/20261127_resident_preparation/results/owner_goal_extension_20261127.json",
   "last_closed_bootstrap": null,
-  "last_scheduler_observation": "h200/20261127_resident_preparation/results/allocation_live_16295410.json",
+  "last_scheduler_observation": {
+    "observed_utc": "2026-11-28T23:25:16+00:00",
+    "command": "timeout 25s squeue -h -j 16295410 -o '%i|%T|%l|%Q|%M|%R'",
+    "raw": "16295410|RUNNING|2:00:00|6|45:33|atl1-1-03-019-2-0",
+    "state": "RUNNING"
+  },
   "last_reported_pending_start_estimate": null,
   "pending_forecast_is_not_allocation": true,
   "current_allocation_start": "2026-11-28T22:39:43+00:00",
@@ -346,7 +351,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": "2026-11-28T23:16:55+00:00",
+  "next_scheduler_poll_not_before_utc": "2026-11-28T23:30:20+00:00",
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16295410.json",
     "job_id": "16295410",
@@ -449,10 +454,10 @@
     "observer_git_reads": "git --no-optional-locks"
   },
   "continuation_audit": {
-    "prior_goal_turn": "Progress: full current-pair stock/HF and real-model functional prerequisites underway",
-    "current_turn": "Progress: R14all12functional requests and verified archive passed; original3x10cohort admitted; acquisition0all4role captures complete. Original clock checks reject all3producer-side rows and pass consumer row; limits immediately recorded and a0observer snapshot archived. Full cohort continues unchanged. RUNNING confirmed by current squeue.",
+    "prior_goal_turn": "Progress: current-pair stock/strictHF passed and real-modelKVfunctional running",
+    "current_turn": "Progress: all12functional requests and core archive verified; producer cohort admitted; acquisition0all3warm/10timed conditions complete; later acquisitions continuing. Early original clock rejections recorded, supplemental a0snapshot archived/published32438841. squeue confirms RUNNING.",
     "goal_complete": false,
-    "active_run_observer_policy": "Parent owns active roots; observers write preparation only, never mutate archive inputs or weaken/drop/resample gates."
+    "active_run_observer_policy": "Parent owns every active root file; observers write preparation only; no dropped/resampled trials or weakened gates."
   },
   "portable_output_length_adapter": {
     "status": "CPU_candidate_prepared_canonical_integration_unapplied_GPU_support_unverified",
@@ -497,10 +502,18 @@
   },
   "latest_completed_reference": "h200/20261127_resident_preparation/results/strict_reference_verification_16295410.json",
   "current_comparison_capture_progress": {
-    "completed_acquisitions": 1,
+    "observed_utc": "2026-11-28T23:25:57.152818+00:00",
+    "completed_acquisitions": 2,
+    "completed_acquisition_ids": [
+      0,
+      1
+    ],
     "planned_acquisitions": 3,
-    "percent_captured": 33,
-    "classification": "Capture progress only; source/clock/drift qualification separate",
-    "performance_qualified": false
+    "completed_role_captures": 9,
+    "planned_role_captures": 12,
+    "percent_captured": 67,
+    "classification": "Capture progress only; qualification remains separate",
+    "performance_qualified": false,
+    "qualified_producer_ratio": null
   }
 }
