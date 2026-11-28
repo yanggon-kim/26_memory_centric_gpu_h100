@@ -94,6 +94,11 @@ def main(args):
         raise RuntimeError('Connector profiler diagnostics failed after owned functional cleanup')
     assert len(closed)==1 and closed[0]['capture_count']==1 and not closed[0]['active']
     assert closed[0]['events'][0]['status']=='range_closed_pending_GPU_coverage_review'
+    if pair.get('actor_completion_protocol'):
+        import torch
+        from h200_actor_completion import PROTOCOL as COMPLETION_PROTOCOL,actor_complete
+        assert pair['actor_completion_protocol']==COMPLETION_PROTOCOL
+        actor_complete(args.output,torch.cuda.synchronize)
     return result
 
 

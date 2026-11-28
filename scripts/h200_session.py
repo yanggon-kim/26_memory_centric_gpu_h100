@@ -95,7 +95,7 @@ def verify_allocation():
 
 class ProcessMonitor:
     """Sample only the selected physical device and reject foreign ancestry."""
-    def __init__(self, root, label, process):
+    def __init__(self, root, label, process, completion=None):
         import threading
         import pynvml
         self.nvml = pynvml
@@ -104,6 +104,9 @@ class ProcessMonitor:
         self.process = process
         self.stop = threading.Event()
         self.failure = None
+        self.completion = completion
+        self.completion_record = None
+        self.seen_owned = set()
         self.path = Path(root)/'results/monitors'/(label+'.jsonl')
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.thread = threading.Thread(target=self.sample, daemon=True)
@@ -170,8 +173,23 @@ class ProcessMonitor:
                                 except (OSError,ValueError):break
                             chains[candidate]=chain
                         row['rejected_process_ancestry']=chains
+                    ready = None
+                    if self.completion and not self.failure:
+                        from h200_actor_completion import inspect_ready,sha
+                        self.seen_owned.update(int(p) for p,v in ancestry.items() if v is True)
+                        self.seen_owned.update(int(item['Tgid']) for p,item in identities.items()
+                            if ancestry[p] is True and item.get('Tgid'))
+                        ready=inspect_ready(self.completion[1],row,self.owned,self.seen_owned)
+                        if ready:
+                            row.update(completion_actor_pid=ready['actor_pid'],completion_actor_owned=True,
+                                completion_actor_start_ticks=ready['actor_start_ticks'],
+                                completion_ready_sha256=sha(self.completion[1]['ready']))
                     stream.write(json.dumps(row)+'\n')
                     stream.flush()
+                    if ready and not self.failure:
+                        from h200_actor_completion import acknowledge
+                        self.completion_record=acknowledge(*self.completion,ready,row)
+                        self.stop.set()
                 except Exception as error:
                     self.failure = 'isolation monitor error: '+str(error)
                 if self.failure:
@@ -185,11 +203,17 @@ class ProcessMonitor:
     def finish(self):
         self.stop.set()
         self.thread.join(timeout=5)
+        if self.thread.is_alive():self.failure='isolation monitor did not stop within bound'
+        if self.completion and not self.completion_record and not self.failure:
+            self.failure='synchronized actor completion boundary missing'
         return {'source': str(self.path), 'failure': self.failure,
-                'coverage': 'sampled process ancestry and hardware state; arbitrarily short interference cannot be excluded'}
+                'coverage': 'sampled process ancestry and hardware state; arbitrarily short interference cannot be excluded',
+                **({'completion_boundary':self.completion_record,
+                    'measurement_window':'startup through explicit synchronized actor completion; process teardown separate'}
+                    if self.completion else {})}
 
 
-def run(root, label, command, timeout=900, gpu=False, env=None):
+def run(root, label, command, timeout=900, gpu=False, env=None, actor_completion=False):
     allocation_proof=verify_allocation()
     cutoff=allocation_proof['effective_launch_cutoff_unix_s'] if allocation_proof else LAUNCH_CUTOFF
     root = Path(root)
@@ -268,12 +292,21 @@ def run(root, label, command, timeout=900, gpu=False, env=None):
         return row
     limit=min(timeout,max(1,int(cutoff-time.time())))
     row['timeout_s']=limit
+    completion=None
+    child_env=env or environment()
+    if actor_completion:
+        assert gpu and SESSION and any(Path(str(c)).name=='h200_native_connector_capture.py' for c in command)
+        from h200_actor_completion import create,VARIABLE
+        output=Path(command[command.index('--output')+1])
+        completion=create(root,label,SESSION,output,started+limit)
+        child_env=dict(child_env,**{VARIABLE:str(completion[0])})
+        row.update(actor_completion_required=True,actor_completion_spec=str(completion[0]))
     print('START', label, flush=True)
     with log.open('w') as stream:
-        process = subprocess.Popen(row['command'], cwd=PACKAGE, env=env or environment(),
+        process = subprocess.Popen(row['command'], cwd=PACKAGE, env=child_env,
                                    stdout=stream, stderr=subprocess.STDOUT, start_new_session=True)
         row['pid'] = process.pid
-        monitor = ProcessMonitor(root, label, process) if gpu and SESSION else None
+        monitor = ProcessMonitor(root, label, process, completion) if gpu and SESSION else None
         dump(root/'results/processes'/(label+'.json'), row)
         if gpu:dump(root/'results/current_process.json', row)
         try:
@@ -326,10 +359,11 @@ if __name__ == '__main__':
     parser.add_argument('--root', type=Path, default=DEFAULT_ROOT)
     parser.add_argument('--label', required=True)
     parser.add_argument('--gpu', action='store_true')
+    parser.add_argument('--actor-completion', action='store_true')
     parser.add_argument('--timeout', type=int, default=900)
     parser.add_argument('command', nargs=argparse.REMAINDER)
     args = parser.parse_args()
     command = args.command[1:] if args.command[:1] == ['--'] else args.command
     assert command
-    outcome = run(args.root, args.label, command, args.timeout, args.gpu)
+    outcome = run(args.root, args.label, command, args.timeout, args.gpu,actor_completion=args.actor_completion)
     sys.exit(0 if outcome['status'] == 'complete' else 1)

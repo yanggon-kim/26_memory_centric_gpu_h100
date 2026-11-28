@@ -1,6 +1,6 @@
 # Bounded actor completion repair after job16291556
 
-Status: design only; not implemented, not GPU-tested, no new submission.
+Status: implemented in versioned canonical sources at a closed boundary;102CPUchecks passed. Not GPU-tested, no new submission yet. See results/actor_completion_repair_CPU_review.json and results/actor_completion_final_CPU_tests.json.
 Keep the original consumer process rejected and every original sample/archive.
 
 ## Evidence and purpose
@@ -9,7 +9,7 @@ The NSYSconsumer actor PID2476708 has7710monitor samples. Only the final row rej
 
 The isolation gate is correct to reject an unavailable lookup. Do not accept missing PIDs, cache old ownership as an exemption, drop the final row, accept exit0, or requalify this cohort. Prevent the acquisition race instead: keep the actor alive until a final strict sample closes an explicit synchronized GPU measurement window.
 
-## Prospective implementation
+## Implemented contract and review checklist
 
 1. Add a pure CPU completion protocol helper, initially outside the canonical numerical tree for CPU tests, then promote/version before a new allocation. A supervisor generates a fresh nonce and fixed ready/ack paths per role, job, UUID, label and source identity. Reject preexisting/symlink paths and mismatched identities.
 2. Add an explicit optional h200_session CLI/run option for an actor completion boundary. Legacy behavior stays the default. Enable only for the profiled connector roles initially. The actual NSYS/Python numerical command remains pinned; pass the protocol specification through the supervised environment.

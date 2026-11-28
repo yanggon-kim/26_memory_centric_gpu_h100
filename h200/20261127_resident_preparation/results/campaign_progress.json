@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-28T17:32:26.432765+00:00",
+  "updated_utc": "2026-11-28T17:53:25.719704+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": null,
@@ -311,7 +311,7 @@
   "pending_forecast_is_not_allocation": true,
   "current_allocation_start": null,
   "current_comparison_disposition": "h200/20261127_resident_preparation/results/connector_submission_16291556.json",
-  "next_command": "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B h200/20261127_resident_preparation/h200_recover_rejected_connector.py --root h200/20261128_job16291556_native_functional_c16384_connector_capture --output h200/20261127_resident_preparation/connector_recovery_16291556_fresh",
+  "next_command": "sbatch --parsable batch/h200_priority_producer_quant_20261128.sbatch --context 16384 --preceding-job 16291556 --pilot-root h200/20261128_job16280236_native_functional_c16384_producer_timing_pilot --startup-failure-root h200/20261128_job16281263_native_functional_c16384_producer_quant",
   "next_experiment_command_after_current_job_closes": "Inspect terminal connector outcome, publish/verify evidence, then select next eligible comparison without overlapping reservation.",
   "next_experiment_command_after_current_job_closes_condition": "Job16291556terminal and completed/partial evidence archived/published",
   "current_launch_cutoff": null,
@@ -332,7 +332,7 @@
     "reason": "R7 core passed but artificial58minute cap deferred producer pilot by111.09seconds"
   },
   "first_preemption_eligible": null,
-  "current_scope": "CPU diagnostic recovery and bounded actor-completion boundary repair; no active or queued Slurm job",
+  "current_scope": "CPU-validated completion boundary and startup repair ready for source publication and fresh two-H200 producer cohort, with separately admitted optional connector capture",
   "latest_completed_prerequisite": "h200/20261128_job16281263_native_functional_c16384/results/worker_outcome.json",
   "latest_producer_pilot": {
     "root": "h200/20261128_job16280236_native_functional_c16384_producer_timing_pilot",
@@ -399,7 +399,7 @@
   "handoff_snapshot": "h200/20261127_resident_preparation/analysis/campaign_handoff_20261128.md",
   "producer_startup_budget_candidate": {
     "receipt": "h200/20261127_resident_preparation/results/producer_startup_budget_v2_CPU_contracts.json",
-    "status": "CPU-prepared and archive-verified; not integrated into current queued job",
+    "status": "Promoted and integrated into canonical entrypoint, CPU validated; fresh GPU cohort pending",
     "phase_timeout_s": {
       "stock_before": 336,
       "native": 512,
@@ -413,7 +413,7 @@
   "current_queue_priority": 3,
   "current_source_numerical_identity": null,
   "current_source_commit_at_freeze": null,
-  "next_command_scope": "Implemented read-only CPU diagnostic reproduction; GPU retry requires implementation/testing of completion boundary, not ready yet",
+  "next_command_scope": "Implemented next Slurm command; requires source checkpoint/ff-only boundary and final empty-owner-queue check before submission",
   "latest_connector_diagnostics": {
     "report": "h200/20261127_resident_preparation/connector_recovery_16291556/analysis/report.md",
     "status": "recovered_diagnostics_original_isolation_rejected",
@@ -421,5 +421,11 @@
     "consumer_kernels": 57710,
     "isolation_qualified": false,
     "performance_qualified": false
+  },
+  "actor_completion_repair": {
+    "status": "implemented_CPU_validated_not_GPU_verified",
+    "receipt": "h200/20261127_resident_preparation/results/actor_completion_repair_CPU_review.json",
+    "CPU_tests": 102,
+    "GPU_repair_verified": false
   }
 }

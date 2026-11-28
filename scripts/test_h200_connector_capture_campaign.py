@@ -46,6 +46,7 @@ class Controller(unittest.TestCase):
             with patch('h200_connector_capture_campaign.supervised_command',side_effect=original):
                 command,env=profiled_command(root,root/'pair.json','producer','GPU-owned')
             split=command.index('--')+1
+            self.assertIn('--actor-completion',command[:split])
             self.assertEqual(command[split:split+2],['/cuda/bin/nsys','profile'])
             self.assertIn('--capture-range=cudaProfilerApi',command)
             self.assertIn('--cuda-graph-trace=node',command)

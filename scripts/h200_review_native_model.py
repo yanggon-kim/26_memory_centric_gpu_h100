@@ -19,6 +19,9 @@ def verified_process(base, label, entry, session):
     assert samples and any(row['pids'] for row in samples)
     assert all(row['gpu_uuid']==session['gpu_uuid'] and not row.get('rejection') and
         all(value is True for value in row['owned_ancestry'].values()) for row in samples)
+    if process.get('actor_completion_required'):
+        from h200_actor_completion import verify
+        verify(process,samples,session)
     entry_sha=process['script_sha256'][entry]
     snapshot=base/'environment/source_snapshots'/(entry_sha+'.py')
     assert sha(snapshot)==entry_sha

@@ -105,6 +105,10 @@ def review(root):
             base=root/role;session=load(base/'session.json');run=load(base/'runs/model/run.json')
             provenance=verified_process(base,LABEL,ENTRY,session)
             process=load(provenance['process'])
+            if pair.get('actor_completion_protocol'):
+                from h200_actor_completion import PROTOCOL as COMPLETION_PROTOCOL
+                assert pair['actor_completion_protocol']==COMPLETION_PROTOCOL
+                assert process.get('actor_completion_required') is True
             expected=[str(Path(session['cuda_home'])/'bin/nsys'),'profile','--sample=none','--cpuctxsw=none',
                 '--trace=cuda,nvtx','--cuda-graph-trace=node','--capture-range=cudaProfilerApi','--capture-range-end=stop',
                 '--output='+str(base/'profiles/connector'),session['python'],str(Path(session['frozen_source_root'])/'scripts'/ENTRY),

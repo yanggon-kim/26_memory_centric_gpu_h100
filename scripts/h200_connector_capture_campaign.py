@@ -20,6 +20,7 @@ from h200_priority_campaign import PACKAGE,load,write,sha,publish,limitation
 from h200_native_transport_pair import validate_sources,choose_ports,stop_owned_role
 from h200_native_functional_campaign import supervised_command,copy_role
 from h200_native_model_followup import copy_runtime_cache
+from h200_actor_completion import PROTOCOL as COMPLETION_PROTOCOL
 
 ENTRY='h200_native_connector_capture.py'
 LABEL='native_model_KV_functional'
@@ -50,6 +51,7 @@ def profiled_command(root,pair_path,role,uuid):
     command,env=supervised_command(root,LABEL,ENTRY,['--pair-config',pair_path,
         '--role',role,'--gpu-uuid',uuid,'--output',root/'runs/model'],PAIR_BOUND)
     split=command.index('--')+1
+    command.insert(split-1,'--actor-completion');split+=1
     session=load(root/'session.json');nsys=Path(session['cuda_home'])/'bin/nsys'
     profile=[str(nsys),'profile','--sample=none','--cpuctxsw=none','--trace=cuda,nvtx',
         '--cuda-graph-trace=node','--capture-range=cudaProfilerApi','--capture-range-end=stop',
@@ -111,7 +113,7 @@ def main(args):
     gate=admission(sessions,[load(core/f'gpu{i}/results/current_process.json') for i in (0,1)],
         os.environ.get('SLURM_JOB_ID'),socket.gethostname(),os.getuid(),slurm,outcome,load(cert),pair,time.time())
     needed=(ENTRY,'h200_connector_capture_gate.py','h200_connector_capture_barrier.py','h200_connector_spans.py',
-        'h200_connector_timeline.py','h200_review_connector_capture.py',Path(__file__).name)
+        'h200_connector_timeline.py','h200_review_connector_capture.py','h200_actor_completion.py',Path(__file__).name)
     for session in sessions:
         assert sys.executable==session['python']
         for name in needed:assert sha(Path(session['frozen_source_root'])/'scripts'/name)==sha(PACKAGE/'scripts'/name)
@@ -131,7 +133,7 @@ def main(args):
         (root/'environment/controller_source.py').write_bytes(Path(__file__).read_bytes())
         (root/'analysis/report.md').write_text('# Instrumented native connector capture\n\nOriginal twelve-request functional protocol, one metadata-only profiler range. No clean producer ratio, deployed TTFT, serving goodput, physical traffic or primary energy claim.\n')
         ports=choose_ports()
-        pair.update(connector_attribution_protocol=PROTOCOL,shared_directory=str(root/'shared'),
+        pair.update(connector_attribution_protocol=PROTOCOL,actor_completion_protocol=COMPLETION_PROTOCOL,shared_directory=str(root/'shared'),
             request_prefix='h200_connector_'+os.environ['SLURM_JOB_ID']+'_'+str(time.time_ns()))
         result={'status':'preparing_profiled_connector_pair','scientific_qualified':False,'serving_qualified':False,'primary_J_per_token':None}
         try:

@@ -78,6 +78,22 @@ class Lifecycle(unittest.TestCase):
             self.assertEqual([r for r in calls if isinstance(r,str)],['start','push','pop','stop','original_hooks_restored','owned_engine_cleanup'])
             self.assertIs(modules['h200_native_model_pilot'].NativeLedger,original)
 
+    def test_completion_occurs_after_capture_and_owned_cleanup(self):
+        modules,calls,original=self.setup_modules()
+        from h200_actor_completion import PROTOCOL as END_PROTOCOL
+        modules['torch'].cuda.synchronize=lambda:calls.append('synchronize_after_measurement')
+        helper=ModuleType('h200_actor_completion');helper.PROTOCOL=END_PROTOCOL
+        def complete(output,synchronize):
+            self.assertIn('owned_engine_cleanup',calls)
+            self.assertTrue((output/'profiler_capture_gate.json').exists())
+            synchronize();calls.append('completion_acknowledged')
+        helper.actor_complete=complete;modules['h200_actor_completion']=helper
+        with tempfile.TemporaryDirectory() as folder,patch.dict('sys.modules',modules):
+            args=self.args(Path(folder));pair=json.loads(args.pair_config.read_text())
+            pair['actor_completion_protocol']=END_PROTOCOL;args.pair_config.write_text(json.dumps(pair))
+            self.assertEqual(main(args),'functional-return')
+            self.assertEqual(calls[-3:],['owned_engine_cleanup','synchronize_after_measurement','completion_acknowledged'])
+
     def test_interrupted_selected_request_keeps_partial_capture_and_cleanup(self):
         modules,calls,original=self.setup_modules(interrupt=True)
         with tempfile.TemporaryDirectory() as folder,patch.dict('sys.modules',modules):
