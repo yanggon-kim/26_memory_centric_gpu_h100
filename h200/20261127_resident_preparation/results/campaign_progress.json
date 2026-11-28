@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-11-28T17:53:25.719704+00:00",
+  "updated_utc": "2026-11-28T17:57:44.308585+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
-  "current_job_id": null,
-  "current_observed_state": "NO_ACTIVE_ALLOCATION_CPU_REPAIR",
+  "current_job_id": "16294405",
+  "current_observed_state": "PENDING",
   "closed_job_ids": [
     "16163464",
     "16184819",
@@ -306,12 +306,12 @@
   },
   "owner_goal_extension": "h200/20261127_resident_preparation/results/owner_goal_extension_20261127.json",
   "last_closed_bootstrap": "h200/20261127_job16238357_bootstrap",
-  "last_scheduler_observation": "h200/20261127_resident_preparation/results/allocation_live_16291556.json",
+  "last_scheduler_observation": "h200/20261127_resident_preparation/results/allocation_queue_16294405.json",
   "last_reported_pending_start_estimate": null,
   "pending_forecast_is_not_allocation": true,
   "current_allocation_start": null,
-  "current_comparison_disposition": "h200/20261127_resident_preparation/results/connector_submission_16291556.json",
-  "next_command": "sbatch --parsable batch/h200_priority_producer_quant_20261128.sbatch --context 16384 --preceding-job 16291556 --pilot-root h200/20261128_job16280236_native_functional_c16384_producer_timing_pilot --startup-failure-root h200/20261128_job16281263_native_functional_c16384_producer_quant",
+  "current_comparison_disposition": "h200/20261127_resident_preparation/results/producer_submission_16294405.json",
+  "next_command": "timeout 25s squeue -h -j 16294405 -o '%i|%T|%l|%Q|%M|%R'",
   "next_experiment_command_after_current_job_closes": "Inspect terminal connector outcome, publish/verify evidence, then select next eligible comparison without overlapping reservation.",
   "next_experiment_command_after_current_job_closes_condition": "Job16291556terminal and completed/partial evidence archived/published",
   "current_launch_cutoff": null,
@@ -332,7 +332,7 @@
     "reason": "R7 core passed but artificial58minute cap deferred producer pilot by111.09seconds"
   },
   "first_preemption_eligible": null,
-  "current_scope": "CPU-validated completion boundary and startup repair ready for source publication and fresh two-H200 producer cohort, with separately admitted optional connector capture",
+  "current_scope": "Fresh current-pair stock/default dualHF/real-model functional gates, fixed3x10producer comparison, then separately admitted optional repaired connector capture; no favorable clock resampling or cross-UUID pooling",
   "latest_completed_prerequisite": "h200/20261128_job16281263_native_functional_c16384/results/worker_outcome.json",
   "latest_producer_pilot": {
     "root": "h200/20261128_job16280236_native_functional_c16384_producer_timing_pilot",
@@ -345,7 +345,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": null,
+  "next_scheduler_poll_not_before_utc": "2026-11-28T18:02:44.308585+00:00",
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16281263.json",
     "job_id": "16281263",
@@ -413,7 +413,7 @@
   "current_queue_priority": 3,
   "current_source_numerical_identity": null,
   "current_source_commit_at_freeze": null,
-  "next_command_scope": "Implemented next Slurm command; requires source checkpoint/ff-only boundary and final empty-owner-queue check before submission",
+  "next_command_scope": "Visible scheduler poll at300second interval",
   "latest_connector_diagnostics": {
     "report": "h200/20261127_resident_preparation/connector_recovery_16291556/analysis/report.md",
     "status": "recovered_diagnostics_original_isolation_rejected",
@@ -423,7 +423,7 @@
     "performance_qualified": false
   },
   "actor_completion_repair": {
-    "status": "implemented_CPU_validated_not_GPU_verified",
+    "status": "implemented_CPU_validated_frozen_for_submitted_job16294405_not_GPU_verified",
     "receipt": "h200/20261127_resident_preparation/results/actor_completion_repair_CPU_review.json",
     "CPU_tests": 102,
     "GPU_repair_verified": false
