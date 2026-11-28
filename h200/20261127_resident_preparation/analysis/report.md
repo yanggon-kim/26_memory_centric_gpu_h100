@@ -331,3 +331,5 @@ The versioned reader independently reproduces all 8 archived runtime observation
 ## Delayed connector cleanup association, CPU check
 
 A targeted synthetic sidecar/kernel case verifies that prior/delayed free events are not forced into selected method GPU intervals: only the actual selected NVTX/kernel link contributes, and an unmatched kernel remains unmatched. This matches the retained functional observation that releases can occur on later steps. It is a reader contract, not a new native capture or measurement; no source/runtime code changed. Evidence: `../results/connector_delayed_cleanup_CPU_review.json`.
+
+R10job16285315failed on scratch per-user inode quota, not preemption; no qualified comparison. Removed22522owned regenerable bytecode files; create/rename and Git push verified. Evidence archiveSHAf47daad20d2ca8d681c9613bca368fc4c2572888dfa207215557ace18cb9c438. After clean ff-only pull and empty owner queue, submitted sequential two-H200job16290522for same connector scope, disabling bytecode writes. Progress remains rough20%.
