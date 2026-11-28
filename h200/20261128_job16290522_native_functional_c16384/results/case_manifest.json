@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "job_id": "16290522",
+  "observed_utc": "2026-11-28T16:25:03.517195+00:00",
+  "classification": "Observed live case snapshot, no comparison or serving qualification",
+  "context": 16384,
+  "model": "Qwen/Qwen2.5-32B-Instruct",
+  "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+  "precision": "BF16",
+  "TP": 1,
+  "cases": [
+    {
+      "id": "runtime_inventory",
+      "status": "complete",
+      "evidence": "results/runtime_check.json"
+    },
+    {
+      "id": "known_native_transport",
+      "status": "complete",
+      "evidence": "transport/results/native_component_CPU_review.json"
+    },
+    {
+      "id": "known_counter_GPU1",
+      "status": "complete_functional_control",
+      "evidence": "gpu1/results/native_counter_disposition.json",
+      "clean_service_qualified": false
+    },
+    {
+      "id": "C16384_stock_reference",
+      "status": "complete_pending_independent_HF",
+      "evidence": "gpu0/results/processes/P0_native_model_reference.json"
+    },
+    {
+      "id": "C16384_strict_HF",
+      "status": "running",
+      "evidence": "gpu0/logs/P0_native_model_reference_hf_supervisor.log"
+    },
+    {
+      "id": "C16384_native_model_KV",
+      "status": "pending"
+    },
+    {
+      "id": "instrumented_connector_capture",
+      "status": "pending"
+    }
+  ]
+}
