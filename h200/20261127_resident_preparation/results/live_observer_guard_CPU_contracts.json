@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-28T16:40:59.631173+00:00",
+  "classification": "CPU-only operational guard after actual observer/archive race; no GPU evidence",
+  "files_sha256": {
+    "h200/20261127_resident_preparation/h200_observe_live_case.py": "2b7732be6081d7f6156abca5985e4048e868bceec4f1fd14190de58e51030fdb",
+    "h200/20261127_resident_preparation/test_h200_observe_live_case.py": "071c1b4d8ea195940a895a812854638532b52892d8aa52e27e265b92120011f4"
+  },
+  "CPU_tests_passed": 4,
+  "CPU_tests_failed": 0,
+  "command": "PYTHONDONTWRITEBYTECODE=1 /usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B -m unittest discover -s h200/20261127_resident_preparation -p test_h200_observe_live_case.py -v",
+  "checks": [
+    "Filesystem snapshot leaves all core file bytes and names unchanged",
+    "Wrong job/root binding rejected",
+    "Output symlink cannot write into a run root",
+    "Input symlink and symlinked output directory rejected"
+  ],
+  "actual_observation_command": "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B h200/20261127_resident_preparation/h200_observe_live_case.py --job-id 16291556 --core h200/20261128_job16291556_native_functional_c16384",
+  "actual_observation": "0files observed; this is not scheduler or terminal evidence. Current scheduled cadence remains authoritative for job state.",
+  "GPU_execution": false,
+  "numerical_source_modified": false,
+  "experiment_root_modified": false,
+  "remaining": "Use visible squeue every300seconds; retain parent ownership of all nonterminal run roots; only finalize run metadata after authoritative terminal state and before archive."
+}
