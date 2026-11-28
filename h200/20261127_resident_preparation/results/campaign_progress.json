@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-11-28T22:01:30.205075+00:00",
+  "updated_utc": "2026-11-28T22:46:33.529211+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16295410",
-  "current_observed_state": "PENDING",
+  "current_observed_state": "RUNNING",
   "closed_job_ids": [
     "16163464",
     "16184819",
@@ -139,15 +139,18 @@
   ],
   "current_results": "h200/20261128_job16295410_native_functional_c16384",
   "next_job_id": "16295410",
-  "next_job_state": "PENDING",
+  "next_job_state": "RUNNING",
   "next_scope": "Fresh current-pair stock/default dualHF/real-model functional gates, fixed3x10producer comparison, then separately admitted optional repaired connector capture; no favorable clock resampling or cross-UUID pooling",
   "last_closed_job_id": "16294405",
   "current_job_time_limit": "02:00:00",
-  "current_bootstrap": null,
-  "current_node": null,
-  "current_allocation_end": null,
-  "current_first_preemption_eligible": null,
-  "current_GPU_UUIDs": [],
+  "current_bootstrap": "h200/20261128_job16295410_native_functional_c16384",
+  "current_node": "atl1-1-03-019-2-0",
+  "current_allocation_end": "2026-11-29T00:39:46+00:00",
+  "current_first_preemption_eligible": "2026-11-28T23:39:43+00:00",
+  "current_GPU_UUIDs": [
+    "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+    "GPU-90510df2-57d7-8d2a-2e07-fc0c5dc97cf5"
+  ],
   "next_excluded_nodes": [
     "atl1-1-02-014-9-0"
   ],
@@ -304,15 +307,15 @@
   },
   "owner_goal_extension": "h200/20261127_resident_preparation/results/owner_goal_extension_20261127.json",
   "last_closed_bootstrap": null,
-  "last_scheduler_observation": "h200/20261127_resident_preparation/results/allocation_queue_16295410.json",
+  "last_scheduler_observation": "h200/20261127_resident_preparation/results/allocation_live_16295410.json",
   "last_reported_pending_start_estimate": null,
   "pending_forecast_is_not_allocation": true,
-  "current_allocation_start": null,
+  "current_allocation_start": "2026-11-28T22:39:43+00:00",
   "current_comparison_disposition": "h200/20261127_resident_preparation/results/producer_submission_16295410.json",
   "next_command": "timeout 25s squeue -h -j 16295410 -o '%i|%T|%l|%Q|%M|%R'",
   "next_experiment_command_after_current_job_closes": "Confirm job16295410terminal, publish/archive completed or partial producer and optional connector evidence, then choose the highest eligible unfinished comparison without overlapping reservation.",
   "next_experiment_command_after_current_job_closes_condition": "Slurm confirms job16295410terminal; preserved evidence reviewed and published",
-  "current_launch_cutoff": null,
+  "current_launch_cutoff": "2026-11-29T00:24:46+00:00",
   "progress_estimate": {
     "percent": 20,
     "classification": "rough planning estimate, not measured fraction or runtime forecast",
@@ -329,7 +332,7 @@
     "policy": "sequential jobs; publish each completed case; preserve preempted partial captures; no overlapping reservation",
     "reason": "R7 core passed but artificial58minute cap deferred producer pilot by111.09seconds"
   },
-  "first_preemption_eligible": null,
+  "first_preemption_eligible": "2026-11-28T23:39:43+00:00",
   "current_scope": "Fresh current-pair stock/default dualHF/real-model functional gates, fixed3x10producer comparison, then separately admitted optional repaired connector capture; no favorable clock resampling or cross-UUID pooling",
   "latest_completed_prerequisite": "h200/20261128_job16294405_native_functional_c16384/results/worker_outcome.json",
   "latest_producer_pilot": {
@@ -343,7 +346,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": "2026-11-28T22:06:30.205075+00:00",
+  "next_scheduler_poll_not_before_utc": "2026-11-28T22:50:10+00:00",
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16295410.json",
     "job_id": "16295410",
@@ -408,9 +411,9 @@
     "original_clock_and_partial_failure_preserved": true,
     "provenance_integration_receipt": "h200/20261127_resident_preparation/results/producer_runtime_provenance_v2_CPU_contracts.json"
   },
-  "current_queue_priority": 5,
-  "current_source_numerical_identity": null,
-  "current_source_commit_at_freeze": "f4e7c4169fa6d8d65a2a870a9c73bb816c963bd0",
+  "current_queue_priority": 6,
+  "current_source_numerical_identity": "3287960156521b53859aecc5e51173809b2581a822a43b429026a3e07c693391",
+  "current_source_commit_at_freeze": "364935af9aeefdf9b927c156ff04c922e97bb1f9",
   "next_command_scope": "Visible scheduler poll at300second interval",
   "latest_connector_diagnostics": {
     "report": "h200/20261127_resident_preparation/connector_recovery_16291556/analysis/report.md",
@@ -434,11 +437,10 @@
     "observer_git_reads": "git --no-optional-locks"
   },
   "continuation_audit": {
-    "prior_goal_turn": "Verified queued16295410and unavailable refreshed start forecast",
-    "current_turn": "Progress: prospective concurrent pool-owner state implemented,9CPUtests passed, limitations and verified archive publishedb5ff2e54; current numerical source unchanged. Verified wait: actual squeue16295410PENDING Priority at 2026-11-28T22:01:30.205075+00:00",
+    "prior_goal_turn": "Verified wait on specific live queued16295410",
+    "current_turn": "Progress: Slurm confirms RUNNING; owned pair/deadline inventoried; runtime passed; both actual frozen manifests verify13submitted Python and11connector pins with same NUM; known transport process exits complete pending CPUreview. No new qualified scientific comparison.",
     "goal_complete": false,
-    "external_wait": "User authorized waiting; specific scheduler handle confirmed live now; preserve reservation/source freeze",
-    "blocked_audit": "Specific active pending scheduler job, not terminal/missing work; continue active goal"
+    "active_run_observer_policy": "Parent owns every active root file; observers write preparation only"
   },
   "portable_output_length_adapter": {
     "status": "CPU_candidate_prepared_canonical_integration_unapplied_GPU_support_unverified",
@@ -473,5 +475,12 @@
       "archive_sha256": "530c88044f62ed1c5f2371cf894f7b68150ab9768f216384558a1414fc4eda66",
       "canonical_integration_applied": false
     }
+  },
+  "current_submitted_source_commit": "f4e7c4169fa6d8d65a2a870a9c73bb816c963bd0",
+  "current_board_inventory": "h200/20261127_resident_preparation/results/allocated_board_inventory_16295410.json",
+  "current_known_controls": {
+    "transport": "h200/20261127_resident_preparation/results/known_component_verification_16295410.json",
+    "counter_GPU1": "h200/20261127_resident_preparation/results/known_counter_verification_16295410.json",
+    "scope": "Fresh synthetic functional/permission controls only; model/traffic/clean timing still pending"
   }
 }
