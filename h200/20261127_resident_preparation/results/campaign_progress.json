@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-11-28T16:36:19.611728+00:00",
+  "updated_utc": "2026-11-28T16:38:07.089764+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
-  "current_job_id": "16290522",
-  "current_observed_state": "FAILED",
+  "current_job_id": "16291556",
+  "current_observed_state": "PENDING",
   "closed_job_ids": [
     "16163464",
     "16184819",
@@ -85,7 +85,7 @@
     {
       "id": "P3b",
       "status": "partial",
-      "reason": "Repeated C16384functional proof passed in earlier cohorts; producer fixed3x10cohort remains partial after bounded timeout and clock rejection. R10quota-aborted evidence archived; sequential connector attribution job16290522now running with repaired inode headroom. Loaded serving/goodput remains unfinished.",
+      "reason": "R11fresh16Kstock+strictdualHFand12real-modelKVfunctionalpassed; observer archive race blocked connector. Raw evidence recovered/archive verified; parent-owned live roots now enforced. Sequential connector job16291556queued; full producer cohort and loaded serving/goodput remain unfinished.",
       "evidence": "h200/20261128_job16281263_native_functional_c16384_producer_quant/results/worker_outcome.json"
     },
     {
@@ -106,7 +106,7 @@
     {
       "id": "P5a",
       "status": "partial",
-      "reason": "Repeated C16384functional proof passed in earlier cohorts; producer fixed3x10cohort remains partial after bounded timeout and clock rejection. R10quota-aborted evidence archived; sequential connector attribution job16290522now running with repaired inode headroom. Loaded serving/goodput remains unfinished.",
+      "reason": "R11fresh16Kstock+strictdualHFand12real-modelKVfunctionalpassed; observer archive race blocked connector. Raw evidence recovered/archive verified; parent-owned live roots now enforced. Sequential connector job16291556queued; full producer cohort and loaded serving/goodput remain unfinished.",
       "evidence": "h200/20261128_job16281263_native_functional_c16384_producer_quant/results/worker_outcome.json"
     },
     {
@@ -305,23 +305,23 @@
   },
   "owner_goal_extension": "h200/20261127_resident_preparation/results/owner_goal_extension_20261127.json",
   "last_closed_bootstrap": "h200/20261127_job16238357_bootstrap",
-  "last_scheduler_observation": "h200/20261127_resident_preparation/results/allocation_live_16290522.json",
+  "last_scheduler_observation": "h200/20261127_resident_preparation/results/allocation_queue_16291556.json",
   "last_reported_pending_start_estimate": null,
   "pending_forecast_is_not_allocation": true,
-  "current_allocation_start": "2026-11-28T16:10:54+00:00",
-  "current_comparison_disposition": "h200/20261127_resident_preparation/results/connector_submission_16290522.json",
-  "next_command": "sbatch --parsable batch/h200_priority_connector_20261128.sbatch --context 16384 --preceding-job 16290522",
+  "current_allocation_start": null,
+  "current_comparison_disposition": "h200/20261127_resident_preparation/results/connector_submission_16291556.json",
+  "next_command": "timeout 25s squeue -h -j 16291556 -o '%i|%T|%l|%Q|%M|%R'",
   "next_experiment_command_after_current_job_closes": "Inspect terminal connector outcome, publish/verify evidence, then select next eligible comparison without overlapping reservation.",
-  "next_experiment_command_after_current_job_closes_condition": "Job16290522terminal and archived/published",
-  "current_launch_cutoff": "2026-11-28T17:55:54+00:00",
+  "next_experiment_command_after_current_job_closes_condition": "Job16291556terminal and completed/partial evidence archived/published",
+  "current_launch_cutoff": null,
   "progress_estimate": {
     "percent": 20,
     "classification": "rough planning estimate, not measured fraction or runtime forecast",
     "scope": "all currently eligible two-H200 experiment families including expanded follow-up",
     "counting": "Qualified scientific comparisons count; partial captures, blocked cases and CPU preparation are reported separately",
     "owner_request": "Include percentage in future progress updates",
-    "updated_utc": "2026-11-28T16:26:46.304562+00:00",
-    "latest_basis": "Fresh R11transport/counter controls and C16Kstock+strictdualHFpassed; real-modelKV currently running, instrumented connector pending. No new qualified performance comparison."
+    "updated_utc": "2026-11-28T16:38:07.089764+00:00",
+    "latest_basis": "Prior fresh functional proof passed but connector was not launched after observer metadata/archive race. Raw evidence preserved, archive recovered, workflow corrected, replacement queued; no new qualified comparison counted."
   },
   "rental_strategy": {
     "maximum_request": "02:00:00",
@@ -330,7 +330,7 @@
     "policy": "sequential jobs; publish each completed case; preserve preempted partial captures; no overlapping reservation",
     "reason": "R7 core passed but artificial58minute cap deferred producer pilot by111.09seconds"
   },
-  "first_preemption_eligible": "2026-11-28T17:10:54+00:00",
+  "first_preemption_eligible": null,
   "current_scope": "Dedicated instrumented connector attribution after fresh current-pair strict stock/HF and12paired real-model functional gates; preserve partial producer cohort, no producer performance resampling.",
   "latest_completed_prerequisite": "h200/20261128_job16281263_native_functional_c16384/results/worker_outcome.json",
   "latest_producer_pilot": {
@@ -344,7 +344,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": "2026-11-28T16:37:02.587810+00:00",
+  "next_scheduler_poll_not_before_utc": "2026-11-28T16:43:07.089764+00:00",
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16281263.json",
     "job_id": "16281263",
@@ -410,6 +410,6 @@
     "provenance_integration_receipt": "h200/20261127_resident_preparation/results/producer_runtime_provenance_v2_CPU_contracts.json"
   },
   "current_queue_priority": 3,
-  "current_source_numerical_identity": "9eb4b8126502a977156b761406b1f2dbff9b2644b29f7bcee001673b63c43000",
-  "current_source_commit_at_freeze": "8cbb5febcbda583e0f95e6e756f9b4a0534bb72b"
+  "current_source_numerical_identity": null,
+  "current_source_commit_at_freeze": null
 }
