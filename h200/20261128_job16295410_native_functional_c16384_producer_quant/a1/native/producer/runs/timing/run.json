@@ -1,0 +1,1554 @@
+{
+  "status": "complete",
+  "classification": "real GPU host-timing acquisition pending independent review",
+  "protocol": "matched_native_producer_host_timing_v1",
+  "role": "producer",
+  "gpu_uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+  "acquisition": 1,
+  "mode": "comparison",
+  "source_identity": "3287960156521b53859aecc5e51173809b2581a822a43b429026a3e07c693391",
+  "pair_sha256": "14e8430f9e561ddd8040c3dbffbee15ac6ff756233499caefd148c35ef5f9cf6",
+  "reference_run_sha256": "965ae4abd7fa39e0777dfe0fb851cf7b0f2da3e1224ff027fbbf6dd3504f9954",
+  "functional_CPU_review_sha256": "9177408d30f5fed83e2b9db9d44c30b23328a8fc67874e3c51b6a7a5eab7aa47",
+  "engine_settings_without_KV_object": {
+    "model": "/storage/scratch1/6/jkim4112/models/h200_priority_hub/models--Qwen--Qwen2.5-32B-Instruct/snapshots/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+    "dtype": "bfloat16",
+    "seed": 20261013,
+    "generation_config": "vllm",
+    "enable_prefix_caching": false,
+    "enable_chunked_prefill": true,
+    "disable_log_stats": false,
+    "async_scheduling": false,
+    "distributed_executor_backend": "uni",
+    "tensor_parallel_size": 1,
+    "max_model_len": 16448,
+    "max_num_seqs": 8,
+    "max_num_batched_tokens": 16384,
+    "gpu_memory_utilization": 0.85,
+    "enforce_eager": false
+  },
+  "allocation_verification": {
+    "job_id": "16295410",
+    "hostname": "atl1-1-03-019-2-0.pace.gatech.edu",
+    "state": "RUNNING",
+    "scheduler_end_unix_s": 1795912786.0,
+    "effective_launch_cutoff_unix_s": 1795911886.0,
+    "verified_utc": "2026-11-28T23:13:19.680972+00:00",
+    "transient_query_failures": []
+  },
+  "trials": [
+    {
+      "trial": 0,
+      "warmup": true,
+      "request_id": "h200_quant_16295410_a1_1795907467461482930_a1_t0___prefill_addr_127.0.0.1:52697___decode_addr_127.0.0.1:54635",
+      "status": "exact_output_passed",
+      "outputs": [
+        {
+          "observed_unix_ns": 1795907766153633443,
+          "output_ids": [
+            220
+          ],
+          "num_cached_tokens": 0,
+          "computed_tokens_before_step": 0,
+          "computed_tokens_after_step": 16384
+        }
+      ],
+      "host_step_intervals": [
+        {
+          "start_unix_ns": 1795907762223573510,
+          "end_unix_ns": 1795907766153633443,
+          "elapsed_ns": 3930058423
+        }
+      ],
+      "warmup_scheduler_rows": [
+        {
+          "requests": [
+            {
+              "request_id": "h200_quant_16295410_a1_1795907467461482930_a1_t0___prefill_addr_127.0.0.1:52697___decode_addr_127.0.0.1:54635",
+              "computed_tokens_before_step": 0,
+              "original_prompt_tokens": 16384,
+              "scheduled_input_queries": 16384,
+              "prompt_input_queries": 16384,
+              "post_prompt_input_queries": 0,
+              "num_preemptions": 0
+            }
+          ],
+          "prompt_input_queries": 16384,
+          "post_prompt_input_queries": 0,
+          "composition": "prefill_only",
+          "any_preempted_request": false,
+          "interpretation": "input queries relative to original prompt boundary; post-prompt queries can include recomputation after preemption; not a generated-output-token count",
+          "index": 0,
+          "schedule_start_unix_ns": 1795907762223599174,
+          "observation_end_unix_ns": 1795907762224321128,
+          "queue_before": {
+            "running": 0,
+            "waiting": 1
+          },
+          "queue_after": {
+            "running": 1,
+            "waiting": 0
+          }
+        }
+      ],
+      "observer_present": true,
+      "producer_first_step_return_unix_ns": 1795907766153633443,
+      "all_native_sends_observed_unix_ns": 1795907766165424691,
+      "engine_request_preemptions": 0,
+      "raw_energy_counter": {
+        "before": {
+          "query_start_unix_ns": 1795907762114322684,
+          "query_end_unix_ns": 1795907762117998687,
+          "energy_mj": 93347960168,
+          "status": "available",
+          "error": null
+        },
+        "after": {
+          "query_start_unix_ns": 1795907767580897263,
+          "query_end_unix_ns": 1795907767586170945,
+          "energy_mj": 93349607526,
+          "status": "available",
+          "error": null
+        },
+        "counter_unit": "mJ",
+        "primary_J_per_token": null,
+        "scope": "Per-role request lifecycle including handoff/peer waiting, not the primary producer timing window or an aligned all-board deployment window. Power samples are retained by the independent owned monitor; counter cadence/window/agreement gates are not established by these two readouts."
+      },
+      "hardware_before": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1980,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 118.647,
+        "temperature_c": 28,
+        "used_memory_bytes": 125912285184
+      },
+      "submit_unix_ns": 1795907762168399927,
+      "submit_to_final_step_return_ns": 3985231434,
+      "final_step_return_unix_ns": 1795907766153633443,
+      "hardware_after": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1305,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 554.129,
+        "temperature_c": 42,
+        "used_memory_bytes": 132709154816
+      },
+      "query_accounting": {
+        "scheduled_input_queries": 16384,
+        "original_prompt_queries": 16384,
+        "first_augmented_prompt_query": null,
+        "following_post_prompt_queries": 0,
+        "external_prefix_tokens": 0,
+        "scope": "Pinned synchronous non-speculative request counters and output cache hits; local prefix caching disabled, no preemption. Scheduled logical queries, not physical padded GPU instruction counts."
+      },
+      "native_sent_tensor_count": 64,
+      "consumer_completion_unix_ns": 1795907767570694612,
+      "completed_unix_ns": 1795907767586180365
+    },
+    {
+      "trial": 1,
+      "warmup": true,
+      "request_id": "h200_quant_16295410_a1_1795907467461482930_a1_t1___prefill_addr_127.0.0.1:52697___decode_addr_127.0.0.1:54635",
+      "status": "exact_output_passed",
+      "outputs": [
+        {
+          "observed_unix_ns": 1795907769838665317,
+          "output_ids": [
+            220
+          ],
+          "num_cached_tokens": 0,
+          "computed_tokens_before_step": 0,
+          "computed_tokens_after_step": 16384
+        }
+      ],
+      "host_step_intervals": [
+        {
+          "start_unix_ns": 1795907767612757620,
+          "end_unix_ns": 1795907769838665317,
+          "elapsed_ns": 2225906550
+        }
+      ],
+      "warmup_scheduler_rows": [
+        {
+          "requests": [
+            {
+              "request_id": "h200_quant_16295410_a1_1795907467461482930_a1_t1___prefill_addr_127.0.0.1:52697___decode_addr_127.0.0.1:54635",
+              "computed_tokens_before_step": 0,
+              "original_prompt_tokens": 16384,
+              "scheduled_input_queries": 16384,
+              "prompt_input_queries": 16384,
+              "post_prompt_input_queries": 0,
+              "num_preemptions": 0
+            }
+          ],
+          "prompt_input_queries": 16384,
+          "post_prompt_input_queries": 0,
+          "composition": "prefill_only",
+          "any_preempted_request": false,
+          "interpretation": "input queries relative to original prompt boundary; post-prompt queries can include recomputation after preemption; not a generated-output-token count",
+          "index": 0,
+          "schedule_start_unix_ns": 1795907767612776929,
+          "observation_end_unix_ns": 1795907767613467419,
+          "queue_before": {
+            "running": 0,
+            "waiting": 1
+          },
+          "queue_after": {
+            "running": 1,
+            "waiting": 0
+          }
+        }
+      ],
+      "observer_present": true,
+      "producer_first_step_return_unix_ns": 1795907769838665317,
+      "all_native_sends_observed_unix_ns": 1795907770005240310,
+      "engine_request_preemptions": 0,
+      "raw_energy_counter": {
+        "before": {
+          "query_start_unix_ns": 1795907767603673482,
+          "query_end_unix_ns": 1795907767607225310,
+          "energy_mj": 93349607526,
+          "status": "available",
+          "error": null
+        },
+        "after": {
+          "query_start_unix_ns": 1795907771374031914,
+          "query_end_unix_ns": 1795907771385920113,
+          "energy_mj": 93351046362,
+          "status": "available",
+          "error": null
+        },
+        "counter_unit": "mJ",
+        "primary_J_per_token": null,
+        "scope": "Per-role request lifecycle including handoff/peer waiting, not the primary producer timing window or an aligned all-board deployment window. Power samples are retained by the independent owned monitor; counter cadence/window/agreement gates are not established by these two readouts."
+      },
+      "hardware_before": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1980,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 119.666,
+        "temperature_c": 30,
+        "used_memory_bytes": 132709154816
+      },
+      "submit_unix_ns": 1795907767609740489,
+      "submit_to_final_step_return_ns": 2228923070,
+      "final_step_return_unix_ns": 1795907769838665317,
+      "hardware_after": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1230,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 557.258,
+        "temperature_c": 42,
+        "used_memory_bytes": 132709154816
+      },
+      "query_accounting": {
+        "scheduled_input_queries": 16384,
+        "original_prompt_queries": 16384,
+        "first_augmented_prompt_query": null,
+        "following_post_prompt_queries": 0,
+        "external_prefix_tokens": 0,
+        "scope": "Pinned synchronous non-speculative request counters and output cache hits; local prefix caching disabled, no preemption. Scheduled logical queries, not physical padded GPU instruction counts."
+      },
+      "native_sent_tensor_count": 64,
+      "consumer_completion_unix_ns": 1795907771366678874,
+      "completed_unix_ns": 1795907771385929615
+    },
+    {
+      "trial": 2,
+      "warmup": true,
+      "request_id": "h200_quant_16295410_a1_1795907467461482930_a1_t2___prefill_addr_127.0.0.1:52697___decode_addr_127.0.0.1:54635",
+      "status": "exact_output_passed",
+      "outputs": [
+        {
+          "observed_unix_ns": 1795907773653149652,
+          "output_ids": [
+            220
+          ],
+          "num_cached_tokens": 0,
+          "computed_tokens_before_step": 0,
+          "computed_tokens_after_step": 16384
+        }
+      ],
+      "host_step_intervals": [
+        {
+          "start_unix_ns": 1795907771419513680,
+          "end_unix_ns": 1795907773653149652,
+          "elapsed_ns": 2233635057
+        }
+      ],
+      "warmup_scheduler_rows": [
+        {
+          "requests": [
+            {
+              "request_id": "h200_quant_16295410_a1_1795907467461482930_a1_t2___prefill_addr_127.0.0.1:52697___decode_addr_127.0.0.1:54635",
+              "computed_tokens_before_step": 0,
+              "original_prompt_tokens": 16384,
+              "scheduled_input_queries": 16384,
+              "prompt_input_queries": 16384,
+              "post_prompt_input_queries": 0,
+              "num_preemptions": 0
+            }
+          ],
+          "prompt_input_queries": 16384,
+          "post_prompt_input_queries": 0,
+          "composition": "prefill_only",
+          "any_preempted_request": false,
+          "interpretation": "input queries relative to original prompt boundary; post-prompt queries can include recomputation after preemption; not a generated-output-token count",
+          "index": 0,
+          "schedule_start_unix_ns": 1795907771419533748,
+          "observation_end_unix_ns": 1795907771420217261,
+          "queue_before": {
+            "running": 0,
+            "waiting": 1
+          },
+          "queue_after": {
+            "running": 1,
+            "waiting": 0
+          }
+        }
+      ],
+      "observer_present": true,
+      "producer_first_step_return_unix_ns": 1795907773653149652,
+      "all_native_sends_observed_unix_ns": 1795907773655410454,
+      "engine_request_preemptions": 0,
+      "raw_energy_counter": {
+        "before": {
+          "query_start_unix_ns": 1795907771387973021,
+          "query_end_unix_ns": 1795907771391383485,
+          "energy_mj": 93351046362,
+          "status": "available",
+          "error": null
+        },
+        "after": {
+          "query_start_unix_ns": 1795907775017370719,
+          "query_end_unix_ns": 1795907775029875011,
+          "energy_mj": 93352461430,
+          "status": "available",
+          "error": null
+        },
+        "counter_unit": "mJ",
+        "primary_J_per_token": null,
+        "scope": "Per-role request lifecycle including handoff/peer waiting, not the primary producer timing window or an aligned all-board deployment window. Power samples are retained by the independent owned monitor; counter cadence/window/agreement gates are not established by these two readouts."
+      },
+      "hardware_before": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1980,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 120.004,
+        "temperature_c": 31,
+        "used_memory_bytes": 132709154816
+      },
+      "submit_unix_ns": 1795907771416430253,
+      "submit_to_final_step_return_ns": 2236717923,
+      "final_step_return_unix_ns": 1795907773653149652,
+      "hardware_after": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1290,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 555.288,
+        "temperature_c": 43,
+        "used_memory_bytes": 132709154816
+      },
+      "query_accounting": {
+        "scheduled_input_queries": 16384,
+        "original_prompt_queries": 16384,
+        "first_augmented_prompt_query": null,
+        "following_post_prompt_queries": 0,
+        "external_prefix_tokens": 0,
+        "scope": "Pinned synchronous non-speculative request counters and output cache hits; local prefix caching disabled, no preemption. Scheduled logical queries, not physical padded GPU instruction counts."
+      },
+      "native_sent_tensor_count": 64,
+      "consumer_completion_unix_ns": 1795907775014347094,
+      "completed_unix_ns": 1795907775029883679
+    },
+    {
+      "trial": 3,
+      "warmup": false,
+      "request_id": "h200_quant_16295410_a1_1795907467461482930_a1_t3___prefill_addr_127.0.0.1:52697___decode_addr_127.0.0.1:54635",
+      "status": "exact_output_passed",
+      "outputs": [
+        {
+          "observed_unix_ns": 1795907777295380067,
+          "output_ids": [
+            220
+          ],
+          "num_cached_tokens": 0,
+          "computed_tokens_before_step": 0,
+          "computed_tokens_after_step": 16384
+        }
+      ],
+      "host_step_intervals": [
+        {
+          "start_unix_ns": 1795907775065028611,
+          "end_unix_ns": 1795907777295380067,
+          "elapsed_ns": 2230350606
+        }
+      ],
+      "warmup_scheduler_rows": null,
+      "observer_present": false,
+      "producer_first_step_return_unix_ns": 1795907777295380067,
+      "all_native_sends_observed_unix_ns": 1795907777305658416,
+      "engine_request_preemptions": 0,
+      "raw_energy_counter": {
+        "before": {
+          "query_start_unix_ns": 1795907775047626507,
+          "query_end_unix_ns": 1795907775051080868,
+          "energy_mj": 93352461430,
+          "status": "available",
+          "error": null
+        },
+        "after": {
+          "query_start_unix_ns": 1795907778675738673,
+          "query_end_unix_ns": 1795907778686171838,
+          "energy_mj": 93353891262,
+          "status": "available",
+          "error": null
+        },
+        "counter_unit": "mJ",
+        "primary_J_per_token": null,
+        "scope": "Per-role request lifecycle including handoff/peer waiting, not the primary producer timing window or an aligned all-board deployment window. Power samples are retained by the independent owned monitor; counter cadence/window/agreement gates are not established by these two readouts."
+      },
+      "hardware_before": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1980,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 120.41,
+        "temperature_c": 32,
+        "used_memory_bytes": 132709154816
+      },
+      "submit_unix_ns": 1795907775062010159,
+      "submit_to_final_step_return_ns": 2233368363,
+      "final_step_return_unix_ns": 1795907777295380067,
+      "hardware_after": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1230,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 556.005,
+        "temperature_c": 43,
+        "used_memory_bytes": 132709154816
+      },
+      "query_accounting": {
+        "scheduled_input_queries": 16384,
+        "original_prompt_queries": 16384,
+        "first_augmented_prompt_query": null,
+        "following_post_prompt_queries": 0,
+        "external_prefix_tokens": 0,
+        "scope": "Pinned synchronous non-speculative request counters and output cache hits; local prefix caching disabled, no preemption. Scheduled logical queries, not physical padded GPU instruction counts."
+      },
+      "native_sent_tensor_count": 64,
+      "consumer_completion_unix_ns": 1795907778666322368,
+      "completed_unix_ns": 1795907778686181866
+    },
+    {
+      "trial": 4,
+      "warmup": false,
+      "request_id": "h200_quant_16295410_a1_1795907467461482930_a1_t4___prefill_addr_127.0.0.1:52697___decode_addr_127.0.0.1:54635",
+      "status": "exact_output_passed",
+      "outputs": [
+        {
+          "observed_unix_ns": 1795907781396634178,
+          "output_ids": [
+            220
+          ],
+          "num_cached_tokens": 0,
+          "computed_tokens_before_step": 0,
+          "computed_tokens_after_step": 16384
+        }
+      ],
+      "host_step_intervals": [
+        {
+          "start_unix_ns": 1795907779171858572,
+          "end_unix_ns": 1795907781396634178,
+          "elapsed_ns": 2224774591
+        }
+      ],
+      "warmup_scheduler_rows": null,
+      "observer_present": false,
+      "producer_first_step_return_unix_ns": 1795907781396634178,
+      "all_native_sends_observed_unix_ns": 1795907781409455055,
+      "engine_request_preemptions": 0,
+      "raw_energy_counter": {
+        "before": {
+          "query_start_unix_ns": 1795907779143769034,
+          "query_end_unix_ns": 1795907779148803736,
+          "energy_mj": 93353939388,
+          "status": "available",
+          "error": null
+        },
+        "after": {
+          "query_start_unix_ns": 1795907782785223712,
+          "query_end_unix_ns": 1795907782789946728,
+          "energy_mj": 93355368896,
+          "status": "available",
+          "error": null
+        },
+        "counter_unit": "mJ",
+        "primary_J_per_token": null,
+        "scope": "Per-role request lifecycle including handoff/peer waiting, not the primary producer timing window or an aligned all-board deployment window. Power samples are retained by the independent owned monitor; counter cadence/window/agreement gates are not established by these two readouts."
+      },
+      "hardware_before": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1980,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 120.467,
+        "temperature_c": 32,
+        "used_memory_bytes": 132709154816
+      },
+      "submit_unix_ns": 1795907779168727697,
+      "submit_to_final_step_return_ns": 2227904772,
+      "final_step_return_unix_ns": 1795907781396634178,
+      "hardware_after": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1230,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 555.549,
+        "temperature_c": 44,
+        "used_memory_bytes": 132709154816
+      },
+      "query_accounting": {
+        "scheduled_input_queries": 16384,
+        "original_prompt_queries": 16384,
+        "first_augmented_prompt_query": null,
+        "following_post_prompt_queries": 0,
+        "external_prefix_tokens": 0,
+        "scope": "Pinned synchronous non-speculative request counters and output cache hits; local prefix caching disabled, no preemption. Scheduled logical queries, not physical padded GPU instruction counts."
+      },
+      "native_sent_tensor_count": 64,
+      "consumer_completion_unix_ns": 1795907782764170763,
+      "completed_unix_ns": 1795907782789958085
+    },
+    {
+      "trial": 5,
+      "warmup": false,
+      "request_id": "h200_quant_16295410_a1_1795907467461482930_a1_t5___prefill_addr_127.0.0.1:52697___decode_addr_127.0.0.1:54635",
+      "status": "exact_output_passed",
+      "outputs": [
+        {
+          "observed_unix_ns": 1795907785986658048,
+          "output_ids": [
+            220
+          ],
+          "num_cached_tokens": 0,
+          "computed_tokens_before_step": 0,
+          "computed_tokens_after_step": 16384
+        }
+      ],
+      "host_step_intervals": [
+        {
+          "start_unix_ns": 1795907783758113967,
+          "end_unix_ns": 1795907785986658048,
+          "elapsed_ns": 2228542769
+        }
+      ],
+      "warmup_scheduler_rows": null,
+      "observer_present": false,
+      "producer_first_step_return_unix_ns": 1795907785986658048,
+      "all_native_sends_observed_unix_ns": 1795907785998178679,
+      "engine_request_preemptions": 0,
+      "raw_energy_counter": {
+        "before": {
+          "query_start_unix_ns": 1795907782792343482,
+          "query_end_unix_ns": 1795907782795845742,
+          "energy_mj": 93355368896,
+          "status": "available",
+          "error": null
+        },
+        "after": {
+          "query_start_unix_ns": 1795907787394883218,
+          "query_end_unix_ns": 1795907787398441167,
+          "energy_mj": 93356905396,
+          "status": "available",
+          "error": null
+        },
+        "counter_unit": "mJ",
+        "primary_J_per_token": null,
+        "scope": "Per-role request lifecycle including handoff/peer waiting, not the primary producer timing window or an aligned all-board deployment window. Power samples are retained by the independent owned monitor; counter cadence/window/agreement gates are not established by these two readouts."
+      },
+      "hardware_before": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1980,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 120.414,
+        "temperature_c": 32,
+        "used_memory_bytes": 132709154816
+      },
+      "submit_unix_ns": 1795907783755027831,
+      "submit_to_final_step_return_ns": 2231628207,
+      "final_step_return_unix_ns": 1795907785986658048,
+      "hardware_after": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1275,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 557.839,
+        "temperature_c": 44,
+        "used_memory_bytes": 132709154816
+      },
+      "query_accounting": {
+        "scheduled_input_queries": 16384,
+        "original_prompt_queries": 16384,
+        "first_augmented_prompt_query": null,
+        "following_post_prompt_queries": 0,
+        "external_prefix_tokens": 0,
+        "scope": "Pinned synchronous non-speculative request counters and output cache hits; local prefix caching disabled, no preemption. Scheduled logical queries, not physical padded GPU instruction counts."
+      },
+      "native_sent_tensor_count": 64,
+      "consumer_completion_unix_ns": 1795907787338455448,
+      "completed_unix_ns": 1795907787398450166
+    },
+    {
+      "trial": 6,
+      "warmup": false,
+      "request_id": "h200_quant_16295410_a1_1795907467461482930_a1_t6___prefill_addr_127.0.0.1:52697___decode_addr_127.0.0.1:54635",
+      "status": "exact_output_passed",
+      "outputs": [
+        {
+          "observed_unix_ns": 1795907789769004230,
+          "output_ids": [
+            220
+          ],
+          "num_cached_tokens": 0,
+          "computed_tokens_before_step": 0,
+          "computed_tokens_after_step": 16384
+        }
+      ],
+      "host_step_intervals": [
+        {
+          "start_unix_ns": 1795907787539361717,
+          "end_unix_ns": 1795907789769004230,
+          "elapsed_ns": 2229641500
+        }
+      ],
+      "warmup_scheduler_rows": null,
+      "observer_present": false,
+      "producer_first_step_return_unix_ns": 1795907789769004230,
+      "all_native_sends_observed_unix_ns": 1795907789779256321,
+      "engine_request_preemptions": 0,
+      "raw_energy_counter": {
+        "before": {
+          "query_start_unix_ns": 1795907787453946760,
+          "query_end_unix_ns": 1795907787457525427,
+          "energy_mj": 93356905396,
+          "status": "available",
+          "error": null
+        },
+        "after": {
+          "query_start_unix_ns": 1795907791155475592,
+          "query_end_unix_ns": 1795907791159115356,
+          "energy_mj": 93358336560,
+          "status": "available",
+          "error": null
+        },
+        "counter_unit": "mJ",
+        "primary_J_per_token": null,
+        "scope": "Per-role request lifecycle including handoff/peer waiting, not the primary producer timing window or an aligned all-board deployment window. Power samples are retained by the independent owned monitor; counter cadence/window/agreement gates are not established by these two readouts."
+      },
+      "hardware_before": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1980,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 120.759,
+        "temperature_c": 32,
+        "used_memory_bytes": 132709154816
+      },
+      "submit_unix_ns": 1795907787536336896,
+      "submit_to_final_step_return_ns": 2232665678,
+      "final_step_return_unix_ns": 1795907789769004230,
+      "hardware_after": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1245,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 555.924,
+        "temperature_c": 44,
+        "used_memory_bytes": 132709154816
+      },
+      "query_accounting": {
+        "scheduled_input_queries": 16384,
+        "original_prompt_queries": 16384,
+        "first_augmented_prompt_query": null,
+        "following_post_prompt_queries": 0,
+        "external_prefix_tokens": 0,
+        "scope": "Pinned synchronous non-speculative request counters and output cache hits; local prefix caching disabled, no preemption. Scheduled logical queries, not physical padded GPU instruction counts."
+      },
+      "native_sent_tensor_count": 64,
+      "consumer_completion_unix_ns": 1795907791137185654,
+      "completed_unix_ns": 1795907791159124631
+    },
+    {
+      "trial": 7,
+      "warmup": false,
+      "request_id": "h200_quant_16295410_a1_1795907467461482930_a1_t7___prefill_addr_127.0.0.1:52697___decode_addr_127.0.0.1:54635",
+      "status": "exact_output_passed",
+      "outputs": [
+        {
+          "observed_unix_ns": 1795907793591711624,
+          "output_ids": [
+            220
+          ],
+          "num_cached_tokens": 0,
+          "computed_tokens_before_step": 0,
+          "computed_tokens_after_step": 16384
+        }
+      ],
+      "host_step_intervals": [
+        {
+          "start_unix_ns": 1795907791361410799,
+          "end_unix_ns": 1795907793591711624,
+          "elapsed_ns": 2230299988
+        }
+      ],
+      "warmup_scheduler_rows": null,
+      "observer_present": false,
+      "producer_first_step_return_unix_ns": 1795907793591711624,
+      "all_native_sends_observed_unix_ns": 1795907793593936802,
+      "engine_request_preemptions": 0,
+      "raw_energy_counter": {
+        "before": {
+          "query_start_unix_ns": 1795907791273859332,
+          "query_end_unix_ns": 1795907791286378033,
+          "energy_mj": 93358360682,
+          "status": "available",
+          "error": null
+        },
+        "after": {
+          "query_start_unix_ns": 1795907794989612753,
+          "query_end_unix_ns": 1795907794995802959,
+          "energy_mj": 93359787681,
+          "status": "available",
+          "error": null
+        },
+        "counter_unit": "mJ",
+        "primary_J_per_token": null,
+        "scope": "Per-role request lifecycle including handoff/peer waiting, not the primary producer timing window or an aligned all-board deployment window. Power samples are retained by the independent owned monitor; counter cadence/window/agreement gates are not established by these two readouts."
+      },
+      "hardware_before": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1980,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 120.828,
+        "temperature_c": 33,
+        "used_memory_bytes": 132709154816
+      },
+      "submit_unix_ns": 1795907791358330562,
+      "submit_to_final_step_return_ns": 2233378726,
+      "final_step_return_unix_ns": 1795907793591711624,
+      "hardware_after": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1260,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 556.085,
+        "temperature_c": 44,
+        "used_memory_bytes": 132709154816
+      },
+      "query_accounting": {
+        "scheduled_input_queries": 16384,
+        "original_prompt_queries": 16384,
+        "first_augmented_prompt_query": null,
+        "following_post_prompt_queries": 0,
+        "external_prefix_tokens": 0,
+        "scope": "Pinned synchronous non-speculative request counters and output cache hits; local prefix caching disabled, no preemption. Scheduled logical queries, not physical padded GPU instruction counts."
+      },
+      "native_sent_tensor_count": 64,
+      "consumer_completion_unix_ns": 1795907794956842873,
+      "completed_unix_ns": 1795907794995812967
+    },
+    {
+      "trial": 8,
+      "warmup": false,
+      "request_id": "h200_quant_16295410_a1_1795907467461482930_a1_t8___prefill_addr_127.0.0.1:52697___decode_addr_127.0.0.1:54635",
+      "status": "exact_output_passed",
+      "outputs": [
+        {
+          "observed_unix_ns": 1795907797266110320,
+          "output_ids": [
+            220
+          ],
+          "num_cached_tokens": 0,
+          "computed_tokens_before_step": 0,
+          "computed_tokens_after_step": 16384
+        }
+      ],
+      "host_step_intervals": [
+        {
+          "start_unix_ns": 1795907795032114724,
+          "end_unix_ns": 1795907797266110320,
+          "elapsed_ns": 2233993742
+        }
+      ],
+      "warmup_scheduler_rows": null,
+      "observer_present": false,
+      "producer_first_step_return_unix_ns": 1795907797266110320,
+      "all_native_sends_observed_unix_ns": 1795907797363950303,
+      "engine_request_preemptions": 0,
+      "raw_energy_counter": {
+        "before": {
+          "query_start_unix_ns": 1795907795014261095,
+          "query_end_unix_ns": 1795907795017877687,
+          "energy_mj": 93359787681,
+          "status": "available",
+          "error": null
+        },
+        "after": {
+          "query_start_unix_ns": 1795907798750611386,
+          "query_end_unix_ns": 1795907798755839591,
+          "energy_mj": 93361222446,
+          "status": "available",
+          "error": null
+        },
+        "counter_unit": "mJ",
+        "primary_J_per_token": null,
+        "scope": "Per-role request lifecycle including handoff/peer waiting, not the primary producer timing window or an aligned all-board deployment window. Power samples are retained by the independent owned monitor; counter cadence/window/agreement gates are not established by these two readouts."
+      },
+      "hardware_before": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1980,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 121.063,
+        "temperature_c": 33,
+        "used_memory_bytes": 132709154816
+      },
+      "submit_unix_ns": 1795907795029052712,
+      "submit_to_final_step_return_ns": 2237054899,
+      "final_step_return_unix_ns": 1795907797266110320,
+      "hardware_after": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1230,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 555.565,
+        "temperature_c": 44,
+        "used_memory_bytes": 132709154816
+      },
+      "query_accounting": {
+        "scheduled_input_queries": 16384,
+        "original_prompt_queries": 16384,
+        "first_augmented_prompt_query": null,
+        "following_post_prompt_queries": 0,
+        "external_prefix_tokens": 0,
+        "scope": "Pinned synchronous non-speculative request counters and output cache hits; local prefix caching disabled, no preemption. Scheduled logical queries, not physical padded GPU instruction counts."
+      },
+      "native_sent_tensor_count": 64,
+      "consumer_completion_unix_ns": 1795907798734753315,
+      "completed_unix_ns": 1795907798755849469
+    },
+    {
+      "trial": 9,
+      "warmup": false,
+      "request_id": "h200_quant_16295410_a1_1795907467461482930_a1_t9___prefill_addr_127.0.0.1:52697___decode_addr_127.0.0.1:54635",
+      "status": "exact_output_passed",
+      "outputs": [
+        {
+          "observed_unix_ns": 1795907801372455858,
+          "output_ids": [
+            220
+          ],
+          "num_cached_tokens": 0,
+          "computed_tokens_before_step": 0,
+          "computed_tokens_after_step": 16384
+        }
+      ],
+      "host_step_intervals": [
+        {
+          "start_unix_ns": 1795907799139209720,
+          "end_unix_ns": 1795907801372455858,
+          "elapsed_ns": 2233245177
+        }
+      ],
+      "warmup_scheduler_rows": null,
+      "observer_present": false,
+      "producer_first_step_return_unix_ns": 1795907801372455858,
+      "all_native_sends_observed_unix_ns": 1795907801374804992,
+      "engine_request_preemptions": 0,
+      "raw_energy_counter": {
+        "before": {
+          "query_start_unix_ns": 1795907798770880125,
+          "query_end_unix_ns": 1795907798786007012,
+          "energy_mj": 93361234505,
+          "status": "available",
+          "error": null
+        },
+        "after": {
+          "query_start_unix_ns": 1795907802753024861,
+          "query_end_unix_ns": 1795907802760929516,
+          "energy_mj": 93362691885,
+          "status": "available",
+          "error": null
+        },
+        "counter_unit": "mJ",
+        "primary_J_per_token": null,
+        "scope": "Per-role request lifecycle including handoff/peer waiting, not the primary producer timing window or an aligned all-board deployment window. Power samples are retained by the independent owned monitor; counter cadence/window/agreement gates are not established by these two readouts."
+      },
+      "hardware_before": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1980,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 120.86,
+        "temperature_c": 33,
+        "used_memory_bytes": 132709154816
+      },
+      "submit_unix_ns": 1795907799136170607,
+      "submit_to_final_step_return_ns": 2236283529,
+      "final_step_return_unix_ns": 1795907801372455858,
+      "hardware_after": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1245,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 556.155,
+        "temperature_c": 44,
+        "used_memory_bytes": 132709154816
+      },
+      "query_accounting": {
+        "scheduled_input_queries": 16384,
+        "original_prompt_queries": 16384,
+        "first_augmented_prompt_query": null,
+        "following_post_prompt_queries": 0,
+        "external_prefix_tokens": 0,
+        "scope": "Pinned synchronous non-speculative request counters and output cache hits; local prefix caching disabled, no preemption. Scheduled logical queries, not physical padded GPU instruction counts."
+      },
+      "native_sent_tensor_count": 64,
+      "consumer_completion_unix_ns": 1795907802729185665,
+      "completed_unix_ns": 1795907802760937756
+    },
+    {
+      "trial": 10,
+      "warmup": false,
+      "request_id": "h200_quant_16295410_a1_1795907467461482930_a1_t10___prefill_addr_127.0.0.1:52697___decode_addr_127.0.0.1:54635",
+      "status": "exact_output_passed",
+      "outputs": [
+        {
+          "observed_unix_ns": 1795907805029328263,
+          "output_ids": [
+            220
+          ],
+          "num_cached_tokens": 0,
+          "computed_tokens_before_step": 0,
+          "computed_tokens_after_step": 16384
+        }
+      ],
+      "host_step_intervals": [
+        {
+          "start_unix_ns": 1795907802800643045,
+          "end_unix_ns": 1795907805029328263,
+          "elapsed_ns": 2228684158
+        }
+      ],
+      "warmup_scheduler_rows": null,
+      "observer_present": false,
+      "producer_first_step_return_unix_ns": 1795907805029328263,
+      "all_native_sends_observed_unix_ns": 1795907805044167580,
+      "engine_request_preemptions": 0,
+      "raw_energy_counter": {
+        "before": {
+          "query_start_unix_ns": 1795907802773274874,
+          "query_end_unix_ns": 1795907802785801209,
+          "energy_mj": 93362703995,
+          "status": "available",
+          "error": null
+        },
+        "after": {
+          "query_start_unix_ns": 1795907806543876630,
+          "query_end_unix_ns": 1795907806547485910,
+          "energy_mj": 93364131863,
+          "status": "available",
+          "error": null
+        },
+        "counter_unit": "mJ",
+        "primary_J_per_token": null,
+        "scope": "Per-role request lifecycle including handoff/peer waiting, not the primary producer timing window or an aligned all-board deployment window. Power samples are retained by the independent owned monitor; counter cadence/window/agreement gates are not established by these two readouts."
+      },
+      "hardware_before": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1980,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 121.028,
+        "temperature_c": 33,
+        "used_memory_bytes": 132709154816
+      },
+      "submit_unix_ns": 1795907802797616832,
+      "submit_to_final_step_return_ns": 2231709720,
+      "final_step_return_unix_ns": 1795907805029328263,
+      "hardware_after": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1260,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 556.128,
+        "temperature_c": 45,
+        "used_memory_bytes": 132709154816
+      },
+      "query_accounting": {
+        "scheduled_input_queries": 16384,
+        "original_prompt_queries": 16384,
+        "first_augmented_prompt_query": null,
+        "following_post_prompt_queries": 0,
+        "external_prefix_tokens": 0,
+        "scope": "Pinned synchronous non-speculative request counters and output cache hits; local prefix caching disabled, no preemption. Scheduled logical queries, not physical padded GPU instruction counts."
+      },
+      "native_sent_tensor_count": 64,
+      "consumer_completion_unix_ns": 1795907806401180137,
+      "completed_unix_ns": 1795907806547493919
+    },
+    {
+      "trial": 11,
+      "warmup": false,
+      "request_id": "h200_quant_16295410_a1_1795907467461482930_a1_t11___prefill_addr_127.0.0.1:52697___decode_addr_127.0.0.1:54635",
+      "status": "exact_output_passed",
+      "outputs": [
+        {
+          "observed_unix_ns": 1795907808860640542,
+          "output_ids": [
+            220
+          ],
+          "num_cached_tokens": 0,
+          "computed_tokens_before_step": 0,
+          "computed_tokens_after_step": 16384
+        }
+      ],
+      "host_step_intervals": [
+        {
+          "start_unix_ns": 1795907806630588392,
+          "end_unix_ns": 1795907808860640542,
+          "elapsed_ns": 2230051128
+        }
+      ],
+      "warmup_scheduler_rows": null,
+      "observer_present": false,
+      "producer_first_step_return_unix_ns": 1795907808860640542,
+      "all_native_sends_observed_unix_ns": 1795907810768891985,
+      "engine_request_preemptions": 0,
+      "raw_energy_counter": {
+        "before": {
+          "query_start_unix_ns": 1795907806562336950,
+          "query_end_unix_ns": 1795907806567832490,
+          "energy_mj": 93364143954,
+          "status": "available",
+          "error": null
+        },
+        "after": {
+          "query_start_unix_ns": 1795907812155981127,
+          "query_end_unix_ns": 1795907812159610025,
+          "energy_mj": 93365791780,
+          "status": "available",
+          "error": null
+        },
+        "counter_unit": "mJ",
+        "primary_J_per_token": null,
+        "scope": "Per-role request lifecycle including handoff/peer waiting, not the primary producer timing window or an aligned all-board deployment window. Power samples are retained by the independent owned monitor; counter cadence/window/agreement gates are not established by these two readouts."
+      },
+      "hardware_before": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1980,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 121.132,
+        "temperature_c": 33,
+        "used_memory_bytes": 132709154816
+      },
+      "submit_unix_ns": 1795907806627604536,
+      "submit_to_final_step_return_ns": 2233034045,
+      "final_step_return_unix_ns": 1795907808860640542,
+      "hardware_after": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1245,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 556.839,
+        "temperature_c": 45,
+        "used_memory_bytes": 132709154816
+      },
+      "query_accounting": {
+        "scheduled_input_queries": 16384,
+        "original_prompt_queries": 16384,
+        "first_augmented_prompt_query": null,
+        "following_post_prompt_queries": 0,
+        "external_prefix_tokens": 0,
+        "scope": "Pinned synchronous non-speculative request counters and output cache hits; local prefix caching disabled, no preemption. Scheduled logical queries, not physical padded GPU instruction counts."
+      },
+      "native_sent_tensor_count": 64,
+      "consumer_completion_unix_ns": 1795907812130037432,
+      "completed_unix_ns": 1795907812159618567
+    },
+    {
+      "trial": 12,
+      "warmup": false,
+      "request_id": "h200_quant_16295410_a1_1795907467461482930_a1_t12___prefill_addr_127.0.0.1:52697___decode_addr_127.0.0.1:54635",
+      "status": "exact_output_passed",
+      "outputs": [
+        {
+          "observed_unix_ns": 1795907814426964787,
+          "output_ids": [
+            220
+          ],
+          "num_cached_tokens": 0,
+          "computed_tokens_before_step": 0,
+          "computed_tokens_after_step": 16384
+        }
+      ],
+      "host_step_intervals": [
+        {
+          "start_unix_ns": 1795907812201940549,
+          "end_unix_ns": 1795907814426964787,
+          "elapsed_ns": 2225023305
+        }
+      ],
+      "warmup_scheduler_rows": null,
+      "observer_present": false,
+      "producer_first_step_return_unix_ns": 1795907814426964787,
+      "all_native_sends_observed_unix_ns": 1795907814512906043,
+      "engine_request_preemptions": 0,
+      "raw_energy_counter": {
+        "before": {
+          "query_start_unix_ns": 1795907812176605323,
+          "query_end_unix_ns": 1795907812186473083,
+          "energy_mj": 93365803777,
+          "status": "available",
+          "error": null
+        },
+        "after": {
+          "query_start_unix_ns": 1795907816420451107,
+          "query_end_unix_ns": 1795907816424075263,
+          "energy_mj": 93367292613,
+          "status": "available",
+          "error": null
+        },
+        "counter_unit": "mJ",
+        "primary_J_per_token": null,
+        "scope": "Per-role request lifecycle including handoff/peer waiting, not the primary producer timing window or an aligned all-board deployment window. Power samples are retained by the independent owned monitor; counter cadence/window/agreement gates are not established by these two readouts."
+      },
+      "hardware_before": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1980,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 120.54,
+        "temperature_c": 32,
+        "used_memory_bytes": 132709154816
+      },
+      "submit_unix_ns": 1795907812198870354,
+      "submit_to_final_step_return_ns": 2228093010,
+      "final_step_return_unix_ns": 1795907814426964787,
+      "hardware_after": {
+        "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+        "name": "NVIDIA H200",
+        "sm_count": 132,
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 150156607488,
+        "driver": "615.71.09",
+        "l2_bytes": 62914560,
+        "l2_source": "queried CUDA device properties L2_cache_size",
+        "l2_unavailable_reason": "",
+        "readout_scope": "capture setup; clocks/power limits observed, not modified",
+        "sm_clock_mhz": 1215,
+        "memory_clock_mhz": 3201,
+        "power_limit_w": 560.0,
+        "power_w": 557.045,
+        "temperature_c": 44,
+        "used_memory_bytes": 132709154816
+      },
+      "query_accounting": {
+        "scheduled_input_queries": 16384,
+        "original_prompt_queries": 16384,
+        "first_augmented_prompt_query": null,
+        "following_post_prompt_queries": 0,
+        "external_prefix_tokens": 0,
+        "scope": "Pinned synchronous non-speculative request counters and output cache hits; local prefix caching disabled, no preemption. Scheduled logical queries, not physical padded GPU instruction counts."
+      },
+      "native_sent_tensor_count": 64,
+      "consumer_completion_unix_ns": 1795907815871659595,
+      "completed_unix_ns": 1795907816424084774
+    }
+  ],
+  "clean_timing_qualified": false,
+  "serving_qualified": false,
+  "primary_J_per_token": null,
+  "scope": "Producer submit-to-first-step-return host time is separate from all-native-send readiness, file IPC, consumer host step times and end-to-end serving goodput. No HTTP/SLO or clean GPU-event latency is measured. Warmup query proof is instrumented; timed rows have no scheduler/connector observer, payload proof or added GPU synchronization. Consumer per-step CPU recording/output checks occur between engine calls, so its whole-request elapsed includes that overhead.",
+  "request_accounting_source_sha256": {
+    "outputs.py": "991c0960770a619066ccbf469cc08ce1e9523e7fe19e3a116c4cd13c1e1750a0",
+    "v1/request.py": "462c17cfde4308f0eb35eb0b2afa6b4ba3e628caa481dee9f476297bec373f1e",
+    "v1/core/sched/scheduler.py": "41ff2e524c90d9aa72b72cd77492eb62ee2a729a773bd8233e970f39abbb5983",
+    "v1/engine/output_processor.py": "464c3cda347512cf1090f8e6471d0d3f0f65e286eb9a7b97be52efbc1ffd572a",
+    "v1/metrics/stats.py": "08eb6bb969ad47e4207ba5568beaec35bdb09192b6db046f046dab4892ac1bf3"
+  },
+  "optional_dependencies": {
+    "msgpack": "1.1.1",
+    "module_path": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/msgpack/__init__.py",
+    "package_file_sha256": {
+      "__init__.py": "ab64f93d1b084d5a5ecad812d16892aa893d218f15fda1620bc5559574c24e00",
+      "_cmsgpack.cpython-310-x86_64-linux-gnu.so": "9cef037491b44b93d51ce849bb3cc9e572c4ee94a321ced6b989c4296847e732",
+      "exceptions.py": "7424d67a2f1da64accb100dc8d093be004e5f47b08047d326edf3338f36a3187",
+      "ext.py": "92d789bf4de7f6d633779a28df1628a554e8e2f45a031a27050409857a21659a",
+      "fallback.py": "d20d4fce9d2fb66044989e70f45decffe24c55444ff114b81b571ce5345a02c2"
+    }
+  },
+  "hardware": {
+    "uuid": "GPU-67ac97bd-50b0-4ea4-ac20-1ef4b3e44409",
+    "name": "NVIDIA H200",
+    "sm_count": 132,
+    "compute_capability": [
+      9,
+      0
+    ],
+    "total_memory_bytes": 150156607488,
+    "driver": "615.71.09",
+    "l2_bytes": 62914560,
+    "l2_source": "queried CUDA device properties L2_cache_size",
+    "l2_unavailable_reason": "",
+    "readout_scope": "capture setup; clocks/power limits observed, not modified",
+    "sm_clock_mhz": 345,
+    "memory_clock_mhz": 3201,
+    "power_limit_w": 560.0,
+    "power_w": 77.209,
+    "temperature_c": 28,
+    "used_memory_bytes": 601620480
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "vllm": "0.22.1",
+    "cuda_runtime": "13.0"
+  },
+  "KV_transfer_config": {
+    "kv_connector": "P2pNcclConnector",
+    "engine_id": "6d73031f-0499-441f-834f-a6fa6a417833",
+    "kv_buffer_device": "cuda",
+    "kv_buffer_size": 1000000000.0,
+    "kv_role": "kv_producer",
+    "kv_rank": 0,
+    "kv_parallel_size": 2,
+    "kv_ip": "127.0.0.1",
+    "kv_port": 52697,
+    "kv_connector_extra_config": {},
+    "kv_connector_module_path": null,
+    "enable_permute_local_kv": false,
+    "kv_load_failure_policy": "fail"
+  },
+  "effective_native_transport": {
+    "send_type": "PUT_ASYNC",
+    "GPU_staging_threshold_bytes": 1000000000.0,
+    "pinned_host_pool_bytes": 34359738368,
+    "configured_nccl_channels": "8",
+    "native_engine_sha256": "bcbb73c586bc82d51c84e89e6b0dca9dc2354fa7a48856c1ae3a9f7dc45fd17a",
+    "connector_sha256": "13e2e1b5baa8cd503c68a0729fe50124ee36d41320b63c94335bd7d0e04266a9"
+  }
+}
