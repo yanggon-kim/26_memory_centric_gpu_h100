@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-28T23:08:22.222149+00:00",
+  "updated_utc": "2026-11-28T23:16:12.395835+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16295410",
@@ -346,7 +346,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": "2026-11-28T23:11:40+00:00",
+  "next_scheduler_poll_not_before_utc": "2026-11-28T23:16:55+00:00",
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16295410.json",
     "job_id": "16295410",
@@ -362,7 +362,7 @@
   "last_closed_outcome": "h200/20261127_resident_preparation/results/allocation_closeout_16294405.json",
   "last_producer_clock_observation": {
     "job_id": "16295410",
-    "status": "First closed a0stock-before rejected original clock envelope; full fixed cohort continues",
+    "status": "Closed a0stock-before and native producer rejected original clock gates; consumer row passed; full fixed cohort continues",
     "evidence": "h200/20261127_resident_preparation/results/early_closed_capture_quality_16295410.json",
     "supplemental_report": "h200/20261127_resident_preparation/producer_quant_quality_16295410/analysis/report.md",
     "stock_before_SM_MHz": [
@@ -376,7 +376,25 @@
     "source_verified": true,
     "completed_timed_requests": 10,
     "qualified_ratio": null,
-    "final_cohort_review_pending": true
+    "final_cohort_review_pending": true,
+    "native_producer_SM_MHz": [
+      720,
+      1980
+    ],
+    "consumer_SM_MHz": [
+      1980,
+      1980
+    ],
+    "consumer_row_clock_passed": true,
+    "native_evidence": "h200/20261127_resident_preparation/producer_quant_quality_16295410/results/closed_native_a0.json",
+    "stock_after_SM_MHz": [
+      1050,
+      1980
+    ],
+    "stock_after_process_elapsed_s": 185.3744077682495,
+    "stock_after_evidence": "h200/20261127_resident_preparation/producer_quant_quality_16295410/results/closed_stock_after_a0.json",
+    "completed_acquisitions": 1,
+    "planned_acquisitions": 3
   },
   "latest_raw_producer_handoff_timeline": {
     "root": "h200/20261128_job16281263_native_functional_c16384_producer_quant",
@@ -431,10 +449,10 @@
     "observer_git_reads": "git --no-optional-locks"
   },
   "continuation_audit": {
-    "prior_goal_turn": "Progress: full stock/strict dualHF verified; modelKVfunctional active",
-    "current_turn": "Progress: all12real-modelKVrequests recomputed, core archive destination/manifest verified; original3x10cohort admitted and first stock-before13requests captured, native stage underway. Original SMclock gate rejected first closed stock condition; limitation immediately registered in prep companion and central docs. RUNNING confirmed by current squeue.",
+    "prior_goal_turn": "Progress: full current-pair stock/HF and real-model functional prerequisites underway",
+    "current_turn": "Progress: R14all12functional requests and verified archive passed; original3x10cohort admitted; acquisition0all4role captures complete. Original clock checks reject all3producer-side rows and pass consumer row; limits immediately recorded and a0observer snapshot archived. Full cohort continues unchanged. RUNNING confirmed by current squeue.",
     "goal_complete": false,
-    "active_run_observer_policy": "Parent owns all active run files; observer writes preparation only; no dropped/resampled trials or weakened gates."
+    "active_run_observer_policy": "Parent owns active roots; observers write preparation only, never mutate archive inputs or weaken/drop/resample gates."
   },
   "portable_output_length_adapter": {
     "status": "CPU_candidate_prepared_canonical_integration_unapplied_GPU_support_unverified",
@@ -477,5 +495,12 @@
     "counter_GPU1": "h200/20261127_resident_preparation/results/known_counter_verification_16295410.json",
     "scope": "Fresh synthetic functional/permission controls only; model/traffic/clean timing still pending"
   },
-  "latest_completed_reference": "h200/20261127_resident_preparation/results/strict_reference_verification_16295410.json"
+  "latest_completed_reference": "h200/20261127_resident_preparation/results/strict_reference_verification_16295410.json",
+  "current_comparison_capture_progress": {
+    "completed_acquisitions": 1,
+    "planned_acquisitions": 3,
+    "percent_captured": 33,
+    "classification": "Capture progress only; source/clock/drift qualification separate",
+    "performance_qualified": false
+  }
 }
