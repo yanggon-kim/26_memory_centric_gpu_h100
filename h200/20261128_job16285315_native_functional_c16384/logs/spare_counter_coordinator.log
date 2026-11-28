@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_native_counter_campaign.py", line 30, in main
+    proc=worker.execute(label,command,timeout=180)
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_priority_campaign.py", line 190, in execute
+    return self.hs.run(self.root, label, command, timeout, gpu=gpu, env=self.hs.environment())
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_session.py", line 260, in run
+    if not destination.exists():destination.write_bytes(content)
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pathlib.py", line 1143, in write_bytes
+    with self.open(mode='wb') as f:
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+OSError: [Errno 122] Disk quota exceeded: '/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261128_job16285315_native_functional_c16384/gpu1/environment/source_snapshots/1bc9f1600cb8d5b8d492490c9badd347bb85a86dbf6652ad82cbfbe751edbe85.py'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_native_counter_campaign.py", line 50, in main
+    limitation(worker.root,'optional_native_counter',str(error),'results/native_counter_disposition.json; logs/P0_native_L2_counter.log',
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_priority_campaign.py", line 99, in limitation
+    with (root / 'results/limitations.jsonl').open('a') as stream:
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+OSError: [Errno 122] Disk quota exceeded: '/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261128_job16285315_native_functional_c16384/gpu1/results/limitations.jsonl'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_native_counter_campaign.py", line 62, in <module>
+    main(p.parse_args())
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_native_counter_campaign.py", line 54, in main
+    write(worker.root/'results/native_counter_disposition.json',result)
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_priority_campaign.py", line 64, in write
+    tmp.write_text(json.dumps(value, indent=2) + '\n')
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pathlib.py", line 1154, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+OSError: [Errno 122] Disk quota exceeded: '/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261128_job16285315_native_functional_c16384/gpu1/results/native_counter_disposition.json.tmp'

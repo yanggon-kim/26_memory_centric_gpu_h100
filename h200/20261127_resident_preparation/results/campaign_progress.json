@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-11-28T13:42:58+00:00",
+  "updated_utc": "2026-11-28T16:08:49.206703+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16285315",
-  "current_observed_state": "PENDING",
+  "current_observed_state": "FAILED",
   "closed_job_ids": [
     "16163464",
     "16184819",
@@ -13,9 +13,10 @@
     "16238357",
     "16266958",
     "16280236",
-    "16281263"
+    "16281263",
+    "16285315"
   ],
-  "closed_allocated_gpu_hours": 15.162222222222223,
+  "closed_allocated_gpu_hours": 15.480555555555556,
   "families": [
     {
       "id": "P0",
@@ -133,17 +134,20 @@
     "request only2H200s; no overlapping replacement allocation",
     "visible squeue checks approximately300s apart"
   ],
-  "current_results": "h200/20261128_job16281263_native_functional_c16384_producer_quant",
+  "current_results": "h200/20261128_job16285315_native_functional_c16384",
   "next_job_id": "16285315",
-  "next_job_state": "PENDING",
+  "next_job_state": "RUNNING",
   "next_scope": "Dedicated instrumented connector attribution after fresh current-pair strict stock/HF and12paired real-model functional gates; preserve partial producer cohort, no producer performance resampling.",
   "last_closed_job_id": "16281263",
   "current_job_time_limit": "02:00:00",
-  "current_bootstrap": null,
-  "current_node": null,
-  "current_allocation_end": null,
-  "current_first_preemption_eligible": null,
-  "current_GPU_UUIDs": [],
+  "current_bootstrap": "h200/20261128_job16285315_native_functional_c16384",
+  "current_node": "atl1-1-03-019-2-0",
+  "current_allocation_end": "2026-11-28T17:51:22+00:00",
+  "current_first_preemption_eligible": "2026-11-28T16:51:22+00:00",
+  "current_GPU_UUIDs": [
+    "GPU-90510df2-57d7-8d2a-2e07-fc0c5dc97cf5",
+    "GPU-567384ae-5a3d-7d51-84f6-19cb41e0f93d"
+  ],
   "next_excluded_nodes": [
     "atl1-1-02-014-9-0"
   ],
@@ -175,7 +179,7 @@
     ],
     "priority_authority": "Explicit owner instruction received2026-11-27Eastern; applies after current SM/traffic comparison and required correctness/transport prerequisites",
     "prepared_prerequisite_job": {
-      "status": "PENDING dedicated connector job with fresh functional gates",
+      "status": "RUNNING runtime verification before fresh stock/defaultHF/native gates and dedicated connector capture",
       "command": "sbatch --parsable batch/h200_priority_connector_20261128.sbatch --context 16384 --preceding-job 16281263",
       "minimum_GPUs": 2,
       "requested_time_max": "01:15:00",
@@ -213,7 +217,7 @@
       },
       "job_id": "16285315",
       "submission_commit": "9ec7c394a06159da0ecf1582d95395b87ab73f11",
-      "actual_root": null
+      "actual_root": "h200/20261128_job16285315_native_functional_c16384"
     },
     "portable_request_inputs": {
       "status": "CPU-prepared; GPU controller integration and serving pending",
@@ -300,23 +304,23 @@
   },
   "owner_goal_extension": "h200/20261127_resident_preparation/results/owner_goal_extension_20261127.json",
   "last_closed_bootstrap": "h200/20261127_job16238357_bootstrap",
-  "last_scheduler_observation": "h200/20261127_resident_preparation/results/allocation_queue_16285315.json",
+  "last_scheduler_observation": "h200/20261127_resident_preparation/results/allocation_live_16285315.json",
   "last_reported_pending_start_estimate": null,
   "pending_forecast_is_not_allocation": true,
-  "current_allocation_start": null,
+  "current_allocation_start": "2026-11-28T15:51:22+00:00",
   "current_comparison_disposition": "h200/20261127_resident_preparation/results/connector_submission_16285315.json",
   "next_command": "timeout 25s squeue -h -j 16285315 -o '%i|%T|%l|%Q|%M|%R'",
   "next_experiment_command_after_current_job_closes": "Inspect actual connector outcome and unresolved source/coverage gates before selecting another sequential job; no overlapping reservation.",
   "next_experiment_command_after_current_job_closes_condition": "Job16285315terminal with completed/partial evidence published and archived; fresh allocation required for subsequent GPU cases.",
-  "current_launch_cutoff": null,
+  "current_launch_cutoff": "2026-11-28T17:36:22+00:00",
   "progress_estimate": {
     "percent": 20,
     "classification": "rough planning estimate, not measured fraction or runtime forecast",
     "scope": "all currently eligible two-H200 experiment families including expanded follow-up",
     "counting": "Qualified scientific comparisons count; partial captures, blocked cases and CPU preparation are reported separately",
     "owner_request": "Include percentage in future progress updates",
-    "updated_utc": "2026-11-28T13:42:58+00:00",
-    "latest_basis": "Qualified conditioned eager retained; current16Kfunctional proof passed; producer cohort partial and clock-rejected, no additional qualified performance comparison counted."
+    "updated_utc": "2026-11-28T16:08:49.206703+00:00",
+    "latest_basis": "Quota-aborted R10adds no qualified comparison; conditioned eager curve retained."
   },
   "rental_strategy": {
     "maximum_request": "02:00:00",
@@ -325,7 +329,7 @@
     "policy": "sequential jobs; publish each completed case; preserve preempted partial captures; no overlapping reservation",
     "reason": "R7 core passed but artificial58minute cap deferred producer pilot by111.09seconds"
   },
-  "first_preemption_eligible": null,
+  "first_preemption_eligible": "2026-11-28T16:51:22+00:00",
   "current_scope": "Dedicated instrumented connector attribution after fresh current-pair strict stock/HF and12paired real-model functional gates; preserve partial producer cohort, no producer performance resampling.",
   "latest_completed_prerequisite": "h200/20261128_job16281263_native_functional_c16384/results/worker_outcome.json",
   "latest_producer_pilot": {
@@ -339,7 +343,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": "2026-11-28T15:31:17+00:00",
+  "next_scheduler_poll_not_before_utc": "2026-11-28T16:02:41+00:00",
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16281263.json",
     "job_id": "16281263",
@@ -352,7 +356,7 @@
     "receipt": "h200/20261127_resident_preparation/results/connector_capture_alignment_CPU_repair.json",
     "retained_graph_launch_reader_validation": "h200/20261127_resident_preparation/results/connector_timeline_retained_graph_CPU_review.json"
   },
-  "last_closed_outcome": "h200/20261127_resident_preparation/results/allocation_closeout_16281263.json",
+  "last_closed_outcome": "h200/20261127_resident_preparation/results/allocation_closeout_16285315.json",
   "last_producer_clock_observation": {
     "status": "early closed a0stock-before and producer rejected original clock gate; full fixed cohort continuing",
     "evidence": "h200/20261128_job16281263_native_functional_c16384_producer_quant/results/early_closed_capture_clock_observation.json",
@@ -404,5 +408,7 @@
     "original_clock_and_partial_failure_preserved": true,
     "provenance_integration_receipt": "h200/20261127_resident_preparation/results/producer_runtime_provenance_v2_CPU_contracts.json"
   },
-  "current_queue_priority": 3
+  "current_queue_priority": 3,
+  "current_source_numerical_identity": "9eb4b8126502a977156b761406b1f2dbff9b2644b29f7bcee001673b63c43000",
+  "current_source_commit_at_freeze": "943f9c9ec70a36e215823539d13bf8aaa75ef2df"
 }

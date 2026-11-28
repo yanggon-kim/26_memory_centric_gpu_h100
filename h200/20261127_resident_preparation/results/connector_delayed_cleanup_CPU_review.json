@@ -1,0 +1,63 @@
+{
+  "observed_utc": "2026-11-28T15:49:11.895346+00:00",
+  "classification": "CPU-only delayed-cleanup association contract; no GPU data",
+  "implementation_sha256": "d81ea417e1e7a9394a4166614b8d6dd60f650fef928d2ab7a2a97ed7e04b84b0",
+  "fixture": {
+    "events": [
+      {
+        "index": 0,
+        "owner": "Pool",
+        "method": "free",
+        "status": "returned",
+        "request_id": "prior"
+      },
+      {
+        "index": 1,
+        "owner": "Pool",
+        "method": "load_tensor",
+        "status": "returned",
+        "request_id": "selected"
+      },
+      {
+        "index": 2,
+        "owner": "Pool",
+        "method": "free",
+        "status": "returned",
+        "request_id": "selected"
+      }
+    ]
+  },
+  "timeline": {
+    "selected_kernels": [
+      {
+        "innermost_connector_NVTX": "h200_connector/Pool.load_tensor/1",
+        "start": 10,
+        "end": 30
+      },
+      {
+        "innermost_connector_NVTX": null,
+        "start": 15,
+        "end": 25
+      }
+    ]
+  },
+  "result": {
+    "Pool.load_tensor": {
+      "kernel_records": 1,
+      "kernel_duration_sum_ns": 20,
+      "kernel_active_union_ns": 20,
+      "source_event_indices": [
+        1
+      ],
+      "explicit_request_ids": [
+        "selected"
+      ],
+      "unassigned_request_event_indices": []
+    }
+  },
+  "errors": [],
+  "passed": true,
+  "GPU_execution": false,
+  "scientific_qualified": false,
+  "scope": "Only actual selected kernel/NVTX links contribute method GPU intervals. Prior/delayed host-pool free events retained in the full sidecar are not forced into selected GPU coverage. Unmatched kernels remain unmatched. This does not validate native capture, delayed device work, per-layer compute, clean timing or physical bytes."
+}

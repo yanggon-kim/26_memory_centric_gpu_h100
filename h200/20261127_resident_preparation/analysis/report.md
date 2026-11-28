@@ -327,3 +327,7 @@ The prior stock-after165second timeout is preserved. Five CPU tests pass and8arc
 ## Producer runtime provenance and integration preparation
 
 The versioned reader independently reproduces all 8 archived runtime observations and the 3900 second proposal, checking original archive members, source/session/log/monitor/pair records and the bounded partial-timeout shape. Three archive rejection tests and four candidate entrypoint routing/order/scope checks pass; the budget has five tests. The two-file controller/entrypoint patch passes `git apply --check` and Python syntax checks but remains unapplied. A future enabled route also checks both new helper hashes against each current frozen source before role launch. No queued source, measurement count, completed/failed evidence or numerical gate changed. Future promotion, source freeze, canonical tests and on-device comparison remain pending. Evidence: `../results/producer_runtime_provenance_v2_CPU_contracts.json`.
+
+## Delayed connector cleanup association, CPU check
+
+A targeted synthetic sidecar/kernel case verifies that prior/delayed free events are not forced into selected method GPU intervals: only the actual selected NVTX/kernel link contributes, and an unmatched kernel remains unmatched. This matches the retained functional observation that releases can occur on later steps. It is a reader contract, not a new native capture or measurement; no source/runtime code changed. Evidence: `../results/connector_delayed_cleanup_CPU_review.json`.
