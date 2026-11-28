@@ -10,10 +10,27 @@ import time
 import unittest
 from unittest.mock import patch
 
-from h200_connector_capture_campaign import admission,profiled_command,run_profile_pair,PAIR_BOUND
+from h200_connector_capture_campaign import admission,profiled_command,run_profile_pair,export_trace,PAIR_BOUND
 
 
 class Controller(unittest.TestCase):
+    def test_export_supervisor_receives_current_role_session(self):
+        # Without this environment h200_session silently uses its expired
+        # historical default cutoff and returns pending before spawning NSYS.
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);(root/'logs').mkdir();(root/'profiles').mkdir()
+            report=root/'profiles/connector.nsys-rep';report.write_bytes(b'cpu fixture')
+            session={'python':'pinned-python','cuda_home':'/cuda','frozen_source_root':'/frozen'}
+            env={'H200_SESSION_CONFIG':str(root/'session.json'),'CUDA_VISIBLE_DEVICES':'GPU-owned'}
+            def exported(command,**kwargs):
+                self.assertEqual(kwargs['env'],env)
+                self.assertEqual(command[:2],['pinned-python','/frozen/scripts/h200_session.py'])
+                self.assertNotIn('--gpu',command)
+                (root/'profiles/connector.sqlite').write_bytes(b'cpu database fixture')
+            with patch('h200_connector_capture_campaign.role_environment',return_value=(session,Path('/frozen/scripts'),env)),patch('h200_connector_capture_campaign.subprocess.run',side_effect=exported):
+                result=export_trace(root,time.time()+400)
+            self.assertEqual(result['report'],str(report))
+
     def inputs(self,available=4000):
         now=time.time();cutoff=now+available;host='node.domain';job='123'
         sessions=[{'gpu_uuid':'GPU-'+str(i),'python':sys.executable,'cuda_home':'/cuda',

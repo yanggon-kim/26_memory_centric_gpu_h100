@@ -18,7 +18,7 @@ import traceback
 
 from h200_priority_campaign import PACKAGE,load,write,sha,publish,limitation
 from h200_native_transport_pair import validate_sources,choose_ports,stop_owned_role
-from h200_native_functional_campaign import supervised_command,copy_role
+from h200_native_functional_campaign import supervised_command,copy_role,role_environment
 from h200_native_model_followup import copy_runtime_cache
 from h200_actor_completion import PROTOCOL as COMPLETION_PROTOCOL
 
@@ -87,14 +87,14 @@ def run_profile_pair(root,pair,cutoff):
 
 def export_trace(base,cutoff):
     assert cutoff-time.time()>=210,'complete CPU export bound does not fit'
-    session=load(base/'session.json');scripts=Path(session['frozen_source_root'])/'scripts'
+    session,scripts,env=role_environment(base)
     report=base/'profiles/connector.nsys-rep';database=base/'profiles/connector.sqlite'
     assert report.is_file() and report.stat().st_size>0 and not database.exists()
     command=[session['python'],scripts/'h200_session.py','--root',base,'--label','connector_nsys_export',
         '--timeout','180','--',Path(session['cuda_home'])/'bin/nsys','export','--type=sqlite',
         '--output='+str(database),report]
     with (base/'logs/export_supervisor.log').open('x') as log:
-        subprocess.run(list(map(str,command)),cwd=PACKAGE,check=True,timeout=210,stdout=log,stderr=subprocess.STDOUT)
+        subprocess.run(list(map(str,command)),cwd=PACKAGE,env=env,check=True,timeout=210,stdout=log,stderr=subprocess.STDOUT)
     assert database.is_file() and database.stat().st_size>0
     return {'report':str(report),'report_sha256':sha(report),'database':str(database),
         'database_sha256':sha(database),'scope':'Export success and nonempty files only; CUDA/NVTX coverage still requires independent reader'}

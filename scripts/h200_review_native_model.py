@@ -117,7 +117,7 @@ def check_pair_trials(producer, consumer, expected, prompt, pair):
     return summaries
 
 
-def review(root):
+def review(root, persist=True):
     root = Path(root).resolve(); pair = load(root/'pair.json'); errors = []; records = []; summaries = []
     reference_provenance=[]
     try:
@@ -200,6 +200,8 @@ def review(root):
         'serving_qualified':False,'primary_J_per_token':None,'physical_HBM_or_NVLink_bytes':None,
         'implementation_sha256':sha(Path(__file__)),
         'scope':'Metadata-only functional controls and separate intrusive payload proofs, each3warm/3diagnostic on one owned pair/process cohort. Producer waits complete sends before admitting consumer. Exact combined64outputs and actual query/transfer/injection evidence only; no native deployment timing, independent-acquisition comparison, tuned or loaded serving, physical traffic or energy qualification.'}
+    if not persist:
+        return result
     write(root/'results/native_model_CPU_review.json',result)
     with (root/'analysis/report.md').open('a') as stream:
         stream.write('\n## Native model functional CPU review\n\n'+result['status']+'. '+result['scope']+'\n')

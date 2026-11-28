@@ -9,7 +9,9 @@
 #SBATCH --cpus-per-task=16
 #SBATCH --gres=gpu:H200:2
 #SBATCH --mem-per-gpu=196G
-#SBATCH --time=01:30:00
+#SBATCH --time=02:00:00
+#SBATCH --time-min=02:00:00
+#SBATCH --exclude=atl1-1-02-014-9-0
 #SBATCH --no-requeue
 #SBATCH --output=h200-priority-%j.out
 set -euo pipefail
@@ -18,12 +20,18 @@ repo=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h1
 cd "$repo"
 exec 9>.git/h200_priority_batch.lock
 flock -n 9
-test "$(git branch --show-current)" = codex/h200-phase01
-git merge-base --is-ancestor 7843c845 HEAD
+test "$(git --no-optional-locks branch --show-current)" = codex/h200-phase01
+git --no-optional-locks merge-base --is-ancestor 7843c845 HEAD
+git --no-optional-locks merge-base --is-ancestor f2bc4f90 HEAD
 export CUDA_HOME=/usr/local/pace-apps/spack/packages/linux-rhel9-x86_64_v3/none-none/cuda-13.0.1-ne4hey4ce57lmd34nixeikyfribdqln3
 export CUDA_INSTALL_PATH="$CUDA_HOME"
 export PATH="$CUDA_HOME/bin:$PATH"
 export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=4 MAX_JOBS=4 TORCHINDUCTOR_COMPILE_THREADS=4
+# Keep regenerable Python bytecode off the quota-limited research filesystem.
+h200_bytecode_cache=$(mktemp -d "/tmp/h200_python_${UID}_${SLURM_JOB_ID}_XXXXXX")
+export PYTHONPYCACHEPREFIX="$h200_bytecode_cache"
+unset PYTHONDONTWRITEBYTECODE
+trap 'rm -rf -- "$h200_bytecode_cache"' EXIT
 export HF_HUB_CACHE=/storage/scratch1/6/jkim4112/models/h200_priority_hub
 export HF_HUB_DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 VLLM_NO_USAGE_STATS=1
 unset PYTHONPATH PYTHONHOME LD_PRELOAD CUDA_INJECTION64_PATH NVBIT_INSTRUMENTATION_ENABLED
