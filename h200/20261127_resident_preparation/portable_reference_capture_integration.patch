@@ -8,13 +8,21 @@
 +    if config.get('portable_trace_file'):
 +        assert args.mode=='timing' and not args.external_profiler and not args.collect_worker_metadata
 +        assert config['batch_sizes']==[1] and len(config['context_lengths'])==1
-+        assert args.generated_tokens is not None and 2<=args.generated_tokens<=4096
++        assert args.generated_tokens is not None and 2<=args.generated_tokens<=5120
 +        from h200_portable_prompt_contract import portable_prompts
 +        portable=portable_prompts(config,1,config['context_lengths'][0],args.generated_tokens)
 +        assert args.batch in (None,1) and args.context in (None,config['context_lengths'][0])
      os.environ.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',VLLM_NO_USAGE_STATS='1',DO_NOT_TRACK='1',
                        VLLM_ENABLE_V1_MULTIPROCESSING='0')
      if args.external_profiler:
+@@ -255,6 +263,6 @@
+     data['hardware'].update(sm_count=props.multi_processor_count,compute_capability=list(torch.cuda.get_device_capability()))
+     count=args.generated_tokens or (1024 if args.mode=='energy' else 64)
+-    assert 2<=count<=4096
++    assert 2<=count<=(5120 if portable is not None else 4096)
+     sampling=vllm.SamplingParams(temperature=0,repetition_penalty=1.0,ignore_eos=True,detokenize=False,
+                                  max_tokens=count,seed=config['seed'],output_kind=RequestOutputKind.CUMULATIVE,
+                                  logprobs=config.get('diagnostic_logprobs'))
 @@ -287,7 +295,11 @@
          dump(args.output/'run.json',data)
      for batch,context in pairs:

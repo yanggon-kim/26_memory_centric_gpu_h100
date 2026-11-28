@@ -27,7 +27,9 @@ def check_tokens(source, hf, contract, source_sha):
     assert settings['seed']==20261013 and not settings['enable_prefix_caching']
     assert not config.get('decode_conditioning') and not hf.get('deterministic_reference_diagnostic')
     count=contract['max_tokens'];context=len(contract['prompt_ids'])
-    assert type(count) is int and 2<=count<=4096
+    # Original portable lo4096 draws up to5120, rather than a fixed4096.
+    # This reader never truncates; GPU capture support remains separately gated.
+    assert type(count) is int and 2<=count<=5120
     assert context+count<=contract['model']['max_positions']
     def token_schema(output,length):
         assert type(output) is list and len(output)==1

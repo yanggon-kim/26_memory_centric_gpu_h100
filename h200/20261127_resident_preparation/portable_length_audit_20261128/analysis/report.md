@@ -1,0 +1,13 @@
+# Portable output-length compatibility audit
+
+CPU-only deterministic inputs; no GPU execution or capacity result. The AMD lo4096 workload samples3072–5120output tokens, while the existing canonical controlled runner and prepared full-reference contract stop at4096. Preserve original requests. Existing lclo producer work is unaffected.
+
+- Limitation portable_lo4096_reference_ceiling: Pinned original lo4096 input lengths extend beyond the existing4096-token controlled/reference ceiling. The portable trace validator accepts the original requests, but full reference acquisition cannot yet admit all of them; this blocks complete lo4096 portable serving evidence, not the current16Kproducer comparison.. Evidence: results/audit.json; scripts/h200_amd_trace_source.py WORKLOADS; scripts/controlled_vllm_experiments.py count gate; prep/h200_full_reference_contract.py. Tried: Reproduced both development seeds without changing prompts, outputs, arrivals or model. Preparing a bounded portable-only5120-token capture/reference adapter outside frozen numerical scripts.. Resume: At a terminal safe boundary, version the portable input integration and5120cap, CPUvalidate strict full-length token/provenance gates, then acquire a bounded actual full-length source/default dynamic/unchanged StaticCache pilot before serving. Never shorten requests or infer GPU support from CPU admission..
+
+## Reproduction and bounded candidate
+
+Reproduced20development traces (10workloads ×2seeds),30requests each. The lo4096traces have11(seed101) and12(seed102) requests above4096, with maxima4967/5073tokens. All reproduced requests fit the proposed5120output ceiling and32768model-position envelope; this establishes input compatibility only. Arrivals/rates are deterministic test inputs and give no H200capacity claim.
+
+The prepared full-reference reader now checks complete outputs through5120. Eighteenreference-related CPUtests passed, including wrong-tail rejection beyond4096, exact5120acceptance, and output/model-position overflow rejection. The unapplied integration patch applied and compiled in an isolated temporary directory. Its actual output-limit expression retains the4096ordinary-run ceiling and permits5120only for the validated portable route. The canonical runner hash is unchanged. No actual GPUexecution or successful5120-token engine/reference result is claimed.
+
+Reproducer: `python3 -B h200/20261127_resident_preparation/audit_portable_output_lengths.py <new-audit.json>`. Tests: `python3 -B -m unittest discover -s h200/20261127_resident_preparation -p "test_h200_*reference*.py" -v`. Exact source/patch/test-log hashes and admission cases are in `results/candidate_CPU_review.json`.

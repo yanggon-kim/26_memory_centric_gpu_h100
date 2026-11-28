@@ -27,6 +27,37 @@ class Tokens(unittest.TestCase):
     def test_complete_default_and_static_outputs_agree(self):
         self.assertEqual(check_tokens(*self.fixture(),'pinned-source'),[7,8])
 
+    def long_fixture(self,count):
+        source,hf,contract=self.fixture();ids=[[index%100 for index in range(count)]]
+        contract['max_tokens']=count;case=source['cases'][0];case['generated_tokens']=count
+        case['warmup_output_ids']=[copy.deepcopy(ids) for _ in range(3)]
+        for trial in case['trials']:
+            trial['output_ids']=copy.deepcopy(ids);trial['decode_iterations']=count-1
+        hf['generated_tokens']=count
+        for arm in (hf,hf['static_cache_gate']):
+            for phase in ('warmups','trials'):
+                for trial in arm[phase]:
+                    trial['output_ids']=copy.deepcopy(ids);trial['cache_length']=3+count-1
+        return source,hf,contract
+
+    def test_full5120_reference_is_checked_without_shortening(self):
+        source,hf,contract=self.long_fixture(5120)
+        self.assertEqual(check_tokens(source,hf,contract,'pinned-source'),[i%100 for i in range(5120)])
+
+    def test_wrong_HF_tail_beyond4096_is_rejected_despite_pass_flags(self):
+        for arm in ('dynamic','static'):
+            for phase in ('warmups','trials'):
+                source,hf,contract=self.long_fixture(5120)
+                target=hf if arm=='dynamic' else hf['static_cache_gate']
+                target[phase][-1]['output_ids'][0][-1]=99
+                with self.subTest(arm=arm,phase=phase),self.assertRaises(AssertionError):
+                    check_tokens(source,hf,contract,'pinned-source')
+
+    def test_above_declared_output_or_model_position_limit_is_rejected(self):
+        with self.assertRaises(AssertionError):check_tokens(*self.long_fixture(5121),'pinned-source')
+        source,hf,contract=self.long_fixture(5120);contract['model']['max_positions']=5122
+        with self.assertRaises(AssertionError):check_tokens(source,hf,contract,'pinned-source')
+
     def test_flags_cannot_hide_wrong_final_token_in_any_HF_phase(self):
         for arm in ('dynamic','static'):
             for phase in ('warmups','trials'):
