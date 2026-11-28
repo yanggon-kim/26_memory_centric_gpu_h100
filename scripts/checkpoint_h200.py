@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import time
 
 PACKAGE = Path(__file__).resolve().parents[1]
 TEXT = {'.py', '.sh', '.json', '.jsonl', '.csv', '.md', '.log', '.txt', '.cmake', '.cu', '.h', '.cpp', '.patch', '.sha256', '.sass', '.ptx', '.config'}
@@ -17,7 +18,22 @@ SECRETS = [re.compile(rb'hf_[A-Za-z0-9]{25,}'),
 
 
 def git(*args):
-    return subprocess.check_output(['git', *args], cwd=PACKAGE, text=True).strip()
+    # Non-cooperating optional index refreshes can briefly overlap our flock.
+    # Retry only Git's explicit index.lock collision, never remove the lock or
+    # retry commits/pushes and other failures with uncertain outcomes.
+    deadline = time.monotonic() + 60
+    while True:
+        result = subprocess.run(['git', *args], cwd=PACKAGE, text=True,
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        if result.returncode == 0:
+            return result.stdout.strip()
+        collision = (args and args[0] == 'add' and
+                     "index.lock': File exists" in result.stderr and
+                     'fatal: Unable to create ' in result.stderr)
+        if not collision or time.monotonic() >= deadline:
+            raise subprocess.CalledProcessError(result.returncode, result.args,
+                                                result.stdout, result.stderr)
+        time.sleep(min(.5, max(0, deadline-time.monotonic())))
 
 
 def scan_staged(package=PACKAGE):
