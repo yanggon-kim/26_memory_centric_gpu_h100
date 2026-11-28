@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-11-28T17:13:10.963015+00:00",
+  "updated_utc": "2026-11-28T17:32:26.432765+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
-  "current_job_id": "16291556",
-  "current_observed_state": "RUNNING",
+  "current_job_id": null,
+  "current_observed_state": "NO_ACTIVE_ALLOCATION_CPU_REPAIR",
   "closed_job_ids": [
     "16163464",
     "16184819",
@@ -15,9 +15,10 @@
     "16280236",
     "16281263",
     "16285315",
-    "16290522"
+    "16290522",
+    "16291556"
   ],
-  "closed_allocated_gpu_hours": 16.237222222222222,
+  "closed_allocated_gpu_hours": 17.31,
   "families": [
     {
       "id": "P0",
@@ -85,7 +86,7 @@
     {
       "id": "P3b",
       "status": "partial",
-      "reason": "R12job16291556fresh16Kstock+strictdualHFand12real-modelKVfunctionalpassed; parent archive passed and independently rehashed. Both roles now running dedicated instrumented connector capture; full producer cohort and loaded serving/goodput remain unfinished.",
+      "reason": "R12fresh16Kstock+strictdualHFand12real-modelKVfunctionalpassed. Instrumented12trialledgers complete and CPUrecovered914producer/57710consumer launch associations, but final consumer isolation sample rejected; original gate retained. Full producer cohort, accepted attribution, live worker/goodput remain unfinished; bounded exit-boundary repair pending.",
       "evidence": "h200/20261128_job16281263_native_functional_c16384_producer_quant/results/worker_outcome.json"
     },
     {
@@ -106,7 +107,7 @@
     {
       "id": "P5a",
       "status": "partial",
-      "reason": "R12job16291556fresh16Kstock+strictdualHFand12real-modelKVfunctionalpassed; parent archive passed and independently rehashed. Both roles now running dedicated instrumented connector capture; full producer cohort and loaded serving/goodput remain unfinished.",
+      "reason": "R12fresh16Kstock+strictdualHFand12real-modelKVfunctionalpassed. Instrumented12trialledgers complete and CPUrecovered914producer/57710consumer launch associations, but final consumer isolation sample rejected; original gate retained. Full producer cohort, accepted attribution, live worker/goodput remain unfinished; bounded exit-boundary repair pending.",
       "evidence": "h200/20261128_job16281263_native_functional_c16384_producer_quant/results/worker_outcome.json"
     },
     {
@@ -139,7 +140,7 @@
   "next_job_id": "16285315",
   "next_job_state": "RUNNING",
   "next_scope": "Dedicated instrumented connector attribution after fresh current-pair strict stock/HF and12paired real-model functional gates; preserve partial producer cohort, no producer performance resampling.",
-  "last_closed_job_id": "16281263",
+  "last_closed_job_id": "16291556",
   "current_job_time_limit": "02:00:00",
   "current_bootstrap": "h200/20261128_job16285315_native_functional_c16384",
   "current_node": "atl1-1-03-019-2-0",
@@ -308,20 +309,20 @@
   "last_scheduler_observation": "h200/20261127_resident_preparation/results/allocation_live_16291556.json",
   "last_reported_pending_start_estimate": null,
   "pending_forecast_is_not_allocation": true,
-  "current_allocation_start": "2026-11-28T16:46:19+00:00",
+  "current_allocation_start": null,
   "current_comparison_disposition": "h200/20261127_resident_preparation/results/connector_submission_16291556.json",
-  "next_command": "timeout 25s squeue -h -j 16291556 -o '%i|%T|%l|%Q|%M|%R'",
+  "next_command": "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B h200/20261127_resident_preparation/h200_recover_rejected_connector.py --root h200/20261128_job16291556_native_functional_c16384_connector_capture --output h200/20261127_resident_preparation/connector_recovery_16291556_fresh",
   "next_experiment_command_after_current_job_closes": "Inspect terminal connector outcome, publish/verify evidence, then select next eligible comparison without overlapping reservation.",
   "next_experiment_command_after_current_job_closes_condition": "Job16291556terminal and completed/partial evidence archived/published",
-  "current_launch_cutoff": "2026-11-28T18:31:21+00:00",
+  "current_launch_cutoff": null,
   "progress_estimate": {
     "percent": 20,
     "classification": "rough planning estimate, not measured fraction or runtime forecast",
     "scope": "all currently eligible two-H200 experiment families including expanded follow-up",
     "counting": "Qualified scientific comparisons count; partial captures, blocked cases and CPU preparation are reported separately",
     "owner_request": "Include percentage in future progress updates",
-    "updated_utc": "2026-11-28T17:13:10.963015+00:00",
-    "latest_basis": "Current-pair functional gates and verified immutable core archive completed; instrumented connector capture underway. No new qualified clean performance comparison counted."
+    "updated_utc": "2026-11-28T17:32:26.432765+00:00",
+    "latest_basis": "Fresh functional core passed; full connector reports recovered with original isolation rejection, no newly qualified clean comparison. CPU boundary repair preparing before next sequential GPU submission."
   },
   "rental_strategy": {
     "maximum_request": "02:00:00",
@@ -330,8 +331,8 @@
     "policy": "sequential jobs; publish each completed case; preserve preempted partial captures; no overlapping reservation",
     "reason": "R7 core passed but artificial58minute cap deferred producer pilot by111.09seconds"
   },
-  "first_preemption_eligible": "2026-11-28T17:46:19+00:00",
-  "current_scope": "Dedicated instrumented connector attribution after fresh current-pair strict stock/HF and12paired real-model functional gates; preserve partial producer cohort, no producer performance resampling.",
+  "first_preemption_eligible": null,
+  "current_scope": "CPU diagnostic recovery and bounded actor-completion boundary repair; no active or queued Slurm job",
   "latest_completed_prerequisite": "h200/20261128_job16281263_native_functional_c16384/results/worker_outcome.json",
   "latest_producer_pilot": {
     "root": "h200/20261128_job16280236_native_functional_c16384_producer_timing_pilot",
@@ -344,7 +345,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": "2026-11-28T17:15:39+00:00",
+  "next_scheduler_poll_not_before_utc": null,
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16281263.json",
     "job_id": "16281263",
@@ -357,7 +358,7 @@
     "receipt": "h200/20261127_resident_preparation/results/connector_capture_alignment_CPU_repair.json",
     "retained_graph_launch_reader_validation": "h200/20261127_resident_preparation/results/connector_timeline_retained_graph_CPU_review.json"
   },
-  "last_closed_outcome": "h200/20261127_resident_preparation/results/allocation_closeout_16290522.json",
+  "last_closed_outcome": "h200/20261127_resident_preparation/results/allocation_closeout_16291556.json",
   "last_producer_clock_observation": {
     "status": "early closed a0stock-before and producer rejected original clock gate; full fixed cohort continuing",
     "evidence": "h200/20261128_job16281263_native_functional_c16384_producer_quant/results/early_closed_capture_clock_observation.json",
@@ -410,6 +411,15 @@
     "provenance_integration_receipt": "h200/20261127_resident_preparation/results/producer_runtime_provenance_v2_CPU_contracts.json"
   },
   "current_queue_priority": 3,
-  "current_source_numerical_identity": "9eb4b8126502a977156b761406b1f2dbff9b2644b29f7bcee001673b63c43000",
-  "current_source_commit_at_freeze": "adc94928a7f3036f3c07f039f68c88e41c148713"
+  "current_source_numerical_identity": null,
+  "current_source_commit_at_freeze": null,
+  "next_command_scope": "Implemented read-only CPU diagnostic reproduction; GPU retry requires implementation/testing of completion boundary, not ready yet",
+  "latest_connector_diagnostics": {
+    "report": "h200/20261127_resident_preparation/connector_recovery_16291556/analysis/report.md",
+    "status": "recovered_diagnostics_original_isolation_rejected",
+    "producer_kernels": 914,
+    "consumer_kernels": 57710,
+    "isolation_qualified": false,
+    "performance_qualified": false
+  }
 }
