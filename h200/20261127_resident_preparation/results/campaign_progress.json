@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-11-28T16:26:46.304562+00:00",
+  "updated_utc": "2026-11-28T16:36:19.611728+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16290522",
-  "current_observed_state": "RUNNING",
+  "current_observed_state": "FAILED",
   "closed_job_ids": [
     "16163464",
     "16184819",
@@ -14,9 +14,10 @@
     "16266958",
     "16280236",
     "16281263",
-    "16285315"
+    "16285315",
+    "16290522"
   ],
-  "closed_allocated_gpu_hours": 15.480555555555556,
+  "closed_allocated_gpu_hours": 16.237222222222222,
   "families": [
     {
       "id": "P0",
@@ -309,7 +310,7 @@
   "pending_forecast_is_not_allocation": true,
   "current_allocation_start": "2026-11-28T16:10:54+00:00",
   "current_comparison_disposition": "h200/20261127_resident_preparation/results/connector_submission_16290522.json",
-  "next_command": "timeout 25s squeue -h -j 16290522 -o '%i|%T|%l|%Q|%M|%R'",
+  "next_command": "sbatch --parsable batch/h200_priority_connector_20261128.sbatch --context 16384 --preceding-job 16290522",
   "next_experiment_command_after_current_job_closes": "Inspect terminal connector outcome, publish/verify evidence, then select next eligible comparison without overlapping reservation.",
   "next_experiment_command_after_current_job_closes_condition": "Job16290522terminal and archived/published",
   "current_launch_cutoff": "2026-11-28T17:55:54+00:00",
@@ -343,7 +344,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": "2026-11-28T16:31:46.304562+00:00",
+  "next_scheduler_poll_not_before_utc": "2026-11-28T16:37:02.587810+00:00",
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16281263.json",
     "job_id": "16281263",
@@ -356,7 +357,7 @@
     "receipt": "h200/20261127_resident_preparation/results/connector_capture_alignment_CPU_repair.json",
     "retained_graph_launch_reader_validation": "h200/20261127_resident_preparation/results/connector_timeline_retained_graph_CPU_review.json"
   },
-  "last_closed_outcome": "h200/20261127_resident_preparation/results/allocation_closeout_16285315.json",
+  "last_closed_outcome": "h200/20261127_resident_preparation/results/allocation_closeout_16290522.json",
   "last_producer_clock_observation": {
     "status": "early closed a0stock-before and producer rejected original clock gate; full fixed cohort continuing",
     "evidence": "h200/20261128_job16281263_native_functional_c16384_producer_quant/results/early_closed_capture_clock_observation.json",

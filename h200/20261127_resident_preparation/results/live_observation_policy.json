@@ -1,0 +1,8 @@
+{
+  "updated_utc": "2026-11-28T16:36:19.611728+00:00",
+  "reason": "Actual archive race16290522",
+  "live_state_rule": "While any job is nonterminal, all agent-created progress/status/case observations go under h200/20261127_resident_preparation only. Never write an active core or sibling run root, including case_manifest.json or report.md. The parent owns every live run file.",
+  "closed_state_rule": "Before modifying a run root, verify terminal Slurm parent state with sacct and no remaining owned coordinator. Finish metadata before archive; do not edit archive inputs while archive/checkpoint subprocess is active.",
+  "checkpoint_rule": "During live GPU work, agent checkpoint only resident_preparation; parent publishes its numerical roots. Publish closed roots only after final metadata and verified archives.",
+  "do_not_weaken_archive_gate": true
+}
