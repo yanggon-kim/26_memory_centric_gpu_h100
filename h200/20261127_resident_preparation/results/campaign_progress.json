@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T13:43:43.113084+00:00",
+  "updated_utc": "2026-11-29T13:49:28.310974+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16327669",
@@ -321,7 +321,7 @@
   "last_closed_bootstrap": null,
   "last_scheduler_observation": {
     "job_id": "16327669",
-    "observed_utc": "2026-11-29T13:38:33+00:00",
+    "observed_utc": "2026-11-29T13:49:02+00:00",
     "state": "RUNNING",
     "reason": null,
     "priority": 2,
@@ -337,18 +337,22 @@
     "end_time": "2026-11-29T15:01:39+00:00",
     "node_list": "atl1-1-03-020-11-0",
     "scheduler_command": "timeout 25s squeue -h -j 16327669 -o '%i|%T|%l|%Q|%M|%R'",
-    "raw": "16327669|RUNNING|2:00:00|2|36:54|atl1-1-03-020-11-0",
+    "raw": "16327669|RUNNING|2:00:00|2|47:23|atl1-1-03-020-11-0",
     "classification": "verified_live_allocated_Slurm_job",
     "poll_interval_s": 300,
-    "next_scheduler_poll_not_before_utc": "2026-11-29T13:43:33+00:00",
+    "next_scheduler_poll_not_before_utc": "2026-11-29T13:54:02+00:00",
     "state_source": "current squeue; prior actual scontrol inventory",
     "slurm_submit_utc": "2026-11-29T11:43:01+00:00",
-    "query_started_utc": "2026-11-29T13:38:33+00:00",
-    "response_retrieved_utc": "2026-11-29T13:39:26.392878+00:00",
+    "query_started_utc": "2026-11-29T13:49:00+00:00",
+    "response_retrieved_utc": "2026-11-29T13:49:28.310974+00:00",
     "scheduler_start_forecast": null,
     "start_forecast_raw": "16327669|PENDING|N/A|(Priority)",
     "start_forecast_evidence": "h200/20261127_resident_preparation/results/scheduler_start_forecast_16327669_20261129T122741.json",
-    "forecast_is_guarantee": false
+    "forecast_is_guarantee": false,
+    "previous_verified_observation": {
+      "observed_utc": "2026-11-29T13:43:49+00:00",
+      "raw": "16327669|RUNNING|2:00:00|2|42:10|atl1-1-03-020-11-0"
+    }
   },
   "last_reported_pending_start_estimate": null,
   "pending_forecast_is_not_allocation": true,
@@ -388,7 +392,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": "2026-11-29T13:43:33+00:00",
+  "next_scheduler_poll_not_before_utc": "2026-11-29T13:54:02+00:00",
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16295410.json",
     "job_id": "16295410",
@@ -830,17 +834,25 @@
     "scientific_gates_changed": false
   },
   "current_16k_raw_capture_progress": {
-    "observed_utc": "2026-11-29T13:28:29.136240+00:00",
-    "acquisition": 0,
-    "complete_conditions": 9,
-    "timed_requests_recorded": 90,
+    "observed_utc": "2026-11-29T13:49:28.310974+00:00",
+    "acquisition": 1,
+    "complete_conditions": 7,
+    "timed_requests_recorded": 75,
     "per_acquisition_target": 90,
     "cohort_target": 270,
-    "scope": "Raw capture only; no complete acquisition or curve qualification implied.",
-    "complete_acquisitions": 1,
-    "qualification_scope": "Firstacquisitionindependentlyverified; incompletecurve"
+    "complete_acquisitions_verified": 1,
+    "scope": "Secondacquisitionrawcaptureonly;first90requestacquisitionverifiedseparately;no completecurvequalification."
   },
   "latest_filesystem_delay_observation": "h200/20261127_resident_preparation/results/filesystem_delay_observation_16327669.json",
   "latest_acquisition_startup_IO_observation": "h200/20261127_resident_preparation/results/acquisition1_startup_IO_observation_16327669.json",
-  "unapplied_B32_capacity_controller_candidate": "h200/20261127_resident_preparation/b32_capacity_controller_preparation_20261129/results/candidate_source.json"
+  "unapplied_B32_capacity_controller_candidate": "h200/20261127_resident_preparation/b32_capacity_controller_preparation_20261129/results/candidate_source.json",
+  "unapplied_B32_capacity_controller_archive": {
+    "receipt": "h200/20261127_resident_preparation/b32_capacity_controller_preparation_20261129/results/archive_transfer_111e66a51c18.json",
+    "archive_sha256": "4351d99598b15e13157e764e5241137085f522067c0d59b16c90d1fe294752b1",
+    "member_destination_hashes_verified": true,
+    "CPU_tests_passed": 9,
+    "GPU_validated": false,
+    "canonical_source_modified": false,
+    "adoption": "Revalidate2basehashes/applycheckonlyaftercurrentSlurmterminal;nevermodifyclosedunitinputs."
+  }
 }
