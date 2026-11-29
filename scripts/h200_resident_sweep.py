@@ -14,11 +14,15 @@ import traceback
 SOURCE_AT_IMPORT=Path(__file__).read_bytes()
 
 
-def conditions(pilot=False, proof=False):
+def conditions(pilot=False, proof=False, proof_remainder=False):
+    if proof_remainder:
+        assert proof and not pilot, 'remainder is only an instrumented post-pilot proof'
     if pilot:
         return [('stock',1.,False),('green132',1.,True),('green40',.3,True)]
     rows=[('stock',1.,False),('green132',1.,True),('green112',.85,True),
           ('green96',.75,True),('green80',.6,True),('green56',.45,True),('green40',.3,True)]
+    if proof_remainder:
+        return [row for row in rows if row[0] not in ('stock','green132','green40')]
     if not proof:
         rows.insert(4,('green132_interleaved',1.,True))
         rows.append(('green132_end',1.,True))
@@ -85,10 +89,12 @@ def main(a):
         from decode_precondition import validate
         validate(conditioning)
     protocol='resident_eager_memory_settle_v3' if conditioning else 'resident_eager_v1'
-    rows=conditions(a.pilot,a.external_profiler)
+    rows=conditions(a.pilot,a.external_profiler,getattr(a,'proof_remainder',False))
     records={};expected=None;initialized=False
     manifest={'status':'running','protocol':protocol,'conditioning':conditioning,'acquisition':a.acquisition,
               'condition_order':[r[0] for r in rows],'conditions':records,
+              'template_condition':rows[0][0],
+              'placement_schedule':'pilot_reuse_v1' if getattr(a,'proof_remainder',False) else 'original',
               'scope':'one resident full BF16 model per independent process/acquisition; sequential SM conditions; new cache/initialization history, never pooled with fresh-model-per-point protocol'}
     def save():dump(a.output/'resident_sweep.json',manifest)
     save()
@@ -131,10 +137,10 @@ def main(a):
                 record['status']='complete';save()
             manifest['status']='conditions_captured';save()
         # Baseline owns model creation, canonical prompts, metadata, validation
-        # and cleanup. Return already captured stock trials to its ordinary
+        # and cleanup. Return the first captured condition to its ordinary
         # fixed loop; never run or time a second hidden decode.
         phase,index=('warmups',int(prefix.rsplit('warmup',1)[1])) if 'warmup' in prefix else ('trials',int(prefix.rsplit('measured',1)[1]))
-        return copy.deepcopy(records['stock'][phase][index])
+        return copy.deepcopy(records[rows[0][0]][phase][index])
     baseline.run_trial=trial
     try:baseline.main(a)
     finally:baseline.run_trial=original
@@ -163,6 +169,7 @@ if __name__=='__main__':
     p.add_argument('--config',required=True);p.add_argument('--gpu-uuid',required=True)
     p.add_argument('--output',type=Path,required=True);p.add_argument('--acquisition',type=int,required=True)
     p.add_argument('--pilot',action='store_true');p.add_argument('--external-profiler',action='store_true')
+    p.add_argument('--proof-remainder',action='store_true',help='capture the four SM levels missing from a verified same-allocation pilot')
     p.add_argument('--mode',default='timing');p.add_argument('--generated-tokens',type=int,default=64)
     p.add_argument('--batch',type=int);p.add_argument('--context',type=int)
     p.add_argument('--collect-worker-metadata',action='store_true')

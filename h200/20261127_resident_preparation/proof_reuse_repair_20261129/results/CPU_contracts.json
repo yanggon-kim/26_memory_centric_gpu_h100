@@ -1,0 +1,61 @@
+{
+  "observed_utc": "2026-11-29T11:38:59.095692+00:00",
+  "status": "passed",
+  "unit_tests": 16,
+  "priority_contract_script_passed": true,
+  "commands": [
+    {
+      "command": [
+        "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3",
+        "-B",
+        "scripts/test_h200_pilot_proof_reuse.py"
+      ],
+      "exit_code": 0,
+      "log": "h200/20261127_resident_preparation/proof_reuse_repair_20261129/logs/CPU_contract_0.log",
+      "log_sha256": "f5561b0cc56570fb81429800d29976f0621b89a195591797b41e8328d7a2dbfc"
+    },
+    {
+      "command": [
+        "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_h200_resident*.py"
+      ],
+      "exit_code": 0,
+      "log": "h200/20261127_resident_preparation/proof_reuse_repair_20261129/logs/CPU_contract_1.log",
+      "log_sha256": "99c0da505c93ece9d768e9c59ac20dffb1dd211308116203a59c4e68b4e729eb"
+    },
+    {
+      "command": [
+        "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3",
+        "-B",
+        "scripts/test_h200_conditioned_full.py"
+      ],
+      "exit_code": 0,
+      "log": "h200/20261127_resident_preparation/proof_reuse_repair_20261129/logs/CPU_contract_2.log",
+      "log_sha256": "6654ede27a9f40b2f6d1c441751a19e2eb6d8de9f83fd7d64990a6dfe1e29c8f"
+    },
+    {
+      "command": [
+        "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3",
+        "-B",
+        "scripts/test_h200_priority.py"
+      ],
+      "exit_code": 0,
+      "log": "h200/20261127_resident_preparation/proof_reuse_repair_20261129/logs/CPU_contract_3.log",
+      "log_sha256": "35a5c11192c4f78ac5e3e5e4252f9ae001168fe2151781d973d63545ffd2e336"
+    }
+  ],
+  "implementation_sha256": {
+    "scripts/h200_resident_sweep.py": "4295380601f7706e11b37eeb1729fa679e1704e386b4f49325dae3b641eafeb0",
+    "scripts/h200_resident_campaign.py": "883e7a13903b35f9e425e51781443bf1693e90b55598d81fc8162ce304de715e",
+    "scripts/h200_priority_campaign.py": "3d16a163f580eb12dcfa0a607ea5edf72b17602c1a00ebd24ce1cb052b6f014d",
+    "scripts/test_h200_pilot_proof_reuse.py": "18a2b1e55aed79e3f05d5575d74e0fd486f26fd1bc4b802918a77076d3d3d909"
+  },
+  "GPU_validation": "pending first new allocation; no new measurements claimed"
+}

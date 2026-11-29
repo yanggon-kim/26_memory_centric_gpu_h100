@@ -1,5 +1,6 @@
 """Versioned orchestration for the independently labeled resident eager curve."""
 import datetime as dt
+import copy
 import hashlib
 import os
 from pathlib import Path
@@ -55,7 +56,8 @@ def build_environment(worker):
         'prior_repair_evidence':'h200/20261127_job16210814_priority/gpu1_native_linker/results/P0_native_L2_counter_review.json'})
 
 
-def acquire(worker,acquisition,proof=False,pilot=False,batch=1,context=4096,conditioned=False):
+def acquire(worker,acquisition,proof=False,pilot=False,batch=1,context=4096,conditioned=False,proof_remainder=False):
+    selected_conditions=conditions(pilot,proof,proof_remainder)
     label=f'resident_b{batch}_c{context}_a{acquisition}'+('_pilot' if pilot else '_proof' if proof else '')
     cfg=config(worker.root,'eager',context,3 if proof else 10,batch)
     conditioning_declaration=None
@@ -69,11 +71,12 @@ def acquire(worker,acquisition,proof=False,pilot=False,batch=1,context=4096,cond
     command=[worker.py,worker.script/'h200_resident_sweep.py','--config',cfg,'--gpu-uuid',worker.uuid,
              '--output',output,'--acquisition',str(acquisition)]
     if pilot:command+=['--pilot']
+    if proof_remainder:command+=['--proof-remainder']
     if proof:
         command+=['--external-profiler']
         command=[worker.cuda/'bin/nsys','profile','--sample=none','--cpuctxsw=none',
                  '--trace=cuda,nvtx','--cuda-graph-trace=node','--capture-range=cudaProfilerApi',
-                 '--capture-range-end=repeat:'+str(len(conditions(pilot,True))),
+                 '--capture-range-end=repeat:'+str(len(selected_conditions)),
                  '--output='+str(worker.root/'profiles'/label)]+command
     proc=worker.execute(label,command,timeout=1500)
     manifest=output/'resident_sweep.json'
@@ -85,7 +88,7 @@ def acquire(worker,acquisition,proof=False,pilot=False,batch=1,context=4096,cond
             result=worker.execute(label+f'_export{index}',[worker.cuda/'bin/nsys','export','--type=sqlite',
                 '--output='+str(db),report],gpu=False,timeout=180)
             if result['status']=='complete':databases.append(db)
-    for name,fraction,green_path in conditions(pilot,proof):
+    for name,fraction,green_path in selected_conditions:
         run=output/name/'run.json'
         row={'id':label+'_'+name,'producer_label':label,'engine':'eager','batch':batch,'context':context,
              'fraction':fraction,'acquisition':acquisition,'pilot':proof,'stock':not green_path,
@@ -139,6 +142,33 @@ def acquire(worker,acquisition,proof=False,pilot=False,batch=1,context=4096,cond
             str(manifest),'New separate protocol; bounded actual-kernel proof, independent HF exact reference, original3x10 clock/source/isolation gates',
             'Inspect the saved failure; do not pool protocols or resample for favorable clocks. Continue eligible full-GPU cases when the captured curve is quality-limited.')
     return rows,proc,good
+
+
+def reuse_pilot_placement(worker,pilot):
+    """Retain actual pilot captures only after the unchanged strict HF gate."""
+    from h200_priority_campaign import strict_reference_record, sm_grant_matches_case
+    assert len(pilot)==3 and {r['id'].rsplit('_pilot_',1)[-1] for r in pilot}=={'stock','green132','green40'}
+    stock=next(r for r in pilot if r['stock'])
+    reference=load(worker.root/'results/resident_pilot_hf.json')
+    assert strict_reference_record(reference,sha(stock['run'])), 'pilot reuse requires strict full-length dual HF'
+    assert reference['gpu_uuid']==worker.uuid
+    reused=[]
+    for row in pilot:
+        assert row==load(worker.root/'results'/(row['id']+'.json')), 'pilot record changed after capture'
+        assert row['gpu_uuid']==worker.uuid and row['source_identity']==worker.settings['frozen_source_identity']
+        assert row['pilot'] and sm_grant_matches_case(row['stock'],row['fraction'],row['actual_sm_count'],row['physical_sm_count'])
+        assert row['qualified'] and row['placement_passed'] and row['sm_grant_matches_requested_scope']
+        assert row['run_sha256']==sha(row['run']) and row['exact_outputs'] and row['conditioning_scope_verified']
+        assert (row['batch'],row['context'],row['repair_route'])==(stock['batch'],stock['context'],stock['repair_route'])
+        timeline=row['timeline'];assert timeline['restriction_passed'] and len(timeline['windows'])==1
+        assert all(w['restriction_passed'] and w['launches']>0 and w['graph_kernel_count']==0 for w in timeline['windows'])
+        retained=copy.deepcopy(row)
+        retained['id']=row['id'].replace('_pilot_','_proof_reused_pilot_',1)
+        retained['placement_reuse']={'schedule':'pilot_reuse_v1','original_case':row['id'],
+            'original_case_sha256':sha(worker.root/'results'/(row['id']+'.json')),
+            'scope':'Same allocation/UUID/source/shape/protocol actual pilot capture; no new capture or cross-device qualification.'}
+        write(worker.root/'results'/(retained['id']+'.json'),retained);reused.append(retained)
+    return reused
 
 
 def analyze(worker,conditioned,batch=1,context=4096):
@@ -216,8 +246,13 @@ def primary(worker,conditioned=False,batch=1,context=4096):
         publish(worker.root,'H200 resident eager pilot: preserve blocked proof/reference and advance eligible full-GPU cases')
         return result
     worker.expected=load(pilot[0]['run'])['cases'][0]['trials'][0]['output_ids']
-    proofs,proof_process,good=acquire(worker,0,proof=True,batch=batch,context=context,conditioned=conditioned)
+    worker.records.extend(reuse_pilot_placement(worker,pilot))
+    proofs,proof_process,good=acquire(worker,0,proof=True,batch=batch,context=context,conditioned=conditioned,proof_remainder=True)
     if good:worker.records.extend(proofs)
+    write(worker.root/'results/placement_schedule.json',{'schedule':'pilot_reuse_v1',
+        'same_allocation_pilot_points':3,'new_remainder_points':4,'complete_seven_point_placement':good,
+        'removed_redundant_diagnostic_requests':18,
+        'scope':'Only duplicate instrumented diagnostic requests removed; every selected proof point retains3warmups/3diagnostic trials. Quantitative3acquisitions/9conditions/3warmups/10timed trials unchanged. No measured startup speedup inferred.'})
     observed=[]
     for acquisition in range(3):
         if not good:break
@@ -237,6 +272,7 @@ def primary(worker,conditioned=False,batch=1,context=4096):
     complete=all(sum(r['acquisition']==a and not r['pilot'] and r['status']=='complete' and len(r.get('step_ms',[]))==10
                      for r in worker.records)==9 for a in range(3))
     disposition={'status':'resident_curve_disposition','protocol':'resident_eager_memory_settle_v3' if conditioned else 'resident_eager_v1',
+        'placement_schedule':'pilot_reuse_v1',
         'complete_acquisition_set':complete,'complete_qualified_eager_curve':result['complete_qualified_curve'],
         'allow_context_expansion':True,'reason':'broad curve published; advance eligible full-GPU work, retaining any blocked or clock-unqualified restriction result'}
     write(worker.root/'results/eager_core_disposition.json',disposition)

@@ -756,9 +756,27 @@ def resident_flags(args):
            '--resident-context',str(getattr(args,'resident_context',4096))]
     if getattr(args,'resident_conditioned',False):flags.append('--resident-conditioned')
     if getattr(args,'spare_prefill_first',False):flags.append('--spare-prefill-first')
+    if getattr(args,'spare_resident_batch',None) is not None:
+        flags+=['--spare-resident-batch',str(args.spare_resident_batch)]
     for certificate in getattr(args,'reuse_full_context_certificate',[]):
         flags+=['--reuse-full-context-certificate',str(certificate)]
     return flags
+
+
+def resident_worker(worker,index,args):
+    import h200_resident_campaign
+    if index==1 and (getattr(args,'spare_prefill_first',False) or getattr(args,'spare_resident_batch',None)):
+        previous=worker.settings['published_core_gate']
+        assert sha(previous['review'])==previous['review_sha256']
+        h200_resident_campaign.verify_published_core(Path(previous['review']))
+        if getattr(args,'spare_resident_batch',None):
+            return h200_resident_campaign.primary(worker,conditioned=args.resident_conditioned,
+                batch=args.spare_resident_batch,context=4096)
+        from h200_prefill_campaign import capture
+        return capture(worker,1024)
+    return (h200_resident_campaign.primary(worker,conditioned=args.resident_conditioned,
+                batch=args.resident_batch,context=args.resident_context) if index==0
+            else h200_resident_campaign.secondary(worker,conditioned=args.resident_conditioned))
 
 
 def coordinator(args):
@@ -772,6 +790,9 @@ def coordinator(args):
            'Separate eager Qwen2.5-32B BF16/TP1 B1/C4096 SM curve first; optimized restriction remains blocked by prior measured context escape and bounded repair failure. Spare UUID: missing full-target DRAM/L2 evidence, then contexts only after the core disposition.'
            if getattr(args,'eager_first',False) else
            'Primary: optimized Qwen2.5-32B BF16/TP1 B1/C4096 SM curve. Secondary UUID: independent native controls.')
+    if getattr(args,'resident_first',False) and getattr(args,'spare_resident_batch',None):
+        scope=scope.replace('spare full-GPU contexts after core disposition.',
+            f'spare independent resident eager B{args.spare_resident_batch}/C4096 proof/HF/curve; no duplicate full-GPU context cohort.')
     (root/'analysis/report.md').write_text('# Two-H200 priority campaign\n\nNo measurements yet. '+scope+'\n')
     state = subprocess.check_output(['scontrol', 'show', 'job', '-o', os.environ['SLURM_JOB_ID']], text=True)
     (root/'environment/slurm.txt').write_text(state)
@@ -841,7 +862,7 @@ def coordinator(args):
                 limitation(root,'published_core_gate','Prior broad curve certificate could not be verified: '+str(error),
                     str(candidate),'Retain the current-allocation ordering gate instead',
                     'Inspect prior source records; no cross-allocation timing qualification')
-        if (getattr(args,'resident_batch',1),getattr(args,'resident_context',4096))!=(1,4096) or getattr(args,'spare_prefill_first',False):
+        if (getattr(args,'resident_batch',1),getattr(args,'resident_context',4096))!=(1,4096) or getattr(args,'spare_prefill_first',False) or getattr(args,'spare_resident_batch',None):
             assert base.get('published_core_gate'),'expanded shapes/spare prefill require the verified published first broad curve'
     jobs=[]
     for i, device in enumerate(devices):
@@ -1018,12 +1039,14 @@ def main():
     p.add_argument('--reuse-full-context-certificate',type=Path,action='append',default=[],
                    help='reuse independently verified prior full-device shape in its original UUID/source scope')
     p.add_argument('--spare-prefill-first',action='store_true',help='after verified published broad core, use the spare for the1Kprefill3x10comparison')
+    p.add_argument('--spare-resident-batch',type=int,choices=(8,32),help='independent pending C4096 eager width on spare GPU instead of repeating full-GPU contexts')
     p.add_argument('--prior-kv-pilot',type=Path)
     a=p.parse_args()
     if a.eager_first and not a.core_first:p.error('--eager-first requires --core-first')
     if a.resident_first and not a.eager_first:p.error('--resident-first requires --eager-first')
-    if (a.resident_batch!=1 or a.resident_context!=4096 or a.resident_conditioned or a.spare_prefill_first) and not a.resident_first:
+    if (a.resident_batch!=1 or a.resident_context!=4096 or a.resident_conditioned or a.spare_prefill_first or a.spare_resident_batch) and not a.resident_first:
         p.error('resident shape/conditioning options require --resident-first')
+    if a.spare_prefill_first and a.spare_resident_batch:p.error('select one spare-worker scope')
     if a.resident_batch!=1 and a.resident_context!=4096:p.error('resident width sweeps currently require context4096')
     if a.core_first and a.worker is None and a.prior_kv_pilot is None:p.error('--core-first coordinator/bootstrap requires --prior-kv-pilot')
     if a.bootstrap:
@@ -1034,16 +1057,7 @@ def main():
         worker=Worker(a.root,a.session)
         try:
             if a.resident_first:
-                import h200_resident_campaign
-                if a.worker==1 and a.spare_prefill_first:
-                    previous=worker.settings['published_core_gate']
-                    assert sha(previous['review'])==previous['review_sha256']
-                    h200_resident_campaign.verify_published_core(Path(previous['review']))
-                    from h200_prefill_campaign import capture
-                    outcome=capture(worker,1024)
-                else:
-                    outcome=h200_resident_campaign.primary(worker,conditioned=a.resident_conditioned,
-                        batch=a.resident_batch,context=a.resident_context) if a.worker==0 else h200_resident_campaign.secondary(worker,conditioned=a.resident_conditioned)
+                outcome=resident_worker(worker,a.worker,a)
             elif a.eager_first:
                 import h200_eager_first
                 outcome=h200_eager_first.primary(worker) if a.worker==0 else h200_eager_first.secondary(worker)
