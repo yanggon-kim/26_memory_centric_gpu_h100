@@ -1,0 +1,13 @@
+{
+  "status": "blocked_or_partial_functional",
+  "job_id": "16333598",
+  "quantitative_qualified": false,
+  "serving_qualified": false,
+  "reference_engine": "eager",
+  "timing_scope": "instrumented eager diagnostic; no optimized timing transfer",
+  "error": "native role failed; stop its waiting peer immediately",
+  "traceback": "Traceback (most recent call last):\n  File \"/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_native_functional_campaign.py\", line 280, in main\n    run_pair(model,pair,'h200_native_model_pilot.py','native_model_KV_functional','model',720,cutoff)\n  File \"/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_native_functional_campaign.py\", line 88, in run_pair\n    assert all(process.poll() in (None,0) for process,subroot in processes), 'native role failed; stop its waiting peer immediately'\nAssertionError: native role failed; stop its waiting peer immediately\n",
+  "next_command": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/bin/python -m json.tool /storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16333598_native_functional_c16384_eagerref/results/worker_outcome.json",
+  "next_required_work": "Inspect the first failing stage; after functional gates pass, implement matched clean producer/connector timing controls before loaded serving. This exact next command inspects evidence; no unimplemented experiment is presented as ready.",
+  "completed_scope": "Only the component/model functional stages explicitly passed by their CPU readers count; no producer-penalty, full-versus-restricted live worker or goodput comparison is completed here"
+}
