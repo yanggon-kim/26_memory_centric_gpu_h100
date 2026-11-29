@@ -56,17 +56,38 @@ def build_environment(worker):
         'prior_repair_evidence':'h200/20261127_job16210814_priority/gpu1_native_linker/results/P0_native_L2_counter_review.json'})
 
 
+def capacity_config(root,path,batch,context,profile):
+    """Explicit new engine-capacity configuration; default bytes are untouched."""
+    if profile=='default':return path
+    assert profile=='b32_headroom087_v1' and (batch,context)==(32,4096), 'capacity profile is only B32/C4096'
+    data=load(path)
+    assert data['batch_sizes']==[32] and data['context_lengths']==[4096]
+    assert data['precision']=='BF16' and data['generated_tokens']==64 and data['seed']==20261013
+    assert data['engine']['enforce_eager'] and data['engine']['gpu_memory_utilization']==.85
+    data['engine']['gpu_memory_utilization']=.87
+    data['engine_capacity_profile']={'version':profile,'only_engine_change':'gpu_memory_utilization0.85to0.87',
+        'scope':'new capacity configuration; original barrier, exact output and all scientific gates unchanged; never pooled with default configuration'}
+    target=path.with_name(path.stem+'_'+profile+'.json')
+    if target.exists():assert load(target)==data,'immutable capacity config differs'
+    else:write(target,data)
+    return target
+
+
 def acquire(worker,acquisition,proof=False,pilot=False,batch=1,context=4096,conditioned=False,proof_remainder=False):
     selected_conditions=conditions(pilot,proof,proof_remainder)
     label=f'resident_b{batch}_c{context}_a{acquisition}'+('_pilot' if pilot else '_proof' if proof else '')
     cfg=config(worker.root,'eager',context,3 if proof else 10,batch)
+    profile=getattr(worker,'resident_capacity_profile','default')
+    cfg=capacity_config(worker.root,cfg,batch,context,profile)
     conditioning_declaration=None
     if conditioned:
         data=load(cfg)
         conditioning_declaration={'protocol':'memory_settle_v3','seconds':1.0,
             'buffer_bytes':256*1024**2,'scope':'conditioned_decode_only'}
         data['decode_conditioning']=conditioning_declaration
-        cfg=cfg.with_name(cfg.stem+'_memory_settle_v3.json');write(cfg,data)
+        cfg=cfg.with_name(cfg.stem+'_memory_settle_v3.json')
+        if profile!='default' and cfg.exists():assert load(cfg)==data,'immutable conditioned capacity config differs'
+        else:write(cfg,data)
     output=worker.root/'runs'/label
     command=[worker.py,worker.script/'h200_resident_sweep.py','--config',cfg,'--gpu-uuid',worker.uuid,
              '--output',output,'--acquisition',str(acquisition)]
@@ -97,6 +118,10 @@ def acquire(worker,acquisition,proof=False,pilot=False,batch=1,context=4096,cond
              'run':str(run),'status':'failed','process_status':proc['status'],'qualified':False,
              'producer_elapsed_s':proc.get('elapsed_s'),'protocol_scope':'one full resident model per acquisition; sequential conditions, never pooled with fresh-model-per-point',
              'conditioning':conditioning_declaration}
+        if profile!='default':
+            row.update(engine_capacity_profile=profile,config_path=str(cfg),case_config_sha256=sha(cfg))
+            row['repair_route']+='__'+profile
+            row['protocol_scope']+='; explicit '+profile+' engine capacity configuration, no default timing pooling'
         record=data.get('conditions',{}).get(name,{})
         row['allocation']=record.get('allocation',{})
         row['actual_sm_count']=row['allocation'].get('actual_sm_count')
@@ -177,6 +202,10 @@ def analyze(worker,conditioned,batch=1,context=4096):
     result['conditioning']={'protocol':'memory_settle_v3','seconds':1.0,'buffer_bytes':256*1024**2,
         'scope':'conditioned decode only; changes cache history and adds untimed TTFT; not the original unconditioned latency'} if conditioned else None
     if conditioned:result['scope']+='; all thresholds conditional on fixed memory_settle_v3; unconditioned thresholds remain separate'
+    profile=getattr(worker,'resident_capacity_profile','default')
+    if profile!='default':
+        result['engine_capacity_profile']=profile
+        result['scope']+='; explicit '+profile+' engine capacity configuration; no default-profile pooling'
     write(worker.root/'results'/f'curve_eager_b{batch}_c{context}.json',result)
     if (batch,context)==(1,4096):write(worker.root/'results/curve_eager.json',result)
     return result
@@ -217,7 +246,16 @@ def conditioned_followup(worker,observed,proof_elapsed):
     return decision
 
 
-def primary(worker,conditioned=False,batch=1,context=4096):
+def primary(worker,conditioned=False,batch=1,context=4096,capacity_profile='default',pilot_only=False):
+    assert capacity_profile in ('default','b32_headroom087_v1')
+    assert capacity_profile=='default' or (batch,context)==(32,4096), 'capacity profile is only B32/C4096'
+    worker.resident_capacity_profile=capacity_profile
+    if capacity_profile!='default':
+        limitation(worker.root,'resident_capacity_profile',
+            'New B32/C4096 engine capacity configuration: gpu_memory_utilization0.85to0.87. Original default pilot failed strict per-tick request completeness. Capacity cause remains unresolved until actual new-pilot evidence; no original result promoted.',
+            'configs/*b32_headroom087_v1*.json; original job16327669/gpu1 resident pilot log',
+            'One explicit bounded resource repair with own stock/full/40 proof and unchanged full64 Dynamic/StaticCache gate; all default failures retained',
+            'Only proceed after this profile passes own pilot, strictHF, all7actualdecoderproofs and fresh3x9x10cohort; preserve failures and never pool with default configuration')
     assert batch in (1,8,32) and context in (4096,16384,32704), 'unsupported resident follow-up shape'
     build_environment(worker)
     inventory=worker.execute('inventory',[worker.py,worker.script/'inventory.py','--gpu-uuid',worker.uuid,
@@ -246,6 +284,16 @@ def primary(worker,conditioned=False,batch=1,context=4096):
         publish(worker.root,'H200 resident eager pilot: preserve blocked proof/reference and advance eligible full-GPU cases')
         return result
     worker.expected=load(pilot[0]['run'])['cases'][0]['trials'][0]['output_ids']
+    if pilot_only:
+        outcome={'status':'bounded_resident_pilot_and_strict_reference_passed','pilot_only':True,
+            'batch':batch,'context':context,'engine_capacity_profile':capacity_profile,
+            'pilot_producer_elapsed_s':process.get('elapsed_s'),'complete_acquisition_set':False,
+            'complete_qualified_eager_curve':False,'allow_context_expansion':True,
+            'scope':'Only stock/fullGreen/40SM instrumented pilot and unchanged full64 dualHF passed. Four remaining actual-kernel proofs and fresh3x9x10cohort still required; no latency or threshold qualification.'}
+        write(worker.root/'results/eager_core_disposition.json',outcome)
+        write(worker.root/'results/resident_bounded_pilot.json',outcome)
+        publish(worker.root,'H200 bounded capacity pilot: publish exact reference/proof admission and defer unmeasured fullcurve')
+        return outcome
     worker.records.extend(reuse_pilot_placement(worker,pilot))
     proofs,proof_process,good=acquire(worker,0,proof=True,batch=batch,context=context,conditioned=conditioned,proof_remainder=True)
     if good:worker.records.extend(proofs)

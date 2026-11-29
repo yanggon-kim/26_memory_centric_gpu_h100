@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T14:10:23.490931+00:00",
+  "updated_utc": "2026-11-29T14:21:27.921935+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16327669",
@@ -153,7 +153,7 @@
   "current_results": "h200/20261129_job16327669_priority",
   "next_job_id": null,
   "next_job_state": null,
-  "next_scope": "Keep16Kcurveunresolved; use boundedB32capacityrepair and missing current-reference traffic controls sized around protected firsthour, then revisit16Kcohort with bounded startup-budget repair. No partial/raw cohort pooling.",
+  "next_scope": "Next sequential2H200job; bounded primaryB32headroompilot/reference plus independent conditioned optimized fullGPUtraffic. FullB32curve,16Kretry andmatchedwindowBWremain explicitly unresolved.",
   "last_closed_job_id": "16327669",
   "current_job_time_limit": "02:00:00",
   "current_bootstrap": "h200/20261129_job16327669_bootstrap",
@@ -872,5 +872,25 @@
     "member_destination_hashes_verified": true,
     "scope": "Literalnames partition originalinstrumentedrecords; nosemanticlayercompute, cleanpenalty, wiretime or deploymentclaim. Closedunitimmutable."
   },
-  "no_active_or_queued_campaign_job_observed_utc": "2026-11-29T14:04:53+00:00"
+  "no_active_or_queued_campaign_job_observed_utc": "2026-11-29T14:04:53+00:00",
+  "next_prepared_command": [
+    "sbatch",
+    "--parsable",
+    "--time=02:00:00",
+    "--time-min=01:30:00",
+    "batch/h200_priority_resident_followup_20261127.sbatch",
+    "--resident-batch",
+    "32",
+    "--resident-context",
+    "4096",
+    "--resident-conditioned",
+    "--resident-capacity-profile",
+    "b32_headroom087_v1",
+    "--resident-pilot-only",
+    "--spare-traffic-first",
+    "--prior-kv-pilot",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261128_job16305398_priority_repair1/results/P0_real_hf_kv.json"
+  ],
+  "next_short_cases_plan": "h200/20261127_resident_preparation/results/next_short_cases_submission_plan.json",
+  "preparing_replacement": true
 }
