@@ -27,3 +27,5 @@
 | 0.6 | 80 | False | NA | NA |
 | 0.45 | 56 | False | NA | NA |
 | 0.3 | 40 | False | NA | NA |
+
+- Limitation R17_preemption_interrupted_16K_cohort: SlurmPREEMPTED at14:02:20UTC after3641seconds. First2acquisitions independentlyverified180requests/18clockgates; thirdstopped after42rawtimedrequests with only4conditionscomplete and2/10interleavedfullGreen trials. No complete16Kcurve or threshold is qualified.. Evidence: runs/resident_b1_c16384_a2/resident_sweep.json; ../../environment/final_slurm_accounting.psv; preparation/results/allocation_closeout_16327669.json. Tried: Boundedpilot_reuse_v1 retained7actualdecoderproofs and removed18duplicate diagnostics without weakening trial/HF/clockgates. Actualstartup/fileIOdelays recorded separately; allpartialdata preserved.. Resume: Retainpartialcohortwithoutpooling. Advance boundednewB32repair/current-reference traffic comparisons that fit protectedfirsthour; revisit a complete fresh16Kcohort with versionedstartupbudget mitigation. Never infer success from schedulerExitCode0:0..
