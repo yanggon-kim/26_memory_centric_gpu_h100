@@ -247,6 +247,36 @@ def primary(worker,conditioned=False,batch=1,context=4096):
     return disposition
 
 
+def verify_full_context_certificate(path,expected_sha,context,conditioned):
+    """Retained qualified evidence suppresses duplicate work, never transfers timing."""
+    assert sha(path)==expected_sha,'retained context certificate changed'
+    certificate=load(path)
+    assert certificate['qualification_independently_reproduced'] is True
+    assert certificate['all_inputs_unchanged'] is True
+    assert certificate['batch']==1 and certificate['timed_requests']==30 and certificate['pure_decode_ticks']==1890
+    assert certificate['input_sha256']
+    for source,digest in certificate['input_sha256'].items():
+        assert sha(source)==digest,'retained context input changed: '+source
+    if certificate['context']!=context:return None
+    summaries=[Path(source) for source in certificate['input_sha256']
+               if Path(source).name==f'full_graph_b1_c{context}.json']
+    assert len(summaries)==1
+    summary=load(summaries[0])
+    assert summary['qualified_timing'] is True and summary['engine']=='graph'
+    assert summary['batch']==1 and summary['context']==context
+    assert len(summary['sources'])==3 and summary['latency_ms']==certificate['latency_ms']
+    assert len(summary['pooled_clock_ratios'])==2 and max(summary['pooled_clock_ratios'].values())<=1.05
+    declaration=summary.get('conditioning')
+    assert bool(declaration)==conditioned,'conditioned and unconditioned evidence cannot substitute'
+    if conditioned:
+        assert declaration=={'protocol':'memory_settle_v3','seconds':1.0,
+            'buffer_bytes':268435456,'scope':'conditioned_decode_only'}
+    return {'context':context,'status':'reused_prior_qualified_scope','certificate':str(path),
+        'certificate_sha256':expected_sha,'original_gpu_uuid':certificate['gpu_uuid'],
+        'original_source_identity':certificate['NUM'],'summary':str(summaries[0]),
+        'scope':'Prior device/source/protocol evidence only. No current-device timing or current-pair comparison is inferred.'}
+
+
 def secondary(worker,conditioned=False):
     """Reuse prior triplicate counters; capture missing full-device context cases."""
     build_environment(worker)
@@ -289,6 +319,20 @@ def secondary(worker,conditioned=False):
     from h200_eager_first import shape_summary
     outcomes=[]
     for context in (4096,16384,32704):
+        reused=None
+        for certificate in worker.settings.get('reuse_full_context_certificates',[]):
+            try:
+                reused=verify_full_context_certificate(certificate['path'],certificate['sha256'],context,conditioned)
+            except (OSError,ValueError,KeyError,AssertionError) as error:
+                limitation(worker.root,'retained_full_context_'+str(context),
+                    'Prior full-context reuse rejected: '+str(error),str(certificate),
+                    'Rehash independently reviewed certificate and every original input; retain all original scope limits',
+                    'Inspect failed evidence. No case skipped on an invalid certificate; fresh measurement remains eligible.')
+            if reused:break
+        if reused:
+            outcomes.append(reused)
+            write(worker.root/'results'/f'reused_full_graph_b1_c{context}.json',reused)
+            continue
         worker.expected=None
         if time.time()+900>=worker.hs.verify_allocation()['effective_launch_cutoff_unix_s']:break
         proof=worker.case('graph',1.,0,pilot=True,stock=True,context=context,suffix='_resident_followup_shape_proof',conditioned=conditioned)

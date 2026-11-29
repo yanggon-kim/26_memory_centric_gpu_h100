@@ -756,6 +756,8 @@ def resident_flags(args):
            '--resident-context',str(getattr(args,'resident_context',4096))]
     if getattr(args,'resident_conditioned',False):flags.append('--resident-conditioned')
     if getattr(args,'spare_prefill_first',False):flags.append('--spare-prefill-first')
+    for certificate in getattr(args,'reuse_full_context_certificate',[]):
+        flags+=['--reuse-full-context-certificate',str(certificate)]
     return flags
 
 
@@ -826,6 +828,8 @@ def coordinator(args):
             'launch_cutoff':(end-dt.timedelta(seconds=reserve)).isoformat(), 'closeout_buffer_s':reserve,
             'monitor_period_s':.05, 'idle_required_s':10, 'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
             'seed':20261013, 'acquisitions':3, 'warmups':3, 'trials':10}
+    base['reuse_full_context_certificates']=[{'path':str(Path(path).resolve()),'sha256':sha(path)}
+        for path in getattr(args,'reuse_full_context_certificate',[])]
     if getattr(args,'resident_first',False):
         candidate=PACKAGE/'h200/20261127_job16228671_priority/gpu0/results/resident_curve_CPU_review.json'
         if candidate.exists():
@@ -1011,6 +1015,8 @@ def main():
     p.add_argument('--resident-batch',type=int,choices=(1,8,32),default=1)
     p.add_argument('--resident-context',type=int,choices=(4096,16384,32704),default=4096)
     p.add_argument('--resident-conditioned',action='store_true',help='separate prospectively fixed memory_settle_v3 decode scope')
+    p.add_argument('--reuse-full-context-certificate',type=Path,action='append',default=[],
+                   help='reuse independently verified prior full-device shape in its original UUID/source scope')
     p.add_argument('--spare-prefill-first',action='store_true',help='after verified published broad core, use the spare for the1Kprefill3x10comparison')
     p.add_argument('--prior-kv-pilot',type=Path)
     a=p.parse_args()
