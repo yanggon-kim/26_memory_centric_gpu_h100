@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-11-29T17:55:01.683845+00:00",
+  "updated_utc": "2026-11-29T18:13:36.692266+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
-  "current_job_id": "16333598",
-  "current_observed_state": "RUNNING",
+  "current_job_id": null,
+  "current_observed_state": "PREEMPTED",
   "closed_job_ids": [
     "16163464",
     "16184819",
@@ -23,9 +23,10 @@
     "16312781",
     "16327669",
     "16330883",
-    "16332190"
+    "16332190",
+    "16333598"
   ],
-  "closed_allocated_gpu_hours": 29.541666666666664,
+  "closed_allocated_gpu_hours": 31.54333333333333,
   "families": [
     {
       "id": "P0",
@@ -886,7 +887,7 @@
   },
   "next_prepared_command": null,
   "next_short_cases_plan": "h200/20261127_resident_preparation/results/next_short_cases_submission_plan.json",
-  "preparing_replacement": false,
+  "preparing_replacement": true,
   "R17_16k_acquisition_verification": {
     "job_id": "16327669",
     "complete_acquisitions": 2,
@@ -909,7 +910,7 @@
     "gpu0": "Default and deterministic B32 strict HF failed; no curve admitted",
     "gpu1": "Terminal: optimized traffic cleanclock rejected;10native3point conditions qualified; serving never started"
   },
-  "current_startup_status": "GPU0serving_pilot_running_GPU1window_and_HF_unqualified_due_startup_IO",
+  "current_startup_status": "terminal_preempted_serving_incomplete",
   "current_UUID_roles_verified": true,
   "current_native_counter_control": "h200/20261127_resident_preparation/native_counter_control_16330883/results/verification.json",
   "current_native_counter_archive": {
@@ -935,24 +936,18 @@
   "current_native_service_plan": "h200/20261127_resident_preparation/results/native_service_plan_16330883.json",
   "current_scheduler_observation": {
     "job_id": "16333598",
-    "state": "RUNNING",
-    "reason": null,
-    "observation_received_utc": "2026-11-29T17:52:11+00:00",
-    "raw_squeue": "16333598|RUNNING|2:00:00|1|51:09|atl1-1-03-020-11-0",
-    "requested_gpus": 2,
-    "allocated_gpus": 2,
-    "max_time": "02:00:00",
-    "min_time": "01:30:00",
-    "actual_start": "2026-11-29T17:01:02+00:00",
-    "actual_end": "2026-11-29T19:01:03+00:00",
-    "actual_GPU_UUIDs": [
-      "GPU-e69cd3fe-c538-bb48-ae75-6317240c67be",
-      "GPU-68449777-6172-6e6a-60b6-f8021e386324"
-    ],
-    "node": "atl1-1-03-020-11-0",
-    "first_preemption_eligible_utc": "2026-11-29T18:01:02+00:00",
-    "next_poll_not_before_utc": "2026-11-29T17:57:11+00:00",
-    "exact_next_command": "timeout 25s squeue -h -j 16333598 -o '%i|%T|%l|%Q|%M|%R'"
+    "state": "PREEMPTED",
+    "observed_utc": "2026-11-29T18:06:21.480741+00:00",
+    "raw_squeue": "",
+    "sacct": {
+      "JobID": "16333598",
+      "State": "PREEMPTED",
+      "Start": "2026-11-29T12:01:02",
+      "End": "2026-11-29T13:01:05",
+      "ElapsedRaw": "3603",
+      "AllocTRES": "billing=104762,cpu=16,gres/gpu:h200=2,gres/gpu=2,mem=392G,node=1"
+    },
+    "next_poll_not_before_utc": null
   },
   "current_short_traffic_review": {
     "review": "h200/20261127_resident_preparation/results/short_traffic_verification_a3_16330883.json",
@@ -978,9 +973,9 @@
   "current_native_service_plan_status": "complete_source_matched_qualified_native_service_no_decoder_transfer",
   "R18_verified_archives": "h200/20261127_resident_preparation/results/allocation_archive_receipts_16330883.json",
   "next_source_boundary_priority": "Fix observed runtime package metadata locality with exact bytes/hash and bounded startup qualification; repair eager initialization/functional budget separation; integrate finite native multi-request controller after actual GPU ownership/payload/drain gates; retain all12family scope and original eager/optimized restriction dispositions.",
-  "latest_closed_job_id": "16332190",
+  "latest_closed_job_id": "16333598",
   "next_source_commit": "9ba38bffdce4ece9945e3f8264058c5bf97a8a1f",
-  "replacement_preparation_status": "Submitted sequential two-H200 eager semantic diagnostic and independent serving/event continuation",
+  "replacement_preparation_status": "Terminal closeout/archive/publication, then byte-verified locality and bounded startup repair; next launcher not yet ready",
   "next_semantic_connector_plan": "h200/20261127_resident_preparation/results/next_semantic_connector_preparation_plan.json",
   "current_R19_roles": {
     "prerequisites": "GPU0 full16K graph+strictHF, GPU1independent native NCU while possible, then two-role realKV functional proof",
@@ -1085,5 +1080,15 @@
     "receipt": "h200/20261127_resident_preparation/runtime_metadata_locality_preparation_16333598/results/archive_transfer_4e4e643d128c.json",
     "member_destination_hashes_verified": true,
     "installed_runtime_modified": false
+  },
+  "R20_closeout": "h200/20261127_resident_preparation/results/allocation_closeout_16333598.json",
+  "R20_archives": "h200/20261127_resident_preparation/results/allocation_archive_receipts_16333598.json",
+  "unapplied_metadata_cache_adapter": {
+    "CPU_tests": 8,
+    "measurement_Python_CPU_smoke_passed": true,
+    "canonical_source_modified": false,
+    "GPU_validated": false,
+    "receipt": "h200/20261127_resident_preparation/metadata_cache_adapter_preparation_20261129/results/CPU_validation.json",
+    "archive_sha256": "428bb9ec9bc434e04ed65bfd21f78181e14d02f924daeb3f22c61f9cff4833f6"
   }
 }
