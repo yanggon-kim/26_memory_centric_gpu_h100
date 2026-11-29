@@ -1,0 +1,74 @@
+--- a/scripts/h200_prefill_campaign.py
++++ b/scripts/h200_prefill_campaign.py
+@@ -6,14 +6,46 @@
+ SOURCE_AT_IMPORT=Path(__file__).read_bytes()
+ 
+ 
++def pilot_comparison_budget(manifest, elapsed_s, context):
++    """Conservative scheduling estimate from a fresh instrumented shape pilot."""
++    import math
++    from h200_review_functional_pilots import prefix_coverage
++    assert context == 8192 and manifest['status'] == 'complete'
++    assert set(manifest['conditions']) == {'whole', 'chunk256'}
++    assert isinstance(elapsed_s, (int, float)) and math.isfinite(elapsed_s) and elapsed_s > 0
++    requests = []
++    for condition in manifest['conditions'].values():
++        assert condition['status'] == 'complete'
++        assert len(condition['warmups']) == len(condition['trials']) == 3
++        for trial in condition['warmups'] + condition['trials']:
++            prefill = trial['prefill_and_first_token']
++            assert prefix_coverage(prefill, context)
++            assert trial['prefill_barrier']['passed'] and trial['decode_iterations'] == 63
++            assert len(trial['output_ids']) == 1 and len(trial['output_ids'][0]) == 64
++            span = (prefill['submit_to_first_token_wall_ms'] + trial['wall_ms']) / 1000.
++            assert math.isfinite(span) and span > 0
++            requests.append(span)
++    overhead = max(0., elapsed_s - sum(requests))
++    estimate = max(280., 1.5 * (overhead + 65 * max(requests)) + 60)
++    return {'context': context, 'pilot_request_windows': len(requests),
++            'pilot_max_instrumented_request_s': max(requests), 'observed_process_elapsed_s': elapsed_s,
++            'estimated_overhead_s': overhead, 'per_acquisition_estimate_s': estimate,
++            'quantitative_conditions': 5, 'warmups': 3, 'timed_trials': 10,
++            'classification': 'analytical scheduling estimate only, not a measured full acquisition',
++            'scope': 'Fresh instrumented pilot maxima plus observed overhead and prospective1.5margin. No ordinaryTTFT, cleanlatency, performanceprediction validation or deadline/preemption guarantee.'}
++
++
+ def capture(worker,context):
+-    assert context==1024,'this scheduling pilot admits only the validated1Kshape'
++    assert context in (1024,8192),'only the original1K and bounded fresh8K shapes are admitted'
+     assert hashlib.sha256(SOURCE_AT_IMPORT).hexdigest()==sha(worker.script/Path(__file__).name),'loaded prefill controller differs from frozen source'
+     from h200_resident_campaign import build_environment
+     build_environment(worker)
+     budget={'estimate_s':1380.,'available_s':worker.hs.verify_allocation()['effective_launch_cutoff_unix_s']-time.time(),
+         'basis':'prior151.13second functional pilot; new owned-GPU smoke and dualHF before3x10, with conservative full-acquisition/publication margin',
+         'scope':'analytical scheduling only; first-hour preemption may interrupt sooner'}
++    if context==8192:
++        budget.update(estimate_s=960.,basis='Prospective bounded8Ksmoke/reference admission only; fullcohort budget requires actual freshpilot.',
++                      new_shape_GPU_validation='pending freshsmoke/HF/prefixcoverage')
+     budget['admitted']=budget['available_s']>=budget['estimate_s']+60
+     write(worker.root/'results/comparison_budget.json',budget)
+     if not budget['admitted']:return {'status':'deferred_budget','budget':budget}
+@@ -37,16 +69,21 @@
+             'Inspect saved failure; no baseline acquisition launched and no old-GPU qualification transferred')
+         publish(worker.root,'H200 prefill: preserve blocked owned-GPU smoke');return {'status':'blocked_smoke'}
+     expected=load(source)['cases'][0]['trials'][0]['output_ids']
++    pilot_estimate=0.
++    if context==8192:
++        observed=pilot_comparison_budget(load(manifest),proc.get('elapsed_s'),context)
++        pilot_estimate=observed['per_acquisition_estimate_s']
++        write(worker.root/'results/pilot_case_budget.json',observed)
+     publish(worker.root,'H200 prefill: publish fresh owned-GPU smoke and dualHF before repeated acquisitions')
+     records=[];elapsed=[]
+     for acquisition in range(3):
+         remaining=worker.hs.verify_allocation()['effective_launch_cutoff_unix_s']-time.time()
+-        estimate=max(280,max(elapsed,default=0)*1.2)
++        estimate=max(280,pilot_estimate,max(elapsed,default=0)*1.2)
+         if remaining<(3-acquisition)*estimate+(90 if acquisition==0 else 0)+60:break
+         label=f'P4a_prefill_c{context}_a{acquisition}';cfg=config(worker.root,'graph',context,10,1)
+         output=worker.root/'runs'/label
+         proc=worker.execute(label,[worker.py,worker.script/'h200_prefill_resident.py','--config',cfg,
+-            '--gpu-uuid',worker.uuid,'--output',output,'--acquisition',str(acquisition)],timeout=900)
++            '--gpu-uuid',worker.uuid,'--output',output,'--acquisition',str(acquisition)],timeout=max(900,int(pilot_estimate*1.5)))
+         elapsed.append(proc.get('elapsed_s') or estimate)
+         path=output/'run.json';manifest=output/'prefill_resident.json'
+         passed=proc['status']=='complete' and path.exists() and manifest.exists()
