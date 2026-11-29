@@ -67,6 +67,16 @@ class CapacityController(unittest.TestCase):
             self.assertTrue(row['repair_route'].endswith('__b32_headroom087_v1'))
             self.assertEqual(row['case_config_sha256'],hashlib.sha256(cfg.read_bytes()).hexdigest())
             self.assertFalse(row['qualified'])
+    def test_conditioned_profile_config_cannot_be_overwritten_on_next_acquisition(self):
+        worker=self.worker('b32_headroom087_v1')
+        with patch.object(resident,'limitation'):
+            rows,process,good=resident.acquire(worker,0,proof=True,pilot=True,batch=32,context=4096,conditioned=True)
+        cfg=Path(process['command'][process['command'].index('--config')+1]); altered=json.loads(cfg.read_text())
+        altered['engine']['gpu_memory_utilization']=.88;cfg.write_text(json.dumps(altered))
+        with patch.object(resident,'limitation'),patch.object(worker,'execute') as execute:
+            with self.assertRaisesRegex(AssertionError,'immutable conditioned'):
+                resident.acquire(worker,1,proof=True,pilot=True,batch=32,context=4096,conditioned=True)
+            execute.assert_not_called()
     def test_default_acquisition_keeps_route_and_capacity(self):
         with patch.object(resident,'limitation'):
             rows,process,good=resident.acquire(self.worker(),0,proof=True,pilot=True,batch=32,context=4096,conditioned=True)

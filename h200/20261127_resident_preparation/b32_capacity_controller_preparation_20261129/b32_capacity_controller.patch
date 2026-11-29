@@ -1,6 +1,6 @@
 --- a/scripts/h200_resident_campaign.py
 +++ b/scripts/h200_resident_campaign.py
-@@ -56,10 +56,29 @@
+@@ -56,17 +56,38 @@
          'prior_repair_evidence':'h200/20261127_job16210814_priority/gpu1_native_linker/results/P0_native_L2_counter_review.json'})
  
  
@@ -30,7 +30,17 @@
      conditioning_declaration=None
      if conditioned:
          data=load(cfg)
-@@ -97,6 +116,10 @@
+         conditioning_declaration={'protocol':'memory_settle_v3','seconds':1.0,
+             'buffer_bytes':256*1024**2,'scope':'conditioned_decode_only'}
+         data['decode_conditioning']=conditioning_declaration
+-        cfg=cfg.with_name(cfg.stem+'_memory_settle_v3.json');write(cfg,data)
++        cfg=cfg.with_name(cfg.stem+'_memory_settle_v3.json')
++        if profile!='default' and cfg.exists():assert load(cfg)==data,'immutable conditioned capacity config differs'
++        else:write(cfg,data)
+     output=worker.root/'runs'/label
+     command=[worker.py,worker.script/'h200_resident_sweep.py','--config',cfg,'--gpu-uuid',worker.uuid,
+              '--output',output,'--acquisition',str(acquisition)]
+@@ -97,6 +118,10 @@
               'run':str(run),'status':'failed','process_status':proc['status'],'qualified':False,
               'producer_elapsed_s':proc.get('elapsed_s'),'protocol_scope':'one full resident model per acquisition; sequential conditions, never pooled with fresh-model-per-point',
               'conditioning':conditioning_declaration}
@@ -41,7 +51,7 @@
          record=data.get('conditions',{}).get(name,{})
          row['allocation']=record.get('allocation',{})
          row['actual_sm_count']=row['allocation'].get('actual_sm_count')
-@@ -177,6 +200,10 @@
+@@ -177,6 +202,10 @@
      result['conditioning']={'protocol':'memory_settle_v3','seconds':1.0,'buffer_bytes':256*1024**2,
          'scope':'conditioned decode only; changes cache history and adds untimed TTFT; not the original unconditioned latency'} if conditioned else None
      if conditioned:result['scope']+='; all thresholds conditional on fixed memory_settle_v3; unconditioned thresholds remain separate'
@@ -52,7 +62,7 @@
      write(worker.root/'results'/f'curve_eager_b{batch}_c{context}.json',result)
      if (batch,context)==(1,4096):write(worker.root/'results/curve_eager.json',result)
      return result
-@@ -217,7 +244,16 @@
+@@ -217,7 +246,16 @@
      return decision
  
  

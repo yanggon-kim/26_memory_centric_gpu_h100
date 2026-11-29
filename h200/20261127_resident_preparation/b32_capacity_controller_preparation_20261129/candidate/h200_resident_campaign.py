@@ -85,7 +85,9 @@ def acquire(worker,acquisition,proof=False,pilot=False,batch=1,context=4096,cond
         conditioning_declaration={'protocol':'memory_settle_v3','seconds':1.0,
             'buffer_bytes':256*1024**2,'scope':'conditioned_decode_only'}
         data['decode_conditioning']=conditioning_declaration
-        cfg=cfg.with_name(cfg.stem+'_memory_settle_v3.json');write(cfg,data)
+        cfg=cfg.with_name(cfg.stem+'_memory_settle_v3.json')
+        if profile!='default' and cfg.exists():assert load(cfg)==data,'immutable conditioned capacity config differs'
+        else:write(cfg,data)
     output=worker.root/'runs'/label
     command=[worker.py,worker.script/'h200_resident_sweep.py','--config',cfg,'--gpu-uuid',worker.uuid,
              '--output',output,'--acquisition',str(acquisition)]
