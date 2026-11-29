@@ -1,0 +1,100 @@
+{
+  "status": "paired_functional_diagnostic_captured",
+  "records": [
+    {
+      "conditioned": false,
+      "producer_label": "clock_pilot_unconditioned",
+      "producer_complete": true,
+      "exact_outputs": true,
+      "gpu_uuid": "GPU-85f9085d-10cd-31fe-7145-17e1e5340952",
+      "source_freeze_identity": "a0ef46319355a44a60baca1a3ad6c764e074230c5ed1cace4ccb9cf28fbd0063",
+      "run": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16312781_priority/gpu1/runs/clock_pilot_unconditioned/run.json",
+      "run_sha256": "3453e2f5cf5e423b904965e92c6fc6cb51c550a6a6934f81933d95130e07e037",
+      "classification": "functional clock diagnostic only",
+      "qualified_timing_comparison": false,
+      "conditioning_scope_verified": true,
+      "clock": {
+        "passed": false,
+        "clocks": {
+          "sm_clock_mhz": {
+            "minimum": 1260,
+            "maximum": 1980,
+            "max_min_ratio": 1.5714285714285714,
+            "samples": 78
+          },
+          "memory_clock_mhz": {
+            "minimum": 3201,
+            "maximum": 3201,
+            "max_min_ratio": 1.0,
+            "samples": 78
+          }
+        },
+        "reason": "predeclared <=5% clock envelope; all trials retained"
+      },
+      "post_prefill_conditioning": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "conditioned": true,
+      "producer_label": "clock_pilot_memory_settle_v3",
+      "producer_complete": true,
+      "exact_outputs": true,
+      "gpu_uuid": "GPU-85f9085d-10cd-31fe-7145-17e1e5340952",
+      "source_freeze_identity": "a0ef46319355a44a60baca1a3ad6c764e074230c5ed1cace4ccb9cf28fbd0063",
+      "run": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16312781_priority/gpu1/runs/clock_pilot_memory_settle_v3/run.json",
+      "run_sha256": "f6e9d354fff1ca103cd410659de0844f6f3b6ef993b593ac43301ebaf9aaf1d0",
+      "classification": "functional clock diagnostic only",
+      "qualified_timing_comparison": false,
+      "conditioning_scope_verified": true,
+      "clock": {
+        "passed": false,
+        "clocks": {
+          "sm_clock_mhz": {
+            "minimum": 1560,
+            "maximum": 1980,
+            "max_min_ratio": 1.2692307692307692,
+            "samples": 77
+          },
+          "memory_clock_mhz": {
+            "minimum": 3201,
+            "maximum": 3201,
+            "max_min_ratio": 1.0,
+            "samples": 77
+          }
+        },
+        "reason": "predeclared <=5% clock envelope; all trials retained"
+      },
+      "post_prefill_conditioning": [
+        {
+          "protocol": "memory_settle_v3",
+          "copies": 7360,
+          "buffer_bytes": 268435456,
+          "gpu_event_ms": 999.9815063476562,
+          "wall_ms": 1000.0397968105972,
+          "scope": "one fixed-duration private-buffer read/write workload after the verified prefill barrier; outside decode timing/energy; changes cache history and TTFT; no clock/power settings changed"
+        },
+        {
+          "protocol": "memory_settle_v3",
+          "copies": 7360,
+          "buffer_bytes": 268435456,
+          "gpu_event_ms": 1000.3286743164062,
+          "wall_ms": 1000.3928099758923,
+          "scope": "one fixed-duration private-buffer read/write workload after the verified prefill barrier; outside decode timing/energy; changes cache history and TTFT; no clock/power settings changed"
+        },
+        {
+          "protocol": "memory_settle_v3",
+          "copies": 7360,
+          "buffer_bytes": 268435456,
+          "gpu_event_ms": 1000.3403930664062,
+          "wall_ms": 1000.4033781588078,
+          "scope": "one fixed-duration private-buffer read/write workload after the verified prefill barrier; outside decode timing/energy; changes cache history and TTFT; no clock/power settings changed"
+        }
+      ]
+    }
+  ],
+  "qualified_timing_comparison": false,
+  "scope": "One independent producer per arm, three warmups and three timed trials; no three-acquisition latency claim. memory_settle_v3 is a fixed one-second private-buffer workload after prefill, outside decode timing; it changes cache history and TTFT. Any future conditioned SM curve needs its own placement, HF and3x10/source/clock/isolation proof and must stay separate from unconditioned results."
+}
