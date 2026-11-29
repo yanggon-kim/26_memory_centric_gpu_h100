@@ -1,0 +1,79 @@
+{
+  "prepared_utc": "2026-11-29T14:58:07.844534+00:00",
+  "job_id": "16330883",
+  "status": "reviewed_not_yet_activated",
+  "task": {
+    "id": "P1b_B32_C4096_deterministic_HF_diagnostic_v1",
+    "gpu": 0,
+    "script": "h200_deterministic_hf_reference.py",
+    "arguments": [
+      "--source-run",
+      "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16330883_priority/gpu0/runs/resident_b32_c4096_a0_pilot/stock/run.json",
+      "--output",
+      "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16330883_priority/gpu0/results/B32_deterministic_HF_reference.json"
+    ],
+    "timeout_s": 1000
+  },
+  "source_run_sha256": "27b03a07a9a632066aef83e51819d83e7c0e87b9c71e99e5130ec625ba129c8e",
+  "default_HF_artifact": "h200/20261129_job16330883_priority/gpu0/results/resident_pilot_hf.json",
+  "default_HF_sha256": "b655e04a3052ab31e036138984c88f76131f490e8f417b35bf9e598a8b8c69bd",
+  "default_reference_failed": true,
+  "default_reference_outputs_identical": false,
+  "default_first_score_diagnostic": {
+    "first_difference": {
+      "request": 5,
+      "token_index": 1,
+      "reference": 83,
+      "actual": 67
+    },
+    "scored_call_ids_match_reference": false,
+    "top8": [
+      {
+        "token": 83,
+        "score": 6.59375
+      },
+      {
+        "token": 67,
+        "score": 6.59375
+      },
+      {
+        "token": 82,
+        "score": 6.5625
+      },
+      {
+        "token": 66,
+        "score": 6.375
+      },
+      {
+        "token": 455,
+        "score": 6.0625
+      },
+      {
+        "token": 220,
+        "score": 6.0625
+      },
+      {
+        "token": 79,
+        "score": 5.9375
+      },
+      {
+        "token": 65,
+        "score": 5.90625
+      }
+    ],
+    "top2_margin": 0.0,
+    "reference_token_score": 6.59375,
+    "source_token_score": 6.59375,
+    "scope": "separate HF dynamic generate with returned scores; allocation can change; no tolerance or gate relaxation"
+  },
+  "prior_default_HF_process_elapsed_s": 397.045946598053,
+  "wrapper_sha256": "d132bfdbc306fcbf5226b310e14bfbf429e231fb0b0e055f2d412df72036b9f8",
+  "unchanged_HF_sha256": "bdd6f485477e82ab904151e21a0299a4893866664aeb73a082b75a9ef37096aa",
+  "promotes_original_default_reference": false,
+  "precision_and_StaticCache_implementation_changed": false,
+  "actual_allocation_end_utc": "2026-11-29T16:23:53+00:00",
+  "preemption_eligible_utc": "2026-11-29T15:23:51+00:00",
+  "required_time_before_launch_cutoff_s": 1120,
+  "scope": "One stricterprocessdeterminism diagnostic only on currentGPU0, sameB32/C4096/full64inputs/outputs. No tie tolerance/defaultreferencepromotion, fullcurve, precision/mask/modelchange or timingclaim. Officialcoordinatortask uses originalUUID-boundsupervisor/producerlock.",
+  "frozen_source_check": "Recorded h200_session scriptmap and immutable snapshot SHA match canonical wrapper. Compute/tmp remains node-local; no failure inferred from login missingpath."
+}
