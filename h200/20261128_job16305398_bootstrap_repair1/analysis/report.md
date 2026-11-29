@@ -1,3 +1,5 @@
 # Allocated staging and launch
 
 No model measurement inferred from installation.
+
+- Limitation bootstrap: Allocated staging/launch failed: Command '[PosixPath('/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/bin/python'), '-u', PosixPath('/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_priority_campaign.py'), '--cuda', '/usr/local/pace-apps/spack/packages/linux-rhel9-x86_64_v3/none-none/cuda-13.0.1-ne4hey4ce57lmd34nixeikyfribdqln3', '--core-first', '--prior-kv-pilot', '/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261126_job16163464_priority/results/P0_real_hf_kv.json', '--eager-first', '--resident-first', '--resident-batch', '1', '--resident-context', '16384', '--resident-conditioned', '--coordinator-suffix', 'repair1']' returned non-zero exit status 1.. Evidence: h200/20261128_job16305398_bootstrap_repair1. Tried: Preserved each stage log and pinned requirements; no system changes. Resume: Inspect failed stage and use existing allocation if time remains.
