@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T01:44:23.014987+00:00",
+  "updated_utc": "2026-11-29T01:51:06.204405+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16305398",
@@ -142,13 +142,13 @@
     "request only2H200s; no overlapping replacement allocation",
     "visible squeue checks approximately300s apart"
   ],
-  "current_results": "h200/20261128_job16305398_priority",
+  "current_results": "h200/20261128_job16305398_priority_repair1",
   "next_job_id": "16305398",
   "next_job_state": "PENDING",
   "next_scope": "Prospective conditioned B1/C16384 eager SM curve; independent fullGPU contexts. Do not repeat complete producer clock-rejected cohort.",
   "last_closed_job_id": "16295410",
   "current_job_time_limit": "02:00:00",
-  "current_bootstrap": "h200/20261128_job16305398_bootstrap",
+  "current_bootstrap": "h200/20261128_job16305398_bootstrap_repair1",
   "current_node": "atl1-1-03-020-11-0",
   "current_allocation_end": "2026-11-29T03:34:41+00:00",
   "current_first_preemption_eligible": "2026-11-29T02:34:39+00:00",
@@ -313,16 +313,16 @@
   "owner_goal_extension": "h200/20261127_resident_preparation/results/owner_goal_extension_20261127.json",
   "last_closed_bootstrap": null,
   "last_scheduler_observation": {
-    "observed_utc": "2026-11-29T01:44:23.014987+00:00",
+    "observed_utc": "2026-11-29T01:49:01+00:00",
     "job_id": "16305398",
     "state": "RUNNING",
     "node": "atl1-1-03-020-11-0",
-    "source": "visible squeue after CPU-repair tests; original parent recovery hold remains active"
+    "raw": "16305398|RUNNING|2:00:00|3|14:23|atl1-1-03-020-11-0"
   },
   "last_reported_pending_start_estimate": null,
   "pending_forecast_is_not_allocation": true,
   "current_allocation_start": "2026-11-29T01:34:39+00:00",
-  "current_comparison_disposition": "Startup source reuse gate blocked before worker sessions; parent holds allocation. Versioned one-retry freshHF recovery prepared, GPU proof pending.",
+  "current_comparison_disposition": "Recovery bootstrap complete; unchanged strict old-source validator rejects priorHF; fresh current-pair HFproof running before numerical worker sessions.",
   "next_command": "timeout 25s squeue -h -j 16305398 -o '%i|%T|%l|%Q|%M|%R'",
   "next_experiment_command_after_current_job_closes": "Confirm16305398terminal, finish currentcase qualification/archive/publication, safeff-onlypull, select next highesteligible unfinishedcase without overlapping reservation",
   "next_experiment_command_after_current_job_closes_condition": "16305398 confirmed terminal; source/data/status preserved and reviewed",
@@ -357,7 +357,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": "2026-11-29T01:48:40+00:00",
+  "next_scheduler_poll_not_before_utc": "2026-11-29T01:54:05+00:00",
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16295410.json",
     "job_id": "16295410",
@@ -567,5 +567,22 @@
     "archive_sha256": "53b18dc044a0e7b4efa6afa4618fa1b4d84cc67fb7f6de40d13000db7e1f7958",
     "scope": "Explicit rebind/rounding forwarding only. Future separately admitted eager counter pilot and own actual-kernel/reference/replay gates required; no source promotion during pendingjob16305398."
   },
-  "current_source_recovery_manifest": "h200/20261127_resident_preparation/results/resident_recovery_source_16305398.json"
+  "current_source_recovery_manifest": "h200/20261127_resident_preparation/results/resident_recovery_source_16305398.json",
+  "last_recovery_observation": {
+    "observed_utc": "2026-11-29T01:51:06.204405+00:00",
+    "job_id": "16305398",
+    "retry_control_consumed": true,
+    "repair_bootstrap": "h200/20261128_job16305398_bootstrap_repair1",
+    "bootstrap_status": "staging_complete",
+    "runtime_check_elapsed_s": 5.120369911193848,
+    "recovery_CPU_contracts_status": "complete",
+    "coordinator_root": "h200/20261128_job16305398_priority_repair1",
+    "fresh_synthetic_P2P_status": "complete/correctnesspassed",
+    "prior_certificate_status": "rejected_again_by_unchanged_strict_validator",
+    "fresh_HF_status": "running;3warmups passed,3diagnosticrequests pending at01:50:47UTC",
+    "numerical_worker_sessions_created": false,
+    "GPU_recovery_verified": false,
+    "performance_qualified": false,
+    "scope": "Observed files only; latest authoritative Slurm RUNNING check01:44:22UTC; preserve all parent-owned roots"
+  }
 }

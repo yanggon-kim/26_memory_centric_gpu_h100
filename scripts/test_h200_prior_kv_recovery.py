@@ -76,6 +76,7 @@ class Recovery(unittest.TestCase):
         now=dt.datetime(2026,11,28)
         old=campaign.coordinator_root('123',now=now);new=campaign.coordinator_root('123','repair1',now)
         self.assertNotEqual(old,new);self.assertEqual(new.name,'20261128_job123_priority_repair1')
+        self.assertEqual(campaign.coordinator_root('123','repair2',now).name,'20261128_job123_priority_repair2')
         with self.assertRaises(AssertionError):campaign.coordinator_root('123','../../other')
 
     def test_actual_retained_certificate_still_rejects_changed_supervisor(self):

@@ -76,4 +76,31 @@ class GitIndexContention(unittest.TestCase):
                 sleeping.assert_not_called()
 
 
+class RemoteVerification(unittest.TestCase):
+    def response(self,sha):return subprocess.CompletedProcess(['git','ls-remote'],0,sha+'\trefs/heads/codex/h200-phase01\n','')
+
+    def test_exact_remote_is_required_and_uses_only_read_commands(self):
+        with patch.object(checkpoint_h200.subprocess,'run',return_value=self.response('wanted')) as run:
+            observations=checkpoint_h200.verify_remote_commit('wanted')
+        self.assertEqual(len(observations),1)
+        self.assertEqual(run.call_args.args[0],['git','ls-remote','origin','refs/heads/codex/h200-phase01'])
+        self.assertEqual(run.call_args.kwargs['timeout'],10)
+
+    def test_stale_read_then_exact_match_retries_only_the_read(self):
+        with patch.object(checkpoint_h200.subprocess,'run',side_effect=[self.response('stale'),self.response('wanted')]) as run,patch.object(checkpoint_h200.time,'sleep'):
+            observations=checkpoint_h200.verify_remote_commit('wanted')
+        self.assertEqual([r['remote'] for r in observations],['stale','wanted'])
+        self.assertTrue(all(c.args[0][1]=='ls-remote' for c in run.call_args_list))
+
+    def test_persistent_mismatch_is_bounded_and_records_actual_values(self):
+        with patch.object(checkpoint_h200.subprocess,'run',return_value=self.response('other')) as run,patch.object(checkpoint_h200.time,'sleep'):
+            with self.assertRaisesRegex(RuntimeError,'wanted.*observations.*other'):checkpoint_h200.verify_remote_commit('wanted')
+        self.assertEqual(run.call_count,4)
+
+    def test_timeout_then_exact_match_retains_failed_observation(self):
+        with patch.object(checkpoint_h200.subprocess,'run',side_effect=[subprocess.TimeoutExpired('CPU fixture',10),self.response('wanted')]),patch.object(checkpoint_h200.time,'sleep'):
+            observed=checkpoint_h200.verify_remote_commit('wanted')
+        self.assertEqual(observed[0]['error'],'TimeoutExpired');self.assertEqual(observed[1]['remote'],'wanted')
+
+
 if __name__=='__main__':unittest.main()

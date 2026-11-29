@@ -121,7 +121,7 @@ def prior_kv_or_fresh(root, prior, model_config, devices, command, cutoff):
 
 
 def coordinator_root(job_id, suffix='', now=None):
-    assert str(job_id).isdigit() and suffix in ('','repair1')
+    assert str(job_id).isdigit() and suffix in ('','repair1','repair2')
     return PACKAGE/'h200'/(f'{now or dt.datetime.now():%Y%m%d}_job{job_id}_priority'+
                            ('_'+suffix if suffix else ''))
 
@@ -1003,7 +1003,7 @@ def bootstrap(args):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--bootstrap',action='store_true');p.add_argument('--bootstrap-attempt',type=int,choices=(0,1),default=0)
-    p.add_argument('--coordinator-suffix',choices=('','repair1'),default='')
+    p.add_argument('--coordinator-suffix',choices=('','repair1','repair2'),default='')
     p.add_argument('--cuda');p.add_argument('--worker',type=int,choices=(0,1));p.add_argument('--root',type=Path);p.add_argument('--session',type=Path)
     p.add_argument('--core-first',action='store_true',help='target3+3 graph smoke/HF before SM sweep; defer fresh paired KV handoff')
     p.add_argument('--eager-first',action='store_true',help='after recorded graph repair block: separate eager curve first; spare full-GPU L2 then gated contexts')

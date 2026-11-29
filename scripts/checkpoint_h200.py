@@ -36,6 +36,22 @@ def git(*args):
         time.sleep(min(.5, max(0, deadline-time.monotonic())))
 
 
+def verify_remote_commit(commit, attempts=4):
+    """Bounded read-only verification; never retry the commit or push."""
+    observations=[]
+    for attempt in range(attempts):
+        try:
+            result=subprocess.run(['git','ls-remote','origin','refs/heads/codex/h200-phase01'],
+                cwd=PACKAGE,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=10)
+            remote=result.stdout.split()[0] if result.returncode==0 and result.stdout.split() else None
+            observations.append({'attempt':attempt,'returncode':result.returncode,'remote':remote})
+            if remote==commit:return observations
+        except subprocess.TimeoutExpired:
+            observations.append({'attempt':attempt,'error':'TimeoutExpired'})
+        if attempt+1<attempts:time.sleep(.5)
+    raise RuntimeError('remote verification failed: '+json.dumps({'expected':commit,'observations':observations}))
+
+
 def scan_staged(package=PACKAGE):
     """Inspect immutable index objects with one Git reader, including binary data.
 
@@ -137,8 +153,7 @@ def main():
     commit = git('rev-parse', 'HEAD')
     if a.push:
         subprocess.run(['git', 'push', 'origin', 'HEAD:refs/heads/codex/h200-phase01'], cwd=PACKAGE, check=True)
-        remote = git('ls-remote', 'origin', 'refs/heads/codex/h200-phase01').split()[0]
-        assert remote == commit, 'remote verification failed'
+        verify_remote_commit(commit)
     print(json.dumps({'commit': commit, 'remote_verified': a.push,
                       'selected_files': len(selected), 'omitted_raw_file_count': len(omitted)}), flush=True)
     for root in a.root:
