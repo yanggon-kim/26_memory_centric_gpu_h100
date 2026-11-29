@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T19:06:52.559429+00:00",
+  "updated_utc": "2026-11-29T19:59:37.861804+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": null,
@@ -886,7 +886,7 @@
     "member_destination_hashes_verified": true,
     "scope": "Literalnames partition originalinstrumentedrecords; nosemanticlayercompute, cleanpenalty, wiretime or deploymentclaim. Closedunitimmutable."
   },
-  "next_prepared_command": null,
+  "next_prepared_command": "sbatch --parsable --time=02:00:00 --time-min=01:30:00 --export=ALL,H200_LOCAL_ASSET_PLAN=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_locality_launch_preparation/results/node_asset_plan.json batch/h200_priority_connector_20261128.sbatch --context 16384 --preceding-job 16333598 --reference-engine eager --semantic-modules --continue-allocation",
   "next_short_cases_plan": "h200/20261127_resident_preparation/results/next_short_cases_submission_plan.json",
   "preparing_replacement": true,
   "R17_16k_acquisition_verification": {
@@ -1093,12 +1093,25 @@
     "archive_sha256": "428bb9ec9bc434e04ed65bfd21f78181e14d02f924daeb3f22c61f9cff4833f6"
   },
   "off_allocation_preparation": {
-    "status": "runtime_and_model_builders_running",
-    "plan": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/locality_assets_preparation_20261129/results/current_asset_plan.json",
-    "runtime_session_id": 96223,
-    "model_session_id": 8103,
-    "canonical_remote_commit": "c031a9faf414e8f460b9b0063c79a4f0b134301c",
+    "status": "both_asset_CPU_preflights_passed",
+    "utc": "2026-11-29T19:59:37.861804+00:00",
     "GPU_allocated": false,
-    "prerequisite": "Both completed SHA256asset receipts, frozen plan and current scheduler review before submission"
+    "scientific_qualified_coverage_percent_estimate": 20,
+    "node_plan": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_locality_launch_preparation/results/node_asset_plan.json",
+    "node_plan_sha256": "8a4e0f95d39a288a4d4a4d15ddfcdd83e77138dd809c6565cba1ae6fade0e380",
+    "model": {
+      "builder_exit_code": 0,
+      "CPU_preflight_exit_code": 0,
+      "archive_sha256": "913b36a4d0d22a8391ff2d4e2e10dfc925e0944061f39ee3bb632b5d6d8a5020",
+      "file_bytes": 65537721792
+    },
+    "runtime": {
+      "builder_exit_code": 0,
+      "CPU_preflight_exit_code": 0,
+      "archive_sha256": "6efe721aa9a2a8d5d5b62076b65959c33080152a01d52589ee1f837ea202f545",
+      "file_bytes": 8971282254,
+      "entries": 63579
+    },
+    "next": "Publish and recheck scheduler/source; submit reviewed2H200job; no4+GPUorTPwork."
   }
 }

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "classification": "off_allocation_CPU_storage_preparation",
+  "cases": [
+    {
+      "id": "first_runtime_and_model_copy",
+      "status": "deliberately_interrupted_preserved",
+      "exit_codes": [
+        130,
+        130
+      ],
+      "evidence": "results/first_asset_attempt_interruption.json"
+    },
+    {
+      "id": "second_runtime_copy",
+      "status": "deliberately_interrupted_preserved",
+      "exit_code": 130,
+      "evidence": "h200/20261127_resident_preparation/locality_metadata_preparation_20261129/results/runtime_only_repair.json"
+    },
+    {
+      "id": "model_bundle",
+      "status": "complete",
+      "evidence": "results/model_bundle_completion.json"
+    },
+    {
+      "id": "runtime_bundle",
+      "status": "complete",
+      "evidence": "results/runtime_bundle_completion.json"
+    },
+    {
+      "id": "production_model_CPU_preflight",
+      "status": "complete",
+      "evidence": "h200/20261129_locality_model_CPU_preflight/results/preflight.json"
+    },
+    {
+      "id": "production_runtime_CPU_preflight",
+      "status": "complete",
+      "evidence": "h200/20261129_locality_runtime_CPU_preflight/results/preflight.json"
+    }
+  ]
+}
