@@ -52,7 +52,15 @@ def environment():
                TRITON_CACHE_DIR=str(WORKSPACE/'cache/triton'), CUDA_CACHE_PATH=str(WORKSPACE/'cache/cuda'),
                MAX_JOBS='4', TORCHINDUCTOR_COMPILE_THREADS='4', OMP_NUM_THREADS='4',
                DO_NOT_TRACK='1', VLLM_NO_USAGE_STATS='1', TOKENIZERS_PARALLELISM='false')
-    env['PATH'] = str(PYTHON.parent) + os.pathsep + str(CUDA/'bin') + os.pathsep + env['PATH']
+    path_prefix = [str(PYTHON.parent), str(CUDA/'bin')]
+    if SESSION.get('locality_receipt'):
+        from h200_locality_bootstrap import active_receipt
+        receipt = active_receipt(env)
+        assert receipt is not None and receipt['runtime_python']==str(PYTHON)
+        assert env['H200_LOCALITY_RECEIPT']==SESSION['locality_receipt']
+        assert env['H200_LOCALITY_RECEIPT_SHA256']==SESSION['locality_receipt_sha256']
+        path_prefix.insert(0,receipt['launchers_dir'])
+    env['PATH'] = os.pathsep.join(path_prefix+[env['PATH']])
     if SESSION.get('accel_root'):
         env['H200_ACCEL_ROOT']=SESSION['accel_root']
     # Avoid the inherited CUDA 12.9 module overriding wheel CUDA 13 libraries.

@@ -151,6 +151,8 @@ def publish(root, message):
 
 def config(root, engine, context=4096, trials=10, batch=1):
     d = load(PACKAGE / 'h200/20261125_priority_preparation/qwen32b_smoke.json')
+    from h200_locality_bootstrap import relocate_model
+    d = relocate_model(d)
     d.update(batch_sizes=[batch], context_lengths=[context], warmup_trials=3, trials=trials,
              compile=False, maximum_cache_length=max(8192, context+64))
     d['engine'].update(max_model_len=max(8192, context+64), max_num_seqs=max(8, batch),

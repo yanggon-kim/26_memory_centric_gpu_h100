@@ -42,4 +42,12 @@ srun --ntasks=1 --cpus-per-task="$h200_task_cpus" --gpus-per-task=2 --gpu-bind=n
     /usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 scripts/h200_allocated_visibility.py --output "$H200_VISIBILITY_MANIFEST"
     CUDA_VISIBLE_DEVICES=$(/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -c '\''import json,os; print(json.load(open(os.environ["H200_VISIBILITY_MANIFEST"]))["selected_cuda_visible_devices"])'\'')
     export CUDA_VISIBLE_DEVICES CUDA_DEVICE_ORDER=PCI_BUS_ID
-    exec /storage/scratch1/6/jkim4112/envs/h200_priority_20261125/bin/python -u scripts/h200_connector_entrypoint.py "$@"' h200-native "$@"
+    h200_runtime_python=/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/bin/python
+    if test -n "${H200_LOCAL_ASSET_PLAN:-}"; then
+      h200_stage_root="$PWD/h200/$(date +%Y%m%d)_job${SLURM_JOB_ID}_locality_stage"
+      timeout --signal=INT --kill-after=30s 900s /usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B scripts/h200_locality_bootstrap.py stage --plan "$H200_LOCAL_ASSET_PLAN" --root "$h200_stage_root"
+      source "$h200_stage_root/results/locality.env"
+      export PATH="$H200_LOCAL_LAUNCHERS_DIR:$(dirname "$H200_LOCAL_RUNTIME_PYTHON"):$PATH"
+      h200_runtime_python="$H200_LOCAL_RUNTIME_PYTHON"
+    fi
+    exec "$h200_runtime_python" -u scripts/h200_connector_entrypoint.py "$@"' h200-native "$@"

@@ -1,0 +1,68 @@
+{
+  "utc": "2026-11-29T18:51:17.815011+00:00",
+  "status": "intentional_bounded_CPU_preparation_interruption",
+  "reason": "Model reached only3of17shards after~16minutes; runtime~5kfiles after17minutes. Original30minute preparation bound is insufficient. Preserve partials and retry in a separate directory with8MiB tar copy buffers and a3hour CPU bound. Larger buffers are an unverified operational remedy, not a scientific improvement claim.",
+  "processes": [
+    {
+      "pid": 1992115,
+      "kind": "runtime",
+      "command": [
+        "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3",
+        "-B",
+        "scripts/h200_locality_assets.py",
+        "build",
+        "--kind",
+        "runtime",
+        "--source",
+        "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125",
+        "--output",
+        "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_locality_assets/20261129_1831/runtime.tar",
+        "--max-bytes",
+        "85899345920"
+      ],
+      "start_ticks": "232480717",
+      "wchan": "cl_sync_io_wait",
+      "partial": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_locality_assets/20261129_1831/runtime.tar.partial",
+      "partial_bytes": 227041280
+    },
+    {
+      "pid": 1992930,
+      "kind": "model",
+      "command": [
+        "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3",
+        "-B",
+        "scripts/h200_locality_assets.py",
+        "build",
+        "--kind",
+        "model",
+        "--source",
+        "/storage/scratch1/6/jkim4112/models/h200_priority_hub/models--Qwen--Qwen2.5-32B-Instruct/snapshots/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+        "--output",
+        "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_locality_assets/20261129_1831/qwen32b_bf16.tar",
+        "--max-bytes",
+        "85899345920"
+      ],
+      "start_ticks": "232480842",
+      "wchan": "folio_wait_bit_common",
+      "partial": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_locality_assets/20261129_1831/qwen32b_bf16.tar.partial",
+      "partial_bytes": 13781417472
+    }
+  ],
+  "signal": "SIGINT",
+  "signals_sent": true,
+  "GPU_allocated": false,
+  "preparation_observer_errors": [
+    "BootPython lacks pidfd_open; switched to systemPython3.9.",
+    "Relative-root limitation call failed before any signal; corrected to absolute PACKAGE root.",
+    "Optional fdinfo vanished during observation before any signal; omitted racy fd snapshot."
+  ],
+  "verified_process_exit_codes": {
+    "runtime": 130,
+    "model": 130
+  },
+  "verified_terminal_utc": "2026-11-29T18:53:11.308938+00:00",
+  "partial_files_preserved": {
+    "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_locality_assets/20261129_1831/qwen32b_bf16.tar.partial": 13836369408,
+    "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_locality_assets/20261129_1831/runtime.tar.partial": 227802624
+  }
+}

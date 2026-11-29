@@ -19,7 +19,9 @@ import traceback
 from h200_priority_campaign import PACKAGE, load, write, sha, config, publish, limitation, valid_tokens, strict_reference_record
 from h200_native_transport_pair import choose_ports, stop_owned_role
 
-PYTHON = '/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/bin/python'
+from h200_locality_bootstrap import DEFAULT_PYTHON, active_receipt
+
+PYTHON = os.environ.get('H200_LOCAL_RUNTIME_PYTHON', DEFAULT_PYTHON)
 CUDA = '/usr/local/pace-apps/spack/packages/linux-rhel9-x86_64_v3/none-none/cuda-13.0.1-ne4hey4ce57lmd34nixeikyfribdqln3'
 
 
@@ -151,6 +153,7 @@ def main(args):
     def interrupted(signum,frame): raise SystemExit(128+signum)
     signal.signal(signal.SIGTERM,interrupted)
     assert sys.executable == PYTHON and os.environ.get('SLURM_JOB_ID','').isdigit()
+    locality = active_receipt()
     job = os.environ['SLURM_JOB_ID']
     state = subprocess.check_output(['scontrol','show','job','-o',job],text=True,timeout=25)
     fields = dict(item.split('=',1) for item in state.split() if '=' in item)
@@ -187,9 +190,11 @@ def main(args):
         assert visibility['slurm_job_id'] == job and visibility['hostname'] == socket.gethostname()
         assert visibility['selected_cuda_visible_devices'] == os.environ['CUDA_VISIBLE_DEVICES']
         write(root/'environment/allocated_visibility.json',visibility)
+        if locality is not None:
+            write(root/'environment/locality_receipt.json',locality)
         uuids = visibility['gpu_uuids']; assert len(set(uuids)) == 2
         stage(root,'runtime_check',[PYTHON,'-u','-c',
-            "import torch,vllm,transformers; assert torch.__version__.split('+')[0]=='2.11.0'; assert vllm.__version__=='0.22.1'; assert transformers.__version__=='4.57.6'; assert torch.version.cuda=='13.0'; assert torch.cuda.device_count()==2; print(torch.__version__,vllm.__version__,transformers.__version__,torch.version.cuda); print([(str(torch.cuda.get_device_properties(i).uuid),torch.cuda.get_device_properties(i).name,torch.cuda.get_device_properties(i).multi_processor_count) for i in range(2)])"],600,cutoff)
+            "import torch,vllm,transformers,numpy,os,sys; from pathlib import Path; assert torch.__version__=='2.11.0+cu130'; assert vllm.__version__=='0.22.1'; assert transformers.__version__=='4.57.6'; assert numpy.__version__=='2.2.6'; assert torch.version.cuda=='13.0'; assert torch.cuda.device_count()==2; assert not os.environ.get('H200_LOCAL_RUNTIME_PYTHON') or all(Path(m.__file__).resolve().is_relative_to(Path(sys.prefix)) for m in (torch,vllm,transformers,numpy)); print(torch.__version__,vllm.__version__,transformers.__version__,numpy.__version__,torch.version.cuda); print([(str(torch.cuda.get_device_properties(i).uuid),torch.cuda.get_device_properties(i).name,torch.cuda.get_device_properties(i).multi_processor_count) for i in range(2)])"],600,cutoff)
         stage(root,'runtime_manifest',[PYTHON,'-m','pip','freeze'],90,cutoff)
         budgets = {}
         for location in (PACKAGE,Path('/storage/scratch1/6/jkim4112/models/h200_priority_hub'),
@@ -219,6 +224,10 @@ def main(args):
                 'workspace':f'/tmp/h200_native_{os.getuid()}_{job}_{index}',
                 'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=PACKAGE,text=True).strip(),
                 'protocol':'native_functional_prerequisites_v1','published_core_gate':gate,'seed':20261013}
+            if locality is not None:
+                session.update(locality_receipt=os.environ['H200_LOCALITY_RECEIPT'],
+                    locality_receipt_sha256=os.environ['H200_LOCALITY_RECEIPT_SHA256'],
+                    local_launchers_dir=locality['launchers_dir'],model_storage_relocation=locality['model'])
             Path(session['workspace']).mkdir(exist_ok=False)
             write(base/'session.json',session)
             subprocess.run([PYTHON,PACKAGE/'scripts/freeze_shoreline.py','--session',base/'session.json','--activate'],check=True,timeout=120)

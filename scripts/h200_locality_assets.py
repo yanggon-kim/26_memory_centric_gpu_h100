@@ -12,6 +12,7 @@ import time
 
 MANIFEST='_H200_ASSET_MANIFEST.json'
 SOURCE_AT_IMPORT=Path(__file__).read_bytes()
+COPY_BUFFER_BYTES=8*1024**2
 
 
 class HashReader:
@@ -45,7 +46,7 @@ def build(source,output,kind,max_bytes):
     assert not output.exists() and not output.with_suffix(output.suffix+'.partial').exists()
     output.parent.mkdir(parents=True,exist_ok=True)
     partial=output.with_suffix(output.suffix+'.partial');rows=[];total=0;began=time.monotonic();next_update=began+30
-    with tarfile.open(partial,'w') as archive:
+    with partial.open('xb',buffering=COPY_BUFFER_BYTES) as output_stream, tarfile.open(fileobj=output_stream,mode='w',copybufsize=COPY_BUFFER_BYTES) as archive:
         for path in files(source,kind):
             relative=path.relative_to(source).as_posix();before=path.lstat()
             assert relative!=MANIFEST and len(rows)<200000
@@ -57,7 +58,7 @@ def build(source,output,kind,max_bytes):
             total+=before.st_size;assert total<=max_bytes,'declared asset byte limit exceeded'
             assert shutil.disk_usage(output.parent).free>=before.st_size+20*1024**3,'archive storage reserve exhausted'
             info=tarfile.TarInfo(relative);info.size=before.st_size;info.mode=stat.S_IMODE(before.st_mode)&0o777;info.mtime=before.st_mtime
-            with target.open('rb') as stream:
+            with target.open('rb',buffering=COPY_BUFFER_BYTES) as stream:
                 reader=HashReader(stream,before.st_size);archive.addfile(info,reader)
             after=target.stat();assert (before.st_ino,before.st_size,before.st_mtime_ns)==(after.st_ino,after.st_size,after.st_mtime_ns),'source changed during copy'
             digest=reader.sha.hexdigest();upstream=None
@@ -78,6 +79,7 @@ def build(source,output,kind,max_bytes):
     receipt=dict(status='asset_bundle_built',kind=kind,archive=str(output),archive_sha256=digest,archive_bytes=output.stat().st_size,
         source=str(source),file_bytes=total,entries=len(rows),manifest_sha256=hashlib.sha256(data).hexdigest(),
         elapsed_s=time.monotonic()-began,builder_sha256=hashlib.sha256(SOURCE_AT_IMPORT).hexdigest())
+    receipt['copy_buffer_bytes']=COPY_BUFFER_BYTES
     output.with_suffix(output.suffix+'.json').write_text(json.dumps(receipt,indent=2)+'\n')
     return receipt
 
