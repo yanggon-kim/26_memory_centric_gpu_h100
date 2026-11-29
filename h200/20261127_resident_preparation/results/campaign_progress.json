@@ -2,7 +2,7 @@
   "updated_utc": "2026-11-29T02:29:17.342463+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
-  "current_job_id": null,
+  "current_job_id": "16312781",
   "current_observed_state": "RUNNING",
   "closed_job_ids": [
     "16163464",
@@ -149,13 +149,10 @@
   "last_closed_job_id": "16295410",
   "current_job_time_limit": "02:00:00",
   "current_bootstrap": "h200/20261128_job16305398_bootstrap_repair1",
-  "current_node": "atl1-1-03-020-11-0",
+  "current_node": null,
   "current_allocation_end": "2026-11-29T03:34:41+00:00",
   "current_first_preemption_eligible": "2026-11-29T02:34:39+00:00",
-  "current_GPU_UUIDs": [
-    "GPU-65a6b105-6e04-92aa-fa60-593cfe4d76ca",
-    "GPU-7838118b-b9d4-2865-898f-f2dc79e741e7"
-  ],
+  "current_GPU_UUIDs": [],
   "next_excluded_nodes": [
     "atl1-1-02-014-9-0"
   ],
@@ -325,7 +322,7 @@
   "pending_forecast_is_not_allocation": true,
   "current_allocation_start": "2026-11-29T01:34:39+00:00",
   "current_comparison_disposition": "16Kpilot placement and full default/StaticCache HF gate passed; seven-level placement capture complete; first3x10acquisition underway. GPU1second conditioned fullC4096acquisition active.",
-  "next_command": "Submit frozen reviewed resident16Kfollowup after source publication and confirming userqueue empty",
+  "next_command": "timeout 25s squeue -h -j 16312781 -o '%i|%T|%l|%Q|%M|%R'",
   "next_experiment_command_after_current_job_closes": "Confirm16305398terminal, finish currentcase qualification/archive/publication, safeff-onlypull, select next highesteligible unfinishedcase without overlapping reservation",
   "next_experiment_command_after_current_job_closes_condition": "16305398 confirmed terminal; source/data/status preserved and reviewed",
   "current_launch_cutoff": "2026-11-29T03:19:41+00:00",
@@ -359,7 +356,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": null,
+  "next_scheduler_poll_not_before_utc": "2026-11-29T02:50:13.838404+00:00",
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16295410.json",
     "job_id": "16295410",
@@ -438,8 +435,8 @@
     "provenance_integration_receipt": "h200/20261127_resident_preparation/results/producer_runtime_provenance_v2_CPU_contracts.json"
   },
   "current_queue_priority": 3,
-  "current_source_numerical_identity": "53db685815362e736dcd6bbc2231685860b749317e8af2e978688154140cd130",
-  "current_source_commit_at_freeze": "73bd1ccbb81ad6a5e1cb8377bd23f838c4f0d0db",
+  "current_source_numerical_identity": null,
+  "current_source_commit_at_freeze": null,
   "next_command_scope": "Also verify actual controlled step16305398.1 and worker cases; original batch parents are keepalive holds. No replacement reservation while this job is nonterminal.",
   "latest_connector_diagnostics": {
     "job_id": "16295410",
@@ -510,16 +507,11 @@
   },
   "latest_completed_reference": "h200/20261127_resident_preparation/results/strict_reference_verification_16295410.json",
   "current_comparison_capture_progress": {
-    "job_id": "16305398",
-    "observed_utc": "2026-11-29T02:35:33.932577+00:00",
-    "completed_acquisitions": 1,
+    "job_id": "16312781",
+    "completed_acquisitions": 0,
     "planned_acquisitions": 3,
-    "completed_conditions_in_first_acquisition": 9,
-    "recorded_timed_trials_first_acquisition": 90,
-    "planned_timed_trials_whole_curve": 270,
-    "classification": "Terminalpreempted cohort: first acquisition complete, second partial;33percent completeacquisitioncoverage retained, notqualified16Kcurve",
-    "percent_captured": 33.333333333333336,
-    "active": false
+    "percent_captured": 0,
+    "classification": "Newcohortpending; originalR15firstcompleteacquisitionretainedseparately, neverpooled"
   },
   "latest_completed_producer_comparison": {
     "observed_utc": "2026-11-28T23:32:06.331293+00:00",
@@ -552,16 +544,14 @@
     "scientific_performance_qualified": false
   },
   "latest_storage_headroom": {
-    "observed_utc": "2026-11-28T23:57:24.790119+00:00",
-    "command": "timeout 25s pace-quota | rg '^Scratch:|^/storage/project/r-dmahajan7-0'",
-    "scratch_used_GB": 754.2,
-    "scratch_limit_GB": 15360.0,
-    "scratch_files_used": 984307,
+    "observed_utc": "2026-11-29T02:45:13.838404+00:00",
+    "scratch_files_used": 986253,
     "scratch_files_limit": 1000000,
-    "remaining_file_slots": 15693,
-    "source": "Human-readable pace-quota output; snapshot, not a reservation or filesystem guarantee",
-    "git_maintenance": "h200/20261127_resident_preparation/git_object_headroom_20261128/results/maintenance.json",
-    "maintenance_scope": "3350net object-storage files reduced; all prior objects readable, fullGitfsck passed and queued numerical files unchanged. No attribution of other quota-count changes."
+    "remaining_file_slots": 13747,
+    "scratch_used_GB": 754.3,
+    "scratch_limit_GB": 15360,
+    "project_available_GB_approx": 277,
+    "scope": "pace-quota snapshot; node-localbytecodepolicy retained. No additional cleanup needed for this onecohort."
   },
   "restricted_counter_replay_preparation": {
     "status": "unapplied_CPU_adapter_preparation",
@@ -592,15 +582,10 @@
     "scope": "Observed files only; latest authoritative Slurm RUNNING check01:44:22UTC; preserve all parent-owned roots"
   },
   "current_controlled_step": {
-    "step_id": "16305398.1",
-    "local_srun_pid": 1753132,
-    "proc_start_ticks": "226521029",
-    "launch": "h200/20261127_resident_preparation/resident_reuse_repair_16305398/results/step_resume_launch.json",
-    "log": "h200/20261127_resident_preparation/.control/step_resume_16305398.log",
-    "new_reservation": false,
-    "published_source_commit": "73bd1ccbb81ad6a5e1cb8377bd23f838c4f0d0db",
-    "preflight": "currentjob/node/exactUUIDs, strictfreshHFproof and GPUidleness passed",
-    "keepalive_parents": "Original bootstrap and repair1bootstrap remain in explicit hold; do not finalize while step1active"
+    "status": "prior_step_terminal_after_preemption",
+    "prior_job_id": "16305398",
+    "new_job_id": "16312781",
+    "scope": "Oldkeepaliveholdsandstep1allterminal; noholdsremain. Newallocationnotyetassigned."
   },
   "current_source_freeze_verification": "h200/20261127_resident_preparation/results/frozen_source_verification_16305398.json",
   "startup_recovery": {
@@ -642,12 +627,13 @@
     "publication_commit": "d3b7e0ad",
     "verification": "h200/20261127_resident_preparation/results/full_context_c4096_verification_16305398.json"
   },
-  "latest_status": "R15PREEMPTED; sixclosedarchives destination/member verified; qualified conditionedfull4Kretained,16KSM1/3acquisitions complete. Preparing sequential replacement.",
+  "latest_status": "Replacement16312781submitted: freshconditioned16KSM3x10cohort; spare16K/32K; retain priorqualified4Kscope. R15terminalarchivecloseoutpublished.",
   "next_prior_KV_software_admission": "h200/20261127_resident_preparation/results/next_prior_KV_admission_16305398.json",
-  "current_job_state": "TERMINAL_PREEMPTED",
+  "current_job_state": "PENDING",
   "full_context_reuse_adapter": {
     "CPU_tests_passed": 7,
     "actual_retained_4K_certificate_verified": true,
     "scope": "Guarded skip of duplicate prior qualified fullGPUshape. Preserves originalUUID/source; no currentdevice qualification transfer."
-  }
+  },
+  "current_submission": "h200/20261127_resident_preparation/results/resident_submission_16312781.json"
 }
