@@ -72,3 +72,50 @@
          elapsed.append(proc.get('elapsed_s') or estimate)
          path=output/'run.json';manifest=output/'prefill_resident.json'
          passed=proc['status']=='complete' and path.exists() and manifest.exists()
+--- a/scripts/h200_priority_campaign.py
++++ b/scripts/h200_priority_campaign.py
+@@ -755,7 +755,8 @@
+     flags=['--resident-first','--resident-batch',str(getattr(args,'resident_batch',1)),
+            '--resident-context',str(getattr(args,'resident_context',4096))]
+     if getattr(args,'resident_conditioned',False):flags.append('--resident-conditioned')
+-    if getattr(args,'spare_prefill_first',False):flags.append('--spare-prefill-first')
++    if getattr(args,'spare_prefill_first',False):
++        flags+=['--spare-prefill-first','--spare-prefill-context',str(getattr(args,'spare_prefill_context',1024))]
+     if getattr(args,'spare_resident_batch',None) is not None:
+         flags+=['--spare-resident-batch',str(args.spare_resident_batch)]
+     for certificate in getattr(args,'reuse_full_context_certificate',[]):
+@@ -773,7 +774,7 @@
+             return h200_resident_campaign.primary(worker,conditioned=args.resident_conditioned,
+                 batch=args.spare_resident_batch,context=4096)
+         from h200_prefill_campaign import capture
+-        return capture(worker,1024)
++        return capture(worker,getattr(args,'spare_prefill_context',1024))
+     return (h200_resident_campaign.primary(worker,conditioned=args.resident_conditioned,
+                 batch=args.resident_batch,context=args.resident_context) if index==0
+             else h200_resident_campaign.secondary(worker,conditioned=args.resident_conditioned))
+@@ -793,6 +794,9 @@
+     if getattr(args,'resident_first',False) and getattr(args,'spare_resident_batch',None):
+         scope=scope.replace('spare full-GPU contexts after core disposition.',
+             f'spare independent resident eager B{args.spare_resident_batch}/C4096 proof/HF/curve; no duplicate full-GPU context cohort.')
++    if getattr(args,'resident_first',False) and getattr(args,'spare_prefill_first',False):
++        scope=scope.replace('spare full-GPU contexts after core disposition.',
++            f'spare fresh B1/C{getattr(args,"spare_prefill_context",1024)} whole/chunk prefill with own smoke/HF/prefix gates before3x5x10; instrumented component scope only.')
+     (root/'analysis/report.md').write_text('# Two-H200 priority campaign\n\nNo measurements yet. '+scope+'\n')
+     state = subprocess.check_output(['scontrol', 'show', 'job', '-o', os.environ['SLURM_JOB_ID']], text=True)
+     (root/'environment/slurm.txt').write_text(state)
+@@ -1039,6 +1043,7 @@
+     p.add_argument('--reuse-full-context-certificate',type=Path,action='append',default=[],
+                    help='reuse independently verified prior full-device shape in its original UUID/source scope')
+     p.add_argument('--spare-prefill-first',action='store_true',help='after verified published broad core, use the spare for the1Kprefill3x10comparison')
++    p.add_argument('--spare-prefill-context',type=int,choices=(1024,8192),default=1024,help='fresh bounded prefill shape; requires spare-prefill-first')
+     p.add_argument('--spare-resident-batch',type=int,choices=(8,32),help='independent pending C4096 eager width on spare GPU instead of repeating full-GPU contexts')
+     p.add_argument('--prior-kv-pilot',type=Path)
+     a=p.parse_args()
+@@ -1047,6 +1052,7 @@
+     if (a.resident_batch!=1 or a.resident_context!=4096 or a.resident_conditioned or a.spare_prefill_first or a.spare_resident_batch) and not a.resident_first:
+         p.error('resident shape/conditioning options require --resident-first')
+     if a.spare_prefill_first and a.spare_resident_batch:p.error('select one spare-worker scope')
++    if a.spare_prefill_context!=1024 and not a.spare_prefill_first:p.error('--spare-prefill-context requires --spare-prefill-first')
+     if a.resident_batch!=1 and a.resident_context!=4096:p.error('resident width sweeps currently require context4096')
+     if a.core_first and a.worker is None and a.prior_kv_pilot is None:p.error('--core-first coordinator/bootstrap requires --prior-kv-pilot')
+     if a.bootstrap:

@@ -1,13 +1,25 @@
 {
-  "status": "unapplied_controller_candidate_CPU8tests_passed",
+  "status": "unapplied_controller_and_launcher_candidate_CPU12tests_passed",
   "base_source": "scripts/h200_prefill_campaign.py",
   "base_sha256": "2819bb6029557387f42592ccb10e42338cbab1e53b679b431230efbc3df6a093",
   "candidate_sha256": "5f41fded26ea0d241221808badfaa5b92c827edcc9465d88d87a233f9355845c",
-  "patch_sha256": "2cba8725099d8734c38a0a2ec44e346394cba995227d6cd8325503c8cb92e3ac",
+  "patch_sha256": "4472ef981e801a629641ab174f0f35cd0863b4cd1622f9b944a1ff69f89cd595",
   "GPU_validated": false,
   "canonical_source_modified": false,
-  "CPU_tests_passed": 8,
-  "test_command": "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B h200/20261127_resident_preparation/prefill_8k_controller_preparation_20261129/test_candidate.py",
+  "CPU_tests_passed": 12,
+  "test_command": "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B -m unittest discover -s h200/20261127_resident_preparation/prefill_8k_controller_preparation_20261129 -p 'test_*candidate.py'",
   "test_script_sha256": "eba013acae071e92f5d0c54a0327fac281c32c062842d8e46d9962490e7f63b3",
-  "launcher_integration": "pending separate versioned CLI/orchestrator hookup at terminalsource boundary"
+  "launcher_integration": "implemented only in unapplied candidate;4CPUselector/dispatch/guard tests passed; no canonicalqueuedchange",
+  "base_source_sha256": {
+    "scripts/h200_prefill_campaign.py": "2819bb6029557387f42592ccb10e42338cbab1e53b679b431230efbc3df6a093",
+    "scripts/h200_priority_campaign.py": "3d16a163f580eb12dcfa0a607ea5edf72b17602c1a00ebd24ce1cb052b6f014d"
+  },
+  "candidate_source_sha256": {
+    "h200/20261127_resident_preparation/prefill_8k_controller_preparation_20261129/candidate/h200_prefill_campaign.py": "5f41fded26ea0d241221808badfaa5b92c827edcc9465d88d87a233f9355845c",
+    "h200/20261127_resident_preparation/prefill_8k_controller_preparation_20261129/candidate/h200_priority_campaign.py": "c3d1a4cdbd4d82e3f6ad3a84e3827a8d65b3f9cdcc0ab4d507be8ba391c4d0a5"
+  },
+  "test_source_sha256": {
+    "h200/20261127_resident_preparation/prefill_8k_controller_preparation_20261129/test_candidate.py": "eba013acae071e92f5d0c54a0327fac281c32c062842d8e46d9962490e7f63b3",
+    "h200/20261127_resident_preparation/prefill_8k_controller_preparation_20261129/test_launcher_candidate.py": "77c07a7f0f54ef3db3d12eb8e85ab4fabcbaa6fed0184af9ed1089003d8b338f"
+  }
 }
