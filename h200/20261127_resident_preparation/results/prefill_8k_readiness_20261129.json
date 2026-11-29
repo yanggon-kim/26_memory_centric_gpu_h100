@@ -1,0 +1,30 @@
+{
+  "observed_utc": "2026-11-29T12:03:17.133714+00:00",
+  "status": "readiness_audit_only_no_patch_or_GPU_measurement",
+  "requested_family": "P4a longprompt whole/chunk comparison at8192tokens",
+  "current_controller_admitted_contexts": [
+    1024
+  ],
+  "source_sha256": {
+    "scripts/h200_prefill_campaign.py": "2819bb6029557387f42592ccb10e42338cbab1e53b679b431230efbc3df6a093",
+    "scripts/h200_prefill_resident.py": "67d5c1eadd1308e8e22e3769fa5f8dac08fc895536eed002744869de704c2997",
+    "scripts/h200_review_prefill.py": "d7183a71cbb40ef4222d34936da6794ec87bde28b421d831ebacf3edddfde8f9",
+    "scripts/h200_review_functional_pilots.py": "3ffe6fadf2ace1444a40307413b2b3d57f6356a314821404d0ce4801b417e42a"
+  },
+  "findings": [
+    "h200_prefill_campaign.capture explicitly assertscontext1024; the8Kcampaign is not currently runnable through thatcontroller.",
+    "Residentproducer takes one batch1context fromconfig and records whole/chunk256/chunk1024/chunk4096/whole_end; reader uses capturecontext for strictprefixcoverage. This is code capability only, not8KGPUqualification.",
+    "Existing3x5x10 1Kcohort remains clockrejected in its originalscope; do not relabel or repeat it to obtain favorableclocks."
+  ],
+  "required_before_8K_launch": [
+    "At a terminalsource boundary, version an explicit8Kcontroller/CLIextension; queued246canonicalpins remainunchanged now.",
+    "CPUcontracts must reject unsupportedshapes, lowdeadlinebudget, partialsmoke/HF/prefixcoverage, and any missing warmup/trial; completecapture alone must not imply qualification.",
+    "FreshactualUUID/source/modelconfig, owned-GPUwhole/chunk256boundedpilot and unchangedfull64Dynamic/StaticCacheHF before quantitativework.",
+    "Recordactualscheduledprompttokens/prefixcoverage and completeprefill+firstselectedtoken separately from63decode ticks, ordinaryTTFT and physicaltraffic.",
+    "Derive a conservative8Kcasebudget from its actualpilot and actualEndTime-900seconds; do not treat1Ktimingestimate as an8Kmeasurement.",
+    "Three independent5condition acquisitions,3warmups/10timed percondition, allsource/clock/isolation/correctness gates and separateCPUreview; keep failed/partialcases."
+  ],
+  "no_GPU_measurements": true,
+  "canonical_source_modified": false,
+  "new_case_qualified": false
+}
