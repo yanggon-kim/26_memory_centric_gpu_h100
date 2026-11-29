@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-11-29T15:36:39.784535+00:00",
+  "updated_utc": "2026-11-29T15:53:41.535955+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
-  "current_job_id": null,
-  "current_observed_state": "NO_ACTIVE_OR_QUEUED_CAMPAIGN_JOB",
+  "current_job_id": "16332190",
+  "current_observed_state": "PENDING",
   "closed_job_ids": [
     "16163464",
     "16184819",
@@ -110,7 +110,12 @@
       "id": "P3b",
       "status": "partial",
       "reason": "R14full3x10producer cohort complete but original clockgate failed; actual12requestpair/source/sampled-isolation/actor-completion proof passed and CPUrecovered NSYSlaunchstructure/APIassociations passed. Semanticcompute, cleanproducerpenalty, nativeconcurrentserving/capacity/goodput remain unresolved.",
-      "evidence": "h200/20261127_resident_preparation/results/functional_and_quant_admission_verification_16295410.json"
+      "evidence": "h200/20261127_resident_preparation/results/functional_and_quant_admission_verification_16295410.json",
+      "active_attempt": {
+        "job_id": "16332190",
+        "status": "queued",
+        "scope": "fresh real-KV functional gates then selected-request module/connector NSYS diagnostic; not loaded/clean serving qualification"
+      }
     },
     {
       "id": "P4a",
@@ -131,7 +136,12 @@
       "id": "P5a",
       "status": "partial",
       "reason": "R14full3x10producer cohort complete but original clockgate failed; actual12requestpair/source/sampled-isolation/actor-completion proof passed and CPUrecovered NSYSlaunchstructure/APIassociations passed. Semanticcompute, cleanproducerpenalty, nativeconcurrentserving/capacity/goodput remain unresolved.",
-      "evidence": "h200/20261127_resident_preparation/results/functional_and_quant_admission_verification_16295410.json"
+      "evidence": "h200/20261127_resident_preparation/results/functional_and_quant_admission_verification_16295410.json",
+      "active_attempt": {
+        "job_id": "16332190",
+        "status": "queued",
+        "scope": "fresh real-KV functional gates then selected-request module/connector NSYS diagnostic; not loaded/clean serving qualification"
+      }
     },
     {
       "id": "P5b",
@@ -886,7 +896,7 @@
     "--semantic-modules"
   ],
   "next_short_cases_plan": "h200/20261127_resident_preparation/results/next_short_cases_submission_plan.json",
-  "preparing_replacement": true,
+  "preparing_replacement": false,
   "R17_16k_acquisition_verification": {
     "job_id": "16327669",
     "complete_acquisitions": 2,
@@ -904,12 +914,12 @@
     "scope": "Two complete independently verified acquisitions;3rdnotcomplete, no16Kthresholdqualified. PriorR16cohortnotpooled.",
     "third_acquisition_interrupted_raw_timed_requests": 42
   },
-  "current_code_commit": "59dfa79a8124252f234ef2200e1d0d4dc99681c7",
+  "current_code_commit": "9ba38bffdce4ece9945e3f8264058c5bf97a8a1f",
   "current_R18_roles": {
     "gpu0": "Default and deterministic B32 strict HF failed; no curve admitted",
     "gpu1": "Terminal: optimized traffic cleanclock rejected;10native3point conditions qualified; serving never started"
   },
-  "current_startup_status": "terminal_PREEMPTED_archived_safe_boundary",
+  "current_startup_status": "queued_no_GPUs_or_deadline_assigned",
   "current_UUID_roles_verified": true,
   "current_native_counter_control": "h200/20261127_resident_preparation/native_counter_control_16330883/results/verification.json",
   "current_native_counter_archive": {
@@ -934,9 +944,21 @@
   },
   "current_native_service_plan": "h200/20261127_resident_preparation/results/native_service_plan_16330883.json",
   "current_scheduler_observation": {
-    "observed_utc": "2026-11-29T15:26:20.061477+00:00",
-    "state": "PREEMPTED",
-    "evidence": "results/allocation_closeout_16330883.json"
+    "job_id": "16332190",
+    "query_started_utc": "2026-11-29T15:52:40+00:00",
+    "observation_received_utc": "2026-11-29T15:53:08+00:00",
+    "state": "PENDING",
+    "reason": "Priority",
+    "raw_squeue": "16332190|PENDING|2:00:00|1|0:00|(Priority)",
+    "requested_gpus": 2,
+    "allocated_gpus": 0,
+    "max_time": "02:00:00",
+    "min_time": "01:30:00",
+    "actual_start": null,
+    "actual_end": null,
+    "actual_GPU_UUIDs": null,
+    "next_poll_not_before_utc": "2026-11-29T15:57:40+00:00",
+    "exact_next_command": "timeout 25s squeue -h -j 16332190 -o '%i|%T|%l|%Q|%M|%R'"
   },
   "current_short_traffic_review": {
     "review": "h200/20261127_resident_preparation/results/short_traffic_verification_a3_16330883.json",
@@ -964,6 +986,14 @@
   "next_source_boundary_priority": "Two-H200 producer/connector semantic timing breakdown after current completed SM/traffic controls, then eligible full-GPU finite serving; preserve optimized restriction block and original eager fallback. Restricted replay parser repair adopted for future matched traffic.",
   "latest_closed_job_id": "16330883",
   "next_source_commit": "9ba38bffdce4ece9945e3f8264058c5bf97a8a1f",
-  "replacement_preparation_status": "Ready45CPUchecks/sourcepublication/verifiedarchive; fresh scheduler/source preflight immediately before one submission",
-  "next_semantic_connector_plan": "h200/20261127_resident_preparation/results/next_semantic_connector_preparation_plan.json"
+  "replacement_preparation_status": "One sequential two-H200 semantic connector job submitted; no runtime/batch edits until terminal.",
+  "next_semantic_connector_plan": "h200/20261127_resident_preparation/results/next_semantic_connector_preparation_plan.json",
+  "current_R19_roles": {
+    "prerequisites": "GPU0 full16K graph+strictHF, GPU1independent native NCU while possible, then two-role realKV functional proof",
+    "comparison": "Two allocated UUIDs in selected metadata-request connector/module NSYS capture; instrumented only, graph coverage determines outcome"
+  },
+  "current_submission_receipt": "h200/20261127_resident_preparation/results/semantic_submission_16332190.json",
+  "current_expected_root": "h200/20261129_job16332190_native_functional_c16384",
+  "current_expected_semantic_root": "h200/20261129_job16332190_native_functional_c16384_connector_semantic_capture",
+  "runtime_source_immutable_while_nonterminal": true
 }
