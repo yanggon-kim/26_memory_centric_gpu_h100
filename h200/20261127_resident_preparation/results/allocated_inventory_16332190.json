@@ -1,0 +1,116 @@
+{
+  "observed_utc": "2026-11-29T16:10:53.942812+00:00",
+  "job_id": "16332190",
+  "source_identity": "120363f76e20b51dde877f1957acd0be9f460cf2a70cd14fdc6d473b2df72bef",
+  "devices": [
+    {
+      "uuid": "GPU-5bd7d688-d805-2ffd-bf72-7f807c4fd4aa",
+      "name": "NVIDIA H200",
+      "sm_count": 132,
+      "compute_capability": [
+        9,
+        0
+      ],
+      "total_memory_bytes": 150156607488,
+      "driver": "615.71.09",
+      "l2_bytes": 62914560,
+      "l2_source": "queried CUDA device properties L2_cache_size",
+      "l2_unavailable_reason": "",
+      "readout_scope": "capture setup; clocks/power limits observed, not modified",
+      "sm_clock_mhz": 885,
+      "memory_clock_mhz": 3201,
+      "power_limit_w": 560.0,
+      "power_w": 81.83,
+      "temperature_c": 35,
+      "used_memory_bytes": 601620480
+    },
+    {
+      "uuid": "GPU-cec946a7-ce2d-2a2f-1640-62faffb99fdd",
+      "name": "NVIDIA H200",
+      "sm_count": 132,
+      "compute_capability": [
+        9,
+        0
+      ],
+      "total_memory_bytes": 150156607488,
+      "driver": "615.71.09",
+      "l2_bytes": 62914560,
+      "l2_source": "queried CUDA device properties L2_cache_size",
+      "l2_unavailable_reason": "",
+      "readout_scope": "capture setup; clocks/power limits observed, not modified",
+      "sm_clock_mhz": 345,
+      "memory_clock_mhz": 3201,
+      "power_limit_w": 560.0,
+      "power_w": 79.002,
+      "temperature_c": 36,
+      "used_memory_bytes": 601620480
+    }
+  ],
+  "topology": {
+    "command": [
+      "nvidia-smi",
+      "topo",
+      "-m"
+    ],
+    "output": "\t\u001b[4mGPU0\tGPU1\tNIC0\tNIC1\tNIC2\tNIC3\tNIC4\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNV18\tSYS\tSYS\tSYS\tSYS\tSYS\t0,36,40,44\t0\t\tN/A\nGPU1\tNV18\t X \tSYS\tSYS\tSYS\tNODE\tSYS\t19,23,27,31\t3\t\tN/A\nNIC0\tSYS\tSYS\t X \tSYS\tSYS\tSYS\tSYS\t\t\t\t\nNIC1\tSYS\tSYS\tSYS\t X \tSYS\tSYS\tSYS\t\t\t\t\nNIC2\tSYS\tSYS\tSYS\tSYS\t X \tSYS\tSYS\t\t\t\t\nNIC3\tSYS\tNODE\tSYS\tSYS\tSYS\t X \tSYS\t\t\t\t\nNIC4\tSYS\tSYS\tSYS\tSYS\tSYS\tSYS\t X \t\t\t\t\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n\nNIC Legend:\n\n  NIC0: mlx5_0\n  NIC1: mlx5_1\n  NIC2: mlx5_2\n  NIC3: mlx5_3\n  NIC4: mlx5_4\n\n"
+  },
+  "GPU_NUMA_affinities": [
+    0,
+    3
+  ],
+  "link": "NV18",
+  "runtime_check": {
+    "exit_code": 0,
+    "elapsed_s": 227.72648525238037,
+    "command": [
+      "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/bin/python",
+      "-u",
+      "-c",
+      "import torch,vllm,transformers; assert torch.__version__.split('+')[0]=='2.11.0'; assert vllm.__version__=='0.22.1'; assert transformers.__version__=='4.57.6'; assert torch.version.cuda=='13.0'; assert torch.cuda.device_count()==2; print(torch.__version__,vllm.__version__,transformers.__version__,torch.version.cuda); print([(str(torch.cuda.get_device_properties(i).uuid),torch.cuda.get_device_properties(i).name,torch.cuda.get_device_properties(i).multi_processor_count) for i in range(2)])"
+    ],
+    "classification": "environment preparation; no model result"
+  },
+  "known_data_component_passed": true,
+  "known_data_component_is_model_KV": false,
+  "native_counter_disposition": {
+    "status": "permission_functional_counter_pilot_passed",
+    "classification": "known-payload profiler functional control",
+    "clean_bandwidth_qualified": false,
+    "decoder_traffic_measured": false,
+    "gpu_uuid": "GPU-cec946a7-ce2d-2a2f-1640-62faffb99fdd",
+    "source_identity": "120363f76e20b51dde877f1957acd0be9f460cf2a70cd14fdc6d473b2df72bef",
+    "ranges": {
+      "0": {
+        "dram__bytes_read.sum": 536938240.0,
+        "dram__bytes_write.sum": 536002816.0,
+        "gpu__time_duration.sum": 264928.0,
+        "lts__t_bytes.sum": 1625885088.0
+      }
+    },
+    "native_run": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16332190_native_functional_c16384/gpu1/runs/P0_native_L2_counter/run.json",
+    "native_run_sha256": "b231879ae0fdf244826a1224112198c2cb0c0d678cbd8411c1675aa99337e325",
+    "counter_artifact": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16332190_native_functional_c16384/gpu1/profiles/P0_native_L2_counter.ncu-rep",
+    "counter_artifact_sha256": "33241759cf42f94f51bb706b6a25e48af13c436bd536adc1822eb5cd97815e3f",
+    "process": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16332190_native_functional_c16384/gpu1/results/processes/P0_native_L2_counter.json",
+    "scope": "One correct known512MiB native control with exact metric units and positive DRAM/L2/time counters; this exercises permissions on this device. Not3independent acquisitions, calibrated service/BW, model traffic, timing normalization or physical link bytes."
+  },
+  "driver_profiling_parameter_lines": [
+    "RmProfilingAdminOnly: 0"
+  ],
+  "input_sha256": {
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16332190_native_functional_c16384/transport/producer/runs/component/run.json": "f6196eee016740e28c9d4afc120cff527277713aec2ac3af357c33bfd8aa4777",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16332190_native_functional_c16384/transport/consumer/runs/component/run.json": "ee926e747f666fe6bcd9a609c376ce8063077c7a1b101117668ada49a0bad581",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16332190_native_functional_c16384/environment/topology.json": "1e88aa1c8906341a7a9c540dbe7b2be11477fad71d196a268df028fbbdeeed50",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16332190_native_functional_c16384/results/runtime_check.json": "c451281041b5425e9f08ded533c45c864ac66c6ed8f22835bf1f377e38ca5890",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16332190_native_functional_c16384/transport/results/native_component_CPU_review.json": "d8d8c8ac211113d606f45a7f4b2289045ae6a9e732ca22e83bcb10a1fc2a0c48",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16332190_native_functional_c16384/transport/producer/session.json": "0b09ea0990becd4ec144ec1b12ff8010ed6a6b0328ee6c06b3fdc39648652bc4",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16332190_native_functional_c16384/transport/producer/results/processes/native_known_data_transport.json": "488c624f22cadcda43e47dfdff22bb74d61e187e7bbf2daff14c9d6654ed66d1",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16332190_native_functional_c16384/transport/consumer/session.json": "a9bf91ae5caf6979bb7d41e2a0e03c8483666318d108146de6e871eff9b0f551",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16332190_native_functional_c16384/transport/consumer/results/processes/native_known_data_transport.json": "5b80befbeaaebc0c17871e3b92e9e4b796a9eab808ac22b5e74c243ebf2eb6db",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16332190_native_functional_c16384/gpu0/session.json": "0b09ea0990becd4ec144ec1b12ff8010ed6a6b0328ee6c06b3fdc39648652bc4",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16332190_native_functional_c16384/gpu1/session.json": "a9bf91ae5caf6979bb7d41e2a0e03c8483666318d108146de6e871eff9b0f551",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16332190_native_functional_c16384/gpu1/results/native_counter_disposition.json": "8bc8534f9929c52943eb38b10381e815044bc2b0abeb37b6a597bb6d53906de0",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16332190_native_functional_c16384/environment/profiler_permissions.json": "a545c15f01b3e4a0bbb2c1130b31f4e392528262de2a4d856090d6b983b4ac2c"
+  },
+  "scope": "Allocated hardware/runtime/control inventory only. Idle/setup clocks are not timing qualification. Current source/device/topology differ from earlier cohorts; no cross-allocation causal pooling. Real-model KV, actual module capture and clean timing/serving remain separate gates."
+}
