@@ -1,0 +1,40 @@
+START inventory
+END inventory timeout 182.05
+Traceback (most recent call last):
+  File "/tmp/h200_native_3449576_16333598_0/frozen/f2782499e1072afe80ba207db4b9449d7964bd55e81e3e63ee7bcda37d3754ad/scripts/checkpoint_h200.py", line 170, in <module>
+    main()
+  File "/tmp/h200_native_3449576_16333598_0/frozen/f2782499e1072afe80ba207db4b9449d7964bd55e81e3e63ee7bcda37d3754ad/scripts/checkpoint_h200.py", line 98, in main
+    lock = (PACKAGE/'.git/h200_checkpoint.lock').open('a')
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/h200_native_3449576_16333598_0/frozen/f2782499e1072afe80ba207db4b9449d7964bd55e81e3e63ee7bcda37d3754ad/.git/h200_checkpoint.lock'
+Traceback (most recent call last):
+  File "/tmp/h200_native_3449576_16333598_0/frozen/f2782499e1072afe80ba207db4b9449d7964bd55e81e3e63ee7bcda37d3754ad/scripts/h200_connector_continuation.py", line 65, in serving_worker
+    result=capture(worker,cutoff)
+  File "/tmp/h200_native_3449576_16333598_0/frozen/f2782499e1072afe80ba207db4b9449d7964bd55e81e3e63ee7bcda37d3754ad/scripts/h200_spare_serving_followup.py", line 46, in capture
+    assert inventory['status'] == 'complete'
+AssertionError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/h200_native_3449576_16333598_0/frozen/f2782499e1072afe80ba207db4b9449d7964bd55e81e3e63ee7bcda37d3754ad/scripts/h200_connector_continuation.py", line 72, in serving_worker
+    limitation(root,'post_diagnostic_serving',str(error),'results/worker_outcome.json',
+  File "/tmp/h200_native_3449576_16333598_0/frozen/f2782499e1072afe80ba207db4b9449d7964bd55e81e3e63ee7bcda37d3754ad/scripts/h200_priority_campaign.py", line 133, in limitation
+    with (PACKAGE / '.git/h200_limitations.lock').open('a') as lock:
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/h200_native_3449576_16333598_0/frozen/f2782499e1072afe80ba207db4b9449d7964bd55e81e3e63ee7bcda37d3754ad/.git/h200_limitations.lock'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/tmp/h200_native_3449576_16333598_0/frozen/f2782499e1072afe80ba207db4b9449d7964bd55e81e3e63ee7bcda37d3754ad/scripts/h200_connector_continuation.py", line 109, in <module>
+    serving_worker(p.parse_args().serving_worker)
+  File "/tmp/h200_native_3449576_16333598_0/frozen/f2782499e1072afe80ba207db4b9449d7964bd55e81e3e63ee7bcda37d3754ad/scripts/h200_connector_continuation.py", line 77, in serving_worker
+    publish(root,'H200 post-diagnostic serving: preserve actual pilot disposition')
+  File "/tmp/h200_native_3449576_16333598_0/frozen/f2782499e1072afe80ba207db4b9449d7964bd55e81e3e63ee7bcda37d3754ad/scripts/h200_priority_campaign.py", line 148, in publish
+    subprocess.run([sys.executable, PACKAGE / 'scripts/checkpoint_h200.py', '--root', root,
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/bin/python', PosixPath('/tmp/h200_native_3449576_16333598_0/frozen/f2782499e1072afe80ba207db4b9449d7964bd55e81e3e63ee7bcda37d3754ad/scripts/checkpoint_h200.py'), '--root', PosixPath('/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16333598_native_functional_c16384_eagerref_continuation/gpu0'), '--message', 'H200 post-diagnostic serving: preserve actual pilot disposition', '--push']' returned non-zero exit status 1.
