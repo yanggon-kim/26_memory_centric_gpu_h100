@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T11:43:56.100821+00:00",
+  "updated_utc": "2026-11-29T11:49:45.357528+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16327669",
@@ -69,7 +69,7 @@
       "evidence": "h200/20261127_job16233972_priority/gpu1/results/full_context_CPU_review.json",
       "active_attempt": {
         "job_id": "16327669",
-        "status": "submitted",
+        "status": "pending",
         "batch": 1,
         "context": 16384,
         "protocol": "resident_eager_memory_settle_v3",
@@ -316,7 +316,7 @@
   "last_closed_bootstrap": null,
   "last_scheduler_observation": {
     "job_id": "16327669",
-    "observed_utc": "2026-11-29T11:43:56.100821+00:00",
+    "observed_utc": "2026-11-29T11:49:45.357528+00:00",
     "state": "PENDING",
     "reason": "Priority",
     "priority": 1,
@@ -332,8 +332,9 @@
     "raw": "16327669|PENDING|2:00:00|1|0:00|(Priority)",
     "classification": "verified_wait_specific_nonterminal_Slurm_job",
     "poll_interval_s": 300,
-    "next_scheduler_poll_not_before_utc": "2026-11-29T11:48:56.100821+00:00",
-    "state_source": "squeue"
+    "next_scheduler_poll_not_before_utc": "2026-11-29T11:54:45.357528+00:00",
+    "state_source": "squeue",
+    "slurm_submit_utc": "2026-11-29T11:43:01+00:00"
   },
   "last_reported_pending_start_estimate": null,
   "pending_forecast_is_not_allocation": true,
@@ -373,7 +374,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": "2026-11-29T11:48:56.100821+00:00",
+  "next_scheduler_poll_not_before_utc": "2026-11-29T11:54:45.357528+00:00",
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16295410.json",
     "job_id": "16295410",
@@ -643,7 +644,7 @@
     "publication_commit": "d3b7e0ad",
     "verification": "h200/20261127_resident_preparation/results/full_context_c4096_verification_16305398.json"
   },
-  "latest_status": "R17job16327669PENDINGforPriority. Submitted246source/batchpins from c4511f3afrozen. Fresh16Kprimary+independentB32spare; noallocationUUIDs/deadlineyet. Qualifiedprogress20percent; newcohort0of3acquisitions. R16closed2complete+partialretainedwithoutpooling.",
+  "latest_status": "R17job16327669PENDINGforPriority. All246submittedsource/batchpins unchanged. CombinedplacementobserverpreparedandvalidatedagainstoldR16rawtraces; currentGPUrepairvalidation remains pending. Existingreservationpreserved, qualifiedprogress20percent.",
   "next_prior_KV_software_admission": "h200/20261127_resident_preparation/results/next_prior_KV_admission_16305398.json",
   "current_job_state": "PENDING",
   "full_context_reuse_adapter": {
@@ -763,5 +764,10 @@
     "evidence": "h200/20261127_resident_preparation/results/resident_curve_verification_a2_16312781.json",
     "next_verifier_command": "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B h200/20261127_resident_preparation/verify_resident_curve_16312781.py --acquisitions 3",
     "run_condition": "Only after all three producers and all27cleanconditions are complete; this verifier writes only observer outputs underpreparation."
+  },
+  "combined_placement_observer": {
+    "script": "h200/20261127_resident_preparation/verify_combined_resident_placement.py",
+    "retained_capture_validation": "h200/20261127_resident_preparation/results/combined_placement_verification_16312781_gpu0_b1_c16384.json",
+    "new_schedule_GPU_validation_pending": true
   }
 }
