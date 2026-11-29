@@ -1,0 +1,9 @@
+# Allocation16312781 closeout
+
+Slurm confirms PREEMPTED at2026-11-29 11:25:54UTC after3628seconds:2.0155556allocatedGPU-hours includingstartup/idle.
+
+GPU0conditioned eagerB1/C16384 retainedtwo independentlyverifiedacquisitions:18conditions/180timedrequests/11340decode ticks, allindividualgatespassed. Thirdproducerinterruptedwith87timedrequests recorded, includingonly7/10endingfullGreenreference trials; **no complete16Kcurve or thresholds**. Allsevenactualdecoderplacementproofsandbothfull64HFcache routespassed. Preserve allpartialrecords without promotion/pooling.
+
+GPU1optimizedfull16Kand32704cohorts eachcompleted3x10, exactoutputs/provenance/placement/conditioningpassed, allclockgatesfailed:qualifiedlatencyNA. Bothcompletecohortswerepublishedand independentlyreproduced. Priorqualified4Kresultwasreusedinitsoriginalscope.
+
+B32continuationpilotwaspreparedbutneveractivated. No replacementoverlaps thisjob. See`../results/allocation_closeout.json` for accounting andexactpartialcounts. Resumeat a new identifiedcohortafterboundedoverheadrepair, preserving3x9x10andallstrictgates.
