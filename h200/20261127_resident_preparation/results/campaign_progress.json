@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T17:32:40.192282+00:00",
+  "updated_utc": "2026-11-29T17:35:52.508285+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16333598",
@@ -114,9 +114,9 @@
       "evidence": "h200/20261127_resident_preparation/results/functional_and_quant_admission_verification_16295410.json",
       "active_attempt": {
         "job_id": "16333598",
-        "status": "running_real_model_KV_functional_pair",
+        "status": "functional_deadline_partial_no_semantic_capture",
         "engine": "explicit_eager",
-        "scope": "Own strict dualHF gate passed; realKV12request functional and selected-request semantic capture pending. Not loaded/clean serving qualification."
+        "scope": "Own eager16Kstrict dualHF passed; realKV one metadata warmup complete, next partial, no payload proof. Independent fullGPU serving continuation remains eligible with own gates."
       }
     },
     {
@@ -909,7 +909,7 @@
     "gpu0": "Default and deterministic B32 strict HF failed; no curve admitted",
     "gpu1": "Terminal: optimized traffic cleanclock rejected;10native3point conditions qualified; serving never started"
   },
-  "current_startup_status": "real_model_KV_functional_pair_running",
+  "current_startup_status": "realKV_functional_deadline_partial_continuation_pending",
   "current_UUID_roles_verified": true,
   "current_native_counter_control": "h200/20261127_resident_preparation/native_counter_control_16330883/results/verification.json",
   "current_native_counter_archive": {
@@ -937,8 +937,8 @@
     "job_id": "16333598",
     "state": "RUNNING",
     "reason": null,
-    "observation_received_utc": "2026-11-29T17:30:38+00:00",
-    "raw_squeue": "16333598|RUNNING|2:00:00|1|29:36|atl1-1-03-020-11-0",
+    "observation_received_utc": "2026-11-29T17:35:54+00:00",
+    "raw_squeue": "16333598|RUNNING|2:00:00|1|34:52|atl1-1-03-020-11-0",
     "requested_gpus": 2,
     "allocated_gpus": 2,
     "max_time": "02:00:00",
@@ -951,7 +951,7 @@
     ],
     "node": "atl1-1-03-020-11-0",
     "first_preemption_eligible_utc": "2026-11-29T18:01:02+00:00",
-    "next_poll_not_before_utc": "2026-11-29T17:35:38+00:00",
+    "next_poll_not_before_utc": "2026-11-29T17:40:54+00:00",
     "exact_next_command": "timeout 25s squeue -h -j 16333598 -o '%i|%T|%l|%Q|%M|%R'"
   },
   "current_short_traffic_review": {
@@ -1039,8 +1039,8 @@
     "known_data_transport": "passed_all6_independently_reproduced",
     "stock_eager16K_reference": "passed_full64_exact_outputs_source_isolation",
     "strict_dual_HF": "passed_dynamic6_and_unchanged_static6",
-    "real_model_KV": "running_metadata_then_payload_proofs",
-    "semantic_capture": "pending",
+    "real_model_KV": "partial_deadline_one_metadata_warmup_secondpartial_no_payload",
+    "semantic_capture": "not_admitted_functional_incomplete",
     "GPU1_native_counter_control": "passed_independently_reparsed"
   },
   "R20_transport_verification": "h200/20261127_resident_preparation/results/transport_verification_16333598.json",
@@ -1073,5 +1073,6 @@
       "member_destination_hashes_verified": true,
       "immutable_closed_unit": true
     }
-  }
+  },
+  "R20_functional_deadline_observation": "h200/20261127_resident_preparation/results/model_pair_deadline_observation_16333598.json"
 }
