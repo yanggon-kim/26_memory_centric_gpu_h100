@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T13:18:40.075718+00:00",
+  "updated_utc": "2026-11-29T13:21:00.522043+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16327669",
@@ -69,7 +69,7 @@
       "evidence": "h200/20261127_job16233972_priority/gpu1/results/full_context_CPU_review.json",
       "active_attempt": {
         "job_id": "16327669",
-        "status": "16Kpilot_passed_four_point_proof_running_B32pilot_blocked",
+        "status": "16Kall7placement_and_dualHF_passed_acquisition0running;B32pilotblocked",
         "batch": 1,
         "context": 16384,
         "protocol": "resident_eager_memory_settle_v3",
@@ -713,7 +713,7 @@
   "qualified_scientific_progress_estimate_percent": 20,
   "progress_estimate_scope": "Approximate planning estimate of qualified scientific coverage; excludes queue time, CPU preparation and incomplete/unqualified GPU captures.",
   "current_frozen_numerical_source_identity": "7f9309b54ecc5eabcbfbb0519976f9657997b065b102ca4266c00ffb0af8fbb6",
-  "latest_resident_16k_placement_reference": "h200/20261127_resident_preparation/results/resident_16k_full_placement_gate_16312781.json",
+  "latest_resident_16k_placement_reference": "h200/20261127_resident_preparation/results/combined_placement_verification_16327669_gpu0_b1_c16384.json",
   "current_full_context_16k_clock_diagnostic": "h200/20261127_resident_preparation/results/full_context_16k_clock_diagnostic_a0_16312781.json",
   "latest_completed_full_GPU_context_comparison": {
     "job_id": "16312781",
@@ -782,7 +782,9 @@
   "combined_placement_observer": {
     "script": "h200/20261127_resident_preparation/verify_combined_resident_placement.py",
     "retained_capture_validation": "h200/20261127_resident_preparation/results/combined_placement_verification_16312781_gpu0_b1_c16384.json",
-    "new_schedule_GPU_validation_pending": true
+    "new_schedule_GPU_validation_pending": false,
+    "current_capture_validation": "h200/20261127_resident_preparation/results/combined_placement_verification_16327669_gpu0_b1_c16384.json",
+    "current_seven_point_gate_passed": true
   },
   "prefill_8k_readiness_audit": "h200/20261127_resident_preparation/results/prefill_8k_readiness_20261129.json",
   "unapplied_prefill_8k_controller_candidate": "h200/20261127_resident_preparation/prefill_8k_controller_preparation_20261129/results/candidate_source.json",
@@ -800,9 +802,11 @@
   "current_16k_pilot_status": {
     "strict_full64_dual_HF": "passed",
     "stock_green132_green40_pilot": "passed",
-    "four_point_actual_kernel_proof": "running",
+    "four_point_actual_kernel_proof": "passed_and_independently_reproduced",
     "complete_acquisitions": 0,
-    "qualified_complete_curve": false
+    "qualified_complete_curve": false,
+    "quantitative_acquisition": 0,
+    "quantitative_status": "running"
   },
   "current_B32_pilot_status": {
     "status": "blocked_resident_pilot",
