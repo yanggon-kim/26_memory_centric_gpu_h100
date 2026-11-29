@@ -1,0 +1,7 @@
+# Producer/connector module-range preparation
+
+Optional selected metadata-request NVTX callbacks preserve the original twelve-request real-KV functional protocol and strict full64 DynamicCache/unchanged StaticCache reference. Exact64layer module bindings, observed class source snapshots, request IDs and callback nesting are retained. A separate reader joins CUDA activity through process-scoped launch APIs and same-thread host ranges; it retains graph-bypassed, ambiguous and unmatched activity. Attention-backend scopes include inseparable fused KV work. Connector/module overlaps remain explicit.
+
+45focused CPU checks passed, including four actual SQLite joins/rejections and three actual PyTorch CPU hook lifecycle tests with empty CUDA visibility. Priority CPU contracts passed. No GPU use or semantic timing qualification is claimed. The next bounded two-H200 pilot requires its own inventory, UUID/topology, actual allocation/deadline, native component/model KV, full64 dualHF, source and sampled isolation gates. Actual forward/graph coverage determines the result. Callbacks can alter compilation; these diagnostics cannot quantify original optimized clean producer latency, wire time, loaded serving or energy.
+
+Commands and source pins are in results/CPU_review.json. The new --semantic-modules option selects a distinct run root; old captures and original default behavior remain separately labeled. Archive this unit after source publication, before submission.

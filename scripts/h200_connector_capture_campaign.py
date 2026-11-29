@@ -114,6 +114,8 @@ def main(args):
         os.environ.get('SLURM_JOB_ID'),socket.gethostname(),os.getuid(),slurm,outcome,load(cert),pair,time.time())
     needed=(ENTRY,'h200_connector_capture_gate.py','h200_connector_capture_barrier.py','h200_connector_spans.py',
         'h200_connector_timeline.py','h200_review_connector_capture.py','h200_actor_completion.py',Path(__file__).name)
+    if getattr(args,'semantic_modules',False):
+        needed+=('h200_native_semantic_ranges.py','h200_native_semantic_analysis.py','h200_native_model_pilot.py')
     for session in sessions:
         assert sys.executable==session['python']
         for name in needed:assert sha(Path(session['frozen_source_root'])/'scripts'/name)==sha(PACKAGE/'scripts'/name)
@@ -135,6 +137,9 @@ def main(args):
         ports=choose_ports()
         pair.update(connector_attribution_protocol=PROTOCOL,actor_completion_protocol=COMPLETION_PROTOCOL,shared_directory=str(root/'shared'),
             request_prefix='h200_connector_'+os.environ['SLURM_JOB_ID']+'_'+str(time.time_ns()))
+        if getattr(args,'semantic_modules',False):
+            from h200_native_semantic_ranges import PROTOCOL as SEMANTIC_PROTOCOL
+            pair['semantic_module_protocol']=SEMANTIC_PROTOCOL
         result={'status':'preparing_profiled_connector_pair','scientific_qualified':False,'serving_qualified':False,'primary_J_per_token':None}
         try:
             write(root/'environment/nsys_version.json',{'output':subprocess.check_output(
@@ -160,6 +165,21 @@ def main(args):
             assert not review_path.exists();write(review_path,reviewed)
             result.update(status=reviewed['status'],review=str(root/'results/connector_capture_CPU_review.json'),
                 review_sha256=sha(root/'results/connector_capture_CPU_review.json'))
+            if getattr(args,'semantic_modules',False) and reviewed['structure_passed']:
+                from h200_native_semantic_analysis import review as semantic_review
+                semantic=semantic_review(root)
+                write(root/'results/semantic_module_CPU_review.json',semantic)
+                result['semantic_module_review']='results/semantic_module_CPU_review.json'
+                result['semantic_module_review_sha256']=sha(root/result['semantic_module_review'])
+                with (root/'analysis/report.md').open('a') as stream:
+                    stream.write('\n## Selected-request module launch scopes\n\nInstrumented callbacks can alter compilation; graph replay may bypass callbacks. Attention-backend scopes include inseparable KV work. Native connector overlaps and unmatched activity are retained; no clean producer, wire-time, serving or energy claim.\n')
+                    stream.write('\n| Role | Callback events | Module-linked coverage present | Complete scope coverage | Unattributed kernels |\n|---|---:|---|---|---:|\n')
+                    for row in semantic['rows']:
+                        stream.write(f"| {row['role']} | {row['module_callback_events']} | {row['semantic_launch_coverage_present']} | {row['complete_semantic_launch_coverage']} | {len(row['unattributed_kernel_rowids'])} |\n")
+                if not all(row['complete_semantic_launch_coverage'] for row in semantic['rows']):
+                    limitation(root,'semantic_module_coverage_partial','Selected module callbacks do not cover every selected CUDA launch; graph replay/compiled work can bypass Python callbacks. Unmatched records remain unattributed.',
+                        'results/semantic_module_CPU_review.json','Exact64layer module map, one selected metadata request, original strict real-KV functional proof and independent process-scoped CUDA launch/API/NVTX joins. No kernel-name classification or clean-time inference.',
+                        'Inspect actual missing module paths and graph activity before a bounded separately labeled repair. Retain qualified original eager fallback and continue eligible full-GPU transport/serving; do not relabel partial instrumentation as optimized layer timing.')
             if not reviewed['structure_passed']:
                 limitation(root,'connector_capture_coverage','Independent source/functional/NSYS structure or launch association incomplete',
                     'results/connector_capture_CPU_review.json','Retained all raw kernels, unassigned requests and ambiguous/outside-window launches; no exit0-only qualification',
@@ -193,6 +213,7 @@ def main(args):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--functional-root',type=Path,required=True);p.add_argument('--root',type=Path,required=True)
+    p.add_argument('--semantic-modules',action='store_true')
     args=p.parse_args()
     try:main(args)
     except BaseException as error:

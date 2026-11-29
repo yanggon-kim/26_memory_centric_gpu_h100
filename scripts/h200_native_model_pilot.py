@@ -196,6 +196,10 @@ def main(args):
     session_path = Path(os.environ['H200_SESSION_CONFIG'])
     session = json.loads(session_path.read_text()); pair = json.loads(args.pair_config.read_text())
     validate_scope(pair, session, args.role, args.gpu_uuid, os.environ.get('SLURM_JOB_ID'), socket.gethostname())
+    if pair.get('semantic_module_protocol'):
+        from h200_native_semantic_ranges import PROTOCOL as SEMANTIC_PROTOCOL
+        assert pair['semantic_module_protocol']==SEMANTIC_PROTOCOL
+        assert pair.get('connector_attribution_protocol')=='host_API_NVTX_metadata_barrier_v3', 'semantic callbacks require the explicit selected-request capture protocol'
     shared = Path(pair['shared_directory']); assert shared.is_dir()
     reference_path = Path(pair['reference_run']); reference = json.loads(reference_path.read_text())
     assert hashlib.sha256(reference_path.read_bytes()).hexdigest() == pair['reference_run_sha256']
@@ -258,7 +262,7 @@ def main(args):
         'functional_synchronization':'Producer waits all native send completions before publishing first token; consumer starts afterward. This serializes the handoff and is not default deployed serving timing.',
         'scope':'Twelve sequential paired functional requests:3warm/3diagnostic metadata-only controls, then3warm/3diagnostic intrusive payload proofs. Not independent acquisitions, a producer-penalty timing comparison, loaded serving, clean latency, physical bytes or calibrated BW.'}
     dump(args.output/'run.json', ledger)
-    nv = None; llm = None; hook = None
+    nv = None; llm = None; hook = None; semantic_installed = False
     try:
         import pynvml as nv
         nv.nvmlInit()
@@ -293,6 +297,15 @@ def main(args):
         dump(args.output/'run.json', ledger)
         llm = vllm.LLM(**settings); engine = llm.llm_engine
         assert type(engine.engine_core).__name__ == 'InprocClient'
+        semantic = pair.get('semantic_module_protocol')
+        if semantic:
+            from h200_native_semantic_ranges import PROTOCOL as SEMANTIC_PROTOCOL, install as install_semantic
+            assert semantic == SEMANTIC_PROTOCOL
+            ledger['semantic_module_installation'] = llm.collective_rpc(install_semantic)[0]
+            semantic_installed = True
+            from h200_native_semantic_ranges import preserve_class_sources
+            ledger['semantic_class_source_snapshots'] = preserve_class_sources(
+                ledger['semantic_module_installation'],args.output/'semantic_class_sources')
         connector = get_kv_transfer_group(); native = connector.p2p_nccl_engine
         assert type(connector).__name__ == 'P2pNcclConnector'
         assert connector.is_producer == (args.role=='producer')
@@ -320,6 +333,10 @@ def main(args):
                        'status':'running','sent':[],'received':[],'injected':[],'native_receive_completions':[],
                        'outputs':[],'host_pool_events':[]}
                 ledger['trials'].append(row); hook.active = row; dump(args.output/'run.json',ledger)
+                if semantic_installed:
+                    from h200_native_semantic_ranges import activate as activate_semantic
+                    selected = dict(request_id=rid,role=args.role,mode=mode,trial=trial) if mode=='metadata_control' and trial==3 else None
+                    llm.collective_rpc(activate_semantic,args=(selected,))
                 marker = mode+'_'+str(trial)
                 if args.role == 'consumer':
                     produced = wait_json(shared/(marker+'_first.json'), deadline)
@@ -371,6 +388,7 @@ def main(args):
                     dump(shared/(marker+'_ack.json'), {'request_id':rid,'canonical_output_ids':canonical,
                          'completion_unix_ns':time.time_ns()})
                 row.update(status='functional_phase_passed',completed_unix_ns=time.time_ns())
+                if semantic_installed:llm.collective_rpc(activate_semantic,args=(None,))
                 hook.active = None; dump(args.output/'run.json',ledger)
         ledger.update(status='native_model_functional_captured_pending_pair_review',
             model_KV_injected_verified=args.role=='consumer',
@@ -384,6 +402,13 @@ def main(args):
         dump(args.output/'run.json',ledger)
         raise
     finally:
+        if semantic_installed:
+            try:
+                from h200_native_semantic_ranges import finish as finish_semantic
+                dump(args.output/'semantic_module_spans.json',llm.collective_rpc(finish_semantic)[0])
+            except Exception as diagnostic_error:
+                dump(args.output/'semantic_module_spans_failure.json',{'error':str(diagnostic_error),
+                    'scope':'Diagnostic collection failed; preserve functional cleanup and all original evidence.'})
         if hook is not None: hook.close()
         if llm is not None:
             from controlled_vllm_experiments import cleanup_owned_engine

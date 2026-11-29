@@ -41,6 +41,13 @@ class Entry(unittest.TestCase):
                 with self.assertRaises(subprocess.CalledProcessError): entry.main(args)
                 self.assertEqual(run.call_count, 1)
 
+    def test_semantic_capture_has_distinct_root_and_explicit_option(self):
+        with tempfile.TemporaryDirectory() as folder:
+            package, core, _, args = self.case(folder);args.semantic_modules=True
+            with patch.object(entry, 'PACKAGE', package), patch.dict('os.environ', SLURM_JOB_ID='123'), patch.object(entry.subprocess, 'run') as run:
+                self.assertEqual(entry.main(args),core.with_name(core.name+'_connector_semantic_capture'))
+                self.assertIn('--semantic-modules',run.call_args_list[1].args[0])
+
     def test_tampered_or_wrong_job_certificate_is_rejected(self):
         for failure in ('tampered', 'wrong_job'):
             with self.subTest(failure=failure), tempfile.TemporaryDirectory() as folder:
