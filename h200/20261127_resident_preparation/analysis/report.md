@@ -551,3 +551,7 @@ All12paired requests passed current real-KV, exact full64output, source/UUID, sa
 ## Sequential replacement16333598
 
 Submitted twoH200s,2hmaximum/90minminimum, pending Priority. Code281a3c50, submission checkout702a0c97,261source pins,73CPU checks. Explicit eager16Ksemantic diagnostic with own strict reference, then separate fullGPU finite serving and ordinary event-window pilots. All newGPU validation pending. Approximate qualified coverage20%; no increment for preparation. OriginalR19roots remain closed and immutable. Next queue check: `timeout 25s squeue -h -j 16333598 -o '%i|%T|%l|%Q|%M|%R'`, not before 2026-11-29T17:04:45.080765+00:00.
+
+## R20 own eager16Kreference gate
+
+All3warmups/3diagnostic full64outputs, explicit one-token prefill barrier, cleanup/source/isolation and strict HF DynamicCache6calls plus unchanged StaticCache6calls passed and were independently verified. Eager reference sourceSHA`6b6e2c1f1c405c8b3105c5e69841bc373ca3a356c61fe2963abe7499b553e698`; HF SHA`8b1f7b8e9b2f379fda12596080ad6aae23f065bb8ff9289953acdca9e184a848`. OwnUUID/source only; not3independent10trial timing, an actual restricted-SM proof or optimized layer timing. Native model pair and semantic coverage remain pending. Approximate qualified scientific coverage20%.
