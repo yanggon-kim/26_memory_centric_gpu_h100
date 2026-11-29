@@ -11,3 +11,5 @@ P2a fullGPU acquisition0:10clean full64requests and instrumentedticks4-6 DRAM/L2
 P2a fullGPU acquisition1:10clean full64requests and instrumentedticks4-6 DRAM/L2range captured with exact outputs/conditioning. Original clean clock acceptance=False. Independent review and range-matched timing join remain separate; cleanBW/energy/serving areNA.
 
 - Limitation graph_b1_c4096_stock_f100_a2_P2a_clean_original_memory_settle_v3: Clock envelope failed; all trials retained. Evidence: h200/20261129_job16330883_priority/gpu1/results/graph_b1_c4096_stock_f100_a2_P2a_clean_original_memory_settle_v3.json. Tried: Passive clock sampling and per-trial endpoints; no clock settings changed. Resume: Independent source/clock-qualified acquisition; no favorable trial selection.
+
+P2a fullGPU acquisition2:10clean full64requests and instrumentedticks4-6 DRAM/L2range captured with exact outputs/conditioning. Original clean clock acceptance=False. Independent review and range-matched timing join remain separate; cleanBW/energy/serving areNA.
