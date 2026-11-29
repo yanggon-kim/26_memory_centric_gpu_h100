@@ -1,0 +1,17 @@
+{
+  "observed_utc": "2026-11-29T08:12:02+00:00",
+  "job_id": "16312781",
+  "queue_command": "timeout 25s squeue -h -j 16312781 -o '%i|%T|%l|%Q|%M|%R'",
+  "queue_exit_code": 1,
+  "queue_stderr": "slurm_load_jobs error: Socket timed out on send/recv operation",
+  "accounting_command": "timeout 25s sacct -X -j 16312781 --starttime 2026-11-28 --format=JobID,State,Start,End,ElapsedRaw,AllocTRES,ExitCode --parsable2",
+  "accounting_exit_code": 0,
+  "accounting_raw": "JobID|State|Start|End|ElapsedRaw|AllocTRES|ExitCode\n16312781|PENDING|Unknown|Unknown|0||0:0\n",
+  "batch_output_exists": false,
+  "job_roots_found": [],
+  "source_guard": "results/queued_source_revalidation_16312781.json",
+  "all245_submitted_source_hashes_verified": true,
+  "classification": "verified wait on same nonterminal job via current accounting; controller observation unavailable",
+  "limitation_already_registered": "results/limitations.jsonl; docs/h200_measurement_limitations_20261125.md",
+  "action": "Preserve existing job. Retry same job after300seconds. No duplicate reservation or source change."
+}
