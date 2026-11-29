@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-11-29T14:01:37.217979+00:00",
+  "updated_utc": "2026-11-29T14:10:23.490931+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16327669",
-  "current_observed_state": "RUNNING",
+  "current_observed_state": "PREEMPTED",
   "closed_job_ids": [
     "16163464",
     "16184819",
@@ -20,9 +20,10 @@
     "16294405",
     "16295410",
     "16305398",
-    "16312781"
+    "16312781",
+    "16327669"
   ],
-  "closed_allocated_gpu_hours": 24.451666666666664,
+  "closed_allocated_gpu_hours": 26.474444444444444,
   "families": [
     {
       "id": "P0",
@@ -69,7 +70,7 @@
       "evidence": "h200/20261127_job16233972_priority/gpu1/results/full_context_CPU_review.json",
       "active_attempt": {
         "job_id": "16327669",
-        "status": "16Ktwoacquisitionsverified_thirdrunning_B32defaultpilotblocked",
+        "status": "preempted_two_verified_acquisitions_thirdpartial42_B32defaultblocked",
         "batch": 1,
         "context": 16384,
         "protocol": "resident_eager_memory_settle_v3",
@@ -152,8 +153,8 @@
   "current_results": "h200/20261129_job16327669_priority",
   "next_job_id": null,
   "next_job_state": null,
-  "next_scope": "Finish fresh16Kconditioned eager cohort; B32pilot blocked on per-tick request/output consistency. After both workers finish select eligible traffic/paired followup via coordinator.",
-  "last_closed_job_id": "16312781",
+  "next_scope": "Keep16Kcurveunresolved; use boundedB32capacityrepair and missing current-reference traffic controls sized around protected firsthour, then revisit16Kcohort with bounded startup-budget repair. No partial/raw cohort pooling.",
+  "last_closed_job_id": "16327669",
   "current_job_time_limit": "02:00:00",
   "current_bootstrap": "h200/20261129_job16327669_bootstrap",
   "current_node": "atl1-1-03-020-11-0",
@@ -166,13 +167,13 @@
   "next_excluded_nodes": [
     "atl1-1-02-014-9-0"
   ],
-  "last_closed_results": "h200/20261129_job16312781_priority",
+  "last_closed_results": "h200/20261129_job16327669_priority",
   "last_closed_archive": {
-    "root": "h200/20261129_job16312781_priority",
-    "receipt": "h200/20261129_job16312781_priority/results/archive_transfer_3f0e57662c1b.json",
-    "archive_sha256": "d756e30812ec86129862a9f764ac7a4bf68492e0a0e937a6f97362245cebb494",
-    "destination_rehashed": true,
-    "every_member_verified": true
+    "root": "h200/20261129_job16327669_priority",
+    "receipt": "h200/20261129_job16327669_priority/results/archive_transfer_8da187f9a4fd.json",
+    "archive_sha256": "d353ebd763c6875622fc8263e59d2f032df4fce38c1900308078fff175135ca5",
+    "member_destination_hashes_verified": true,
+    "source_root_now_immutable": true
   },
   "current_job_time_min": "01:30:00",
   "next_job_time_min": "02:00:00",
@@ -319,12 +320,12 @@
     }
   },
   "owner_goal_extension": "h200/20261127_resident_preparation/results/owner_goal_extension_20261127.json",
-  "last_closed_bootstrap": null,
+  "last_closed_bootstrap": "h200/20261129_job16327669_bootstrap",
   "last_scheduler_observation": {
     "job_id": "16327669",
-    "observed_utc": "2026-11-29T13:59:36+00:00",
-    "state": "RUNNING",
-    "reason": null,
+    "observed_utc": "2026-11-29T14:10:23.490931+00:00",
+    "state": "PREEMPTED",
+    "reason": "SlurmPreemptTime14:02:18UTC; actualEnd14:02:20UTC",
     "priority": 2,
     "requested_time": "02:00:00",
     "current_minimum_time": "01:30:00",
@@ -333,16 +334,16 @@
       "GPU-2779f29d-9f2a-0102-9d29-b982904324b9",
       "GPU-65a6b105-6e04-92aa-fa60-593cfe4d76ca"
     ],
-    "actual_deadline": "2026-11-29T15:01:39+00:00",
+    "actual_deadline": "2026-11-29T14:02:20+00:00",
     "start_time": "2026-11-29T13:01:39+00:00",
-    "end_time": "2026-11-29T15:01:39+00:00",
+    "end_time": "2026-11-29T14:02:20+00:00",
     "node_list": "atl1-1-03-020-11-0",
     "scheduler_command": "timeout 25s squeue -h -j 16327669 -o '%i|%T|%l|%Q|%M|%R'",
-    "raw": "16327669|RUNNING|2:00:00|2|57:57|atl1-1-03-020-11-0",
+    "raw": "16327669|PREEMPTED|2026-11-29T13:01:39|2026-11-29T14:02:20|3641|2H200|0:0",
     "classification": "verified_live_allocated_Slurm_job",
     "poll_interval_s": 300,
-    "next_scheduler_poll_not_before_utc": "2026-11-29T14:04:36+00:00",
-    "state_source": "current squeue; prior actual scontrol inventory",
+    "next_scheduler_poll_not_before_utc": null,
+    "state_source": "sacct-X UTC plus scontrol plusSlurmepilog; userqueueempty",
     "slurm_submit_utc": "2026-11-29T11:43:01+00:00",
     "query_started_utc": "2026-11-29T13:59:34+00:00",
     "response_retrieved_utc": "2026-11-29T14:00:26.151052+00:00",
@@ -393,7 +394,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": "2026-11-29T14:04:36+00:00",
+  "next_scheduler_poll_not_before_utc": null,
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16295410.json",
     "job_id": "16295410",
@@ -748,7 +749,8 @@
       0.5371493100833069
     ],
     "parent_publication_commit": "ffe071af32b8337f0984f05ed7428fe5d74fdc39",
-    "scope": "Two complete independently verified acquisitions;3rdnotcomplete, no16Kthresholdqualified. PriorR16cohortnotpooled."
+    "scope": "Two complete independently verified acquisitions;3rdnotcomplete, no16Kthresholdqualified. PriorR16cohortnotpooled.",
+    "third_acquisition_interrupted_raw_timed_requests": 42
   },
   "next_P1b_b32_bounded_plan": "h200/20261127_resident_preparation/results/p1b_b32_continuation_plan_16312781.json",
   "R16_completed_full_GPU_context_comparisons": [
@@ -782,7 +784,7 @@
     }
   ],
   "latest_active_source_guard": "h200/20261127_resident_preparation/results/allocation_source_revalidation_16327669.json",
-  "current_allocation_closeout": "h200/20261127_resident_preparation/results/allocation_closeout_16312781.json",
+  "current_allocation_closeout": "h200/20261127_resident_preparation/results/allocation_closeout_16327669.json",
   "next_proof_reuse_job_plan": "h200/20261127_resident_preparation/results/next_resident_proof_reuse_submission_plan.json",
   "R16_eager_acquisition_verification": {
     "complete_acquisitions": 2,
@@ -820,7 +822,7 @@
     "complete_acquisitions": 0,
     "qualified_complete_curve": false,
     "quantitative_acquisition": 2,
-    "quantitative_status": "running"
+    "quantitative_status": "preempted_two_complete_thirdpartial42"
   },
   "current_B32_pilot_status": {
     "status": "blocked_resident_pilot",
@@ -838,17 +840,10 @@
     "scientific_gates_changed": false
   },
   "current_16k_raw_capture_progress": {
-    "observed_utc": "2026-11-29T13:53:41.054146+00:00",
     "complete_acquisitions_verified": 2,
     "verified_timed_requests": 180,
-    "cohort_target_timed_requests": 270,
-    "verified_acquisition_fraction": 0.6666666666666666,
-    "current_acquisition": 2,
-    "scope": "Twoof3completeacquisitions; thirdrawcaptureseparate. Notcompletecurvequalification.",
-    "current_acquisition_raw_timed_requests": 20,
-    "current_acquisition_status": "running",
-    "current_acquisition_started_utc": "2026-11-29T13:52:25.987805+00:00",
-    "current_acquisition_complete_conditions": 2
+    "third_acquisition_interrupted_raw_timed_requests": 42,
+    "complete_curve": false
   },
   "latest_filesystem_delay_observation": "h200/20261127_resident_preparation/results/filesystem_delay_observation_16327669.json",
   "latest_acquisition_startup_IO_observation": "h200/20261127_resident_preparation/results/acquisition1_startup_IO_observation_16327669.json",
@@ -876,5 +871,6 @@
     "archive_receipt": "h200/20261127_resident_preparation/connector_kernel_name_breakdown_16295410/results/archive_transfer_1ea91932bc25.json",
     "member_destination_hashes_verified": true,
     "scope": "Literalnames partition originalinstrumentedrecords; nosemanticlayercompute, cleanpenalty, wiretime or deploymentclaim. Closedunitimmutable."
-  }
+  },
+  "no_active_or_queued_campaign_job_observed_utc": "2026-11-29T14:04:53+00:00"
 }
