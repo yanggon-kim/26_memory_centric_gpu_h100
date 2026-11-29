@@ -1,5 +1,6 @@
 """Read retained R3 profiler artifacts; write only observer evidence."""
 import csv
+import ast
 import datetime
 import hashlib
 import io
@@ -44,6 +45,14 @@ def audit():
     for label,entry in [(reference['id'],'shoreline_restricted_decode.py'),('graph_b1_c4096_traffic_hf','hf_full_reference.py')]:
         provenance=verified_process(root,label,entry,session)
         for key in ('process','monitor','log','entry_snapshot','idle_check'):pin(provenance[key])
+        if entry=='hf_full_reference.py':hf_snapshot=Path(provenance['entry_snapshot'])
+    generate_cache_modes=[]
+    for node in ast.walk(ast.parse(hf_snapshot.read_text())):
+        if isinstance(node,ast.Call) and isinstance(node.func,ast.Attribute) and isinstance(node.func.value,ast.Name) and node.func.value.id=='model' and node.func.attr=='generate':
+            values=[keyword.value for keyword in node.keywords if keyword.arg=='cache_implementation']
+            assert len(values)==1 and isinstance(values[0],ast.Constant)
+            generate_cache_modes.append(values[0].value)
+    assert generate_cache_modes==['dynamic','dynamic']
     records=[]
     for previous in review['records']:
         result_path=pin(previous['result']);assert inputs[str(result_path)]==previous['result_sha256']
@@ -91,6 +100,8 @@ def audit():
             'original_full64_dynamic_HF_passed':True,
             'original_process_source_idle_sampled_isolation_independently_reproduced':True,
             'current_strict_dual_HF_proved':strict_dual_HF,
+            'saved_oracle_generate_cache_modes':generate_cache_modes,
+            'saved_oracle_executes_unchanged_StaticCache_route':False,
             'current_strict_reference_scope_qualified':False,
             'new_GPU_measurements':False,'qualified_clean_bandwidth':None,
             'scope':'Original full optimized B1/C4096 instrumented three-step DRAM/L2 totals only. Older full64DynamicCache reference retained; matching unchangedStaticCache/currentstrictdualHF proof unresolved. Single recorded application-range replay pass; uncontrolled caches intentionally retained. No cold-cache guarantee, L2 hit rate, address-level exactly-once claim, clean bandwidth, restricted-arm explanation, current-device transfer or architectural SRAM conclusion.'}
