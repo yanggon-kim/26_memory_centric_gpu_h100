@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-11-29T11:28:57.080894+00:00",
+  "updated_utc": "2026-11-29T11:43:56.100821+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
-  "current_job_id": "16312781",
-  "current_observed_state": "PREEMPTED",
+  "current_job_id": "16327669",
+  "current_observed_state": "PENDING",
   "closed_job_ids": [
     "16163464",
     "16184819",
@@ -68,18 +68,15 @@
       "reason": "B8/C4096default exact reference failed in job16238357and remained blocked after one deterministic control; no full3acquisition B8curve launched. Earlier full-device C4096/C16384triplicates retain exact dualHF/source/isolation evidence but failed clock qualification. Other widths/contexts remain pending.",
       "evidence": "h200/20261127_job16233972_priority/gpu1/results/full_context_CPU_review.json",
       "active_attempt": {
-        "job_id": "16312781",
-        "status": "preempted_third_final_reference_partial",
+        "job_id": "16327669",
+        "status": "submitted",
         "batch": 1,
         "context": 16384,
         "protocol": "resident_eager_memory_settle_v3",
-        "evidence": "h200/20261127_resident_preparation/results/allocation_start_observation_16312781.json",
-        "qualified_comparison": false,
-        "completed_acquisitions": [
-          0,
-          1
-        ],
-        "completed_timed_requests": 180
+        "placement_schedule": "pilot_reuse_v1",
+        "spare_batch": 32,
+        "spare_context": 4096,
+        "qualified_comparison": false
       }
     },
     {
@@ -318,19 +315,32 @@
   "owner_goal_extension": "h200/20261127_resident_preparation/results/owner_goal_extension_20261127.json",
   "last_closed_bootstrap": null,
   "last_scheduler_observation": {
-    "observed_utc": "2026-11-29T11:28:57.080894+00:00",
-    "job_id": "16312781",
-    "state": "PREEMPTED",
-    "state_source": "sacct plus epilog",
-    "elapsed_s": 3628,
-    "end_utc": "2026-11-29T11:25:54+00:00"
+    "job_id": "16327669",
+    "observed_utc": "2026-11-29T11:43:56.100821+00:00",
+    "state": "PENDING",
+    "reason": "Priority",
+    "priority": 1,
+    "requested_time": "02:00:00",
+    "current_minimum_time": "01:30:00",
+    "requested_GPUs": 2,
+    "actual_UUIDs": [],
+    "actual_deadline": null,
+    "start_time": "Unknown",
+    "end_time": "Unknown",
+    "node_list": null,
+    "scheduler_command": "timeout 25s squeue -h -j 16327669 -o '%i|%T|%l|%Q|%M|%R'",
+    "raw": "16327669|PENDING|2:00:00|1|0:00|(Priority)",
+    "classification": "verified_wait_specific_nonterminal_Slurm_job",
+    "poll_interval_s": 300,
+    "next_scheduler_poll_not_before_utc": "2026-11-29T11:48:56.100821+00:00",
+    "state_source": "squeue"
   },
   "last_reported_pending_start_estimate": null,
   "pending_forecast_is_not_allocation": true,
   "current_allocation_start": "2026-11-29T01:34:39+00:00",
   "current_comparison_disposition": "16Kpilot placement and full default/StaticCache HF gate passed; seven-level placement capture complete; first3x10acquisition underway. GPU1second conditioned fullC4096acquisition active.",
   "next_command": "timeout 25s squeue -h -j 16312781 -o '%i|%T|%l|%Q|%M|%R'",
-  "next_experiment_command_after_current_job_closes": "Preserve/publish/archive all closed evidence; safe ff-only pull and requiredancestorcheck; prepare bounded versioned reduction of redundantproof overhead without changing quantitative3x9x10/HF/placement/source/clock/isolation gates before sequentialreplacement.",
+  "next_experiment_command_after_current_job_closes": "Confirm16327669terminal; preserve/qualify/publish/archive closedcases, then safeff-onlypull and select highestunfinished eligible comparison for one sequentialreplacement.",
   "next_experiment_command_after_current_job_closes_condition": "16312781 confirmed terminal; all active publishers finished; source/data/status preserved and reviewed",
   "current_launch_cutoff": "2026-11-29T03:19:41+00:00",
   "progress_estimate": {
@@ -363,7 +373,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": null,
+  "next_scheduler_poll_not_before_utc": "2026-11-29T11:48:56.100821+00:00",
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16295410.json",
     "job_id": "16295410",
@@ -633,9 +643,9 @@
     "publication_commit": "d3b7e0ad",
     "verification": "h200/20261127_resident_preparation/results/full_context_c4096_verification_16305398.json"
   },
-  "latest_status": "R16closedpublished/archived. Safeff-onlypullup-to-date,requiredcommitsverified. BoundedproofreuseCPUvalidationpassed16tests+prioritycontracts+oldactualpilotcapturevalidation; GPUintegrationpending. Nextfresh16Kprimary+spareB32readyforpublication/livepreflight; nojobsubmittedyet.",
+  "latest_status": "R17job16327669PENDINGforPriority. Submitted246source/batchpins from c4511f3afrozen. Fresh16Kprimary+independentB32spare; noallocationUUIDs/deadlineyet. Qualifiedprogress20percent; newcohort0of3acquisitions. R16closed2complete+partialretainedwithoutpooling.",
   "next_prior_KV_software_admission": "h200/20261127_resident_preparation/results/next_prior_KV_admission_16305398.json",
-  "current_job_state": "PREEMPTED",
+  "current_job_state": "PENDING",
   "full_context_reuse_adapter": {
     "CPU_tests_passed": 7,
     "actual_retained_4K_certificate_verified": true,
@@ -643,7 +653,7 @@
     "actual_orchestration_skip_observed": true,
     "actual_skip_evidence": "h200/20261127_resident_preparation/results/full_context_reuse_observation_16312781.json"
   },
-  "current_submission": "h200/20261127_resident_preparation/results/resident_submission_16312781.json",
+  "current_submission": "h200/20261127_resident_preparation/results/resident_submission_16327669.json",
   "resident_full_reference_drift_diagnostic": {
     "report": "h200/20261127_resident_preparation/resident_reference_drift_20261129/analysis/report.md",
     "archive_sha256": "d1c037cfb26d4f6fb29ce43ed51fb6a3be3501661f0c5f3eb4e9569891efb2ca",
@@ -655,7 +665,7 @@
     "R15_first_acquisition_span_percent": 0.24265512646295,
     "scope": "Retrospective medians only; originalqualifications/thresholdsunchanged. Explicitdriftdiagnosticrequiredinreview. Canonicalqueuedsourceunchanged."
   },
-  "latest_queue_snapshot": "h200/20261127_resident_preparation/results/allocation_queue_16312781.json",
+  "latest_queue_snapshot": "h200/20261127_resident_preparation/results/allocation_queue_16327669.json",
   "capability_index_reconciliation": {
     "audit": "h200/20261127_resident_preparation/results/serving_capability_audit.json",
     "report": "h200/20261127_resident_preparation/capability_reconciliation_20261129/analysis/report.md",
@@ -687,7 +697,7 @@
   },
   "qualified_scientific_progress_estimate_percent": 20,
   "progress_estimate_scope": "Approximate planning estimate of qualified scientific coverage; excludes queue time, CPU preparation and incomplete/unqualified GPU captures.",
-  "current_frozen_numerical_source_identity": "a0ef46319355a44a60baca1a3ad6c764e074230c5ed1cace4ccb9cf28fbd0063",
+  "current_frozen_numerical_source_identity": null,
   "latest_resident_16k_placement_reference": "h200/20261127_resident_preparation/results/resident_16k_full_placement_gate_16312781.json",
   "current_full_context_16k_clock_diagnostic": "h200/20261127_resident_preparation/results/full_context_16k_clock_diagnostic_a0_16312781.json",
   "latest_completed_full_GPU_context_comparison": {
@@ -705,13 +715,11 @@
     "scope": "Conditioned optimized fullGPU32704decode; exactoutputs/source/process/isolation/placement/conditioning passed; all3clockgates rejected. No qualifiedcleanlatency,restrictedthreshold,energy,BWorservingclaim."
   },
   "current_16k_eager_acquisition_verification": {
-    "complete_acquisitions": 2,
-    "timed_requests": 180,
-    "individual_clock_passes": 18,
+    "job_id": "16327669",
+    "complete_acquisitions": 0,
+    "timed_requests": 0,
     "qualified_complete_curve": false,
-    "evidence": "h200/20261127_resident_preparation/results/resident_curve_verification_a2_16312781.json",
-    "next_verifier_command": "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B h200/20261127_resident_preparation/verify_resident_curve_16312781.py --acquisitions 3",
-    "run_condition": "Only after all three producers and all27cleanconditions are complete; this verifier writes only observer outputs underpreparation."
+    "scope": "Fresh submittedcohort; priorR16twoacquisitionsretainedseparately andnotpooled."
   },
   "next_P1b_b32_bounded_plan": "h200/20261127_resident_preparation/results/p1b_b32_continuation_plan_16312781.json",
   "R16_completed_full_GPU_context_comparisons": [
@@ -746,5 +754,14 @@
   ],
   "latest_active_source_guard": "h200/20261127_resident_preparation/results/allocation_source_revalidation_16312781.json",
   "current_allocation_closeout": "h200/20261127_resident_preparation/results/allocation_closeout_16312781.json",
-  "next_proof_reuse_job_plan": "h200/20261127_resident_preparation/results/next_resident_proof_reuse_submission_plan.json"
+  "next_proof_reuse_job_plan": "h200/20261127_resident_preparation/results/next_resident_proof_reuse_submission_plan.json",
+  "R16_eager_acquisition_verification": {
+    "complete_acquisitions": 2,
+    "timed_requests": 180,
+    "individual_clock_passes": 18,
+    "qualified_complete_curve": false,
+    "evidence": "h200/20261127_resident_preparation/results/resident_curve_verification_a2_16312781.json",
+    "next_verifier_command": "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B h200/20261127_resident_preparation/verify_resident_curve_16312781.py --acquisitions 3",
+    "run_condition": "Only after all three producers and all27cleanconditions are complete; this verifier writes only observer outputs underpreparation."
+  }
 }
