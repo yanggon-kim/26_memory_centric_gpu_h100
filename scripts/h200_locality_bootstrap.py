@@ -18,6 +18,7 @@ REVISION = '5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd'
 MODEL = 'Qwen/Qwen2.5-32B-Instruct'
 DEFAULT_PYTHON = '/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/bin/python'
 EXPECTED = {'torch':'2.11.0+cu130','vllm':'0.22.1','transformers':'4.57.6','numpy':'2.2.6'}
+DISTRIBUTIONS = {'torch':'2.11.0','vllm':'0.22.1','transformers':'4.57.6','numpy':'2.2.6'}
 
 
 def digest(path):
@@ -40,9 +41,9 @@ def make_plan(runtime_receipt,model_receipt,output):
     assert Path(runtime['source']).resolve()==Path(DEFAULT_PYTHON).parent.parent.resolve()
     assert Path(model['source']).name==REVISION
     config=Path(model['source'])/'config.json'
-    data=dict(schema_version=1,runtime=runtime,model=model,model_id=MODEL,model_revision=REVISION,
+    data=dict(schema_version=2,runtime=runtime,model=model,model_id=MODEL,model_revision=REVISION,
         model_config_sha256=digest(config),maximum_asset_bytes=80*1024**3,
-        expected_packages=EXPECTED,created_utc=dt.datetime.now(dt.timezone.utc).isoformat(),
+        expected_packages=EXPECTED,expected_distributions=DISTRIBUTIONS,created_utc=dt.datetime.now(dt.timezone.utc).isoformat(),
         scope='Storage relocation only; fresh GPU/runtime/output qualification required.')
     write(output,data);return data
 
@@ -86,8 +87,8 @@ def stage(plan_path,root,local_parent='/tmp'):
     receipt_path=root/'results/locality_receipt.json';write(receipt_path,receipt);began=time.monotonic()
     try:
         plan=json.loads(plan_path.read_text());receipt['plan_sha256']=digest(plan_path)
-        assert plan['schema_version']==1 and plan['model_revision']==REVISION and plan['model_id']==MODEL
-        assert plan['expected_packages']==EXPECTED and plan['maximum_asset_bytes']==80*1024**3
+        assert plan['schema_version']==2 and plan['model_revision']==REVISION and plan['model_id']==MODEL
+        assert plan['expected_packages']==EXPECTED and plan['expected_distributions']==DISTRIBUTIONS and plan['maximum_asset_bytes']==80*1024**3
         required=sum(plan[k]['file_bytes'] for k in ('runtime','model'))+20*1024**3
         assert shutil.disk_usage(local_parent).free>=required, 'insufficient node-local storage'
         local=Path(tempfile.mkdtemp(prefix=f'h200_assets_{os.getuid()}_{job}_',dir=local_parent))
@@ -106,7 +107,7 @@ def stage(plan_path,root,local_parent='/tmp'):
         probe="import sys,json,importlib.metadata as m; print(json.dumps({'prefix':sys.prefix,'executable':sys.executable,'versions':{p:m.version(p) for p in "+repr(list(EXPECTED))+"}}))"
         env=os.environ.copy();env.pop('PYTHONPATH',None);env.pop('PYTHONHOME',None);env['PYTHONNOUSERSITE']='1'
         actual=json.loads(subprocess.check_output([str(runtime/'bin/python'),'-B','-c',probe],text=True,env=env,timeout=60))
-        assert Path(actual['prefix'])==runtime and actual['versions']==EXPECTED
+        assert Path(actual['prefix'])==runtime and actual['versions']==DISTRIBUTIONS
         receipt.update(status='node_local_assets_verified',runtime_python=str(runtime/'bin/python'),model_path=str(model),
             model_id=MODEL,model_revision=REVISION,model_config_sha256=plan['model_config_sha256'],
             launchers_dir=str(local/'launchers'),launchers=launchers,external_base_interpreters=external,

@@ -16,10 +16,11 @@ import h200_locality_bootstrap as boot
 
 
 class Bootstrap(unittest.TestCase):
-    def fixture(self,p):
+    def fixture(self,p,torch_metadata=None):
         runtime=p/'original_runtime';venv.EnvBuilder(with_pip=False,symlinks=True).create(runtime)
         site=runtime/f'lib/python{sys.version_info.major}.{sys.version_info.minor}/site-packages'
-        for name,version in boot.EXPECTED.items():
+        for name,version in boot.DISTRIBUTIONS.items():
+            if name=='torch' and torch_metadata is not None:version=torch_metadata
             dist=site/(name+'-'+version+'.dist-info');dist.mkdir()
             (dist/'METADATA').write_text('Metadata-Version: 2.1\nName: '+name+'\nVersion: '+version+'\n')
         console=runtime/'bin/report-prefix'
@@ -35,9 +36,13 @@ class Bootstrap(unittest.TestCase):
             p=Path(folder);runtime,model,r,m=self.fixture(p)
             plan=p/'plan.json'
             with patch.object(boot,'DEFAULT_PYTHON',str(runtime/'bin/python')):
-                boot.make_plan(p/'runtime.tar.json',p/'model.tar.json',plan)
+                planned=boot.make_plan(p/'runtime.tar.json',p/'model.tar.json',plan)
+                self.assertEqual(planned['schema_version'],2)
+                self.assertEqual(planned['expected_packages']['torch'],'2.11.0+cu130')
+                self.assertEqual(planned['expected_distributions']['torch'],'2.11.0')
                 with patch.dict(os.environ,{'SLURM_JOB_ID':'123456'},clear=True),patch.object(shutil,'disk_usage',return_value=shutil._ntuple_diskusage(10**12,0,10**12)),patch('h200_priority_campaign.limitation'):
                     result=boot.stage(plan,p/'evidence',p)
+                    self.assertEqual(result['metadata_probe']['versions']['torch'],'2.11.0')
                     receipt=p/'evidence/results/locality_receipt.json'
                     env={'PATH':os.defpath,'SLURM_JOB_ID':'123456','H200_LOCAL_RUNTIME_PYTHON':result['runtime_python'],
                         'H200_LOCAL_MODEL_PATH':result['model_path'],'H200_LOCAL_LAUNCHERS_DIR':result['launchers_dir'],
@@ -84,6 +89,16 @@ class Bootstrap(unittest.TestCase):
             (p/'unexpected').symlink_to('/usr/lib')
             (p/assets.MANIFEST).write_text(json.dumps({'entries':[{'path':'unexpected','type':'symlink'}]}))
             with self.assertRaisesRegex(AssertionError,'external runtime symlink'):boot.check_runtime_links(p)
+
+    def test_module_build_tag_in_distribution_metadata_is_not_silently_accepted(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder);runtime,model,r,m=self.fixture(p,torch_metadata='2.11.0+cu130');plan=p/'plan.json'
+            with patch.object(boot,'DEFAULT_PYTHON',str(runtime/'bin/python')):
+                boot.make_plan(p/'runtime.tar.json',p/'model.tar.json',plan)
+                with patch.dict(os.environ,{'SLURM_JOB_ID':'123456'},clear=True),patch.object(shutil,'disk_usage',return_value=shutil._ntuple_diskusage(10**12,0,10**12)),patch('h200_priority_campaign.limitation') as limitation:
+                    with self.assertRaises(AssertionError):boot.stage(plan,p/'failed',p)
+                    limitation.assert_called_once()
+            self.assertFalse((p/'failed/results/locality.env').exists())
 
 
 if __name__=='__main__':unittest.main()
