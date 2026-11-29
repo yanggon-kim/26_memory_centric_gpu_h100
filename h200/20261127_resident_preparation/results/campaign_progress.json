@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T15:13:17.946947+00:00",
+  "updated_utc": "2026-11-29T15:16:02.183566+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16330883",
@@ -70,7 +70,7 @@
       "evidence": "h200/20261127_job16233972_priority/gpu1/results/full_context_CPU_review.json",
       "active_attempt": {
         "job_id": "16330883",
-        "status": "default_HF_failed_deterministic_diagnostic_running",
+        "status": "blocked_default_and_deterministic_HF_failed",
         "batch": 32,
         "context": 4096,
         "capacity_profile": "b32_headroom087_v1",
@@ -828,7 +828,8 @@
     "status": "strict_default_HF_failed",
     "full_curve_started": false,
     "qualified": false,
-    "deterministic_diagnostic": "running; does not promote default reference"
+    "deterministic_diagnostic": "failed_exact_source_and_StaticCache_agreement",
+    "diagnostic_review": "h200/20261127_resident_preparation/results/B32_deterministic_diagnostic_review_16330883.json"
   },
   "next_B32_bounded_headroom_plan": "h200/20261127_resident_preparation/b32_headroom_preparation_20261129/results/plan.json",
   "generic_resident_observer_validation": {
@@ -910,8 +911,8 @@
   },
   "current_code_commit": "59dfa79a8124252f234ef2200e1d0d4dc99681c7",
   "current_R18_roles": {
-    "gpu0": "B32/C4096 eager bounded actual-kernel pilot+strictHF; memoryutil0.87newprofile; nofullcurve auto-launch",
-    "gpu1": "conditionedoptimizedfullGPU B1/C4096DRAM/L2; ownnative/graph/HF gates then3pairedclean/counteracquisitions; cleanBWjoinpending"
+    "gpu0": "B32 default and deterministic HF references failed; no quantitative curve admitted",
+    "gpu1": "Three native stream placement pilots at132/112/96SM queued;132SMpilot running; quantitative service pending actualproof review"
   },
   "current_startup_status": "initial_workers_finished_reviewed_continuation",
   "current_UUID_roles_verified": true,
@@ -929,7 +930,7 @@
     "prior_default_otherUUID_reported_slots": 132640,
     "stock_warmups_observed_complete": 3,
     "strict_HF_passed": false,
-    "status": "default_HF_failed_deterministic_diagnostic_running",
+    "status": "default_and_deterministic_HF_failed",
     "scope": "Resource/configuration observation only. DifferentUUID/source from faileddefaultcase; notcausal proof or qualifiedtiming/SMcurve."
   },
   "overall_progress_estimate": {
@@ -941,5 +942,17 @@
     "observed_utc": "2026-11-29T15:12:21+00:00",
     "raw": "16330883|RUNNING|2:00:00|1|48:30|atl1-1-03-020-11-0",
     "next_poll_not_before_utc": "2026-11-29T15:17:21+00:00"
+  },
+  "current_short_traffic_review": {
+    "review": "h200/20261127_resident_preparation/results/short_traffic_verification_a3_16330883.json",
+    "complete_acquisitions_reproduced": 3,
+    "strict_dual_HF_and_fullGraph_placement": true,
+    "clean_clock_qualified": false,
+    "qualified_clean_latency_ms": null,
+    "clean_bandwidth_GB_s": null,
+    "evidence_unit": "h200/20261127_resident_preparation/short_traffic_review_16330883",
+    "archive_sha256": "51d2529fb5511f30a2d19c887afbdef2bef2c10a3990730f3f8f4ed2e07068a1",
+    "all_source_copy_member_destination_hashes_verified": true,
+    "immutable_closed_observer_unit": true
   }
 }
