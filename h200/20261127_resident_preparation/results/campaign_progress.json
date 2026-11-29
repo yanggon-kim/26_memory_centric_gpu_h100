@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-11-29T01:13:01.485122+00:00",
+  "updated_utc": "2026-11-29T01:44:23.014987+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16305398",
-  "current_observed_state": "PENDING",
+  "current_observed_state": "RUNNING",
   "closed_job_ids": [
     "16163464",
     "16184819",
@@ -142,17 +142,20 @@
     "request only2H200s; no overlapping replacement allocation",
     "visible squeue checks approximately300s apart"
   ],
-  "current_results": null,
+  "current_results": "h200/20261128_job16305398_priority",
   "next_job_id": "16305398",
   "next_job_state": "PENDING",
   "next_scope": "Prospective conditioned B1/C16384 eager SM curve; independent fullGPU contexts. Do not repeat complete producer clock-rejected cohort.",
   "last_closed_job_id": "16295410",
   "current_job_time_limit": "02:00:00",
-  "current_bootstrap": null,
-  "current_node": null,
-  "current_allocation_end": null,
-  "current_first_preemption_eligible": null,
-  "current_GPU_UUIDs": [],
+  "current_bootstrap": "h200/20261128_job16305398_bootstrap",
+  "current_node": "atl1-1-03-020-11-0",
+  "current_allocation_end": "2026-11-29T03:34:41+00:00",
+  "current_first_preemption_eligible": "2026-11-29T02:34:39+00:00",
+  "current_GPU_UUIDs": [
+    "GPU-65a6b105-6e04-92aa-fa60-593cfe4d76ca",
+    "GPU-7838118b-b9d4-2865-898f-f2dc79e741e7"
+  ],
   "next_excluded_nodes": [
     "atl1-1-02-014-9-0"
   ],
@@ -310,28 +313,20 @@
   "owner_goal_extension": "h200/20261127_resident_preparation/results/owner_goal_extension_20261127.json",
   "last_closed_bootstrap": null,
   "last_scheduler_observation": {
+    "observed_utc": "2026-11-29T01:44:23.014987+00:00",
     "job_id": "16305398",
-    "observed_utc": "2026-11-29T01:12:35+00:00",
-    "state": "PENDING",
-    "reason": "Priority",
-    "priority": 2,
-    "time_limit": "2:00:00",
-    "time_min": "2:00:00",
-    "GPU_count": 2,
-    "raw_squeue": "16305398|PENDING|2:00:00|2|0:00|(Priority)",
-    "next_poll_not_before_utc": "2026-11-29T01:17:40+00:00",
-    "estimated_start_is_not_allocation": true,
-    "allocated_GPU_UUIDs": [],
-    "allocation_deadline": null
+    "state": "RUNNING",
+    "node": "atl1-1-03-020-11-0",
+    "source": "visible squeue after CPU-repair tests; original parent recovery hold remains active"
   },
   "last_reported_pending_start_estimate": null,
   "pending_forecast_is_not_allocation": true,
-  "current_allocation_start": null,
-  "current_comparison_disposition": "New conditionedB1/C16384 sweep queued;0percentcaptured. Completed R14producer and recovered instrumented profiles retained separately.",
+  "current_allocation_start": "2026-11-29T01:34:39+00:00",
+  "current_comparison_disposition": "Startup source reuse gate blocked before worker sessions; parent holds allocation. Versioned one-retry freshHF recovery prepared, GPU proof pending.",
   "next_command": "timeout 25s squeue -h -j 16305398 -o '%i|%T|%l|%Q|%M|%R'",
   "next_experiment_command_after_current_job_closes": "Confirm16305398terminal, finish currentcase qualification/archive/publication, safeff-onlypull, select next highesteligible unfinishedcase without overlapping reservation",
   "next_experiment_command_after_current_job_closes_condition": "16305398 confirmed terminal; source/data/status preserved and reviewed",
-  "current_launch_cutoff": null,
+  "current_launch_cutoff": "2026-11-29T03:19:41+00:00",
   "progress_estimate": {
     "percent": 20,
     "classification": "rough planning estimate, not measured fraction or runtime forecast",
@@ -362,7 +357,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": "2026-11-29T01:17:40+00:00",
+  "next_scheduler_poll_not_before_utc": "2026-11-29T01:48:40+00:00",
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16295410.json",
     "job_id": "16295410",
@@ -440,7 +435,7 @@
     "original_clock_and_partial_failure_preserved": true,
     "provenance_integration_receipt": "h200/20261127_resident_preparation/results/producer_runtime_provenance_v2_CPU_contracts.json"
   },
-  "current_queue_priority": 2,
+  "current_queue_priority": 3,
   "current_source_numerical_identity": null,
   "current_source_commit_at_freeze": null,
   "next_command_scope": "Visible scheduler query about5minutesapart; empty/transient output must be confirmed by exact-parent SACCT before replacement",
@@ -518,7 +513,7 @@
     "completed_acquisitions": 0,
     "planned_acquisitions": 3,
     "percent_captured": 0,
-    "classification": "Queued; no new GPU execution or qualification"
+    "classification": "Active allocation; original setup failed before numerical workers; bounded staged recovery prepared"
   },
   "latest_completed_producer_comparison": {
     "observed_utc": "2026-11-28T23:32:06.331293+00:00",
@@ -571,5 +566,6 @@
     "GPU_adapter_verified": false,
     "archive_sha256": "53b18dc044a0e7b4efa6afa4618fa1b4d84cc67fb7f6de40d13000db7e1f7958",
     "scope": "Explicit rebind/rounding forwarding only. Future separately admitted eager counter pilot and own actual-kernel/reference/replay gates required; no source promotion during pendingjob16305398."
-  }
+  },
+  "current_source_recovery_manifest": "h200/20261127_resident_preparation/results/resident_recovery_source_16305398.json"
 }

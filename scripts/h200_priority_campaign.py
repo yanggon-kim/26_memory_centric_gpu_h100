@@ -90,6 +90,42 @@ def prior_kv_software_validation(path, model_config):
             'scope':'unchanged all-layer HF adapter validated on the original pair; fresh pair handoff deferred until after core SM sweep'}
 
 
+def prior_kv_or_fresh(root, prior, model_config, devices, command, cutoff):
+    """Never relax retained-source gates; replace ineligible reuse with fresh proof."""
+    try:
+        return prior_kv_software_validation(prior, model_config)
+    except (AssertionError, OSError, ValueError, KeyError) as error:
+        write(root/'results/P0_prior_KV_rejection.json', {
+            'prior':str(prior),'error_type':type(error).__name__,'error':str(error),
+            'scope':'Retained certificate is ineligible; no source or output gate bypass'})
+        limitation(root,'P0_prior_KV_ineligible','Retained HF handoff proof failed strict reuse checks',
+            'results/P0_prior_KV_rejection.json',
+            'Keep the original validator unchanged; require a fresh current-pair/current-source proof',
+            'Fresh full six-request HF functional proof must pass before decoder workers; preserve failed/partial evidence')
+    assert cutoff-time.time() >= 660, 'complete fresh HF handoff and publication bound does not fit'
+    output=root/'results/P0_real_hf_kv.json'
+    assert not output.exists(), 'fresh proof attempt already exists'
+    publish(root,'H200: preserve rejected prior HF proof before bounded fresh current-pair validation')
+    with (root/'logs/P0_real_hf_kv.log').open('x') as stream:
+        subprocess.run(list(map(str,command)),stdout=stream,stderr=subprocess.STDOUT,
+                       check=True,timeout=600)
+    actual=load(output)
+    assert actual['devices']==[d['uuid'] for d in devices]
+    assert actual.get('monitor_failures')==[], 'fresh paired monitor failed'
+    checked=prior_kv_software_validation(output,model_config)
+    checked.update(status='fresh_current_pair_HF_KV_functional_validation',
+        new_pair_handoff_validated=True,
+        scope='Fresh six-request all-layer BF16 HF functional handoff on this pair and current source; not native vLLM, long-context timing, serving or physical-link evidence')
+    publish(root,'H200: publish fresh exact current-pair HF KV proof before decoder workers')
+    return checked
+
+
+def coordinator_root(job_id, suffix='', now=None):
+    assert str(job_id).isdigit() and suffix in ('','repair1')
+    return PACKAGE/'h200'/(f'{now or dt.datetime.now():%Y%m%d}_job{job_id}_priority'+
+                           ('_'+suffix if suffix else ''))
+
+
 def limitation(root, case, reason, evidence, tried, resume):
     row = {'utc': dt.datetime.now(dt.timezone.utc).isoformat(), 'case': case,
            'limitation': reason, 'evidence': evidence, 'attempted_remedy': tried,
@@ -725,7 +761,7 @@ def resident_flags(args):
 
 def coordinator(args):
     assert os.environ.get('SLURM_JOB_ID', '').isdigit(), 'requires allocated sbatch/srun'
-    root = PACKAGE/'h200'/f'{dt.datetime.now():%Y%m%d}_job{os.environ["SLURM_JOB_ID"]}_priority'
+    root = coordinator_root(os.environ['SLURM_JOB_ID'],getattr(args,'coordinator_suffix',''))
     root.mkdir(exist_ok=False)
     for folder in ('environment', 'results', 'logs', 'configs', 'runs', 'profiles', 'analysis'):
         (root/folder).mkdir()
@@ -766,9 +802,12 @@ def coordinator(args):
                  '--config',PACKAGE/'h200/20261125_priority_preparation/qwen32b_smoke.json',
                  '--output',root/'results/P0_real_hf_kv.json','--profile']
     if args.core_first:
-        reused=prior_kv_software_validation(args.prior_kv_pilot,load(PACKAGE/'h200/20261125_priority_preparation/qwen32b_smoke.json'))
+        reused=prior_kv_or_fresh(root,args.prior_kv_pilot,
+            load(PACKAGE/'h200/20261125_priority_preparation/qwen32b_smoke.json'),devices,real_kv_command,
+            end.timestamp()-(900 if getattr(args,'resident_first',False) else 1800))
         write(root/'results/P0_prior_KV_software_validation.json',reused)
-        limitation(root,'P0_new_pair_KV','Fresh paired HF handoff deferred until after first complete SM sweep; prior adapter validation applies only to its recorded physical pair',
+        if not reused['new_pair_handoff_validated']:
+            limitation(root,'P0_new_pair_KV','Fresh paired HF handoff deferred until after first complete SM sweep; prior adapter validation applies only to its recorded physical pair',
                    'results/P0_prior_KV_software_validation.json',
                    'Validated unchanged adapter/model source hashes; fresh allocated-pair peer-copy smoke remains separate',
                    'At a safe completed-curve boundary, run the existing real-KV pilot on the new allocated pair; never relabel prior UUIDs')
@@ -883,6 +922,7 @@ def bootstrap(args):
             ('model_download',[runtime,PACKAGE/'scripts/materialize_config.py','--model','qwen32b','--stage','smoke','--revision','5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd','--download','--output',PACKAGE/'h200/20261125_priority_preparation/qwen32b_smoke.json'],5400),
             ('cpu_contracts',[runtime,PACKAGE/'scripts/test_cpu_contracts.py'],300),
             ('priority_contracts',[runtime,PACKAGE/'scripts/test_h200_priority.py'],300),
+            ('prior_kv_recovery_contracts',[runtime,PACKAGE/'scripts/test_h200_prior_kv_recovery.py'],300),
             ('full_reference_contracts',[runtime,PACKAGE/'scripts/test_h200_full_reference.py'],300),
             ('curve_budget_contracts',[runtime,PACKAGE/'scripts/test_h200_curve_budget.py'],300),
             ('eager_first_contracts',[runtime,PACKAGE/'scripts/test_h200_eager_first.py'],300),
@@ -933,6 +973,8 @@ def bootstrap(args):
         flags=['--core-first','--prior-kv-pilot',str(args.prior_kv_pilot)] if args.core_first else []
         if getattr(args,'eager_first',False):flags+=['--eager-first']
         flags+=resident_flags(args)
+        if args.bootstrap_attempt:
+            flags+=['--coordinator-suffix','repair1']
         subprocess.run([runtime,'-u',PACKAGE/'scripts/h200_priority_campaign.py','--cuda',args.cuda]+flags,check=True)
     except Exception as error:
         write(root/'STATUS.json',{'status':'blocked','error':str(error),'traceback':traceback.format_exc()})
@@ -961,6 +1003,7 @@ def bootstrap(args):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--bootstrap',action='store_true');p.add_argument('--bootstrap-attempt',type=int,choices=(0,1),default=0)
+    p.add_argument('--coordinator-suffix',choices=('','repair1'),default='')
     p.add_argument('--cuda');p.add_argument('--worker',type=int,choices=(0,1));p.add_argument('--root',type=Path);p.add_argument('--session',type=Path)
     p.add_argument('--core-first',action='store_true',help='target3+3 graph smoke/HF before SM sweep; defer fresh paired KV handoff')
     p.add_argument('--eager-first',action='store_true',help='after recorded graph repair block: separate eager curve first; spare full-GPU L2 then gated contexts')
