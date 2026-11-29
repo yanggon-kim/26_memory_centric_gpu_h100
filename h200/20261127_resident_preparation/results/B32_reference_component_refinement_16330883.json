@@ -1,0 +1,131 @@
+{
+  "observed_utc": "2026-11-29T15:55:51.639160+00:00",
+  "job_id": "16330883",
+  "rows": [
+    {
+      "artifact": "resident_pilot_hf.json",
+      "status": "failed",
+      "dynamic_outputs_internally_identical": false,
+      "static_outputs_internally_identical": true,
+      "all_six_static_match_dynamic_reference": false,
+      "all_static_cache_lengths_correct": true,
+      "all_static_match_vLLM_source": false,
+      "strict_StaticCache_gate_passed": false,
+      "source_difference_count_trial0": 907,
+      "first_difference_score_diagnostic": {
+        "first_difference": {
+          "request": 5,
+          "token_index": 1,
+          "reference": 83,
+          "actual": 67
+        },
+        "scored_call_ids_match_reference": false,
+        "top8": [
+          {
+            "token": 83,
+            "score": 6.59375
+          },
+          {
+            "token": 67,
+            "score": 6.59375
+          },
+          {
+            "token": 82,
+            "score": 6.5625
+          },
+          {
+            "token": 66,
+            "score": 6.375
+          },
+          {
+            "token": 455,
+            "score": 6.0625
+          },
+          {
+            "token": 220,
+            "score": 6.0625
+          },
+          {
+            "token": 79,
+            "score": 5.9375
+          },
+          {
+            "token": 65,
+            "score": 5.90625
+          }
+        ],
+        "top2_margin": 0.0,
+        "reference_token_score": 6.59375,
+        "source_token_score": 6.59375,
+        "scope": "separate HF dynamic generate with returned scores; allocation can change; no tolerance or gate relaxation"
+      }
+    },
+    {
+      "artifact": "B32_deterministic_HF_reference.json",
+      "status": "failed",
+      "dynamic_outputs_internally_identical": true,
+      "static_outputs_internally_identical": true,
+      "all_six_static_match_dynamic_reference": true,
+      "all_static_cache_lengths_correct": true,
+      "all_static_match_vLLM_source": false,
+      "strict_StaticCache_gate_passed": false,
+      "source_difference_count_trial0": 916,
+      "first_difference_score_diagnostic": {
+        "first_difference": {
+          "request": 6,
+          "token_index": 36,
+          "reference": 8903,
+          "actual": 101129
+        },
+        "scored_call_ids_match_reference": true,
+        "top8": [
+          {
+            "token": 101129,
+            "score": 23.875
+          },
+          {
+            "token": 8903,
+            "score": 23.875
+          },
+          {
+            "token": 105576,
+            "score": 23.75
+          },
+          {
+            "token": 99658,
+            "score": 23.625
+          },
+          {
+            "token": 109236,
+            "score": 23.25
+          },
+          {
+            "token": 100223,
+            "score": 23.125
+          },
+          {
+            "token": 112334,
+            "score": 23.0
+          },
+          {
+            "token": 111946,
+            "score": 22.375
+          }
+        ],
+        "top2_margin": 0.0,
+        "reference_token_score": 23.875,
+        "source_token_score": 23.875,
+        "scope": "separate HF dynamic generate with returned scores; allocation can change; no tolerance or gate relaxation"
+      }
+    }
+  ],
+  "input_sha256": {
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16330883_priority/gpu0/results/resident_pilot_hf.json": "b655e04a3052ab31e036138984c88f76131f490e8f417b35bf9e598a8b8c69bd",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16330883_priority/gpu0/runs/resident_b32_c4096_a0_pilot/stock/run.json": "27b03a07a9a632066aef83e51819d83e7c0e87b9c71e99e5130ec625ba129c8e",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16330883_priority/gpu0/results/B32_deterministic_HF_reference.json": "e9d9b44a8cf749d4436319b86818a39ec11171c4e4e6e9e893cc893a45a96892"
+  },
+  "original_inputs_unchanged": true,
+  "new_GPU_execution": false,
+  "B32_qualified": false,
+  "interpretation": "Deterministic HF repaired internal repeatability and Dynamic/StaticCache agreement for this diagnostic. Both still differ from vLLM. The strict StaticCache gate fails its matches_source conjunct, not cache length or Dynamic/StaticCache equality. First retained scored HF disagreement is an exact BF16 tie with scored IDs matching the HF reference; vLLM raw logits are unavailable, so tie-breaking as the causal mechanism remains unproved. No default reference promotion, tolerance, token substitution or timing claim."
+}
