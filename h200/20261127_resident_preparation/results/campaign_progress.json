@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T10:28:17.565206+00:00",
+  "updated_utc": "2026-11-29T10:39:00.760375+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16312781",
@@ -68,7 +68,7 @@
       "evidence": "h200/20261127_job16233972_priority/gpu1/results/full_context_CPU_review.json",
       "active_attempt": {
         "job_id": "16312781",
-        "status": "staging",
+        "status": "strict_dual_HF_passed_full_placement_proof_running",
         "batch": 1,
         "context": 16384,
         "protocol": "resident_eager_memory_settle_v3",
@@ -311,7 +311,7 @@
   "owner_goal_extension": "h200/20261127_resident_preparation/results/owner_goal_extension_20261127.json",
   "last_closed_bootstrap": null,
   "last_scheduler_observation": {
-    "observed_utc": "2026-11-29T10:28:17.565206+00:00",
+    "observed_utc": "2026-11-29T10:39:00.760375+00:00",
     "job_id": "16312781",
     "state": "RUNNING",
     "reason": null,
@@ -325,8 +325,8 @@
       "GPU-7b97881b-0162-f053-5bca-fd4cf7d96ded",
       "GPU-85f9085d-10cd-31fe-7145-17e1e5340952"
     ],
-    "raw": "16312781|RUNNING|2:00:00|11|2:20|atl1-1-02-012-23-0",
-    "state_source": "squeue plus scontrol",
+    "raw": "16312781|RUNNING|2:00:00|11|13:22|atl1-1-02-012-23-0",
+    "state_source": "squeue; deadline from prior scontrol",
     "bootstrap_root": "h200/20261129_job16312781_bootstrap",
     "remote_staging_commit": "794679ba091ac5f5dd3308293361eb295cec423f",
     "scope": "Allocated pair validated by batch; runtime/model staging in progress. No qualified measurements yet."
@@ -369,7 +369,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": "2026-11-29T10:33:17.565206+00:00",
+  "next_scheduler_poll_not_before_utc": "2026-11-29T10:44:00.760375+00:00",
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16295410.json",
     "job_id": "16295410",
@@ -627,7 +627,7 @@
     "actual_context_membership_verified": true,
     "performance_qualified": false
   },
-  "latest_resident_16k_HF_reference": "h200/20261127_resident_preparation/results/resident_16k_HF_verification_16305398.json",
+  "latest_resident_16k_HF_reference": "h200/20261127_resident_preparation/results/resident_16k_HF_verification_16312781.json",
   "latest_full_GPU_context_result": {
     "result": "h200/20261128_job16305398_priority_repair2/gpu1/results/full_graph_b1_c4096.json",
     "parent_qualified_timing": true,
@@ -639,7 +639,7 @@
     "publication_commit": "d3b7e0ad",
     "verification": "h200/20261127_resident_preparation/results/full_context_c4096_verification_16305398.json"
   },
-  "latest_status": "Job16312781 RUNNING on two allocated H200s; runtime/model staging. Actual EndTime12:25:27UTC; preemption eligible11:25:26UTC; preserve900scloseout. Qualified progress remains20%.",
+  "latest_status": "Job16312781 RUNNING; 16Kpilot stock/fullGreen/40SMpassed and both full64HFcache routes independently reproduced with provenance/hashes. Full seven-condition actual-decoder proof precedes3acquisitions. No new curve qualification.",
   "next_prior_KV_software_admission": "h200/20261127_resident_preparation/results/next_prior_KV_admission_16305398.json",
   "current_job_state": "RUNNING",
   "full_context_reuse_adapter": {
@@ -690,5 +690,6 @@
     "controlled_step": "16305398.1"
   },
   "qualified_scientific_progress_estimate_percent": 20,
-  "progress_estimate_scope": "Approximate planning estimate of qualified scientific coverage; excludes queue time, CPU preparation and incomplete/unqualified GPU captures."
+  "progress_estimate_scope": "Approximate planning estimate of qualified scientific coverage; excludes queue time, CPU preparation and incomplete/unqualified GPU captures.",
+  "current_frozen_numerical_source_identity": "a0ef46319355a44a60baca1a3ad6c764e074230c5ed1cace4ccb9cf28fbd0063"
 }

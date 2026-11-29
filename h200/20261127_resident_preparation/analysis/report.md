@@ -399,3 +399,9 @@ Job16294405RUNNING on actual owned pair GPU-5ab89b6c-e4a6-4d35-9f7c-bd249ef49cb3
 - Job16312781 monitoring at2026-11-29T09:17:24UTC: the live queue query exited0 and reported PENDING for Priority; accounting agrees. Evidence: `../results/scheduler_observation_recovery_16312781_20261129T091724.json`. Earlier intermittent timeouts remain retained; this establishes current pending state, not permanent cluster health or GPU allocation.
 
 - Job16312781 scheduler update at2026-11-29T10:14:36UTC: live queue still reports PENDING for Priority; the explicit UTC start forecast is now N/A. The earlier10:14:12UTC forecast was provisional and has been withdrawn, not treated as an allocation. All245 submitted source/batch hashes still match. Evidence: `../results/scheduler_start_forecast_16312781_20261129T101436.json`. Preserve the existing reservation and frozen source; actual GPU identity/deadline checks await allocation.
+
+### R16 16K pilot reference independently reproduced — 2026-11-29 10:41 UTC
+
+The complete 64-token conditioned eager pilot on GPU-7b97881b-0162-f053-5bca-fd4cf7d96ded matched both DynamicCache and unchanged StaticCache HF routes, each with three warmups and three diagnostic trials. The observer rechecked process/source/idle/monitor/log provenance and all input hashes; it wrote only to the preparation directory. This qualifies the exact-reference gate only. The full decoder-placement proof and three-acquisition timing curve remain pending; no new thresholds, clean latency or serving claim.
+
+Reproduce: `/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B h200/20261127_resident_preparation/verify_resident_reference_16312781.py`. Evidence: `results/resident_16k_HF_verification_16312781.json`.
