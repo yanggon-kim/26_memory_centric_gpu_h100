@@ -571,3 +571,27 @@ All-seed sustained rate (rps); "–" means infeasible at every rate:
 - Best disaggregated under stall: d2p6.
 - `ld2c` = {bursty_deps [colo8_whole, colo8_mix2048, d2p6], cu_dep d2p6, decode_cus 152, mixdoc_deps [colo8_whole,
   colo8_mix2048, d4p4, d6p2]}. All steps use `--per-worker-cache` (amendment 8).
+
+## 19. Amendment 9 (2026-11-29, during ld2c, before the ld2c resume): project quota exhaustion
+
+**What happened.**
+- Job 572794 (ld2c) failed after 5 h 14 min. The shared project `$WORK` quota (1.9 TB, four users) reached 100% at
+  about 16:15.
+- `cp_disagg` could not write `run.json` for `ld2c_bursty_lclo_d2p6_s201`, and the lane runner exited before journaling
+  the attempt.
+- Six steps had completed. Their result files were verified complete: `run.json` parses, and all 8 per-rate traces are
+  present.
+
+**Cause on our side.**
+- `vllm_in_container.sh` created a new compile cache under `$WORK/cache/proc` for every process and never removed it.
+  6,533 of them occupied 165 GB.
+- They are never reused (each run starts cold), so they were deleted.
+- The wrapper now removes an auto-generated cache on exit, including after SIGTERM/SIGINT, and keeps `exec` for a named
+  `AMD_CACHE_DIR`. This was tested on devel: the exit code passes through and the cache is gone afterwards. Measured
+  behaviour is unchanged.
+
+**Interrupted step.**
+- The partial acquisition is preserved as `ld2c_bursty_lclo_d2p6_s201/lost_job572794_quota`. It holds rates 0.2–0.8 and
+  server logs.
+- It has no journal record. It is an infrastructure loss and is not counted as an attempt. The resume runs the step
+  from attempt 1 under the frozen ld2c plan. The release changes only the wrapper.
