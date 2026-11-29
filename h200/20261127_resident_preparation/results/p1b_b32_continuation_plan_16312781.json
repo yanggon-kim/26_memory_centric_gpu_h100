@@ -1,0 +1,32 @@
+{
+  "prepared_utc": "2026-11-29T11:07:36.512117+00:00",
+  "status": "prepared_not_activated",
+  "job_id": "16312781",
+  "priority": "P1b pending width32 after current16Kcore comparison",
+  "task": {
+    "id": "P1b_b32_c4096_conditioned_resource_pilot_a0",
+    "gpu": 0,
+    "script": "h200_resident_sweep.py",
+    "arguments": [
+      "--config",
+      "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/p1b_b32_continuation_preparation_20261129/configs/qwen32b_eager_b32_c4096_t3_memory_settle_v3.json",
+      "--output",
+      "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16312781_priority/gpu0/runs/P1b_b32_c4096_conditioned_resource_pilot_a0",
+      "--acquisition",
+      "0",
+      "--pilot"
+    ],
+    "timeout_s": 1200
+  },
+  "config_sha256": "0bb7dab3164586bfe12eff467c00c0bcab7f63d92c3b8978a2443b4a7de9d280",
+  "source_sha256": "48962db4a8a67ccee9e7791871fcbe8927aa8546ecc98f76b852d38df4b69cd7",
+  "activation_conditions": [
+    "Current core curve complete/published or explicit bounded scientific disposition; both current worker processes finished; coordinator explicitly awaiting_reviewed_continuation.",
+    "Same Slurm job confirmed RUNNING; actual allocated UUIDs and EndTime rechecked.",
+    "At least1500seconds remain before the actual EndTime-900seconds launch cutoff;1200sproducer bound plus300sinspection allowance. No guarantee against earlier preemption.",
+    "Revalidate frozen source and current source hashes; preserve any pending comparison. Activate only through coordinator task interface, never launch an unsupervised GPU process."
+  ],
+  "scope": "Bounded uninstrumented stock/fullGreen/40SM resource/output pilot only,3warmups/3diagnostic trials percondition. No actualdecoderplacement, completecurve,threshold orcleanlatencyclaim. Follow with unchanged full64Dynamic/StaticCacheHFreference only if pilot complete and time permits. PreserveOOM/outputfailure; no configurationreduction withoutnewidentity.",
+  "after_pilot": "Inspect stock/full/cutoutputs, source/process/isolation/resourcegrants and conditioning. If functional pilot complete, submit separate sameGPU HFreference task on the stock run via coordinator; actualNSYSplacement still pending before anycurve.",
+  "next_task_destination": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16312781_priority/control/P1b_b32_c4096_conditioned_resource_pilot_a0.task.json"
+}
