@@ -1,0 +1,70 @@
+{
+  "observed_utc": "2026-11-29T16:38:07.249524+00:00",
+  "job_id": "16332190",
+  "status": "independent_instrumented_capture_review_reproduced_partial_module_coverage",
+  "stored_semantic_review": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16332190_native_functional_c16384_connector_semantic_capture/results/semantic_module_CPU_review.json",
+  "stored_semantic_review_sha256": "dc4a4f86722a3354ecb4ae3b8c6efeb81d5485100c3fc02c24e7db03493d7bfa",
+  "rows": [
+    {
+      "role": "producer",
+      "module_callback_events": 1,
+      "observed_module_paths": [
+        "logits_processor"
+      ],
+      "unobserved_module_paths": 386,
+      "kernel_records": 914,
+      "graph_kernel_records": 0,
+      "categories": {
+        "unattributed": {
+          "kernel_records": 785,
+          "kernel_duration_sum_ns": 2246125743,
+          "kernel_active_union_ns": 2246125743
+        },
+        "connector_scope": {
+          "kernel_records": 128,
+          "kernel_duration_sum_ns": 74150699,
+          "kernel_active_union_ns": 74120363
+        },
+        "logits_processor": {
+          "kernel_records": 1,
+          "kernel_duration_sum_ns": 394145,
+          "kernel_active_union_ns": 394145
+        }
+      },
+      "complete_semantic_launch_coverage": false
+    },
+    {
+      "role": "consumer",
+      "module_callback_events": 63,
+      "observed_module_paths": [
+        "logits_processor"
+      ],
+      "unobserved_module_paths": 386,
+      "kernel_records": 57710,
+      "graph_kernel_records": 56511,
+      "categories": {
+        "connector_scope": {
+          "kernel_records": 128,
+          "kernel_duration_sum_ns": 143867236,
+          "kernel_active_union_ns": 143867236
+        },
+        "unattributed": {
+          "kernel_records": 57519,
+          "kernel_duration_sum_ns": 1168317952,
+          "kernel_active_union_ns": 1168287008
+        },
+        "logits_processor": {
+          "kernel_records": 63,
+          "kernel_duration_sum_ns": 23199332,
+          "kernel_active_union_ns": 23199332
+        }
+      },
+      "complete_semantic_launch_coverage": false
+    }
+  ],
+  "new_GPU_measurements": false,
+  "original_inputs_unchanged": true,
+  "qualified_clean_producer_penalty": null,
+  "serving_qualified": false,
+  "scope": "Only logits_processor callbacks observed. Layer/attention/MLP module timing remains unresolved on compiled/captured path. Native connector and unattributed GPU activity remain explicit single instrumented selected-request observations, not3x10clean comparisons or wire time."
+}
