@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T13:49:28.310974+00:00",
+  "updated_utc": "2026-11-29T13:53:41.054146+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16327669",
@@ -69,14 +69,15 @@
       "evidence": "h200/20261127_job16233972_priority/gpu1/results/full_context_CPU_review.json",
       "active_attempt": {
         "job_id": "16327669",
-        "status": "16Kall7placement_and_dualHF_passed_acquisition0running;B32pilotblocked",
+        "status": "16Ktwoacquisitionsverified_thirdrunning_B32defaultpilotblocked",
         "batch": 1,
         "context": 16384,
         "protocol": "resident_eager_memory_settle_v3",
         "placement_schedule": "pilot_reuse_v1",
         "spare_batch": 32,
         "spare_context": 4096,
-        "qualified_comparison": false
+        "qualified_comparison": false,
+        "complete_acquisitions_verified": 2
       }
     },
     {
@@ -735,16 +736,19 @@
   },
   "current_16k_eager_acquisition_verification": {
     "job_id": "16327669",
-    "complete_acquisitions": 1,
-    "timed_requests": 90,
-    "decode_ticks": 5670,
-    "individual_clock_passes": 9,
+    "complete_acquisitions": 2,
+    "timed_requests": 180,
+    "decode_ticks": 11340,
+    "individual_clock_passes": 18,
     "qualified_complete_curve": false,
-    "evidence": "h200/20261127_resident_preparation/results/resident_curve_verification_a1_16327669_gpu0_b1_c16384.json",
-    "evidence_sha256": "774181f65bf34848c5eddc70e3bc11215531aa9cbe604b5caba6fd6103740007",
-    "full_Green_control_span_percent": 0.3435226712562578,
-    "scope": "First independent acquisition only, all raw inputs unchanged; own3acquisitioncurve and pooledclocks still required. PriorR16partialcohort stays separate.",
-    "parent_publication_commit": "a8531361635596349737c9ae9bb1eda36df56f2d"
+    "evidence": "h200/20261127_resident_preparation/results/resident_curve_verification_a2_16327669_gpu0_b1_c16384.json",
+    "evidence_sha256": "20175ff2ae76df021571061a39e3f39548ee7cff13cdb9ae04e8ef53a546293d",
+    "full_Green_control_spans_percent": [
+      0.3435226712562578,
+      0.5371493100833069
+    ],
+    "parent_publication_commit": "ffe071af32b8337f0984f05ed7428fe5d74fdc39",
+    "scope": "Two complete independently verified acquisitions;3rdnotcomplete, no16Kthresholdqualified. PriorR16cohortnotpooled."
   },
   "next_P1b_b32_bounded_plan": "h200/20261127_resident_preparation/results/p1b_b32_continuation_plan_16312781.json",
   "R16_completed_full_GPU_context_comparisons": [
@@ -815,8 +819,8 @@
     "four_point_actual_kernel_proof": "passed_and_independently_reproduced",
     "complete_acquisitions": 0,
     "qualified_complete_curve": false,
-    "quantitative_acquisition": 1,
-    "quantitative_status": "startup_IO_wait_observed_engine_logs_now_progressing"
+    "quantitative_acquisition": 2,
+    "quantitative_status": "running"
   },
   "current_B32_pilot_status": {
     "status": "blocked_resident_pilot",
@@ -834,14 +838,13 @@
     "scientific_gates_changed": false
   },
   "current_16k_raw_capture_progress": {
-    "observed_utc": "2026-11-29T13:49:28.310974+00:00",
-    "acquisition": 1,
-    "complete_conditions": 7,
-    "timed_requests_recorded": 75,
-    "per_acquisition_target": 90,
-    "cohort_target": 270,
-    "complete_acquisitions_verified": 1,
-    "scope": "Secondacquisitionrawcaptureonly;first90requestacquisitionverifiedseparately;no completecurvequalification."
+    "observed_utc": "2026-11-29T13:53:41.054146+00:00",
+    "complete_acquisitions_verified": 2,
+    "verified_timed_requests": 180,
+    "cohort_target_timed_requests": 270,
+    "verified_acquisition_fraction": 0.6666666666666666,
+    "current_acquisition": 2,
+    "scope": "Twoof3completeacquisitions; thirdrawcaptureseparate. Notcompletecurvequalification."
   },
   "latest_filesystem_delay_observation": "h200/20261127_resident_preparation/results/filesystem_delay_observation_16327669.json",
   "latest_acquisition_startup_IO_observation": "h200/20261127_resident_preparation/results/acquisition1_startup_IO_observation_16327669.json",
