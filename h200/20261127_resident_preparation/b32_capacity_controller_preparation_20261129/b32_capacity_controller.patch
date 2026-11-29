@@ -1,0 +1,126 @@
+--- a/scripts/h200_resident_campaign.py
++++ b/scripts/h200_resident_campaign.py
+@@ -56,10 +56,29 @@
+         'prior_repair_evidence':'h200/20261127_job16210814_priority/gpu1_native_linker/results/P0_native_L2_counter_review.json'})
+ 
+ 
++def capacity_config(root,path,batch,context,profile):
++    """Explicit new engine-capacity configuration; default bytes are untouched."""
++    if profile=='default':return path
++    assert profile=='b32_headroom087_v1' and (batch,context)==(32,4096), 'capacity profile is only B32/C4096'
++    data=load(path)
++    assert data['batch_sizes']==[32] and data['context_lengths']==[4096]
++    assert data['precision']=='BF16' and data['generated_tokens']==64 and data['seed']==20261013
++    assert data['engine']['enforce_eager'] and data['engine']['gpu_memory_utilization']==.85
++    data['engine']['gpu_memory_utilization']=.87
++    data['engine_capacity_profile']={'version':profile,'only_engine_change':'gpu_memory_utilization0.85to0.87',
++        'scope':'new capacity configuration; original barrier, exact output and all scientific gates unchanged; never pooled with default configuration'}
++    target=path.with_name(path.stem+'_'+profile+'.json')
++    if target.exists():assert load(target)==data,'immutable capacity config differs'
++    else:write(target,data)
++    return target
++
++
+ def acquire(worker,acquisition,proof=False,pilot=False,batch=1,context=4096,conditioned=False,proof_remainder=False):
+     selected_conditions=conditions(pilot,proof,proof_remainder)
+     label=f'resident_b{batch}_c{context}_a{acquisition}'+('_pilot' if pilot else '_proof' if proof else '')
+     cfg=config(worker.root,'eager',context,3 if proof else 10,batch)
++    profile=getattr(worker,'resident_capacity_profile','default')
++    cfg=capacity_config(worker.root,cfg,batch,context,profile)
+     conditioning_declaration=None
+     if conditioned:
+         data=load(cfg)
+@@ -97,6 +116,10 @@
+              'run':str(run),'status':'failed','process_status':proc['status'],'qualified':False,
+              'producer_elapsed_s':proc.get('elapsed_s'),'protocol_scope':'one full resident model per acquisition; sequential conditions, never pooled with fresh-model-per-point',
+              'conditioning':conditioning_declaration}
++        if profile!='default':
++            row.update(engine_capacity_profile=profile,config_path=str(cfg),case_config_sha256=sha(cfg))
++            row['repair_route']+='__'+profile
++            row['protocol_scope']+='; explicit '+profile+' engine capacity configuration, no default timing pooling'
+         record=data.get('conditions',{}).get(name,{})
+         row['allocation']=record.get('allocation',{})
+         row['actual_sm_count']=row['allocation'].get('actual_sm_count')
+@@ -177,6 +200,10 @@
+     result['conditioning']={'protocol':'memory_settle_v3','seconds':1.0,'buffer_bytes':256*1024**2,
+         'scope':'conditioned decode only; changes cache history and adds untimed TTFT; not the original unconditioned latency'} if conditioned else None
+     if conditioned:result['scope']+='; all thresholds conditional on fixed memory_settle_v3; unconditioned thresholds remain separate'
++    profile=getattr(worker,'resident_capacity_profile','default')
++    if profile!='default':
++        result['engine_capacity_profile']=profile
++        result['scope']+='; explicit '+profile+' engine capacity configuration; no default-profile pooling'
+     write(worker.root/'results'/f'curve_eager_b{batch}_c{context}.json',result)
+     if (batch,context)==(1,4096):write(worker.root/'results/curve_eager.json',result)
+     return result
+@@ -217,7 +244,16 @@
+     return decision
+ 
+ 
+-def primary(worker,conditioned=False,batch=1,context=4096):
++def primary(worker,conditioned=False,batch=1,context=4096,capacity_profile='default'):
++    assert capacity_profile in ('default','b32_headroom087_v1')
++    assert capacity_profile=='default' or (batch,context)==(32,4096), 'capacity profile is only B32/C4096'
++    worker.resident_capacity_profile=capacity_profile
++    if capacity_profile!='default':
++        limitation(worker.root,'resident_capacity_profile',
++            'New B32/C4096 engine capacity configuration: gpu_memory_utilization0.85to0.87. Original default pilot failed strict per-tick request completeness. Capacity cause remains unresolved until actual new-pilot evidence; no original result promoted.',
++            'configs/*b32_headroom087_v1*.json; original job16327669/gpu1 resident pilot log',
++            'One explicit bounded resource repair with own stock/full/40 proof and unchanged full64 Dynamic/StaticCache gate; all default failures retained',
++            'Only proceed after this profile passes own pilot, strictHF, all7actualdecoderproofs and fresh3x9x10cohort; preserve failures and never pool with default configuration')
+     assert batch in (1,8,32) and context in (4096,16384,32704), 'unsupported resident follow-up shape'
+     build_environment(worker)
+     inventory=worker.execute('inventory',[worker.py,worker.script/'inventory.py','--gpu-uuid',worker.uuid,
+--- a/scripts/h200_priority_campaign.py
++++ b/scripts/h200_priority_campaign.py
+@@ -755,6 +755,8 @@
+     flags=['--resident-first','--resident-batch',str(getattr(args,'resident_batch',1)),
+            '--resident-context',str(getattr(args,'resident_context',4096))]
+     if getattr(args,'resident_conditioned',False):flags.append('--resident-conditioned')
++    if getattr(args,'resident_capacity_profile','default')!='default':
++        flags+=['--resident-capacity-profile',args.resident_capacity_profile]
+     if getattr(args,'spare_prefill_first',False):flags.append('--spare-prefill-first')
+     if getattr(args,'spare_resident_batch',None) is not None:
+         flags+=['--spare-resident-batch',str(args.spare_resident_batch)]
+@@ -774,9 +776,12 @@
+                 batch=args.spare_resident_batch,context=4096)
+         from h200_prefill_campaign import capture
+         return capture(worker,1024)
+-    return (h200_resident_campaign.primary(worker,conditioned=args.resident_conditioned,
+-                batch=args.resident_batch,context=args.resident_context) if index==0
+-            else h200_resident_campaign.secondary(worker,conditioned=args.resident_conditioned))
++    if index==0:
++        options={'conditioned':args.resident_conditioned,'batch':args.resident_batch,'context':args.resident_context}
++        if getattr(args,'resident_capacity_profile','default')!='default':
++            options['capacity_profile']=args.resident_capacity_profile
++        return h200_resident_campaign.primary(worker,**options)
++    return h200_resident_campaign.secondary(worker,conditioned=args.resident_conditioned)
+ 
+ 
+ def coordinator(args):
+@@ -790,6 +795,8 @@
+            'Separate eager Qwen2.5-32B BF16/TP1 B1/C4096 SM curve first; optimized restriction remains blocked by prior measured context escape and bounded repair failure. Spare UUID: missing full-target DRAM/L2 evidence, then contexts only after the core disposition.'
+            if getattr(args,'eager_first',False) else
+            'Primary: optimized Qwen2.5-32B BF16/TP1 B1/C4096 SM curve. Secondary UUID: independent native controls.')
++    if getattr(args,'resident_capacity_profile','default')!='default':
++        scope+=' Explicit primary capacity profile '+args.resident_capacity_profile+'; original default failures remain separate and all correctness/placement/clock/isolation gates remain unchanged.'
+     if getattr(args,'resident_first',False) and getattr(args,'spare_resident_batch',None):
+         scope=scope.replace('spare full-GPU contexts after core disposition.',
+             f'spare independent resident eager B{args.spare_resident_batch}/C4096 proof/HF/curve; no duplicate full-GPU context cohort.')
+@@ -1036,6 +1043,8 @@
+     p.add_argument('--resident-batch',type=int,choices=(1,8,32),default=1)
+     p.add_argument('--resident-context',type=int,choices=(4096,16384,32704),default=4096)
+     p.add_argument('--resident-conditioned',action='store_true',help='separate prospectively fixed memory_settle_v3 decode scope')
++    p.add_argument('--resident-capacity-profile',choices=('default','b32_headroom087_v1'),default='default',
++                   help='explicit primary B32/C4096 capacity repair; separate config/route, unchanged scientific gates')
+     p.add_argument('--reuse-full-context-certificate',type=Path,action='append',default=[],
+                    help='reuse independently verified prior full-device shape in its original UUID/source scope')
+     p.add_argument('--spare-prefill-first',action='store_true',help='after verified published broad core, use the spare for the1Kprefill3x10comparison')
+@@ -1046,6 +1055,8 @@
+     if a.resident_first and not a.eager_first:p.error('--resident-first requires --eager-first')
+     if (a.resident_batch!=1 or a.resident_context!=4096 or a.resident_conditioned or a.spare_prefill_first or a.spare_resident_batch) and not a.resident_first:
+         p.error('resident shape/conditioning options require --resident-first')
++    if a.resident_capacity_profile!='default' and (not a.resident_first or (a.resident_batch,a.resident_context)!=(32,4096)):
++        p.error('--resident-capacity-profile requires --resident-first --resident-batch32 --resident-context4096')
+     if a.spare_prefill_first and a.spare_resident_batch:p.error('select one spare-worker scope')
+     if a.resident_batch!=1 and a.resident_context!=4096:p.error('resident width sweeps currently require context4096')
+     if a.core_first and a.worker is None and a.prior_kv_pilot is None:p.error('--core-first coordinator/bootstrap requires --prior-kv-pilot')
