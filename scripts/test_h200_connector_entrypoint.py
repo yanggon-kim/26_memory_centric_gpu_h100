@@ -48,6 +48,27 @@ class Entry(unittest.TestCase):
                 self.assertEqual(entry.main(args),core.with_name(core.name+'_connector_semantic_capture'))
                 self.assertIn('--semantic-modules',run.call_args_list[1].args[0])
 
+    def test_eager_diagnostic_requires_own_reference_and_distinct_roots(self):
+        with tempfile.TemporaryDirectory() as folder:
+            package,core,_,args=self.case(folder)
+            eager=core.with_name(core.name+'_eagerref');core.rename(eager)
+            certificate=eager/'model/results/native_model_CPU_review.json'
+            outcome=json.loads((eager/'results/worker_outcome.json').read_text())
+            outcome['model_review']=str(certificate)
+            (eager/'results/worker_outcome.json').write_text(json.dumps(outcome))
+            args.reference_engine='eager';args.semantic_modules=True
+            with patch.object(entry,'PACKAGE',package),patch.dict('os.environ',SLURM_JOB_ID='123'),patch.object(entry.subprocess,'run') as run:
+                self.assertEqual(entry.main(args),eager.with_name(eager.name+'_connector_semantic_capture'))
+                command=run.call_args_list[0].args[0]
+                self.assertEqual(command[command.index('--reference-engine')+1],'eager')
+
+    def test_eager_diagnostic_cannot_reuse_graph_reference_root(self):
+        with tempfile.TemporaryDirectory() as folder:
+            package,_,_,args=self.case(folder);args.reference_engine='eager'
+            with patch.object(entry,'PACKAGE',package),patch.dict('os.environ',SLURM_JOB_ID='123'),patch.object(entry.subprocess,'run') as run:
+                with self.assertRaisesRegex(AssertionError,'fresh current-job'):entry.main(args)
+                self.assertEqual(run.call_count,1)
+
     def test_tampered_or_wrong_job_certificate_is_rejected(self):
         for failure in ('tampered', 'wrong_job'):
             with self.subTest(failure=failure), tempfile.TemporaryDirectory() as folder:

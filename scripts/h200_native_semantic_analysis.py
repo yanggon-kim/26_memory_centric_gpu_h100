@@ -6,6 +6,7 @@ import sqlite3
 from h200_priority_campaign import load,sha
 from h200_connector_timeline import read,union_ns
 from h200_native_semantic_ranges import PROTOCOL,CATEGORIES,EXTRA_MODULES
+from h200_scope_index import ScopeIndex
 
 
 def associate(timeline, document, ranges, role, request):
@@ -25,10 +26,11 @@ def associate(timeline, document, ranges, role, request):
         assert (e['role'],e['request_id'],e['mode'],e['trial'])==(role,request,'metadata_control',3)
         assert e['label']==f'h200_model/{e["index"]}/{e["category"]}/{e["module"]}'
         assert all(e[k]==v for k,v in bindings[e['module']].items())
+    scopes_index=ScopeIndex(ranges)
     groups={};unmatched=[];ambiguous=[];assignments=[]
     for k in timeline['selected_kernels']:
         api=k['launch_API']
-        scopes=[r for r in ranges if r['globalTid']==api['globalTid'] and r['start']<=api['start']<=api['end']<=r['end']]
+        scopes=scopes_index.containing(api)
         closest=[]
         if scopes:
             length=min(r['end']-r['start'] for r in scopes)

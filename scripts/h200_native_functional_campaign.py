@@ -161,12 +161,15 @@ def main(args):
     cutoff = (end-dt.timedelta(seconds=900)).timestamp()
     context=getattr(args,'context',128)
     assert context in (128,16384,32704) and context+64<=32768
-    suffix='' if context==128 else '_c'+str(context)
+    reference_engine=getattr(args,'reference_engine','graph')
+    assert reference_engine in ('graph','eager')
+    suffix=('' if context==128 else '_c'+str(context))+('_eagerref' if reference_engine=='eager' else '')
     root = PACKAGE/'h200'/f'{dt.datetime.now():%Y%m%d}_job{job}_native_functional{suffix}'
     for name in ('environment','results','logs','analysis','configs'):
         (root/name).mkdir(parents=True,exist_ok=False)
     (root/'analysis/report.md').write_text('# Native model KV functional prerequisites\n\nNo deployment timing or serving qualification. Preserve known-data component, metadata-only model controls and intrusive payload proof separately. At initial setup, no GPU measurements had been made.\n')
-    outcome = {'status':'preparing','job_id':job,'quantitative_qualified':False,'serving_qualified':False}
+    outcome = {'status':'preparing','job_id':job,'quantitative_qualified':False,'serving_qualified':False,
+        'reference_engine':reference_engine,'timing_scope':'instrumented eager diagnostic; no optimized timing transfer' if reference_engine=='eager' else 'optimized reference; functional pilot only'}
     active_root = root
     counter_task=None
     write(root/'STATUS.json',outcome)
@@ -247,7 +250,7 @@ def main(args):
                 limitation(root,'optional_native_counter_start',str(error),'results/optional_native_counter_start_failure.json',
                     'Bounded optional spare-device control; required model functional stages are independent',
                     'Inspect the preserved startup error; continue required model gates without claiming counters')
-        reference_root = bases[0]; cfg = config(reference_root,'graph',context,3,1)
+        reference_root = bases[0]; cfg = config(reference_root,reference_engine,context,3,1)
         active_root = reference_root
         write(root/'STATUS.json',dict(outcome,status='running_stock_reference',stage=f'new C{context} full64stock and strict dualHF'))
         source = reference_root/'runs/P0_native_model_reference/run.json'
@@ -318,6 +321,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--preceding-job',default='16238357')
     parser.add_argument('--context',type=int,choices=(128,16384,32704),default=128)
+    parser.add_argument('--reference-engine',choices=('graph','eager'),default='graph')
     parser.add_argument('--spare-native-counter',action='store_true',help='Independent known512MiB DRAM/L2 counter control on GPU1while GPU0runs its required stock/HFreference')
     args=parser.parse_args()
     main(args)

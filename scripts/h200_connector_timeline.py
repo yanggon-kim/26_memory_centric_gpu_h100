@@ -10,6 +10,7 @@ from collections import defaultdict
 import json
 from pathlib import Path
 import sqlite3
+from h200_scope_index import ScopeIndex
 
 
 def union_ns(intervals):
@@ -66,6 +67,9 @@ def read(path,actor_pid,range_name):
                 assert row['end']>=row['start']
                 row['table']=table
                 apis[(base,row['correlationId'])].append(row)
+        connector_scopes=ScopeIndex([r for r in ranges
+            if r['resolved_text'].startswith('h200_connector/')
+            and r.get('endGlobalTid') in (None,r['globalTid'])])
         kernels=[];unresolved=[];outside=[];all_actor=0;foreign=set()
         for raw in db.execute('SELECT rowid AS event_rowid,* FROM CUPTI_ACTIVITY_KIND_KERNEL'):
             row=dict(raw);base=row['globalPid']
@@ -83,10 +87,7 @@ def read(path,actor_pid,range_name):
             api=candidates[0]
             if not selected['start']<=api['start']<=api['end']<=selected['end']:
                 outside.append(row['event_rowid']);continue
-            scopes=[r for r in ranges if r['resolved_text'].startswith('h200_connector/')
-                and r['globalTid']==api['globalTid']
-                and r.get('endGlobalTid') in (None,r['globalTid'])
-                and r['start']<=api['start']<=api['end']<=r['end']]
+            scopes=connector_scopes.containing(api)
             innermost=[]
             if scopes:
                 duration=min(r['end']-r['start'] for r in scopes)

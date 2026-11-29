@@ -706,7 +706,7 @@ def continuation_task(task, root):
     return subroot
 
 
-def continue_allocation(root, end, closeout_buffer=1800):
+def continue_allocation(root, end, closeout_buffer=1800, unavailable_gpus=None):
     """Keep the same authorized job available for result-driven follow-up work.
 
     Tasks are explicit versioned script/argument records, never shell strings.
@@ -724,7 +724,16 @@ def continue_allocation(root, end, closeout_buffer=1800):
             result_path=source.with_name(source.name.replace('.task.json','.result.json'))
             if result_path.exists():continue
             try:
-                task=load(source);subroot=continuation_task(task,root)
+                task=load(source)
+                # A separately supervised coordinator can occupy one device.
+                # Leave its queued tasks untouched until that process exits.
+                if unavailable_gpus is not None and task.get('gpu') in unavailable_gpus():continue
+                subroot=continuation_task(task,root)
+                if cutoff-time.time()<task.get('timeout_s',1800)+30:
+                    write(result_path,{'status':'deferred_budget','task_sha256':sha(source),
+                        'required_s':task.get('timeout_s',1800)+30,
+                        'scope':'Complete declared producer bound no longer fits; no GPU task launched'})
+                    continue
                 session=load(subroot/'session.json')
                 session['source_commit']=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
                 session_path=subroot/('session_'+task['id']+'.json')

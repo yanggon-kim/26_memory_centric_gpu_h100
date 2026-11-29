@@ -44,7 +44,8 @@ def main(a):
 
     def trial(engine,prompts,sampling,prefix,torch,output_dir,sensor=None,
               profile_capture=False,observer=None,hardware_sampler=None):
-        if not profile_capture and not getattr(a,'pressure',None) and not getattr(a,'layer_events',False):
+        if not profile_capture and not any((getattr(a,'pressure',None),getattr(a,'layer_events',False),
+                                           getattr(a,'empty_layer_events',False),getattr(a,'ordinary_control',False))):
             return original(engine,prompts,sampling,prefix,torch,output_dir,sensor,
                             False,observer,hardware_sampler)
         original_step=engine.step
