@@ -1,0 +1,46 @@
+{
+  "prepared_utc": "2026-11-29T13:22:42.443969+00:00",
+  "status": "prepared_not_activated",
+  "priority": "P1b bounded capacity investigation after current16Kcohort; no duplicate reservation",
+  "task": {
+    "id": "P1b_b32_c4096_stock_headroom087_resource_pilot_a0",
+    "gpu": 1,
+    "script": "controlled_vllm_experiments.py",
+    "arguments": [
+      "--config",
+      "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/b32_headroom_preparation_20261129/configs/qwen32b_eager_b32_c4096_t3_memory_settle_v3_util087.json",
+      "--output",
+      "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16327669_priority/gpu1/runs/P1b_b32_c4096_stock_headroom087_resource_pilot_a0",
+      "--mode",
+      "timing",
+      "--batch",
+      "32",
+      "--context",
+      "4096",
+      "--generated-tokens",
+      "64"
+    ],
+    "timeout_s": 1200
+  },
+  "configuration": "h200/20261127_resident_preparation/b32_headroom_preparation_20261129/configs/qwen32b_eager_b32_c4096_t3_memory_settle_v3_util087.json",
+  "config_sha256": "910ce125789f7f3411894d3d9a08b64219b4e075eb67f82b79c1bcdbef4b9475",
+  "base_config": "h200/20261129_job16327669_priority/gpu1/configs/qwen32b_eager_b32_c4096_t3_memory_settle_v3.json",
+  "base_config_sha256": "0bb7dab3164586bfe12eff467c00c0bcab7f63d92c3b8978a2443b4a7de9d280",
+  "script_sha256": "3295a8bd9359d7f9ba002345daea7148635d28e6bb6bb4cb52dd8352432be898",
+  "only_engine_change": {
+    "gpu_memory_utilization": {
+      "from": 0.85,
+      "to": 0.87
+    }
+  },
+  "activation_conditions": [
+    "Both existing workers finished and parent coordinator explicitly awaiting_reviewed_continuation; current core comparison published or bounded terminal scientific disposition.",
+    "Same current Slurm job RUNNING, UUID1matches original GPU-65a6b105-6e04-92aa-fa60-593cfe4d76ca, source/config pins unchanged, no live selected-device producer.",
+    "At least1500seconds before actual EndTime-minus900seconds cutoff;1200sproducer bound plus300sinspection reserve. Earlier preemption remains possible.",
+    "Activate through coordinator versioned task interface only. No observer mutation of active run metadata; no unsupervised GPU launch. If terminal, retire this task and prepare fresh allocation-specific identity."
+  ],
+  "scope": "Stock eager resource/output pilot only,3warmups/3diagnostic trials at sameB32/C4096/full64outputs. No timing qualification, completeSMcurve, kernelplacement, cache-preemption cause, or threshold is established by exit0. This is a new engine-capacity configuration, never pooled with failed.85cohort.",
+  "after_pilot": "Require controlled validator, fullall-requestbarrier/63tickcount/repeatedexactoutput, source/process/isolation/conditioning receipts and reported actualKVcapacity. If passed and time permits, run unchanged hf_full_reference.py against new source-run on sameUUID. A separate actual-decoderproof plus fresh3x9x10cohort is needed for a newcapacity-profileSMcurve. Preserveallfailures.",
+  "cause_status": "Current.85failure occurs at strictper-tickrequestcount/IDassertion.132640reportedKVtoken slots vs133120upperlogical demand suggests capacity risk; runtime didnotrecord schedulerpreemptions,so causal attributionunresolved.",
+  "HF_cache_clarification": "Current hf_full_reference.py StaticCache already uses context+generatedtokens=4160, independently of config maximum_cache_length8192. No HFcache/oracle change proposed."
+}
