@@ -1,0 +1,19 @@
+{
+  "observed_utc": "2026-11-29T17:05:52.274672+00:00",
+  "job_id": "16333598",
+  "runtime_check": {
+    "exit_code": 0,
+    "elapsed_s": 251.99648594856262,
+    "command": [
+      "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/bin/python",
+      "-u",
+      "-c",
+      "import torch,vllm,transformers; assert torch.__version__.split('+')[0]=='2.11.0'; assert vllm.__version__=='0.22.1'; assert transformers.__version__=='4.57.6'; assert torch.version.cuda=='13.0'; assert torch.cuda.device_count()==2; print(torch.__version__,vllm.__version__,transformers.__version__,torch.version.cuda); print([(str(torch.cuda.get_device_properties(i).uuid),torch.cuda.get_device_properties(i).name,torch.cuda.get_device_properties(i).multi_processor_count) for i in range(2)])"
+    ],
+    "classification": "environment preparation; no model result"
+  },
+  "log": "2.11.0+cu130 0.22.1 4.57.6 13.0\n[('e69cd3fe-c538-bb48-ae75-6317240c67be', 'NVIDIA H200', 132), ('68449777-6172-6e6a-60b6-f8021e386324', 'NVIDIA H200', 132)]\n",
+  "source_sha256": "fd6dd15c84851f0b39e87c44297bb491c9f5c05aa112f217bda89338b9ac5ffa",
+  "same_original_process_completed": true,
+  "new_model_measurement": false
+}
