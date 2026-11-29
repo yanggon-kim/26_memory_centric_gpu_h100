@@ -405,3 +405,7 @@ Job16294405RUNNING on actual owned pair GPU-5ab89b6c-e4a6-4d35-9f7c-bd249ef49cb3
 The complete 64-token conditioned eager pilot on GPU-7b97881b-0162-f053-5bca-fd4cf7d96ded matched both DynamicCache and unchanged StaticCache HF routes, each with three warmups and three diagnostic trials. The observer rechecked process/source/idle/monitor/log provenance and all input hashes; it wrote only to the preparation directory. This qualifies the exact-reference gate only. The full decoder-placement proof and three-acquisition timing curve remain pending; no new thresholds, clean latency or serving claim.
 
 Reproduce: `/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B h200/20261127_resident_preparation/verify_resident_reference_16312781.py`. Evidence: `results/resident_16k_HF_verification_16312781.json`.
+
+### R16 qualified prior full-GPU 4K reuse observed — 2026-11-29 10:43 UTC
+
+The actual GPU1 coordinator wrote `reused_full_graph_b1_c4096.json`, launched no new full4K comparison and advanced to the optimized16Kproof. Observer re-execution of the certificate validator reproduced the receipt exactly and rehashed its original inputs. The prior result retains its original physical UUID, source identity and conditioning scope; this is orchestration validation, not a new current-device performance result. Observer evidence: `results/full_context_reuse_observation_16312781.json`.
