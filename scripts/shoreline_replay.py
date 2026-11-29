@@ -34,8 +34,14 @@ def main():
     parser.add_argument('--batch',type=int);parser.add_argument('--context',type=int)
     parser.add_argument('--generated-tokens',type=int,default=64)
     parser.add_argument('--fraction',type=float)
+    parser.add_argument('--force-green',action='store_true')
+    parser.add_argument('--rebind-step',action='store_true')
+    parser.add_argument('--rounding',choices=['ceil','nearest'],default='ceil')
     parser.add_argument('--pressure',choices=['normal','pressure'])
-    parsed=parser.parse_args(args);parsed.output.mkdir(parents=True,exist_ok=False)
+    parsed=parser.parse_args(args)
+    if parsed.fraction is None and (parsed.force_green or parsed.rebind_step or parsed.rounding!='ceil'):
+        parser.error('restriction controls require an explicit --fraction')
+    parsed.output.mkdir(parents=True,exist_ok=False)
     try:
         if parsed.fraction is not None:
             import shoreline_restricted_decode
