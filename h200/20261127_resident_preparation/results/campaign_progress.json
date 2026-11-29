@@ -68,16 +68,17 @@
       "evidence": "h200/20261127_job16233972_priority/gpu1/results/full_context_CPU_review.json",
       "active_attempt": {
         "job_id": "16312781",
-        "status": "quantitative_acquisition1_running",
+        "status": "two_complete_acquisitions_final_pending",
         "batch": 1,
         "context": 16384,
         "protocol": "resident_eager_memory_settle_v3",
         "evidence": "h200/20261127_resident_preparation/results/allocation_start_observation_16312781.json",
         "qualified_comparison": false,
         "completed_acquisitions": [
-          0
+          0,
+          1
         ],
-        "completed_timed_requests": 90
+        "completed_timed_requests": 180
       }
     },
     {
@@ -643,7 +644,7 @@
     "publication_commit": "d3b7e0ad",
     "verification": "h200/20261127_resident_preparation/results/full_context_c4096_verification_16305398.json"
   },
-  "latest_status": "R16optimized32704cohort complete3x10and independentlyreproduced;clockrejected,latencyNA,parentpublished9397525a. GPU1workerfinished; parentstillownsallrootswhileGPU0eager16Kacquisition1runs. PreparedB32pilot remainsinactive.",
+  "latest_status": "R16eager16Kacquisitions0and1complete, all18conditiongates independently reproduced/180timedrequests/11340ticks; parentpublished12aae5b7. Thirdacquisitionpending/running, noqualifiedcurve/thresholdyet. FullGPU32704completeclockrejectionindependentlyreproducedandpublished850c4e08.",
   "next_prior_KV_software_admission": "h200/20261127_resident_preparation/results/next_prior_KV_admission_16305398.json",
   "current_job_state": "RUNNING",
   "full_context_reuse_adapter": {
@@ -715,11 +716,11 @@
     "scope": "Conditioned optimized fullGPU32704decode; exactoutputs/source/process/isolation/placement/conditioning passed; all3clockgates rejected. No qualifiedcleanlatency,restrictedthreshold,energy,BWorservingclaim."
   },
   "current_16k_eager_acquisition_verification": {
-    "complete_acquisitions": 1,
-    "timed_requests": 90,
-    "individual_clock_passes": 9,
+    "complete_acquisitions": 2,
+    "timed_requests": 180,
+    "individual_clock_passes": 18,
     "qualified_complete_curve": false,
-    "evidence": "h200/20261127_resident_preparation/results/resident_curve_verification_a1_16312781.json",
+    "evidence": "h200/20261127_resident_preparation/results/resident_curve_verification_a2_16312781.json",
     "next_verifier_command": "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B h200/20261127_resident_preparation/verify_resident_curve_16312781.py --acquisitions 3",
     "run_condition": "Only after all three producers and all27cleanconditions are complete; this verifier writes only observer outputs underpreparation."
   },
