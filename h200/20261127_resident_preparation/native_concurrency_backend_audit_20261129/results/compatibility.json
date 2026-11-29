@@ -1,0 +1,94 @@
+{
+  "observed_utc": "2026-11-29T17:13:39.132060+00:00",
+  "classification": "CPU source/API compatibility audit, no GPU validation or installed hook",
+  "pinned_engine_sha256": "bcbb73c586bc82d51c84e89e6b0dca9dc2354fa7a48856c1ae3a9f7dc45fd17a",
+  "signatures": {
+    "P2pNcclEngine.recv_tensor": {
+      "positional_parameters": [
+        "tensor_id",
+        "remote_address"
+      ],
+      "line": 308,
+      "source": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/p2p/p2p_nccl_engine.py",
+      "source_sha256": "bcbb73c586bc82d51c84e89e6b0dca9dc2354fa7a48856c1ae3a9f7dc45fd17a"
+    },
+    "TensorMemoryPool.free": {
+      "positional_parameters": [
+        "addr"
+      ],
+      "line": 146,
+      "source": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/p2p/tensor_memory_pool.py",
+      "source_sha256": "03698c4c5289d73058128d203e17b5ebafa6b354bf80068be19b3db542cc6d37"
+    },
+    "TensorMemoryPool.store_tensor": {
+      "positional_parameters": [
+        "tensor"
+      ],
+      "line": 183,
+      "source": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/p2p/tensor_memory_pool.py",
+      "source_sha256": "03698c4c5289d73058128d203e17b5ebafa6b354bf80068be19b3db542cc6d37"
+    },
+    "TensorMemoryPool.load_tensor": {
+      "positional_parameters": [
+        "addr",
+        "dtype",
+        "shape",
+        "device"
+      ],
+      "line": 222,
+      "source": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/p2p/tensor_memory_pool.py",
+      "source_sha256": "03698c4c5289d73058128d203e17b5ebafa6b354bf80068be19b3db542cc6d37"
+    }
+  },
+  "native_pool_calls": [
+    {
+      "method": "recv_tensor",
+      "operation": "load_tensor",
+      "line": 323,
+      "call": "self.pool.load_tensor(addr, dtype, shape, self.device)"
+    },
+    {
+      "method": "listen_for_requests",
+      "operation": "store_tensor",
+      "line": 408,
+      "call": "self.pool.store_tensor(tensor)"
+    },
+    {
+      "method": "get_finished",
+      "operation": "free",
+      "line": 565,
+      "call": "self.pool.free(addr)"
+    }
+  ],
+  "input_sha256": {
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/p2p/p2p_nccl_engine.py": {
+      "copy": "inputs/p2p_nccl_engine.py",
+      "sha256": "bcbb73c586bc82d51c84e89e6b0dca9dc2354fa7a48856c1ae3a9f7dc45fd17a"
+    },
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/p2p/tensor_memory_pool.py": {
+      "copy": "inputs/tensor_memory_pool.py",
+      "sha256": "03698c4c5289d73058128d203e17b5ebafa6b354bf80068be19b3db542cc6d37"
+    },
+    "h200/20261127_resident_preparation/h200_pool_ownership_hooks.py": {
+      "copy": "inputs/h200_pool_ownership_hooks.py",
+      "sha256": "88295ddb11a8275cfdea0ffbc38a849e42723c8ac7d39b05e6127d8a3dfc7aa2"
+    },
+    "h200/20261127_resident_preparation/h200_pool_request_ownership.py": {
+      "copy": "inputs/h200_pool_request_ownership.py",
+      "sha256": "dec2540dcfa0c30b5e8c4c04b9a4b420b2af5349cb6a4401bcc1e4704812a2b4"
+    },
+    "scripts/h200_native_model_pilot.py": {
+      "copy": "inputs/h200_native_model_pilot.py",
+      "sha256": "a899fc8ee34e53e7607f5f4a5bc0a5b2d05fee3cfd8781aa506a71211c71c411"
+    }
+  },
+  "canonical_source_modified": false,
+  "installed_backend_modified": false,
+  "GPU_execution": false,
+  "limitations": [
+    "Existing NativeLedger uses one global active row and cannot establish concurrent request ownership.",
+    "Actual backend stores from its receive-message method, loads under explicit recv_tensor, and frees through get_finished; overlapping requests need conservative generation ownership.",
+    "Hook shutdown must follow quiescent owned calls; current serialized proof does not establish concurrent shutdown or sustained capacity."
+  ],
+  "next_required_integration": "At terminal source boundary, implement a separate multi-request controller and versioned per-request ownership observer; retain original serial protocol. Validate actual multi-request payload/output/source/isolation/completion before open-loop load or clean timing."
+}
