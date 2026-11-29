@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T13:11:34.876770+00:00",
+  "updated_utc": "2026-11-29T13:18:40.075718+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16327669",
@@ -69,7 +69,7 @@
       "evidence": "h200/20261127_job16233972_priority/gpu1/results/full_context_CPU_review.json",
       "active_attempt": {
         "job_id": "16327669",
-        "status": "fresh_pilots_running",
+        "status": "16Kpilot_passed_four_point_proof_running_B32pilot_blocked",
         "batch": 1,
         "context": 16384,
         "protocol": "resident_eager_memory_settle_v3",
@@ -148,21 +148,24 @@
     "request only2H200s; no overlapping replacement allocation",
     "visible squeue checks approximately300s apart"
   ],
-  "current_results": "h200/20261128_job16305398_priority_repair2",
-  "next_job_id": "16305398",
-  "next_job_state": "PENDING",
-  "next_scope": "Prospective conditioned B1/C16384 eager SM curve; independent fullGPU contexts. Do not repeat complete producer clock-rejected cohort.",
-  "last_closed_job_id": "16295410",
+  "current_results": "h200/20261129_job16327669_priority",
+  "next_job_id": null,
+  "next_job_state": null,
+  "next_scope": "Finish fresh16Kconditioned eager cohort; B32pilot blocked on per-tick request/output consistency. After both workers finish select eligible traffic/paired followup via coordinator.",
+  "last_closed_job_id": "16312781",
   "current_job_time_limit": "02:00:00",
-  "current_bootstrap": "h200/20261128_job16305398_bootstrap_repair1",
-  "current_node": null,
-  "current_allocation_end": "2026-11-29T03:34:41+00:00",
-  "current_first_preemption_eligible": "2026-11-29T02:34:39+00:00",
-  "current_GPU_UUIDs": [],
+  "current_bootstrap": "h200/20261129_job16327669_bootstrap",
+  "current_node": "atl1-1-03-020-11-0",
+  "current_allocation_end": "2026-11-29T15:01:39+00:00",
+  "current_first_preemption_eligible": "2026-11-29T14:01:39+00:00",
+  "current_GPU_UUIDs": [
+    "GPU-2779f29d-9f2a-0102-9d29-b982904324b9",
+    "GPU-65a6b105-6e04-92aa-fa60-593cfe4d76ca"
+  ],
   "next_excluded_nodes": [
     "atl1-1-02-014-9-0"
   ],
-  "last_closed_results": "h200/20261128_job16294405_native_functional_c16384",
+  "last_closed_results": "h200/20261129_job16312781_priority",
   "last_closed_archive": {
     "root": "h200/20261129_job16312781_priority",
     "receipt": "h200/20261129_job16312781_priority/results/archive_transfer_3f0e57662c1b.json",
@@ -318,7 +321,7 @@
   "last_closed_bootstrap": null,
   "last_scheduler_observation": {
     "job_id": "16327669",
-    "observed_utc": "2026-11-29T13:10:37+00:00",
+    "observed_utc": "2026-11-29T13:17:53+00:00",
     "state": "RUNNING",
     "reason": null,
     "priority": 2,
@@ -334,14 +337,14 @@
     "end_time": "2026-11-29T15:01:39+00:00",
     "node_list": "atl1-1-03-020-11-0",
     "scheduler_command": "timeout 25s squeue -h -j 16327669 -o '%i|%T|%l|%Q|%M|%R'",
-    "raw": "16327669|RUNNING|2:00:00|2|8:59|atl1-1-03-020-11-0",
+    "raw": "16327669|RUNNING|2:00:00|2|16:14|atl1-1-03-020-11-0",
     "classification": "verified_live_allocated_Slurm_job",
     "poll_interval_s": 300,
-    "next_scheduler_poll_not_before_utc": "2026-11-29T13:15:37+00:00",
-    "state_source": "squeue plus scontrol",
+    "next_scheduler_poll_not_before_utc": "2026-11-29T13:22:53+00:00",
+    "state_source": "current squeue; prior actual scontrol inventory",
     "slurm_submit_utc": "2026-11-29T11:43:01+00:00",
-    "query_started_utc": "2026-11-29T13:10:37+00:00",
-    "response_retrieved_utc": "2026-11-29T13:11:34.876770+00:00",
+    "query_started_utc": "2026-11-29T13:17:53+00:00",
+    "response_retrieved_utc": "2026-11-29T13:18:40.075718+00:00",
     "scheduler_start_forecast": null,
     "start_forecast_raw": "16327669|PENDING|N/A|(Priority)",
     "start_forecast_evidence": "h200/20261127_resident_preparation/results/scheduler_start_forecast_16327669_20261129T122741.json",
@@ -385,7 +388,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": "2026-11-29T13:15:37+00:00",
+  "next_scheduler_poll_not_before_utc": "2026-11-29T13:22:53+00:00",
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16295410.json",
     "job_id": "16295410",
@@ -764,7 +767,7 @@
       "scope": "Conditioned optimized fullGPU32704decode; exactoutputs/source/process/isolation/placement/conditioning passed; all3clockgates rejected. No qualifiedcleanlatency,restrictedthreshold,energy,BWorservingclaim."
     }
   ],
-  "latest_active_source_guard": "h200/20261127_resident_preparation/results/allocation_source_revalidation_16312781.json",
+  "latest_active_source_guard": "h200/20261127_resident_preparation/results/allocation_source_revalidation_16327669.json",
   "current_allocation_closeout": "h200/20261127_resident_preparation/results/allocation_closeout_16312781.json",
   "next_proof_reuse_job_plan": "h200/20261127_resident_preparation/results/next_resident_proof_reuse_submission_plan.json",
   "R16_eager_acquisition_verification": {
@@ -793,5 +796,20 @@
   },
   "retained_R3_counter_replay_audit": "h200/20261127_resident_preparation/results/retained_R3_counter_replay_audit_20261129.json",
   "current_allocation_start_observation": "h200/20261127_resident_preparation/results/allocation_start_observation_16327669.json",
-  "current_allocated_inventory": "h200/20261127_resident_preparation/results/allocated_inventory_16327669.json"
+  "current_allocated_inventory": "h200/20261127_resident_preparation/results/allocated_inventory_16327669.json",
+  "current_16k_pilot_status": {
+    "strict_full64_dual_HF": "passed",
+    "stock_green132_green40_pilot": "passed",
+    "four_point_actual_kernel_proof": "running",
+    "complete_acquisitions": 0,
+    "qualified_complete_curve": false
+  },
+  "current_B32_pilot_status": {
+    "status": "blocked_resident_pilot",
+    "assertion": "len(outputs)==len(prompts) and request_id set matches all requested IDs",
+    "stage": "stock warmup decode",
+    "full_curve_started": false,
+    "qualified": false,
+    "published_remote_SHA": "c06eb82edc5fe40d145d33649fdaae0cb22f33c4"
+  }
 }
