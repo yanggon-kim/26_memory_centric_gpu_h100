@@ -1,0 +1,16 @@
+{
+  "observed_utc": "2026-11-29T08:06:35+00:00",
+  "job_id": "16312781",
+  "queue_command": "timeout 25s squeue -h -j 16312781 -o '%i|%T|%l|%Q|%M|%R'",
+  "queue_exit_code": 124,
+  "queue_stdout": "",
+  "queue_stderr": "",
+  "accounting_command": "timeout 25s sacct -X -j 16312781 --starttime 2026-11-28 --format=JobID,State,Start,End,ElapsedRaw,AllocTRES,ExitCode --parsable2",
+  "accounting_exit_code": 0,
+  "accounting_raw": "JobID|State|Start|End|ElapsedRaw|AllocTRES|ExitCode\n16312781|PENDING|Unknown|Unknown|0||0:0\n",
+  "batch_output_exists": false,
+  "job_roots_found": [],
+  "classification": "same-job accounting verified nonterminal PENDING; controller observation timed out, not termination evidence",
+  "prior_failure": "results/scheduler_observation_failure_16312781.json",
+  "action": "Preserve reservation and frozen sources; retry same job in300seconds, without new submission."
+}
