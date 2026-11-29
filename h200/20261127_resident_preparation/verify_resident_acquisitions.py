@@ -34,6 +34,16 @@ def verify(root, batch, context, count):
 
     session = load(root / 'session.json')
     job = session['slurm_job_id']
+    observer_numpy = None
+    if count == 3:
+        assert Path(sys.prefix).resolve() == Path(session['python']).parent.parent.resolve(), 'Full bootstrap reproduction requires the measurement Python/NumPy environment; no tolerance or scientific gate change'
+        import numpy as np
+        observer_numpy = np.__version__
+        runtime_snapshot = root.parent / 'environment/runtime.txt'
+        if runtime_snapshot.exists():
+            versions = [line.split('==',1)[1] for line in pin(runtime_snapshot).read_text().splitlines() if line.lower().startswith('numpy==')]
+            assert versions == [observer_numpy], 'NumPy version differs from original allocated runtime snapshot'
+
     certificate_path = prep / 'results' / f'combined_placement_verification_{job}_{root.name}_b{batch}_c{context}.json'
     certificate = load(certificate_path)
     assert certificate['seven_actual_decoder_proofs_and_dual_HF_independently_reproduced']
@@ -101,6 +111,7 @@ def verify(root, batch, context, count):
     result = {'observed_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
               'job_id': job, 'batch': batch, 'context': context,
               'gpu_uuid': session['gpu_uuid'], 'NUM': session['frozen_source_identity'],
+              'observer_python':sys.executable, 'observer_numpy':observer_numpy,
               'complete_acquisitions_verified': count, 'timed_requests': count * 90,
               'pure_decode_ticks': count * 5670,
               'individual_clock_passes': sum(r['qualified'] for r in rows if not r['pilot']),
