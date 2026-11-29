@@ -151,10 +151,12 @@ def main():
     if staged:
         print(git('commit', '-q', '-m', a.message), flush=True)
     commit = git('rev-parse', 'HEAD')
+    remote_observations = []
     if a.push:
         subprocess.run(['git', 'push', 'origin', 'HEAD:refs/heads/codex/h200-phase01'], cwd=PACKAGE, check=True)
-        verify_remote_commit(commit)
+        remote_observations = verify_remote_commit(commit)
     print(json.dumps({'commit': commit, 'remote_verified': a.push,
+                      'remote_verification_observations':remote_observations,
                       'selected_files': len(selected), 'omitted_raw_file_count': len(omitted)}), flush=True)
     for root in a.root:
         pause = root/'.control/pause_after_checkpoint'
