@@ -409,3 +409,7 @@ Reproduce: `/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -
 ### R16 qualified prior full-GPU 4K reuse observed — 2026-11-29 10:43 UTC
 
 The actual GPU1 coordinator wrote `reused_full_graph_b1_c4096.json`, launched no new full4K comparison and advanced to the optimized16Kproof. Observer re-execution of the certificate validator reproduced the receipt exactly and rehashed its original inputs. The prior result retains its original physical UUID, source identity and conditioning scope; this is orchestration validation, not a new current-device performance result. Observer evidence: `results/full_context_reuse_observation_16312781.json`.
+
+### R16 full 16K eager placement proof independently reproduced — 2026-11-29 10:47 UTC
+
+Observer read-only SQLite queries reproduced all seven selected decoder windows: stock132 and Green132/112/96/80/56/40, each2553kernel launches, zero graph kernels and the matching context. Producer/source provenance and all input hashes passed. These prove available SM grants and actual kernel context membership, not occupancy or use of every granted SM. The complete clean three-acquisition curve remains pending. Reproduce: `/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B h200/20261127_resident_preparation/verify_resident_placement_16312781.py`. Evidence: `results/resident_16k_full_placement_gate_16312781.json`.
