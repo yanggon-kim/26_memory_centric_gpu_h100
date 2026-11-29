@@ -1,9 +1,9 @@
 {
-  "updated_utc": "2026-11-29T15:16:02.183566+00:00",
+  "updated_utc": "2026-11-29T15:28:23.483695+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16330883",
-  "current_observed_state": "RUNNING",
+  "current_observed_state": "PREEMPTED",
   "closed_job_ids": [
     "16163464",
     "16184819",
@@ -21,9 +21,10 @@
     "16295410",
     "16305398",
     "16312781",
-    "16327669"
+    "16327669",
+    "16330883"
   ],
-  "closed_allocated_gpu_hours": 26.474444444444444,
+  "closed_allocated_gpu_hours": 28.49,
   "families": [
     {
       "id": "P0",
@@ -891,7 +892,7 @@
     "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261128_job16305398_priority_repair1/results/P0_real_hf_kv.json"
   ],
   "next_short_cases_plan": "h200/20261127_resident_preparation/results/next_short_cases_submission_plan.json",
-  "preparing_replacement": false,
+  "preparing_replacement": true,
   "R17_16k_acquisition_verification": {
     "job_id": "16327669",
     "complete_acquisitions": 2,
@@ -911,10 +912,10 @@
   },
   "current_code_commit": "59dfa79a8124252f234ef2200e1d0d4dc99681c7",
   "current_R18_roles": {
-    "gpu0": "B32 default and deterministic HF references failed; no quantitative curve admitted",
-    "gpu1": "Three native stream placement pilots at132/112/96SM queued;132SMpilot running; quantitative service pending actualproof review"
+    "gpu0": "Default and deterministic B32 strict HF failed; no curve admitted",
+    "gpu1": "Terminal: optimized traffic cleanclock rejected;10native3point conditions qualified; serving never started"
   },
-  "current_startup_status": "initial_workers_finished_reviewed_continuation",
+  "current_startup_status": "terminal_PREEMPTED_closeout_and_archive_in_progress",
   "current_UUID_roles_verified": true,
   "current_native_counter_control": "h200/20261127_resident_preparation/native_counter_control_16330883/results/verification.json",
   "current_native_counter_archive": {
@@ -939,9 +940,9 @@
   },
   "current_native_service_plan": "h200/20261127_resident_preparation/results/native_service_plan_16330883.json",
   "current_scheduler_observation": {
-    "observed_utc": "2026-11-29T15:12:21+00:00",
-    "raw": "16330883|RUNNING|2:00:00|1|48:30|atl1-1-03-020-11-0",
-    "next_poll_not_before_utc": "2026-11-29T15:17:21+00:00"
+    "observed_utc": "2026-11-29T15:26:20.061477+00:00",
+    "state": "PREEMPTED",
+    "evidence": "results/allocation_closeout_16330883.json"
   },
   "current_short_traffic_review": {
     "review": "h200/20261127_resident_preparation/results/short_traffic_verification_a3_16330883.json",
@@ -954,5 +955,14 @@
     "archive_sha256": "51d2529fb5511f30a2d19c887afbdef2bef2c10a3990730f3f8f4ed2e07068a1",
     "all_source_copy_member_destination_hashes_verified": true,
     "immutable_closed_observer_unit": true
-  }
+  },
+  "current_native_service_capture": {
+    "complete_cells": 9,
+    "timed_trials": 900,
+    "final_review": "passed",
+    "qualified_native_conditions": 10,
+    "complete_qualified_native_comparison": true,
+    "report": "h200/20261127_resident_preparation/native_service_review_16330883/analysis/report.md"
+  },
+  "current_native_service_plan_status": "complete_source_matched_qualified_native_service_no_decoder_transfer"
 }

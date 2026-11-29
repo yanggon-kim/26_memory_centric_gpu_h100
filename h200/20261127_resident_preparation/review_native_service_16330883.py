@@ -12,6 +12,11 @@ def review(count):
   p=Path(p).resolve();inputs[str(p)]=hashlib.sha256(p.read_bytes()).hexdigest();return p
  def load(p):return json.loads(pin(p).read_text())
  session=load(root/'session.json');placement=load(unit/'results/placement_review_3.json');assert placement['placement_proofs_passed']==3
+ statistical_environment=None
+ if count==3:
+  import numpy as np
+  assert Path(sys.prefix).resolve()==Path(session['python']).parent.parent.resolve(), 'final bootstrap must use measurement environment'
+  statistical_environment={'python_prefix':sys.prefix,'numpy_version':np.__version__,'python_version':sys.version}
  expected={f'{pattern}_{size}mib' for size in (1,512) for pattern in ('stream','stride17','gather','paged128')}|{'pointer_1mib_chains1','fma_blocks132'}
  groups={};processes=[]
  for acq in range(count):
@@ -52,6 +57,7 @@ def review(count):
   curves.append({'condition':name,'qualified_three_point_native_curve':qualified,'pooled_clock_ratios':pooled,'points':points,'physical_HBM_bandwidth_GB_s':None,'decoder_prediction':None})
  assert all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==h for p,h in inputs.items())
  result={'observed_utc':dt.datetime.now(dt.timezone.utc).isoformat(),'job_id':'16330883','gpu_uuid':session['gpu_uuid'],'source_identity':session['frozen_source_identity'],'complete_acquisitions_reviewed':count,'timed_native_trials':count*3*10*10,'curves':curves,'qualified_curve_count':sum(c['qualified_three_point_native_curve'] for c in curves),'processes':processes,'input_sha256':inputs,'original_inputs_unchanged':True,'scope':'Same-board native controls at132/112/96SM, useful payload is not physical HBM bandwidth. FP32 arithmetic is not BF16 decoder throughput. No transfer to original-UUID eager threshold, current optimized decoder service, deployment/energy or area conclusions.'}
+ result['statistical_environment']=statistical_environment
  out=unit/'results'/f'clean_service_review_a{count}.json';out.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k not in ('curves','processes','input_sha256')}))
 
 if __name__=='__main__':
