@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T13:27:01.810355+00:00",
+  "updated_utc": "2026-11-29T13:36:07.813031+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16327669",
@@ -321,7 +321,7 @@
   "last_closed_bootstrap": null,
   "last_scheduler_observation": {
     "job_id": "16327669",
-    "observed_utc": "2026-11-29T13:23:01+00:00",
+    "observed_utc": "2026-11-29T13:33:25+00:00",
     "state": "RUNNING",
     "reason": null,
     "priority": 2,
@@ -337,14 +337,14 @@
     "end_time": "2026-11-29T15:01:39+00:00",
     "node_list": "atl1-1-03-020-11-0",
     "scheduler_command": "timeout 25s squeue -h -j 16327669 -o '%i|%T|%l|%Q|%M|%R'",
-    "raw": "16327669|RUNNING|2:00:00|2|21:22|atl1-1-03-020-11-0",
+    "raw": "16327669|RUNNING|2:00:00|2|31:46|atl1-1-03-020-11-0",
     "classification": "verified_live_allocated_Slurm_job",
     "poll_interval_s": 300,
-    "next_scheduler_poll_not_before_utc": "2026-11-29T13:28:01+00:00",
+    "next_scheduler_poll_not_before_utc": "2026-11-29T13:38:25+00:00",
     "state_source": "current squeue; prior actual scontrol inventory",
     "slurm_submit_utc": "2026-11-29T11:43:01+00:00",
-    "query_started_utc": "2026-11-29T13:23:01+00:00",
-    "response_retrieved_utc": "2026-11-29T13:23:19.382267+00:00",
+    "query_started_utc": "2026-11-29T13:33:25+00:00",
+    "response_retrieved_utc": "2026-11-29T13:33:39.373932+00:00",
     "scheduler_start_forecast": null,
     "start_forecast_raw": "16327669|PENDING|N/A|(Priority)",
     "start_forecast_evidence": "h200/20261127_resident_preparation/results/scheduler_start_forecast_16327669_20261129T122741.json",
@@ -388,7 +388,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": "2026-11-29T13:28:01+00:00",
+  "next_scheduler_poll_not_before_utc": "2026-11-29T13:38:25+00:00",
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16295410.json",
     "job_id": "16295410",
@@ -731,10 +731,16 @@
   },
   "current_16k_eager_acquisition_verification": {
     "job_id": "16327669",
-    "complete_acquisitions": 0,
-    "timed_requests": 0,
+    "complete_acquisitions": 1,
+    "timed_requests": 90,
+    "decode_ticks": 5670,
+    "individual_clock_passes": 9,
     "qualified_complete_curve": false,
-    "scope": "Fresh submittedcohort; priorR16twoacquisitionsretainedseparately andnotpooled."
+    "evidence": "h200/20261127_resident_preparation/results/resident_curve_verification_a1_16327669_gpu0_b1_c16384.json",
+    "evidence_sha256": "774181f65bf34848c5eddc70e3bc11215531aa9cbe604b5caba6fd6103740007",
+    "full_Green_control_span_percent": 0.3435226712562578,
+    "scope": "First independent acquisition only, all raw inputs unchanged; own3acquisitioncurve and pooledclocks still required. PriorR16partialcohort stays separate.",
+    "parent_publication_commit": "a8531361635596349737c9ae9bb1eda36df56f2d"
   },
   "next_P1b_b32_bounded_plan": "h200/20261127_resident_preparation/results/p1b_b32_continuation_plan_16312781.json",
   "R16_completed_full_GPU_context_comparisons": [
@@ -822,5 +828,17 @@
     "partial_R16_reproduced": "h200/20261127_resident_preparation/results/resident_curve_verification_a2_16312781_gpu0_b1_c16384.json",
     "final_bootstrap_command_environment": "measurement Python/NumPy2.2.6",
     "scientific_gates_changed": false
-  }
+  },
+  "current_16k_raw_capture_progress": {
+    "observed_utc": "2026-11-29T13:28:29.136240+00:00",
+    "acquisition": 0,
+    "complete_conditions": 9,
+    "timed_requests_recorded": 90,
+    "per_acquisition_target": 90,
+    "cohort_target": 270,
+    "scope": "Raw capture only; no complete acquisition or curve qualification implied.",
+    "complete_acquisitions": 1,
+    "qualification_scope": "Firstacquisitionindependentlyverified; incompletecurve"
+  },
+  "latest_filesystem_delay_observation": "h200/20261127_resident_preparation/results/filesystem_delay_observation_16327669.json"
 }
