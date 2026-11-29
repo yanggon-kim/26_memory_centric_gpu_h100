@@ -1,0 +1,5 @@
+# Same-allocation serving resume after standalone inventory timeout
+
+Reuse actual queried hardware/source/UUID inventory from this same live allocation after a standalone inventory subprocess timeout. Serving model has not been attempted. New producer still selects/verifies UUID, records current hardware, uses startup idle/lease/isolation and strict own full64HF reference. Same planned660/240bounds,3warm/3development traces per policy,12requests,rate2,all failures retained. No timing/goodput qualification implied.
+
+Original inventory timed out after182.05s with no serving producer launched. Previously completed native transport and eager reference prove actual H200 identity,132SMs,60MiBL2,pinned runtime/source and CUDA operation on this UUID. Configuration and reviewed task records are saved with hashes. The existing parent queue may finish GPU1before running these tasks; no extraallocation or canonical source edit is made. New serving/reference outputs and all scientific gates remain required. Overall qualified coverage remains approximately20%.
