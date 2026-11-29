@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-29T10:55:03.445806+00:00",
+  "updated_utc": "2026-11-29T11:00:36.132177+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "current_job_id": "16312781",
@@ -68,12 +68,16 @@
       "evidence": "h200/20261127_job16233972_priority/gpu1/results/full_context_CPU_review.json",
       "active_attempt": {
         "job_id": "16312781",
-        "status": "all7placement_and_dualHF_passed_quantitative_acquisition0_running",
+        "status": "quantitative_acquisition1_running",
         "batch": 1,
         "context": 16384,
         "protocol": "resident_eager_memory_settle_v3",
         "evidence": "h200/20261127_resident_preparation/results/allocation_start_observation_16312781.json",
-        "qualified_comparison": false
+        "qualified_comparison": false,
+        "completed_acquisitions": [
+          0
+        ],
+        "completed_timed_requests": 90
       }
     },
     {
@@ -311,7 +315,7 @@
   "owner_goal_extension": "h200/20261127_resident_preparation/results/owner_goal_extension_20261127.json",
   "last_closed_bootstrap": null,
   "last_scheduler_observation": {
-    "observed_utc": "2026-11-29T10:55:03.445806+00:00",
+    "observed_utc": "2026-11-29T11:00:36.132177+00:00",
     "job_id": "16312781",
     "state": "RUNNING",
     "reason": null,
@@ -325,7 +329,7 @@
       "GPU-7b97881b-0162-f053-5bca-fd4cf7d96ded",
       "GPU-85f9085d-10cd-31fe-7145-17e1e5340952"
     ],
-    "raw": "16312781|RUNNING|2:00:00|11|29:25|atl1-1-02-012-23-0",
+    "raw": "16312781|RUNNING|2:00:00|11|34:51|atl1-1-02-012-23-0",
     "state_source": "squeue; deadline from prior scontrol",
     "bootstrap_root": "h200/20261129_job16312781_bootstrap",
     "remote_staging_commit": "794679ba091ac5f5dd3308293361eb295cec423f",
@@ -369,7 +373,7 @@
     "source_role_sha256": "c99d4ec05ef79bd18d096eb8699521f55de7605a516889edff951f79d2c55c94"
   },
   "scheduler_poll_interval_s": 300,
-  "next_scheduler_poll_not_before_utc": "2026-11-29T11:00:03.445806+00:00",
+  "next_scheduler_poll_not_before_utc": "2026-11-29T11:05:36.132177+00:00",
   "prepared_connector_continuation": {
     "plan": "h200/20261127_resident_preparation/results/connector_followup_16295410.json",
     "job_id": "16295410",
@@ -639,7 +643,7 @@
     "publication_commit": "d3b7e0ad",
     "verification": "h200/20261127_resident_preparation/results/full_context_c4096_verification_16305398.json"
   },
-  "latest_status": "R16optimizedfull16Kcohort complete3x10and independently reproduced;clockrejected,latencyNA. GPU1advancedfresh32704contextproof. GPU0broad16Kacquisition0continues.",
+  "latest_status": "R16RUNNING: GPU0conditioned16Keager acquisition0complete9conditions/90timedrequests; allindividualgates pass1980MHz. Acquisition1admitted/running; completecurveunqualifieduntilall3. GPU1full16Kcompleteclockrejectedand independentlyreproduced,publishedbfd482c5;32704placementpassed,HFreference running.",
   "next_prior_KV_software_admission": "h200/20261127_resident_preparation/results/next_prior_KV_admission_16305398.json",
   "current_job_state": "RUNNING",
   "full_context_reuse_adapter": {
@@ -709,5 +713,14 @@
     "independent_verification": "h200/20261127_resident_preparation/results/full_context_c16384_verification_16312781.json",
     "parent_publication_commit": "42ddc032b9e52536d6be78834b6134d5d207f595",
     "scope": "Conditioned optimized fullGPU16Kdecode; exactoutputs/source/process/isolation/placement/conditioning passed; all3clockgates rejected. Keep rawmedians diagnostic, no cleanlatency,restrictedthreshold,energy,BWorservingclaim."
+  },
+  "current_16k_eager_acquisition_verification": {
+    "complete_acquisitions": 1,
+    "timed_requests": 90,
+    "individual_clock_passes": 9,
+    "qualified_complete_curve": false,
+    "evidence": "h200/20261127_resident_preparation/results/resident_curve_verification_a1_16312781.json",
+    "next_verifier_command": "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B h200/20261127_resident_preparation/verify_resident_curve_16312781.py --acquisitions 3",
+    "run_condition": "Only after all three producers and all27cleanconditions are complete; this verifier writes only observer outputs underpreparation."
   }
 }
