@@ -260,15 +260,17 @@ def run(root, label, command, timeout=900, gpu=False, env=None, actor_completion
     row['script_sha256']={}
     snapshots=root/'environment/source_snapshots'
     snapshots.mkdir(parents=True,exist_ok=True)
+    from h200_source_snapshots import store as snapshot_source,pool_for_root
+    source_pool=pool_for_root(root)
+    row['source_snapshot_storage']={'pool':str(source_pool),
+        'scope':'verified immutable source bytes; per-run regular-file hardlinks, not shared measurement/model state'}
     supervisor_sha=hashlib.sha256(SOURCE_AT_IMPORT).hexdigest()
     row['actual_loaded_supervisor_source_sha256']=supervisor_sha
-    supervisor_snapshot=snapshots/(supervisor_sha+'.py')
-    if not supervisor_snapshot.exists():supervisor_snapshot.write_bytes(SOURCE_AT_IMPORT)
+    snapshot_source(snapshots,SOURCE_AT_IMPORT,source_pool)
     driver_source=getattr(sys.modules.get('__main__'),'SOURCE_AT_IMPORT',None)
     if isinstance(driver_source,bytes):
         driver_sha=hashlib.sha256(driver_source).hexdigest();row['actual_loaded_driver_source_sha256']=driver_sha
-        driver_snapshot=snapshots/(driver_sha+'.py')
-        if not driver_snapshot.exists():driver_snapshot.write_bytes(driver_source)
+        snapshot_source(snapshots,driver_source,source_pool)
     row['orchestration_source_scope']='workspace files at command start; loaded driver/supervisor hashes separately identify executed imports; numerical tree remains immutable'
     row['numerical_source_root']=str(NUMERICAL_PACKAGE)
     row['source_freeze_identity']=SESSION.get('frozen_source_identity')
@@ -280,11 +282,11 @@ def run(root, label, command, timeout=900, gpu=False, env=None, actor_completion
     for source in (NUMERICAL_PACKAGE/'scripts').glob('*.py'):
         content=source.read_bytes();digest=hashlib.sha256(content).hexdigest()
         row['script_sha256'][source.name]=digest
-        destination=snapshots/(digest+'.py')
-        if not destination.exists():destination.write_bytes(content)
+        snapshot_source(snapshots,content,source_pool)
     for name,digest in row['orchestration_source_sha256'].items():
-        target=snapshots/(digest+'.py')
-        if not target.exists():target.write_bytes((PACKAGE/'scripts'/name).read_bytes())
+        content=(PACKAGE/'scripts'/name).read_bytes()
+        assert hashlib.sha256(content).hexdigest()==digest
+        snapshot_source(snapshots,content,source_pool)
     row['script_snapshot_root']='environment/source_snapshots'
     if time.time()>=cutoff:
         row.update(status='pending',reason='allocation closeout cutoff reached before process spawn')
