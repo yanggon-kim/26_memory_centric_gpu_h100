@@ -1,0 +1,31 @@
+{
+  "observed_utc": "2026-11-29T08:01:03.728406+00:00",
+  "job_id": "16312781",
+  "controller_observations": [
+    {
+      "command": "timeout 25s squeue -h -j 16312781 -o '%i|%T|%l|%Q|%M|%R'",
+      "attempts": 2,
+      "exit_code": 1,
+      "stderr": "slurm_load_jobs error: Socket timed out on send/recv operation"
+    },
+    {
+      "command": "timeout 25s scontrol show job -o 16312781",
+      "exit_code": 1,
+      "stderr": "slurm_load_jobs error: Socket timed out on send/recv operation"
+    }
+  ],
+  "accounting_observation": {
+    "command": "timeout 25s sacct -X -j 16312781 --starttime 2026-11-28 --format=JobID,State,Start,End,ElapsedRaw,AllocTRES,ExitCode --parsable2",
+    "exit_code": 0,
+    "raw": "JobID|State|Start|End|ElapsedRaw|AllocTRES|ExitCode\n16312781|PENDING|Unknown|Unknown|0||0:0\n",
+    "status": "PENDING",
+    "start": "Unknown",
+    "end": "Unknown",
+    "elapsed_s": 0,
+    "AllocTRES": null
+  },
+  "new_job_roots_found": [],
+  "batch_output_exists": false,
+  "classification": "specific job remains nonterminal in accounting; live controller unavailable, not terminal or launch proof",
+  "action": "Preserve existing reservation. Retry same job after300seconds; no cancellation, duplicate submission or source change."
+}
