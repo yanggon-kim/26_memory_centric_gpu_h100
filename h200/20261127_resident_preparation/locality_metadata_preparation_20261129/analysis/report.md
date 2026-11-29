@@ -1,0 +1,11 @@
+# Runtime-copy metadata lookup preparation
+
+CPU operational preparation only; no GPU evidence. Preserve the live model builder and the published canonical helper. A separate versioned runtime-builder candidate avoids resolving every ancestor for regular files under the already-resolved, non-symlink-walked source. Model symlink resolution remains unchanged. It retains pre/post source checks and adds descriptor identity/size/mtime verification before reading. A warm source probe showed12lstatcalls for Path.resolve and0.000292seconds versus0.00000838seconds for one lstat; this does not measure cold-copy speed. Full production hashes and fresh GPU gates remain mandatory.
+
+- Limitation runtime_copy_redundant_metadata_lookups: Bounded runtime-only repair: representative regular-file resolve performs12ancestor lstatcalls. Candidate avoids resolving regular paths under the already resolved non-symlink-walked root, retains post-source checks and adds descriptor precheck. Warm timings are not cold-copy speed evidence.. Evidence: results/runtime_only_repair.json; logs/CPU_checks.log. Tried: Keep canonical helper and live model builder unchanged; preserve the second runtime partial, interrupt only the verified owned runtime builder via pidfd, wait for its actual terminal handle, then use a separately versioned/tested candidate with3hour CPU bound. Resume: Require complete archive/member hashes and metadata, runtime/device/full64dualHF checks; no copy-speed or science qualification from warm-path CPU probe.
+
+## Disposition
+
+All12CPUchecks passed: original6asset controls,2regular-path/source-descriptor checks and4existing real relocated-Python/bootstrap controls using this candidate. The second runtime builder was interrupted only after verifying UID, exact command/output and pidfd; its actual handle returned130. Its partial remains. The model builder was untouched. The third runtime attempt uses a separate destination and3hour off-allocation bound, with canonical helper unchanged. Production bundle completion and node/GPU qualification remain pending.
+
+Published canonical bootstrap sourcec031a9faf414e8f460b9b0063c79a4f0b134301c has a closed independently rehashed preparation archive02b2fa303bf0c4e51b3146d12e7ad2322b5a4ebbb4a46f7ea0f4c31c403a8f81.
