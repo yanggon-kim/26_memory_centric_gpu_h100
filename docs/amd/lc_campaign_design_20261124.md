@@ -544,3 +544,30 @@ mechanically, written to `ld2c` and committed before ld2c is submitted.
 - All ld2c steps use `--per-worker-cache` (`ld2_per_worker_cache`).
 - The remaining four ld2b steps were deferred by the job deadline and run unchanged.
 - Added cost: about 1.1 node-hours.
+
+**Phase B outcome and phase C selection (2026-11-28, recorded before ld2c is submitted).** Roots: ld2b plus ld2bfx (the
+fx step replaces `colo8_mix8192_s202`). Analysis: `lc_analyze.py ld --root <ld2b> <ld2bfx>`.
+
+All-seed sustained rate (rps); "–" means infeasible at every rate:
+
+| SLO | colo8_whole | colo8_mix2048 | colo8_mix8192 | d2p6 | d3p5 | d4p4 | d5p3 | d6p2 |
+|---|---|---|---|---|---|---|---|---|
+| primary | 3.2 | 3.2 | 3.2 | 0.4 | 0.2 | 0.2 | – | – |
+| stall 1000 ms | – | 0.4 | – | 0.4 | 0.2 | 0.2 | – | – |
+| stall 250/500 ms | – | – | – | 0.4 | 0.2 | 0.2 | – | – |
+| stall 2000 ms | – | 3.2 | 0.2 | 0.4 | 0.2 | 0.2 | – | – |
+| itl50 | 3.2 | 3.2 | 3.2 | 0.4 | 0.2 | 0.2 | – | – |
+
+- The consumer engine crashed in all 10 disaggregated steps, with the same signature as in ld/ldfx/ld2a: a kernel with
+  grid 2048×256, 1 KB private segment and 19.5 KB LDS fails with `HSA_STATUS_ERROR_OUT_OF_RESOURCES`. Every
+  disaggregated cell above is therefore a crash-limited lower bound.
+- Crash onset moves earlier as the number of consumers falls (d2p6 at 0.6–0.8 rps, d6p2 at 0.2 rps). The ratio ordering
+  reflects crash onset, not steady-state capacity.
+
+**Selection rule applied.**
+- Best colocated under primary: a three-way tie at 3.2 (the top of the ladder). The analysis comparator picks
+  colo8_whole, and that pick is used.
+- Best colocated under stall: colo8_mix2048. It differs from the primary pick, so no extra deployment is added.
+- Best disaggregated under stall: d2p6.
+- `ld2c` = {bursty_deps [colo8_whole, colo8_mix2048, d2p6], cu_dep d2p6, decode_cus 152, mixdoc_deps [colo8_whole,
+  colo8_mix2048, d4p4, d6p2]}. All steps use `--per-worker-cache` (amendment 8).

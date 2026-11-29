@@ -83,7 +83,21 @@
  },
  "ld2_decode_gpu_mem": 0.8,
  "ld2_decode_kv_buffer": 20000000000.0,
- "ld2c": null,
+ "ld2c": {
+  "bursty_deps": [
+   "colo8_whole",
+   "colo8_mix2048",
+   "d2p6"
+  ],
+  "cu_dep": "d2p6",
+  "decode_cus": 152,
+  "mixdoc_deps": [
+   "colo8_whole",
+   "colo8_mix2048",
+   "d4p4",
+   "d6p2"
+  ]
+ },
  "note": "amendment 7 (design section 17): disaggregation-favouring scenarios. ld2_kv is filled from the phase A rule and ld2c from the phase B rule, each committed before the phase it governs.",
  "ld2b_fx_steps": [
   "ld2b_lclo_colo8_mix8192_s202"
