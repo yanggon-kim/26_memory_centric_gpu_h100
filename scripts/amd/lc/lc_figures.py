@@ -85,20 +85,25 @@ def fig_pd(points, out):
 
 
 POL_ORDER = ['whole', 'sep2048', 'mix256', 'mix512', 'mix1024', 'mix2048', 'mix4096', 'mix8192',
-             'colo4_whole', 'colo4_mix2048', 'd1p3', 'd2p2', 'd3p1']
+             'colo4_whole', 'colo4_mix2048', 'd1p3', 'd2p2', 'd3p1',
+             'colo8_whole', 'colo8_mix2048', 'colo8_mix8192', 'd2p6', 'd2p6_dcu152', 'd3p5', 'd4p4', 'd5p3', 'd6p2']
 # separate policies in neutral ink (whole dashed so a tie with sep2048 stays visible); mixed budgets in fixed hue order
 POL_STYLE = {'whole': (INK, '--'), 'sep2048': (INK2, '-'), 'mix256': (SER[0], '-'), 'mix512': (SER[2], '-'),
              'mix1024': (SER[3], '-'), 'mix2048': (SER[1], '-'), 'mix4096': (SER[6], '-'), 'mix8192': (SER[4], '-'),
              # amendment 5: colocated four-GPU deployments keep their single-GPU policy colour; disaggregated ratios
              'colo4_whole': (INK, '--'), 'colo4_mix2048': (SER[1], '-'), 'd1p3': (SER[0], '-'), 'd2p2': (SER[2], '-'),
-             'd3p1': (SER[6], '-')}
+             'd3p1': (SER[6], '-'),
+             # amendment 7: eight-GPU deployments; the CU-restricted variant keeps its ratio's hue, dotted
+             'colo8_whole': (INK, '--'), 'colo8_mix2048': (SER[1], '-'), 'colo8_mix8192': (SER[4], '-'),
+             'd2p6': (SER[0], '-'), 'd2p6_dcu152': (SER[0], ':'), 'd3p5': (SER[2], '-'), 'd4p4': (SER[3], '-'),
+             'd5p3': (SER[6], '-'), 'd6p2': (SER[5], '-')}
 
 
 def fig_goodput(series, out, name, rows=(('goodput_rps', 'SLO goodput (rps)'),)):
     """series: {workload: {policy: {key: [(rate, value)]}}}; one row of panels per key"""
     wls = list(series)
     fig, axs = plt.subplots(len(rows), len(wls), figsize=(3.2 * len(wls), 2.8 * len(rows)), squeeze=False)
-    for i, (key, lab) in enumerate(rows):
+    for i, (key, lab, *suf) in enumerate(rows):
         for ax, w in zip(axs[i], wls):
             for p in sorted(series[w], key=lambda p: POL_ORDER.index(p) if p in POL_ORDER else 99):
                 by = {}  # mean over seeds at each offered rate
@@ -110,7 +115,8 @@ def fig_goodput(series, out, name, rows=(('goodput_rps', 'SLO goodput (rps)'),))
                 c, ls = POL_STYLE.get(p, (SER[7], '-'))
                 ax.plot([x for x, _ in v], [y for _, y in v], color=c, ls=ls, marker='o', label=p, markeredgecolor='#fcfcfb',
                         markeredgewidth=1.2, lw=1.6 if ls == '-' else 2.2)
-            ax.set_title(f'{w}' + ('' if i == 0 else ' (max ITL <= 1 s)'), fontsize=9, loc='left', color=INK)
+            ax.set_title(f'{w}' + (suf[0] if suf else ('' if i == 0 else ' (max ITL <= 1 s)')), fontsize=9, loc='left',
+                         color=INK)
             if i == len(rows) - 1:
                 ax.set_xlabel('offered load (rps)')
         axs[i][0].set_ylabel(lab)
@@ -162,6 +168,17 @@ def main(a):
                 g.setdefault(k, []).append((r['rate'], r[k]))
         fig_goodput(s, a.out, 'goodput_ld', (('goodput_rps', 'SLO goodput, 4 GPUs (rps)'),
                                              ('goodput_stall1000_rps', 'goodput, stall cap (rps)')))
+    if a.ld2:  # amendment 7: ld2b (+ ld2bfx) and ld2c tables; workload labels carry the arrival process when not poisson
+        s = {}
+        for t in a.ld2:
+            for r in json.loads(t.read_text())['rows']:
+                g = s.setdefault(r['workload'], {}).setdefault(r['policy'], {})
+                for k in ('goodput_rps', 'goodput_stall1000_rps', 'goodput_stall500_rps'):
+                    if k in r:
+                        g.setdefault(k, []).append((r['rate'], r[k]))
+        fig_goodput(s, a.out, 'goodput_ld2', (('goodput_rps', 'SLO goodput, 8 GPUs (rps)', ''),
+                                              ('goodput_stall1000_rps', 'goodput, max ITL <= 1 s', ' (max ITL <= 1 s)'),
+                                              ('goodput_stall500_rps', 'goodput, max ITL <= 0.5 s', ' (max ITL <= 0.5 s)')))
     print('figures ->', a.out)
 
 
@@ -171,5 +188,6 @@ if __name__ == '__main__':
     q.add_argument('--lc2', type=Path)
     q.add_argument('--lc3', type=Path, nargs='+', help='lc3 tables, then the lc3fx re-run tables')
     q.add_argument('--ld', type=Path, help='ld_tables.json (lc_analyze.py ld)')
+    q.add_argument('--ld2', type=Path, nargs='+', help='amendment 7 ld_tables.json files (ld2b+ld2bfx, ld2c)')
     q.add_argument('--out', type=Path, required=True)
     main(q.parse_args())
