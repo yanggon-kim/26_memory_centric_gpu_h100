@@ -1,6 +1,6 @@
 {
-  "status": "CPU_source_audit_only",
-  "updated_utc": "2026-11-27T20:58:50.610114+00:00",
+  "status": "current_evidence_reconciliation_CPU_only",
+  "updated_utc": "2026-11-29T02:52:05.094757+00:00",
   "installed_sources": [
     {
       "path": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/v1/core/sched/scheduler.py",
@@ -56,7 +56,7 @@
   },
   "P3b_P5a": {
     "candidate": "installed native P2pNcclConnector,1P1D",
-    "native_GPU_validation": "pending; previous HF functional handoff is not vLLM connector validation",
+    "native_GPU_validation": "R14actualnative32BBF16B1/C16384metadata/payload functional handoff passed; full64outputs, source/isolation and synchronized actorcompletion verified. OriginalUUID/source scope only; loadedserving remains pending.",
     "source_findings": [
       "connector consumer advertises prompt_length-1 externally computed tokens and recomputes last prompt query",
       "request IDs encode producer and consumer host:port addresses",
@@ -65,17 +65,18 @@
       "decoder SM restriction remains separately blocked for optimized graphs"
     ],
     "required_before_loaded_comparison": [
-      "fresh owned allocated pair inventory and bounded connector producer/consumer smoke",
-      "exact full outputs against independent HF and full-worker reference",
-      "actual payload/send-completion/receiver-load records and conditional physical-link counters",
-      "both devices energy,KV seats/backpressure/preemptions and timeouts",
-      "versioned source/runtime identity,source/clock/isolation gates and samepair controls"
+      "Freshcurrentpair source/inventory and eligibility checks; reuse priorfunctional software proof only within source/version scopes",
+      "Bounded actualconcurrent request ownership/cleanup/KVcapacity smoke before loadedtraces; originalsequentialhandoff is notconcurrencyvalidation",
+      "Exactfulloutputs and actualpayload/readiness/internalrequestIDs for every measuredrequest",
+      "Clean matchedproducer/consumer clocks and separate decodersteps/end-to-endgoodput; noR14clockrejectedratio",
+      "Bothboardsenergy,KVseats/queues/backpressure/timeouts and originalSLOdenominators",
+      "Frozen development/tuning and independentheldout arrivaltraces"
     ],
     "request_id_transport_gate": {
-      "status": "CPU source finding; GPU connector smoke pending",
+      "status": "ActualR14functionalrequest/internalIDs and all64layer transport keys verified in originalcohort; futurechangedbackend/concurrency stillrequiresproof",
       "default_hazard": "InputProcessor.assign_request_id independently appends an eight-character random suffix in each engine; native connector uses full internal request_id plus layer name as tensor key. Equal external IDs alone do not establish matched transport keys.",
       "bounded_prospective_remedy": "For an isolated pilot, set installed VLLM_DISABLE_REQUEST_ID_RANDOMIZATION=1 before engine construction on both workers, generate globally unique identical request IDs across the pair, log and verify actual internal IDs and tensor keys. This compatibility environment flag is deprecated in the pinned runtime; fail closed if absent or keys differ.",
-      "claim_limit": "No connector deadlock or successful GPU transfer has been observed by this CPU inspection."
+      "claim_limit": "Successful sequential realmodel transfer is measured. Loadedconcurrency/backpressure/seatlimits, timingcapacity and outputcompletion underofferedload remain unqualified."
     },
     "prospective_CPU_contract": "scripts/h200_native_pd_contract.py;3CPUchecks passed, no GPU connector implementation or validation claimed",
     "additional_source_limits": [
@@ -83,12 +84,21 @@
       "Consumer prompt can append the produced first token: native external matched count then equals original C; its one locally prefill-classified query is canonical decode, followed by62post-prompt queries for64total outputs. Actual scheduling/payload/output proof is still required.",
       "Native GPU staging threshold defaults1e9bytes; C4096Qwen32B full BF16 KV tensor payload is analytically1073741824bytes before padding. Host spilling and extra staging memory must be recorded, not silently omitted.",
       "Base connector shutdown is a no-op; engine.close directly joins infinite daemon loops. Do not claim cleanup completion from that API without a bounded owned-process protocol. Transfers must be complete and recorded before normal owned workers exit."
-    ]
+    ],
+    "native_GPU_evidence": {
+      "worker_outcome": "h200/20261128_job16295410_native_functional_c16384/results/worker_outcome.json",
+      "functional_reader": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261128_job16295410_native_functional_c16384/model/results/native_model_CPU_review.json",
+      "actor_completion": "h200/20261127_resident_preparation/connector_export_recovery_16295410/results/actor_completion_verification.json",
+      "producer_quantitative_review": "h200/20261127_resident_preparation/results/producer_quant_full_verification_16295410.json"
+    },
+    "producer_timing_comparison": "R14fixed3x10cohort captured; source/output/samepair/drift passed; producerclock gate rejected; qualifiedratioNA. Do not repeat identically for favorable clocks.",
+    "connector_profiling": "R14actualNSYSreports CPUexportrecovered; launchstructure and API/copy association retained. Semantic compute/communication decomposition and clean instrumentation calibration remain unresolved.",
+    "serving_qualified": false
   },
   "new_GPU_measurements": false,
   "P4a": {
     "adapter": "scripts/h200_prefill_resident.py",
-    "status": "v1 functional pilot passed with strict dualHF; v2submitted-TTFT fields CPU-tested, fresh smoke and3x10capture queued on16238357",
+    "status": "R6instrumentedB1/C1024whole/chunk3acquisitions captured and strictreferencespassed; clock gates rejected; no ordinaryTTFT or physicaltrafficqualification",
     "CPU_tests_passed": 3,
     "queued_job16228671_enabled": false,
     "scope": "one resident optimized full model per independent acquisition; whole/256/1024/4096/whole-end prefill; no prefixcache reuse; measuredprefillplusfirsttoken separatedfrom63puredecode ticks; policy/event/observer costs explicitlyinstrumented",
@@ -99,21 +109,86 @@
       "matchedintrusion/source/clock/isolationgates"
     ],
     "remaining": [
-      "fresh v2 same-GPU functional/dualHFsmoke before3x10",
-      "3independentacquisitionsx10trials",
-      "fullprefillNCUrangeandcounterreaderpilot",
-      "contextmatrix1024/8192/16384/24576/32704",
-      "physicaltrafficandkernelattribution"
+      "Retain completeclockrejected1Kmatrix; do notresampleidentically solelyforfavorableclocks",
+      "Longcontextcoldprefill/chunkmatrix8K/16K/32K with own exactfullreferences and phaseclock/source/isolation gates",
+      "Separateintrusioncalibration for ordinaryTTFT; instrumentedsubmittedfirsttoken remains explicit",
+      "PhysicalDRAM/L2andkernelattribution onmatchedprefill/decodercontext shapes"
     ],
-    "queued_job16238357_enabled": true
+    "queued_job16238357_enabled": false,
+    "GPU_evidence": "h200/20261127_job16238357_priority/gpu1/results/prefill_CPU_review.json",
+    "current_pending_job": "16312781:16KSMcurveandsparefullGPUcontexts; noP4prefillproducerenabled"
   },
   "native_model_functional_preparation": {
-    "status": "CPU-prepared; GPU-unvalidated",
+    "status": "implemented_and_original_pair_GPU_functional_verified",
     "entrypoint": "scripts/h200_native_functional_campaign.py",
     "CPU_receipt": "h200/20261127_resident_preparation/results/native_functional_campaign_CPU_contracts.json",
     "paired_role_and_reader": "prepared",
-    "serving_adapter": "pending",
-    "producer_timing_comparison": "pending",
-    "actual_native_model_handoff": "not yet measured"
+    "serving_adapter": "concurrentnativeofferedload remains pending; CPUownershiphooksnotGPUvalidated",
+    "producer_timing_comparison": "completefixedcohortcaptured_clock_rejected",
+    "actual_native_model_handoff": "R14strictfunctionalproof passed; eachmetadata/payloadarm3warm+3diagnostic,12requestsperrole",
+    "GPU_evidence": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261128_job16295410_native_functional_c16384/model/results/native_model_CPU_review.json"
+  },
+  "installed_source_revalidation": [
+    {
+      "path": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/v1/core/sched/scheduler.py",
+      "original_sha256": "41ff2e524c90d9aa72b72cd77492eb62ee2a729a773bd8233e970f39abbb5983",
+      "current_sha256": "41ff2e524c90d9aa72b72cd77492eb62ee2a729a773bd8233e970f39abbb5983",
+      "unchanged": true
+    },
+    {
+      "path": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/v1/core/sched/request_queue.py",
+      "original_sha256": "4b8d938e5fb8152fe61030b8aa991f983fcac9a405c37ed8908045e05e82ae5e",
+      "current_sha256": "4b8d938e5fb8152fe61030b8aa991f983fcac9a405c37ed8908045e05e82ae5e",
+      "unchanged": true
+    },
+    {
+      "path": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/v1/core/sched/output.py",
+      "original_sha256": "44230b995721a011dbe2c1d012371b1d9ec844b1b09abfc24dd0c6d8a9e307fc",
+      "current_sha256": "44230b995721a011dbe2c1d012371b1d9ec844b1b09abfc24dd0c6d8a9e307fc",
+      "unchanged": true
+    },
+    {
+      "path": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/config/kv_transfer.py",
+      "original_sha256": "d661008cfb85fbe0758994ab1970c55199e68abcd3633fd9d12e8b39d99d1652",
+      "current_sha256": "d661008cfb85fbe0758994ab1970c55199e68abcd3633fd9d12e8b39d99d1652",
+      "unchanged": true
+    },
+    {
+      "path": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/distributed/kv_transfer/kv_connector/factory.py",
+      "original_sha256": "e90b2eb336d11b164773b49bc6a5c92cb467e3eb7bf4f34ec854714e95779441",
+      "current_sha256": "e90b2eb336d11b164773b49bc6a5c92cb467e3eb7bf4f34ec854714e95779441",
+      "unchanged": true
+    },
+    {
+      "path": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/p2p/p2p_nccl_connector.py",
+      "original_sha256": "13e2e1b5baa8cd503c68a0729fe50124ee36d41320b63c94335bd7d0e04266a9",
+      "current_sha256": "13e2e1b5baa8cd503c68a0729fe50124ee36d41320b63c94335bd7d0e04266a9",
+      "unchanged": true
+    },
+    {
+      "path": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/p2p/p2p_nccl_engine.py",
+      "original_sha256": "bcbb73c586bc82d51c84e89e6b0dca9dc2354fa7a48856c1ae3a9f7dc45fd17a",
+      "current_sha256": "bcbb73c586bc82d51c84e89e6b0dca9dc2354fa7a48856c1ae3a9f7dc45fd17a",
+      "unchanged": true
+    },
+    {
+      "path": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/p2p/tensor_memory_pool.py",
+      "original_sha256": "03698c4c5289d73058128d203e17b5ebafa6b354bf80068be19b3db542cc6d37",
+      "current_sha256": "03698c4c5289d73058128d203e17b5ebafa6b354bf80068be19b3db542cc6d37",
+      "unchanged": true
+    },
+    {
+      "path": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/v1/engine/input_processor.py",
+      "original_sha256": "f3a1c74f59d767a20c9b3eb8f7d2d854b740924b40656e66636f2c9b4ec4764e",
+      "current_sha256": "f3a1c74f59d767a20c9b3eb8f7d2d854b740924b40656e66636f2c9b4ec4764e",
+      "unchanged": true
+    }
+  ],
+  "reconciliation_evidence_sha256": {
+    "h200/20261128_job16295410_native_functional_c16384/results/worker_outcome.json": "e8c5ba1b97efac78d27c52a2a254fc50b4a4ea91c22985c26dbe510bbb2265cc",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261128_job16295410_native_functional_c16384/model/results/native_model_CPU_review.json": "9177408d30f5fed83e2b9db9d44c30b23328a8fc67874e3c51b6a7a5eab7aa47",
+    "h200/20261127_resident_preparation/connector_export_recovery_16295410/results/actor_completion_verification.json": "e95585d5d7219fe3a41154b2dd37563975ef9433b2e54038f043d991dc4e0c42",
+    "h200/20261127_resident_preparation/results/producer_quant_full_verification_16295410.json": "8d9b7a3072673e14a64c8c6e9f2a4abda46b08cf5840498d25062bf3473579ea",
+    "h200/20261127_job16238357_priority/gpu1/results/prefill_CPU_review.json": "29f5afcc9d741ed0d7c9ffca27d9b3d81fc09e187780337b6cf992c2e00de6a0"
   }
 }
