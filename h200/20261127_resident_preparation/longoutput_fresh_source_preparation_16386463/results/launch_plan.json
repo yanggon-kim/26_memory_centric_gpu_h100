@@ -1,0 +1,50 @@
+{
+  "status": "prepared_not_submitted_or_GPU_validated",
+  "numerical_source": "c0300aac17ab1e0da64a5eeb3c5326921706d058791b1c93d1e00a09bebc8230",
+  "workload": {
+    "batch": 1,
+    "context": 4096,
+    "outputs": 4096,
+    "precision": "BF16",
+    "seed": 20261013,
+    "conditioning": "memory_settle_v3",
+    "acquisitions": 3,
+    "timed_trials": 10
+  },
+  "command": [
+    "SESSION_PYTHON",
+    "-u",
+    "h200/20261127_resident_preparation/longoutput_fresh_source_preparation_16386463/capture_longoutput.py",
+    "--root",
+    "FRESH_RUN_ROOT",
+    "--session",
+    "FRESH_ALLOCATED_IDLE_ROLE/session.json",
+    "--generated-tokens",
+    "4096"
+  ],
+  "retained_reference": null,
+  "reason": "R25 full4096 reference has old187 NUM; fresh c030 correctness required, no cross-source timing pooling.",
+  "requirements": [
+    "Current16386463 terminal before replacement submission",
+    "Fresh canonical c030 source freeze and same-job/UUID/host/UID/source/runtime/idle admission",
+    "Existing actual allocated session from qualified paired startup; no invented session",
+    "Fresh full4096 dynamic and unchanged StaticCache HF reference",
+    "Positive continuous thermal guard and original whole-window/pooled5percent clock gates",
+    "Complete3x10 evidence plus independent read-only review before quantitative acceptance",
+    "Publish each acquisition and final outcome before seal"
+  ],
+  "budget": {
+    "maximum_recommended_s": 9000,
+    "minimum_controller_admission_s": 3600,
+    "HF_process_limit_s": 2400,
+    "decode_process_limit_s": 1500,
+    "publication_reserve_s": 900,
+    "preemption_possible_after_s": 3600
+  },
+  "unresolved": [
+    "No GPU execution by this preparation",
+    "Fresh c030 full4096 reference still required",
+    "No quantile tails, injected prompts, clean serving, traffic or primary energy acceptance"
+  ],
+  "priority": "Eligible independent P4b baseline; does not replace higher-priority paired producer/worker work"
+}
