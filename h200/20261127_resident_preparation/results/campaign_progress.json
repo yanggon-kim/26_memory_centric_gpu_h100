@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-11-30T12:49:50+00:00",
+  "updated_utc": "2026-11-30T13:55:34.451878+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "closed_job_ids": [
@@ -70,8 +70,8 @@
     {
       "id": "P1b",
       "status": "partial",
-      "next": "BoundedB32capacitypilot/currentstrictHF;16Kcompletefreshcohort stillunresolved, priorpartialsnotpooled.",
-      "reason": "B8/C4096default exact reference failed in job16238357and remained blocked after one deterministic control; no full3acquisition B8curve launched. Earlier full-device C4096/C16384triplicates retain exact dualHF/source/isolation evidence but failed clock qualification. Other widths/contexts remain pending.",
+      "next": "Reuse qualified16Kcurve in its original scope. Preserve B8/B32 and optimized restriction blocks; complete eligible traffic/serving and unresolved long-context/refinement cases without repeating accepted curves by default.",
+      "reason": "Qualified conditioned eager B1/C16384 sweep retained:3independent acquisitions x9conditions x10trials,27original clock qualifications and7actual decoder placement proofs. B8/B32 strict-reference/capacity outcomes remain blocked separately; optimized restriction remains blocked. No crossUUID/source/context timing pooling.",
       "evidence": "h200/20261127_job16233972_priority/gpu1/results/full_context_CPU_review.json",
       "active_attempt": {
         "job_id": "16330883",
@@ -81,6 +81,24 @@
         "capacity_profile": "b32_headroom087_v1",
         "pilot_only": true,
         "qualified_comparison": false
+      },
+      "qualified_16K_curve": {
+        "status": "qualified16Kconditioned_eager_curve_independently_reproduced",
+        "review": "h200/20261127_resident_preparation/resident16k_review_16372520/results/independent_reproduction.json",
+        "review_sha256": "e137c361b3ed945ead0ff2ecf7ecaa0c34bb8e886c1b13890884620ed0e66897",
+        "job_id": "16372520",
+        "source_identity": "61cb1a678a763d2054d4e67c1aec64214e1b0f1089c2aeaacb84453e69e0ffb3",
+        "gpu_uuid": "GPU-3f9a2800-c6fb-242a-e145-979b7a922277",
+        "timed_trials": 270,
+        "conditions": 27,
+        "placement_proofs": 7,
+        "smallest_tested_SM_within_5_10_25_percent": {
+          "0.05": 132,
+          "0.1": 80,
+          "0.25": 40
+        },
+        "archive_sha256": "f464baaef4da7477f50fc0ed326b5aca6d032f93030055bd6dd61485e7cf0c5a",
+        "scope": "B1/C16384conditioned resident eager only;7instrumented placement windows cover ticks4/5/6. Fixed memory_settle_v3 changes cache history and adds untimedTTFT. Optimized restriction remains blocked. No old/differentUUID/source pooling, unconditioned transfer, cleanBW, energy or removable physical area inference."
       }
     },
     {
@@ -158,7 +176,7 @@
     },
     {
       "id": "P4b",
-      "status": "pending",
+      "status": "partial",
       "current_2048_attempt": {
         "status": "budget_partial_two_acquisitions_verified",
         "timed_trials": 20,
@@ -166,7 +184,34 @@
         "all_completed_clock_gates_passed": true,
         "third_acquisition_pending": true,
         "review": "h200/20261127_resident_preparation/longoutput_review_preparation_16374593/results/partial2048_independent_review.json"
-      }
+      },
+      "reason": "Qualified512-output conditioned eager aggregate baseline retained.2048-output cohort has2of3independently verified acquisitions; its remainder is queued in16378164.4096output,per-token tails,injection,prefix and loaded/mixed comparisons remain pending.",
+      "qualified_512_baseline": {
+        "status": "qualified_aggregate_conditioned_eager512_baseline",
+        "review": "h200/20261127_resident_preparation/longoutput512_case_16372520/results/longoutput512_CPU_review.json",
+        "review_sha256": "b0ecb3a8b2696f574f4d37ee6e5e7acdb9fe9cae87944622860f61eaf35bbb9a",
+        "job_id": "16372520",
+        "source_identity": "61cb1a678a763d2054d4e67c1aec64214e1b0f1089c2aeaacb84453e69e0ffb3",
+        "gpu_uuid": "GPU-5fdf3697-20d4-8564-a920-317ecda4e1a9",
+        "independent_acquisitions": 3,
+        "timed_trials": 30,
+        "pure_decode_timed_tokens": 15330,
+        "aggregate_ms_per_tick": {
+          "value": 20.69789041635633,
+          "ci95": [
+            20.616830563092506,
+            20.724271677449025
+          ],
+          "bootstrap_draws": 10000,
+          "seed": 20261013,
+          "statistic": "median of acquisition medians",
+          "resampling": "acquisitions then trials within chosen acquisition"
+        },
+        "archive_sha256": "e659c6a28cf77babd7114476081f562c5d8fce1bc825b6ac91bee8a658405371",
+        "scope": "Unrestricted GPU1, B1/C4096, fixed memory_settle_v3 outside timed decode. Aggregate511tick means only, firstselectedtoken/prefill/conditioning excluded. Not per-token tails,2048/4096outputs,8Kprompt injection,optimized graph,ordinaryTTFT,loadedgoodput,physicalBW or energy. No old/differentUUID/source timing pooled.",
+        "primary_J_per_token": null
+      },
+      "next": "Preserve queued16378164. Complete2048cohort under its declared same-device/source eligibility or fresh identified cohort; then eligible4096/injection/prefix/load work. Do not repeat qualified512aggregate by default."
     },
     {
       "id": "P4c",
@@ -1289,5 +1334,7 @@
   "current_results": "h200/20261127_resident_preparation/longoutput_first_preparation_20261130",
   "rough_qualified_scientific_coverage_percent": 26,
   "current_queue_reason": "Resources",
-  "next_visible_scheduler_poll_not_before": "2026-11-30T12:54:50+00:00"
+  "next_visible_scheduler_poll_not_before": "2026-11-30T13:54:50+00:00",
+  "last_family_metadata_reconciliation": "h200/20261127_resident_preparation/manifest_reconciliation_16378164/results/reconciliation.json",
+  "progress_percentage_interpretation": "Approximate qualified scientific subcase coverage inherited from latest closeout; not jobs completed, GPU utilization or fraction of entire families finished. Metadata reconciliation adds no scientific coverage."
 }
