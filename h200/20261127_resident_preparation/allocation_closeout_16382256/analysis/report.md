@@ -1,0 +1,11 @@
+# R26closeout — source c030
+
+Job16382256 completed0:0 after2958seconds (49minutes18seconds), following a deliberate thermal stop of the consumer numerical process. It was not preempted. Allocation usage1.643333333GPU-hours; cumulative closed usage44.314444444GPU-hours. Nested read-only/stop steps are not counted again.
+
+Completed: fresh two-H200 intrusive full-KV proof and metadata-only2request/full64output control both independently reviewed. Metadata-only transfer avoided intrusive payload hashing and preserved actual outputs, per-request/layer metadata, owned cleanup and source/runtime bindings. This is functional admission, not clean producer penalty, decoder-step latency, throughput, capacity or energy qualification.
+
+The4Kexact-window pilot passed control-before, then failed wall-control clocks345–465MHz (ratio1.347826>1.05). It remains rejected; later345MHzwindows do not rescue the full declared comparison. The32Kfull64dynamic/unchangedStaticCache reference passed. Its timing matrix was stopped after GPUcba985b1 reported91C and activeSWthermal slowdown. The raw temperature/clock snapshot, numerical-groupSIGTERM and partial records are preserved separately in ../thermal_limit_16382256/. No causal attribution of the earlier4Kclock failure is made from the later thermal snapshot.
+
+All5owner-sealed GPU/parent archives were independently rehashed at closeout; exact receipts and SHA256values are in results/closeout.json. No sealed run inputs were rewritten. Qualified coverage remains roughly28%; neither CPUpreparation nor functional pilots/failed timing are counted as new quantitative coverage.
+
+Next: exclude atl1-1-02-012-23-0 (confirmed thermal limitation) and retained prior exclusion atl1-1-02-014-9-0. Preserve sourcec030before any source edits. After closeout publication, run `git -c pull.rebase=false pull --ff-only`, verify required ancestors, prepare one guarded healthy-allocation attempt that can progress from exact-window pilot through actual coverage and3x10comparison when budget fits. Preserve all original clock and correctness gates. Producer/connector quantitative, live restricted-worker,4096timing and other eligible families remain unfinished;4+/optionalTPremain deferred.
