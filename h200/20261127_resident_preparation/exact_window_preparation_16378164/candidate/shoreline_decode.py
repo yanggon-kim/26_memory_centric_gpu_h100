@@ -9,6 +9,7 @@ import traceback
 
 
 def main(a):
+    if getattr(a,'window_proof_ranges',False):assert a.ordinary_control,'window proof requires ordinary route'
     if getattr(a,'window_wall_control',False):assert a.window_endpoints,'wall control requires exact-window route'
     if getattr(a,"window_endpoints",False):
         assert a.ordinary_control and a.generated_tokens==64 and a.mode=="timing", "exact windows require ordinary64-token timing control"
@@ -64,12 +65,19 @@ def main(a):
             ordinary_windows={(4,6):(range_start,range_end),
                 (31,33):(torch.cuda.Event(enable_timing=True),torch.cuda.Event(enable_timing=True)),
                 (60,62):(torch.cuda.Event(enable_timing=True),torch.cuda.Event(enable_timing=True))}
+        proof_ranges=getattr(a,'window_proof_ranges',False)
+        def record_event(event,label):
+            torch.cuda.nvtx.range_push('exact_window_record/'+label)
+            try:event.record()
+            finally:torch.cuda.nvtx.range_pop()
+        def mark_span(label):torch.cuda.nvtx.mark('exact_window_span/'+label)
         selected_result=None
         window_book=None
         if getattr(a,"window_endpoints",False) and not profile_capture:
             from shoreline_exact_window import Windows
             window_book=Windows(ordinary_windows,[f"{prefix}_{i}" for i in range(len(prompts))],hardware_sampler,
-                record_events=not getattr(a,'window_wall_control',False))
+                record_events=not getattr(a,'window_wall_control',False),
+                event_record=record_event if proof_ranges else None,span_mark=mark_span if proof_ranges else None)
 
         def step():
             nonlocal calls,capturing,selected_result
@@ -80,14 +88,18 @@ def main(a):
             if window_book is not None:window_book.before(tick)
             if not profile_capture and window_book is None:
                 for (first,last),(begin,end) in ordinary_windows.items():
-                    if first!=4 and tick==first:begin.record()
+                    if first!=4 and tick==first:
+                        if proof_ranges:mark_span(f'{first}_{last}/begin');record_event(begin,f'{first}_{last}/begin')
+                        else:begin.record()
             if tick==4:
                 if profile_capture:
                     dump(output_dir/'selected_interval.json',{'status':'running','pid':os.getpid(),
                         'trial':prefix,
                         'ticks':[4,5,6],'scope':'three complete engine.step calls; prefill/first selected token excluded'})
                     torch.cuda.synchronize();torch.cuda.profiler.start()
-                elif window_book is None:range_start.record()
+                elif window_book is None:
+                    if proof_ranges:mark_span('4_6/begin');record_event(range_start,'4_6/begin')
+                    else:range_start.record()
                 if emit_nvtx:torch.cuda.nvtx.range_push('shoreline_ticks_4_6')
                 capturing=True
             if capturing and emit_nvtx:torch.cuda.nvtx.range_push('tick_'+str(tick))
@@ -95,7 +107,9 @@ def main(a):
             if window_book is not None and tick!=6:window_book.after(tick,outputs)
             if not profile_capture and window_book is None:
                 for (first,last),(begin,end) in ordinary_windows.items():
-                    if last!=6 and tick==last:end.record()
+                    if last!=6 and tick==last:
+                        if proof_ranges:record_event(end,f'{first}_{last}/end');mark_span(f'{first}_{last}/end')
+                        else:end.record()
             if capturing:
                 if emit_nvtx:torch.cuda.nvtx.range_pop()
                 ledger.append({'tick':tick,'query_tokens_per_request':1,
@@ -107,7 +121,9 @@ def main(a):
             if tick==6:
                 if profile_capture:torch.cuda.synchronize()
                 elif window_book is not None:window_book.after(tick,outputs)
-                elif window_book is None:range_end.record()
+                elif window_book is None:
+                    if proof_ranges:record_event(range_end,'4_6/end');mark_span('4_6/end')
+                    else:range_end.record()
                 if emit_nvtx:torch.cuda.nvtx.range_pop()
                 if profile_capture:torch.cuda.profiler.stop()
                 capturing=False
@@ -139,6 +155,10 @@ def main(a):
                     for (first,last),(begin,end) in ordinary_windows.items()]
             if window_book is not None:
                 result['exact_decode_step_windows']=window_book.snapshot(resolve_events=True)
+            if proof_ranges:
+                result['window_profile_annotations']={'pid':os.getpid(),'profiling_only':True,
+                    'span_prefix':'exact_window_span/','record_prefix':'exact_window_record/',
+                    'selected_GPU_events_recorded':not getattr(a,'window_wall_control',False)}
             return result
         finally:
             engine.step=original_step
@@ -165,6 +185,7 @@ if __name__=='__main__':
     p.add_argument('--empty-layer-events',action='store_true')
     p.add_argument('--window-endpoints',action='store_true',help='new intrusive exact-window wall/clock treatment; separate validation required')
     p.add_argument('--window-wall-control',action='store_true',help='with --window-endpoints: omit selected-window CUDA-event records; full-trial events remain')
+    p.add_argument('--window-proof-ranges',action='store_true',help='profiling-only marks around selected host windows and CUDA-event record APIs; exclude from timing estimates')
     p.add_argument('--ordinary-control',action='store_true',help='no external profiler; separately labeled matched treatment timing')
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False)
     try:main(a)

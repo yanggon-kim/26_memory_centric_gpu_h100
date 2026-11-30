@@ -16,7 +16,7 @@ class FakeCUDA:
         def push(name):self.records.append(('push',name,self.tick()));self.stack.append(name)
         def pop():
             name=self.stack.pop();self.records.append(('pop',name,self.tick()))
-        self.nvtx=NS(range_push=push,range_pop=pop)
+        self.nvtx=NS(range_push=push,range_pop=pop,mark=lambda name:self.records.append(('mark',name,self.tick())))
     def Event(self,enable_timing):
         assert enable_timing is True
         owner=self
@@ -29,7 +29,7 @@ class FakeCUDA:
 
 
 class ExactWindow(unittest.TestCase):
-    def execute(self,enabled=True,fail=None,wall_only=False):
+    def execute(self,enabled=True,fail=None,wall_only=False,proof=False):
         with tempfile.TemporaryDirectory() as tmp:
             output=Path(tmp);cuda=FakeCUDA();result={};engine=NS(counter=0)
             def step():
@@ -54,7 +54,7 @@ class ExactWindow(unittest.TestCase):
             worker=ModuleType('shoreline_worker');worker.ACTIVE_WORKERS=[];worker.install_ranges=lambda *args:None
             def dump(path,value):Path(path).write_text(json.dumps(value))
             software=ModuleType('software_decode_experiments');software.dump=dump
-            args=NS(window_endpoints=enabled,window_wall_control=wall_only,ordinary_control=True,generated_tokens=64,mode='timing',external_profiler=False)
+            args=NS(window_endpoints=enabled,window_wall_control=wall_only,window_proof_ranges=proof,ordinary_control=True,generated_tokens=64,mode='timing',external_profiler=False)
             spec=importlib.util.spec_from_file_location('candidate_window_runner',Path(__file__).with_name('shoreline_decode.py'))
             module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
             error=None
@@ -103,6 +103,19 @@ class ExactWindow(unittest.TestCase):
             self.assertEqual(row['hardware_before']['sm_clock_mhz'],1980)
             self.assertEqual(row['hardware_after']['memory_clock_mhz'],3201)
         self.assertTrue(all(r['gpu_event_ms'] is None for r in result['ordinary_decode_windows']))
+
+    def test_profiling_markers_are_balanced_and_separate_from_clean_routes(self):
+        for enabled,wall in ((False,False),(True,False),(True,True)):
+            with self.subTest(enabled=enabled,wall=wall):
+                result,cuda,saved,error=self.execute(enabled,wall_only=wall,proof=True)
+                self.assertIsNone(error);self.assertEqual(cuda.stack,[])
+                self.assertTrue(result['window_profile_annotations']['profiling_only'])
+                marks=[r[1] for r in cuda.records if r[0]=='mark']
+                self.assertEqual(set(marks),{'exact_window_span/'+name+'/'+end for name in ('4_6','31_33','60_62') for end in ('begin','end')})
+                self.assertEqual(len(marks),6)
+                ranges=[r for r in cuda.records if r[0]=='push' and r[1].startswith('exact_window_record/')]
+                self.assertEqual(len(ranges),0 if wall else 6)
+                if saved:self.assertTrue(saved['profile_only_markers_used'])
 
     def test_output_failure_is_retained_and_hook_restored(self):
         result,cuda,saved,error=self.execute(fail='outputs');self.assertIsInstance(error,AssertionError)

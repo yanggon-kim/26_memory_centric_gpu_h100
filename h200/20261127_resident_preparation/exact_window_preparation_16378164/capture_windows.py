@@ -15,10 +15,11 @@ from common import REPO,prepare,finish
 from h200_priority_campaign import config,load,write,sha,publish,limitation,strict_reference_record
 from analyze_windows import read_capture,analyze,CONDITIONS
 from window_budget import case_bound
+from h200_review_native_model import verified_process
 SOURCE_AT_IMPORT=Path(__file__).read_bytes()
 
 
-def pilot_admission(path,worker,context,coverage_path):
+def pilot_inputs(path,worker,context):
     path=Path(path).resolve();outcome=load(path/'results/worker_outcome.json');session=load(path/'session.json')
     assert outcome['status']=='pilot_captured_source_output_clocks_passed' and outcome['context']==context
     assert session['slurm_job_id']==worker.settings['slurm_job_id']
@@ -26,27 +27,44 @@ def pilot_admission(path,worker,context,coverage_path):
     receipts=list((path/'results').glob('archive_transfer_*.json'));assert len(receipts)==1
     assert load(receipts[0])['status']=='archive_transfer_verified'
     reference=outcome['reference']
+    assert len(outcome['pilot_rows'])==4 and {r['condition'] for r in outcome['pilot_rows']}==set(CONDITIONS)
     assert sha(reference['run'])==reference['run_sha256'] and sha(reference['HF'])==reference['HF_sha256']
     assert strict_reference_record(load(reference['HF']),reference['run_sha256'])
-    expected=load(reference['run'])['cases'][0]['trials'][0]['output_ids']
+    reference_data=load(reference['run'])
+    assert reference_data['hardware']['uuid']==load(reference['HF'])['gpu_uuid']==session['gpu_uuid']
+    assert reference_data['cases'][0]['context_length']==context
+    verified_process(path,Path(reference['run']).parent.name,'shoreline_restricted_decode.py',session)
+    verified_process(path,'exact_window_reference_hf','hf_full_reference.py',session)
+    expected=reference_data['cases'][0]['trials'][0]['output_ids']
     rows=[]
     for condition in CONDITIONS:
         saved=next(r for r in outcome['pilot_rows'] if r['condition']==condition)
         assert sha(saved['run'])==saved['run_sha256']
         row=read_capture(path,Path(saved['run']).parent.name,condition,0,expected,session,trials=3)
+        assert row['signature']['context']==context
         assert row['whole_clock']['passed'] and all(q['passed'] for q in row['window_clocks'].values())
         rows.append(row)
     assert len({json.dumps(r['signature'],sort_keys=True) for r in rows})==1
+    return outcome,expected,rows[0]['signature']
+
+
+def pilot_admission(path,worker,context,coverage_path):
+    path=Path(path).resolve()
+    outcome,expected,signature=pilot_inputs(path,worker,context)
+    session=load(path/'session.json')
     coverage=load(coverage_path)
+    coverage_root=Path(coverage_path).resolve().parents[1]
+    receipts=list((coverage_root/'results').glob('archive_transfer_*.json'));assert len(receipts)==1
+    assert load(receipts[0])['status']=='archive_transfer_verified','coverage case must finish sealing before comparison'
     assert coverage['status']=='three_window_event_stream_coverage_verified'
     assert coverage['actual_supervised_GPU_capture_verified'] is True and coverage['inputs_unchanged'] is True
     assert coverage['job_id']==session['slurm_job_id'] and coverage['gpu_uuid']==worker.uuid
     assert coverage['source_identity']==session['frozen_source_identity'] and coverage['context']==context
     assert set(coverage['routes'])=={'control','wall_control','event_treatment'}
     assert coverage['pilot_root']==str(path) and coverage['pilot_outcome_sha256']==sha(path/'results/worker_outcome.json')
-    assert coverage['signature']==rows[0]['signature']
+    assert coverage['signature']==signature
     for source,digest in coverage['input_sha256'].items():assert sha(source)==digest
-    return outcome,expected,rows[0]['signature']
+    return outcome,expected,signature
 
 
 def main(args):

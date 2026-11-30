@@ -24,9 +24,10 @@ WINDOWS=((4,5,6),(31,32,33),(60,61,62))
 NAMES=('4_6','31_33','60_62')
 
 
-def read_capture(root,label,condition,acquisition,expected,session,trials=10):
+def read_capture(root,label,condition,acquisition,expected,session,trials=10,profile=False):
     assert condition in CONDITIONS and acquisition in (0,1,2)
     assert trials in (3,10)
+    assert not profile or trials==3,'profile samples are bounded pilot only'
     root=Path(root);source=root/'runs'/label/'run.json';data=load(source)
     assert validate(source.parent)==1 and valid_tokens(data,expected) and conditioning_gate(data,True,trials)
     proof=verified_process(root,label,'shoreline_decode.py',session);process=load(proof['process'])
@@ -40,15 +41,24 @@ def read_capture(root,label,condition,acquisition,expected,session,trials=10):
         '--generated-tokens','64','--ordinary-control']
     if condition in ('wall_control','event_treatment'):wanted.append('--window-endpoints')
     if condition=='wall_control':wanted.append('--window-wall-control')
+    if profile:
+        wanted.append('--window-proof-ranges')
+        wanted=[str(Path(session['cuda_home'])/'bin/nsys'),'profile','--trace=cuda,nvtx','--cuda-graph-trace=node',
+            '--sample=none','--cpuctxsw=none','--capture-range=nvtx','--nvtx-capture=decode',
+            '--capture-range-end=stop','--force-overwrite=true','--output',str(root/'profiles'/label),*wanted]
     assert command==wanted,'unexpected numerical route or flags'
     assert load(cfg)==data['config']
     case=data['cases'][0];config=data['config'];engine=data['engine_settings']
     assert case['batch_size']==1 and case['context_length'] in (4096,16384,32704) and case['generated_tokens']==64
     assert len(case['trials'])==trials and len(case['warmup_output_ids'])==3
     assert config['precision']=='BF16' and config['seed']==20261013
+    assert config['model_id']=='Qwen/Qwen2.5-32B-Instruct'
+    assert config['batch_sizes']==[1] and config['context_lengths']==[case['context_length']]
     assert config['model_revision']=='5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd'
     assert config['config_sha256']=='9c6772f138ef9e5b3d1c18f2c87e451bbc01f5f1a4eabb36f9bf4f53829b903e'
     assert engine['dtype']=='bfloat16' and engine['enforce_eager'] is False
+    assert engine['max_model_len']==config['maximum_cache_length']==max(8192,case['context_length']+64)
+    assert data['versions']==dict(vllm='0.22.1',torch='2.11.0+cu130',cuda_runtime='13.0')
     assert data['hardware']['uuid']==session['gpu_uuid'] and data['hardware']['sm_count']==132
     assert 'H200' in data['hardware']['name']
     assert all(t['decode_iterations']==63 and t['timed_generated_tokens']==63 for t in case['trials'])
@@ -58,12 +68,18 @@ def read_capture(root,label,condition,acquisition,expected,session,trials=10):
     for ticks,name in zip(WINDOWS,NAMES):
         ordinary=[];exact=[]
         for trial in case['trials']:
+            if profile:
+                annotation=trial['window_profile_annotations']
+                assert annotation['profiling_only'] is True and type(annotation['pid']) is int
+                assert annotation['selected_GPU_events_recorded']==(condition!='wall_control')
+            else:assert 'window_profile_annotations' not in trial,'profiled samples cannot enter clean comparison'
             found=[w for w in trial['ordinary_decode_windows'] if w['ticks']==list(ticks)]
             assert len(found)==1;ordinary.append(found[0]['gpu_event_ms'])
             if condition in ('wall_control','event_treatment'):
                 book=trial['exact_decode_step_windows']
                 assert book['protocol']=='exact_decode_step_windows_v2' and book['engine_calls_observed']==64
                 assert book['active_tick'] is None and book['extra_GPU_synchronization'] is False
+                assert book['profile_only_markers_used'] is profile
                 assert book['selected_GPU_events_recorded']==(condition=='event_treatment')
                 found=[w for w in book['windows'] if w['ticks']==list(ticks)]
                 assert len(found)==1;w=found[0];exact.append(w)
@@ -81,7 +97,9 @@ def read_capture(root,label,condition,acquisition,expected,session,trials=10):
         if exact:
             values[name+'_wall_ms']=[w['wall_ms'] for w in exact]
             window_clocks[name]=clock_qualification({'cases':[{'trials':exact}]},process['monitor']['source'])
-    signature=dict(engine=engine,versions=data['versions'],hardware={key:data['hardware'][key] for key in
+    if profile:
+        assert len({t['window_profile_annotations']['pid'] for t in case['trials']})==1
+    signature=dict(context=case['context_length'],batch=1,generated_tokens=64,engine=engine,versions=data['versions'],hardware={key:data['hardware'][key] for key in
         ('name','driver','sm_count','compute_capability','total_memory_bytes','l2_bytes','power_limit_w')},
         prompt_ids=case['prompt_ids'],sampling=data['sampling_policy'],
         config={key:config.get(key) for key in ('model_id','model_revision','config_sha256','precision','seed','maximum_cache_length','decode_conditioning')})
@@ -91,7 +109,8 @@ def read_capture(root,label,condition,acquisition,expected,session,trials=10):
         digest=process['script_sha256'][name];snapshot=root/'environment/source_snapshots'/(digest+'.py')
         assert sha(snapshot)==digest;inputs[str(snapshot)]=digest
     return dict(acquisition=acquisition,condition=condition,values=values,strict_validation_passed=True,
-        timed_trials=trials,pilot=trials!=10,
+        timed_trials=trials,pilot=trials!=10,profile_only=profile,
+        actor_pid=case['trials'][0]['window_profile_annotations']['pid'] if profile else None,
         whole_clock=clock_qualification(data,process['monitor']['source']),window_clocks=window_clocks,
         signature=signature,gpu_uuid=session['gpu_uuid'],source_identity=session['frozen_source_identity'],
         job_id=session['slurm_job_id'],input_sha256=inputs,run=str(source),run_sha256=sha(source))
@@ -103,7 +122,7 @@ def analyze(rows,draws=10000):
     complete=len(keys)==len(planned) and set(keys)==planned
     exact=bool(rows) and all(r['strict_validation_passed'] for r in rows) and all(
         len({json.dumps(r[k],sort_keys=True) for r in rows})==1 for k in ('signature','gpu_uuid','source_identity','job_id'))
-    counts=bool(rows) and all(not r.get('pilot',False) for r in rows) and all(len(v)==10 and all(isinstance(x,(int,float)) and math.isfinite(x) and x>0 for x in v)
+    counts=bool(rows) and all(not r.get('pilot',False) and not r.get('profile_only',False) for r in rows) and all(len(v)==10 and all(isinstance(x,(int,float)) and math.isfinite(x) and x>0 for x in v)
         for r in rows for v in r['values'].values())
     required={c:{'whole_wall_ms','whole_GPU_event_ms'}|({n+'_wall_ms' for n in NAMES} if c in ('wall_control','event_treatment') else set())|
         ({n+'_GPU_event_ms' for n in NAMES} if c!='wall_control' else set()) for c in CONDITIONS}

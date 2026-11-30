@@ -43,6 +43,11 @@ class Analyze(unittest.TestCase):
         rows=fixture();rows[0]['values']['whole_wall_ms'].pop()
         self.assertFalse(self.result(rows)['counts_gate'])
 
+    def test_profile_rows_cannot_enter_estimator_even_with_ten_values(self):
+        rows=fixture();rows[0]['profile_only']=True
+        result=self.result(rows);self.assertFalse(result['counts_gate'])
+        self.assertFalse(result['comparisons'])
+
     def test_changed_source_UUID_job_or_effective_settings_never_pooled(self):
         for key in ('source_identity','gpu_uuid','job_id','signature'):
             with self.subTest(key=key):
