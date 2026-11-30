@@ -9,3 +9,7 @@ Require sealed native core, passing external functional review, completed owned 
 ## Actual disposition
 
 {"status": "partial_or_clock_unqualified", "complete_acquisition_set": false, "qualified_timing_baseline": false, "acquisitions": 2, "pooled_clock_ratios": {"sm_clock_mhz": 1.0, "memory_clock_mhz": 1.0}, "generated_tokens": 2048, "timed_ticks_per_trial": 2047, "conditioning": "memory_settle_v3", "scope": "Aggregate fullGPU conditioned eager decode only. No per-token tails,8Kprompt injection,other512/4096outputs,cleanserving,physicalBW or primaryenergy qualification."}
+
+## Independent terminal review
+
+Ownstep16374593.1COMPLETED0:0. Two acquisitions/20timed full2048requests/40940puredecode ticks independently passed full2048dynamic/unchangedStaticCache references, source/UUID/outputs/conditioning/ownership and original clocks. Third acquisition deferred by actual remaining-time gate. No three-acquisition aggregate latency acceptance. Not preemption or clock rejection. Preserve data and complete only under a valid declared sameUUID/source/input cohort; otherwise new cohort. Next read: python -m json.tool /storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/longoutput2048_case_16374593/results/acquisition_budget.json
