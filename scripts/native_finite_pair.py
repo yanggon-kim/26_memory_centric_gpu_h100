@@ -38,9 +38,13 @@ def run(root, pair, timeout, cutoff):
     assert sessions['producer']['frozen_source_identity']==sessions['consumer']['frozen_source_identity']
     assert sessions['producer']['python']==sessions['consumer']['python']
     assert 0<timeout<=660 and cutoff-time.time()>timeout+60
-    assert 0<pair['trace_timeout_s']<=300 and pair['payload_proof'] is True
+    assert 0<pair['trace_timeout_s']<=300 and type(pair['payload_proof']) is bool
     inputs={role:validate(pair,session,role,session['gpu_uuid'],os.environ['SLURM_JOB_ID'],socket.gethostname())
             for role,session in sessions.items()}
+    metadata_admission=None
+    if not pair['payload_proof']:
+        from native_metadata_certificate import validate as certificate_gate
+        metadata_admission=certificate_gate(pair,sessions['producer'],inputs['producer'])
     shared=Path(pair['shared_directory']); shared.mkdir(mode=0o700,parents=True,exist_ok=False)
     pair=dict(pair,deadline_unix_s=min(cutoff,time.time()+timeout))
     path=root/'finite_pair.json';assert not path.exists();write(path,pair);digest=sha(path)
@@ -89,9 +93,13 @@ def run(root, pair, timeout, cutoff):
                 state['roles'][role]=dict(process=str(process_path),process_sha256=sha(process_path),
                     run=str(run_path),run_sha256=sha(run_path))
             from native_finite_review import review
-            reviewed=review(runs['producer'],runs['consumer'],inputs['producer']['requests'],digest)
+            if pair['payload_proof']:
+                reviewed=review(runs['producer'],runs['consumer'],inputs['producer']['requests'],digest)
+            else:
+                from native_metadata_review import review as review_metadata
+                reviewed=review_metadata(runs['producer'],runs['consumer'],inputs['producer']['requests'],digest,metadata_admission)
             review_path=root/'results/finite_pair_artifact_review.json';write(review_path,reviewed)
-            state.update(status='finite_pair_artifact_checks_passed_external_gates_pending',
+            state.update(status=reviewed['status'],
                          artifact_review=str(review_path),artifact_review_sha256=sha(review_path));save()
             return state
         except BaseException as error:

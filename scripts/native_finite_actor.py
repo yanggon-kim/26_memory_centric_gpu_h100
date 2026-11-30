@@ -56,7 +56,11 @@ def main(args):
     pair = json.loads(pair_bytes); digest = hashlib.sha256(pair_bytes).hexdigest()
     inputs = validate(pair, session, args.role, args.gpu_uuid,
                       os.environ['SLURM_JOB_ID'], socket.gethostname())
-    assert pair['payload_proof'] is True, 'first concurrent pilot requires intrusive payload records'
+    assert type(pair['payload_proof']) is bool
+    metadata_admission=None
+    if not pair['payload_proof']:
+        from native_metadata_certificate import validate as certificate_gate
+        metadata_admission=certificate_gate(pair,session,inputs)
     assert not inputs['engine_settings']['enable_prefix_caching']
     assert inputs['engine_settings']['tensor_parallel_size'] == 1
     allocation = h200_session.verify_allocation(); assert allocation is not None
@@ -69,6 +73,8 @@ def main(args):
                  pair_sha256=digest, session_sha256=hashlib.sha256(session_path.read_bytes()).hexdigest(),
                  frozen_source_identity=session['frozen_source_identity'],
                  allocation=allocation, gpu_uuid=args.gpu_uuid,
+                 metadata_only=not pair['payload_proof'],payload_proof=pair['payload_proof'],
+                 metadata_certificate_admission=metadata_admission,
                  performance_qualified=False, clean_timing_qualified=False,
                  primary_J_per_token=None, transfer_drain_qualified=False)
     def save(): dump(args.output/'run.json', state)
@@ -134,7 +140,7 @@ def main(args):
         from h200_scheduler_observer import Observer
         # Install pool hook first; reverse teardown preserves both recv wrappers.
         pool_hook=Hooks(native, ids)
-        request_hook=RequestLedger(connector, {rid:True for rid in ids}, tensor_record)
+        request_hook=RequestLedger(connector, {rid:pair['payload_proof'] for rid in ids}, tensor_record)
         if args.role=='producer':send_hook=SendCompletion(native, [rid+'#'+name for rid in ids for name in layers])
         channel=Channel(shared, args.role, digest, ids)
         dump(shared/(args.role+'_model_ready.json'), dict(job_id=pair['job_id'], gpu_uuid=args.gpu_uuid, pair_sha256=digest))
@@ -150,6 +156,8 @@ def main(args):
         state.update(status='capturing_functional', scheduler_identity=observer.identity,
             effective_native_transport=dict(send_type=native.send_type, GPU_staging_threshold_bytes=native.buffer_size_threshold,
                 pinned_host_pool_bytes=native.pool.max_block_size, configured_nccl_channels=native.nccl_num_channels))
+        if metadata_admission is not None:
+            assert state['effective_native_transport']==metadata_admission['expected_native_transport_by_role'][args.role]
         observed_count=0
         def new_scheduler_rows():
             nonlocal observed_count
