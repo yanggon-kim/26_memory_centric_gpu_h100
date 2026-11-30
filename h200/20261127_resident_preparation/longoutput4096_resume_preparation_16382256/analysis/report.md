@@ -1,0 +1,9 @@
+# Future4096timing with retained reference
+
+CPUpreparation only; no GPUcase launched and no queued source changed. The private controller accepts a complete2048or4096reference, retains original HF/source hashes and requires exact current full-output agreement, identical numerical identity, workload, runtime/model archives and relevant hardware. It never transfers timing or treats a reference-only case as a partial timing cohort. This version always acquires three fresh timing acquisitions; same-UUIDpartial-cohort resume remains a separate unfinished adapter.
+
+Four read-only CPUtests passed against the actual archived2048/4096proofs, including rejection of changed source, output, manifest and archive. Prior test logs are retained. Both manifest and actual project archive SHA256 are checked before reference admission. No measured result or coverage is added.
+
+Before execution: instantiate the preserved187numerical epoch in a fresh allocated-device workspace/session and verify all308bytes/identities through the official freezer; require actual Slurmownership/deadline, the exact staged runtime/model, a real terminal supervised smoke and idle GPU. Never execute the sealed source mirror or rewrite old proofs. The active c030metadata job remains unchanged. The fresh3x10cohort needs roughly65–70minutes from the observed4096pilot and may be interrupted after the first hour. Record each acquisition and preserve partials; do not silently pool other UUIDs or epochs.
+
+Five CPUchecks now pass. The materializer verifies the archived preservation metadata, manifest and complete archive SHA, copies308independent files into a fresh temporary workspace, and the actual official freezer reproduces187a4a9b2c35 byte-for-byte. This CPUfixture creates no allocated-device session and admits no GPUexecution. The actual live-job/session adapter and same-UUIDpartial timing resume remain unfinished.

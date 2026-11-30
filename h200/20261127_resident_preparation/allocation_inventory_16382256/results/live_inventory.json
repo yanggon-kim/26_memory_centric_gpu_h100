@@ -1,0 +1,43 @@
+{
+  "observed_utc": "2026-11-30T15:43:33.121780+00:00",
+  "job_id": "16382256",
+  "step_id": "1",
+  "hostname": "atl1-1-02-012-23-0.pace.gatech.edu",
+  "allocated_devices": {
+    "command": [
+      "nvidia-smi",
+      "--id=GPU-95273902-ad4a-5479-c5fc-31de7a57855e,GPU-cba985b1-0b75-03c5-7640-ca4ca78eb21b",
+      "--query-gpu=uuid,name,driver_version,memory.total,memory.free,clocks.sm,clocks.mem,power.limit,mig.mode.current",
+      "--format=csv,noheader,nounits"
+    ],
+    "returncode": 0,
+    "stdout": "GPU-95273902-ad4a-5479-c5fc-31de7a57855e, NVIDIA H200, 615.71.09, 143771, 143201, 345, 3201, 560.00, Disabled\nGPU-cba985b1-0b75-03c5-7640-ca4ca78eb21b, NVIDIA H200, 615.71.09, 143771, 143201, 345, 3201, 560.00, Disabled\n",
+    "stderr": ""
+  },
+  "topology": {
+    "command": [
+      "nvidia-smi",
+      "topo",
+      "-m"
+    ],
+    "returncode": 0,
+    "stdout": "\t\u001b[4mGPU0\tGPU1\tNIC0\tNIC1\tNIC2\tNIC3\tNIC4\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNV18\tSYS\tSYS\tNODE\tNODE\tNODE\t0\t0\t\tN/A\nGPU1\tNV18\t X \tSYS\tSYS\tNODE\tNODE\tNODE\t0\t0\t\tN/A\nNIC0\tSYS\tSYS\t X \tSYS\tNODE\tNODE\tNODE\t\t\t\t\nNIC1\tSYS\tSYS\tSYS\t X \tNODE\tNODE\tNODE\t\t\t\t\nNIC2\tNODE\tNODE\tNODE\tNODE\t X \tSYS\tSYS\t\t\t\t\nNIC3\tNODE\tNODE\tNODE\tNODE\tSYS\t X \tSYS\t\t\t\t\nNIC4\tNODE\tNODE\tNODE\tNODE\tSYS\tSYS\t X \t\t\t\t\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n\nNIC Legend:\n\n  NIC0: mlx5_0\n  NIC1: mlx5_1\n  NIC2: mlx5_2\n  NIC3: mlx5_3\n  NIC4: mlx5_4\n\n",
+    "stderr": ""
+  },
+  "driver_params": "ResmanDebugLevel: 4294967295\nRmLogonRC: 1\nModifyDeviceFiles: 1\nDeviceFileUID: 0\nDeviceFileGID: 0\nDeviceFileMode: 438\nInitializeSystemMemoryAllocations: 1\nEnableMSI: 1\nEnablePCIeGen3: 0\nMemoryPoolSize: 0\nKMallocHeapMaxSize: 0\nVMallocHeapMaxSize: 0\nIgnoreMMIOCheck: 0\nEnableStreamMemOPs: 0\nEnableUserNUMAManagement: 0\nNvLinkDisable: 0\nRmProfilingAdminOnly: 0\nPreserveVideoMemoryAllocations: 1\nUseKernelSuspendNotifiers: 1\nEnableS0ixPowerManagement: 1\nS0ixPowerManagementVideoMemoryThreshold: 256\nDynamicPowerManagement: 3\nDynamicPowerManagementVideoMemoryThreshold: 200\nTegraGpuPgMask: 4294967295\nRegisterPCIDriver: 1\nEnablePCIERelaxedOrderingMode: 0\nEnableResizableBar: 0\nEnableGpuFirmware: 18\nEnableGpuFirmwareLogs: 2\nRmNvlinkBandwidthLinkCount: 0\nEnableDbgBreakpoint: 0\nOpenRmEnableUnsupportedGpus: 1\nDmaRemapPeerMmio: 1\nImexChannelCount: 2048\nCreateImexChannel0: 0\nEnableSystemMemoryPools: 529\nOsEnableCxlSupport: 1\nEnableDebuggerInterface: 0\nGpuInitOnProbe: 2\nCoherentGPUMemoryMode: \"driver\"\nRegistryDwords: \"\"\nRegistryDwordsPerDevice: \"\"\nRegistryBinaryFilePerDevice: \"\"\nRmMsg: \"\"\nGpuBlacklist: \"\"\nTemporaryFilePath: \"/var/tmp\"\nExcludedGpus: \"\"\n",
+  "staging_processes": [
+    {
+      "pid": 402745,
+      "arguments": "srun --ntasks=1 --cpus-per-task=16 --gpus-per-task=2 --gpu-bind=none bash -c set -euo pipefail\n    /usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 scripts/h200_allocated_visibility.py --output \"$H200_VISIBILITY_MANIFEST\"\n    CUDA_VISIBLE_DEVICES=$(/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -c 'import json,os; print(json.load(open(os.environ[\"H200_VISIBILITY_MANIFEST\"]))[\"selected_cuda_visible_devices\"])')\n    export CUDA_VISIBLE_DEVICES CUDA_DEVICE_ORDER=PCI_BUS_ID\n    h200_runtime_python=/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/bin/python\n    if test -n \"${H200_LOCAL_ASSET_PLAN:-}\"; then\n      h200_stage_root=\"$PWD/h200/$(date +%Y%m%d)_job${SLURM_JOB_ID}_locality_stage\"\n      timeout --signal=INT --kill-after=30s 900s /usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B scripts/h200_locality_bootstrap.py stage --plan \"$H200_LOCAL_ASSET_PLAN\" --root \"$h200_stage_root\"\n      source \"$h200_stage_root/results/locality.env\"\n      export PATH=\"$H200_LOCAL_LAUNCHERS_DIR:$(dirname \"$H200_LOCAL_RUNTIME_PYTHON\"):$PATH\"\n      h200_runtime_python=\"$H200_LOCAL_RUNTIME_PYTHON\"\n    fi\n    exec \"$h200_runtime_python\" -u h200/20261127_resident_preparation/metadata_first_allocation_preparation_16378164/allocation_entrypoint.py \"$@\" h200-native --preceding-job 16378164 ",
+      "stat": "402745 (srun) S 402661 402661 402651 0 -1 0 2043 0 0 0 10 0 0 0 20 0 7 0 238445701 544313344 2944 420906795008 4227072 4299633 140737488302592 0 0 0 0 1048576 67271175 0 0 0 17 16 0 0 0 0 0 4341184 4346816 4354048 140737488305282 140737488306630 140737488306630 140737488351196 0\n",
+      "io": "rchar: 1352355\nwchar: 76899\nsyscr: 434\nsyscw: 35\nread_bytes: 4096\nwrite_bytes: 32768\ncancelled_write_bytes: 0\n"
+    },
+    {
+      "pid": 402752,
+      "arguments": "srun --ntasks=1 --cpus-per-task=16 --gpus-per-task=2 --gpu-bind=none bash -c set -euo pipefail\n    /usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 scripts/h200_allocated_visibility.py --output \"$H200_VISIBILITY_MANIFEST\"\n    CUDA_VISIBLE_DEVICES=$(/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -c 'import json,os; print(json.load(open(os.environ[\"H200_VISIBILITY_MANIFEST\"]))[\"selected_cuda_visible_devices\"])')\n    export CUDA_VISIBLE_DEVICES CUDA_DEVICE_ORDER=PCI_BUS_ID\n    h200_runtime_python=/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/bin/python\n    if test -n \"${H200_LOCAL_ASSET_PLAN:-}\"; then\n      h200_stage_root=\"$PWD/h200/$(date +%Y%m%d)_job${SLURM_JOB_ID}_locality_stage\"\n      timeout --signal=INT --kill-after=30s 900s /usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B scripts/h200_locality_bootstrap.py stage --plan \"$H200_LOCAL_ASSET_PLAN\" --root \"$h200_stage_root\"\n      source \"$h200_stage_root/results/locality.env\"\n      export PATH=\"$H200_LOCAL_LAUNCHERS_DIR:$(dirname \"$H200_LOCAL_RUNTIME_PYTHON\"):$PATH\"\n      h200_runtime_python=\"$H200_LOCAL_RUNTIME_PYTHON\"\n    fi\n    exec \"$h200_runtime_python\" -u h200/20261127_resident_preparation/metadata_first_allocation_preparation_16378164/allocation_entrypoint.py \"$@\" h200-native --preceding-job 16378164 ",
+      "stat": "402752 (srun) S 402745 402661 402651 0 -1 64 53 0 0 0 0 0 0 0 20 0 1 0 238445830 315105280 988 420906795008 4227072 4299633 140737488302592 0 0 0 2147221247 1048576 0 1 0 0 17 44 0 0 0 0 0 4341184 4346816 4354048 140737488305282 140737488306630 140737488306630 140737488351196 0\n",
+      "io": "rchar: 0\nwchar: 0\nsyscr: 0\nsyscw: 0\nread_bytes: 0\nwrite_bytes: 0\ncancelled_write_bytes: 0\n"
+    }
+  ],
+  "scope": "Read-only NVML/proc inventory inside existing allocation. No CUDA initialization, GPU kernels, system changes or performance qualification. CUDA SMcount and actual counter permissions remain subject to supervised probes."
+}
