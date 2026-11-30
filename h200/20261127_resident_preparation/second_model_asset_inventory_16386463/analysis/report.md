@@ -1,0 +1,7 @@
+# Second dense model asset inventory
+
+P4cstill includes a second pinned dense model at selected transitions. The configured active hub currently contains only Qwen2.5-32B. Historical Qwen7B,Qwen14BandMistral7B configs retain immutable revisions/config hashes, but their original rental/tmpmodel paths are absent. Exact records/checksums are in results/inventory.json. Other caches/project archives have not been exhaustively searched, so this is not a claim that every copy is unavailable.
+
+No model download, numerical adapter change, model substitution, GPU launch or acceptance follows from this inventory. Preserve current16386463and producer/worker priority. Before later P4cwork, search existing project archives for these exact pins, select one dense second model, verify headers/runtime/strict dynamic+unchangedStaticCache and then bounded GPU smoke before comparison. Existing32Bnative actor/reference inputs and64-layer assertions cannot simply be reused for another model. No H100/RTXor historical/H200result is relabeled as a current measurement. Progress remains28percent.
+
+Limitation: secondary models are not ready in the current active hub, and historical/tmp paths no longer exist. This limits immediate second-model launch only. Tried: read historical pinned configs and current active hub entries without mutating source/assets/jobs. Resume: bounded archive/cache inventory first, then exact-pin staging and versioned model-adapter qualification when this row reaches priority.
