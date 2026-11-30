@@ -112,6 +112,24 @@ class ExactWindow(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError,'synchronization'):book.snapshot(True)
         self.assertEqual(cuda.synchronizations,0)
 
+    def test_window_records_use_original_clock_gate_and_selected_UTC_scope(self):
+        repo=next(p for p in Path(__file__).resolve().parents if (p/'.git').is_dir())
+        sys.path.insert(0,str(repo/'scripts'))
+        from shoreline_campaign import clock_qualification
+        _,_,saved,error=self.execute();self.assertIsNone(error)
+        rows=saved['windows'];data={'cases':[{'trials':rows}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            monitor=Path(tmp)/'monitor.jsonl'
+            sample=dict(unix_ns=rows[0]['wall_start_unix_ns'],sm_clock_mhz=1980,memory_clock_mhz=3201)
+            monitor.write_text(json.dumps(sample)+'\n')
+            self.assertTrue(clock_qualification(data,monitor)['passed'])
+            sample['sm_clock_mhz']=1000;monitor.write_text(json.dumps(sample)+'\n')
+            self.assertFalse(clock_qualification(data,monitor)['passed'])
+            sample['unix_ns']=max(r['wall_end_unix_ns'] for r in rows)+1
+            monitor.write_text(json.dumps(sample)+'\n')
+            self.assertTrue(clock_qualification(data,monitor)['passed'])
+            self.assertTrue(all(not r['clean_timing_qualified'] for r in rows))
+
     def test_nonsequential_and_overlapping_windows_refused(self):
         cuda=FakeCUDA();events=(cuda.Event(True),cuda.Event(True))
         with self.assertRaisesRegex(AssertionError,'overlapping'):Windows({(1,3):events,(3,4):events},['x'])
