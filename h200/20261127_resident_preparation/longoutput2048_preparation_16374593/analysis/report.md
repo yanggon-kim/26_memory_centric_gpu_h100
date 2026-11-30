@@ -1,0 +1,5 @@
+# Prospective2048-output conditioned eager baseline
+
+Pending P4b/P5c baseline: Qwen2.5-32B BF16,B1/C4096,2048generatedtokens,2047puredecode ticks,fixed20261013seed,full allocated GPU1 and original memory_settle_v3 treatment. This is an aggregate conditioned eager measurement; it does not provide per-token tails,8Kprompt injection,optimized serving,physical bandwidth or energy. No ratio to earlier512/differentUUID/source cohort.
+
+Require sealed native core, passing external functional review, completed owned actors, empty parent continuation task queue, actual RUNNING allocation and idle GPU1. Fresh3warm/3pilot/full2048dynamic+unchangedStaticCache HF before3independent3warm/10timed acquisitions. Original clock/source/output/conditioning and pooled5%clock gates. No favorable-clock resampling. Controller is outside canonical scripts and launches only exact current frozen producers. Initial50minute admission, measured staged acquisition admission and15minute publication cutoff; preemption can leave retained partials.
