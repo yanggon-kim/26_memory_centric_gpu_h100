@@ -1,0 +1,3 @@
+# Bounded8K full-GPU physical DRAM/L2 capture
+
+One new8Kcounter acquisition on allocated GPU1, using the earlier unconditioned8Kgraph full64/strictdualHF correctness reference. Its ordinary timing remains clock-rejected and is not reused as a clean denominator. NCU app-range replay observes ticks4/5/6 with known token denominator3, clock/cache control none, DRAM reads/writes and L2 total bytes. Every replay must preserve exact outputs/prompts/settings and source/UUID/isolation. One acquisition is diagnostic coverage, never3independent measurements, cleanGB/s, serving or primaryenergy. Complete capture/export/review/publication budget780s against actual cutoff; fixed GPUproducer600s, import120s. All numerical entrypoints stay frozen; no global scripts changed.
