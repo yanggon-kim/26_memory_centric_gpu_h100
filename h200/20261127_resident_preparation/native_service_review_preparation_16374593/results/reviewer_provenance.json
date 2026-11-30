@@ -11,12 +11,14 @@
     "--gpus-per-task=2",
     "--gpu-bind=none",
     "bash",
-    "source locality.env; CUDA_VISIBLE_DEVICES=\"\" \"$H200_LOCAL_RUNTIME_PYTHON\" -B h200/20261127_resident_preparation/native_service_review_preparation_16374593/review_terminal.py --root h200/20261127_resident_preparation/native_service_case_16374593 --step 16374593.4 --output h200/20261127_resident_preparation/native_service_review_preparation_16374593/results/external_review.json"
+    "-c",
+    "set -euo pipefail\nsource h200/20261130_job16374593_locality_stage/results/locality.env\nexport PYTHONPYCACHEPREFIX=/tmp/h200_native_service_CPU_review_16374593\nexport CUDA_VISIBLE_DEVICES=\"\"\nexec \"$H200_LOCAL_RUNTIME_PYTHON\" -B h200/20261127_resident_preparation/native_service_review_preparation_16374593/review_terminal.py --root h200/20261127_resident_preparation/native_service_case_16374593 --step 16374593.4 --output h200/20261127_resident_preparation/native_service_review_preparation_16374593/results/external_review.json"
   ],
   "statistical_environment": {
     "python": "3.10.13 (main, Sep 11 2023, 13:44:35) [GCC 11.2.0]",
     "numpy": "2.2.6",
     "prefix": "/tmp/h200_assets_3449576_16374593_5et31iu5/runtime"
   },
-  "scope": "Actual CPUreader on allocated node with same runtime; CUDA visibility empty. No new GPU measurement."
+  "scope": "Actual CPUreader on allocated node with same runtime; CUDA visibility empty. No new GPU measurement.",
+  "reproduction_note": "Original job is terminal and node-local runtime may be reclaimed. Reproduce with the same verified runtime/NumPy2.2.6 under a new allocated CPU context and a fresh output path; do not present the terminal original job as runnable."
 }
