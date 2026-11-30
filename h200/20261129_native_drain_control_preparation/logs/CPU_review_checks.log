@@ -1,0 +1,61 @@
+test_actor_settings_mismatch_and_identical_prompt_controls_are_rejected (test_actor_inputs.ActorInputs) ... ok
+test_complete_distinct_hashed_reference_inputs_return_no_performance_acceptance (test_actor_inputs.ActorInputs) ... ok
+test_old_allocation_or_wrong_source_identity_never_transfers_reference_qualification (test_actor_inputs.ActorInputs) ... ok
+test_static_cache_failure_is_rejected_even_with_correct_file_hash (test_actor_inputs.ActorInputs) ... ok
+test_another_requests_first_token_is_retained_and_rejected (test_distinct_contracts.DistinctContracts) ... ok
+test_distinct_inputs_outputs_and_512_tokens_are_preserved_per_request (test_distinct_contracts.DistinctContracts) ... ok
+test_missing_request_reference_never_silently_uses_common_fallback (test_distinct_contracts.DistinctContracts) ... ok
+test_actual_unsubmitted_candidate_is_refused_before_runtime_imports (test_finite_actor.ActorGuards) ... ok
+test_frozen_path_cannot_override_wrong_job_or_host (test_finite_actor.ActorGuards) ... ok
+test_matching_guard_only_admits_path_and_identity_not_performance (test_finite_actor.ActorGuards) ... ok
+test_common_host_clock_origin_after_both_ready (test_finite_pair.StartBarrier) ... ok
+test_missing_or_stale_peer_refuses_start (test_finite_pair.StartBarrier) ... ok
+test_concurrent_routing_and_phase_checks_never_admit_performance (test_finite_review.PairReview) ... FAIL
+test_cross_request_payload_is_rejected (test_finite_review.PairReview) ... ok
+test_partial_offered_denominator_is_not_complete (test_finite_review.PairReview) ... ok
+test_recomputed_prompt_and_global_preemption_are_rejected (test_finite_review.PairReview) ... ok
+test_duplicate_message_never_overwrites_first_bytes (test_native_offered_channel.Messages) ... ok
+test_filename_does_not_interpret_native_request_path_characters (test_native_offered_channel.Messages) ... ok
+test_independent_processes_publish_exact_request_metadata (test_native_offered_channel.Messages) ... ok
+test_symlink_message_is_never_followed (test_native_offered_channel.Messages) ... ok
+test_wrong_descriptor_role_request_or_nonfinite_payload_rejected (test_native_offered_channel.Messages) ... ok
+test_arrivals_do_not_move_to_fit_busy_engine_or_handoff (test_native_offered_loop.Loop) ... ok
+test_lost_admitted_request_is_rejected_without_shrinking_denominator (test_native_offered_loop.Loop) ... ok
+test_missing_handoff_preserves_all_offered_requests_at_deadline (test_native_offered_loop.Loop) ... ok
+test_multiple_request_outputs_map_by_identity_in_reverse_order (test_native_offered_loop.Loop) ... ok
+test_wrong_identity_or_future_handoff_never_admits_consumer (test_native_offered_loop.Loop) ... ok
+test_wrong_outputs_are_retained_before_failure (test_native_offered_loop.Loop) ... ok
+test_consumer_progresses_while_producer_waits_for_later_arrival (test_native_offered_pair.PairedCPU) ... ok
+test_actual_empty_queue_wait_returns_while_last_stub_send_is_inflight (test_pinned_controls.PinnedControlTests) ... ok
+test_none_notifications_do_not_establish_send_completion_or_clear_producer_records (test_pinned_controls.PinnedControlTests) ... ok
+test_real_cleanup_method_releases_each_received_host_pool_address (test_pinned_controls.PinnedControlTests) ... ok
+test_unfinished_request_pool_state_is_preserved (test_pinned_controls.PinnedControlTests) ... ok
+test_concurrent_callbacks_and_receives_stay_with_their_request (test_request_ledger.LedgerTests) ... ok
+test_metadata_only_load_never_requires_private_metadata_and_unknown_ids_are_retained (test_request_ledger.LedgerTests) ... ok
+test_payload_injection_routes_each_request_to_its_own_cache_blocks (test_request_ledger.LedgerTests) ... ok
+test_wrong_injected_payload_is_preserved_before_failure (test_request_ledger.LedgerTests) ... ok
+test_consumer_post_client_cleanup_uses_actual_pinned_method (test_role_finish.FinishTests) ... ok
+test_producer_keeps_original_deadline_and_all_offered_ids_when_send_never_completes (test_role_finish.FinishTests) ... ok
+test_wrong_consumer_ack_is_retained_and_does_not_free_buffers (test_role_finish.FinishTests) ... ok
+test_cached_call_after_detach_preserves_native_behavior_and_records_error (test_send_completion.CompletionTests) ... ok
+test_empty_queue_last_send_cannot_pass_or_detach_while_inflight (test_send_completion.CompletionTests) ... ok
+test_failure_unknown_and_duplicate_calls_remain_errors (test_send_completion.CompletionTests) ... ok
+test_foreign_method_replacement_is_preserved (test_send_completion.CompletionTests) ... ok
+test_partial_and_complete_sets_remain_unqualified_CPU_snapshots (test_send_completion.CompletionTests) ... ok
+
+======================================================================
+FAIL: test_concurrent_routing_and_phase_checks_never_admit_performance (test_finite_review.PairReview)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_native_drain_control_preparation/candidate/test_finite_review.py", line 56, in test_concurrent_routing_and_phase_checks_never_admit_performance
+    producer,consumer,requests=self.fixture();result=review(producer,consumer,requests,'a'*64)
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_native_drain_control_preparation/candidate/native_finite_review.py", line 40, in review
+    validate_queries(rows,role,rid,context=len(prompt))
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_native_model_pilot.py", line 45, in validate_queries
+    assert len(queries) == (1 if role == 'producer' else 63)
+AssertionError
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.888s
+
+FAILED (failures=1)

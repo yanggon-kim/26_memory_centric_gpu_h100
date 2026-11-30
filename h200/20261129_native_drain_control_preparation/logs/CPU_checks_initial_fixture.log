@@ -1,0 +1,19 @@
+test_actual_empty_queue_wait_returns_while_last_stub_send_is_inflight (__main__.PinnedControlTests) ... ERROR
+test_none_notifications_do_not_establish_send_completion_or_clear_producer_records (__main__.PinnedControlTests) ... ok
+test_real_cleanup_method_releases_each_received_host_pool_address (__main__.PinnedControlTests) ... ok
+test_unfinished_request_pool_state_is_preserved (__main__.PinnedControlTests) ... ok
+
+======================================================================
+ERROR: test_actual_empty_queue_wait_returns_while_last_stub_send_is_inflight (__main__.PinnedControlTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_native_drain_control_preparation/candidate/test_pinned_controls.py", line 48, in test_actual_empty_queue_wait_returns_while_last_stub_send_is_inflight
+    self.assertTrue(entered.wait(1));native.wait_for_sent()
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_native_drain_control_preparation/inputs/p2p_nccl_engine.py", line 497, in wait_for_sent
+    self.rank,
+AttributeError: 'PinnedControls' object has no attribute 'rank'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+FAILED (errors=1)
