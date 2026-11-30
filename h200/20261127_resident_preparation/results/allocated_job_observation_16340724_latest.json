@@ -1,0 +1,50 @@
+{
+  "observed_utc": "2026-11-30T05:15:37.367689+00:00",
+  "job_id": "16340724",
+  "state": "FAILED",
+  "scheduler": "Backfill",
+  "node": "atl1-1-03-019-14-0",
+  "hostname": "atl1-1-03-019-14-0.pace.gatech.edu",
+  "allocated_gpus": 0,
+  "gpu_uuids": [
+    "GPU-3f9a2800-c6fb-242a-e145-979b7a922277",
+    "GPU-cec946a7-ce2d-2a2f-1640-62faffb99fdd"
+  ],
+  "UUID_evidence": "h200-connector-16340724.out allocated_pair_validated from h200_allocated_visibility.py",
+  "GPU_model_properties_and_topology": {
+    "model": "NVIDIA H200",
+    "SMs_each": 132,
+    "pair_connection": "NV18",
+    "evidence": "h200/20261129_job16340724_native_functional_c16384_eagerref/environment/topology.json"
+  },
+  "profiler_permissions": "pending actual control on these UUIDs",
+  "start_utc": "2026-11-30T04:31:39+00:00",
+  "scheduled_end_utc": "2026-11-30T06:31:39+00:00",
+  "first_preemption_eligible_utc": "2026-11-30T05:31:39+00:00",
+  "launch_cutoff_utc": "2026-11-30T06:16:39+00:00",
+  "scheduled_runtime_s": 7200,
+  "allocated_TRES": "cpu=16,mem=392G,node=1,billing=104762,gres/gpu=2,gres/gpu:h200=2",
+  "preemption_note": "Scheduled EndTime is a maximum, not a guaranteed lease; preemption eligible after firsthour. No clock/power/MIG/system changes.",
+  "stage_receipt": "h200/20261129_job16340724_locality_stage/results/locality_receipt.json",
+  "stage_receipt_sha256": "8ee54ea4082f3ceb4e3b4ceabd059e7c131406b5652cb96e88b52a1bbe770cf2",
+  "stage_observed_status": "node_local_assets_verified",
+  "runtime_extraction_verified": true,
+  "scientific_qualified": false,
+  "stage_elapsed_s": 373.2203291207552,
+  "runtime_check": {
+    "exit_code": 0,
+    "elapsed_s": 7.712239027023315,
+    "command": [
+      "/tmp/h200_assets_3449576_16340724_lne6_bx8/runtime/bin/python",
+      "-u",
+      "-c",
+      "import torch,vllm,transformers,numpy,os,sys; from pathlib import Path; assert torch.__version__=='2.11.0+cu130'; assert vllm.__version__=='0.22.1'; assert transformers.__version__=='4.57.6'; assert numpy.__version__=='2.2.6'; assert torch.version.cuda=='13.0'; assert torch.cuda.device_count()==2; assert not os.environ.get('H200_LOCAL_RUNTIME_PYTHON') or all(Path(m.__file__).resolve().is_relative_to(Path(sys.prefix)) for m in (torch,vllm,transformers,numpy)); print(torch.__version__,vllm.__version__,transformers.__version__,numpy.__version__,torch.version.cuda); print([(str(torch.cuda.get_device_properties(i).uuid),torch.cuda.get_device_properties(i).name,torch.cuda.get_device_properties(i).multi_processor_count) for i in range(2)])"
+    ],
+    "classification": "environment preparation; no model result"
+  },
+  "source_numerical_identity": "791eac7dbafb1c62330b5668aa36990959d020a1acc244e4f220bae8183be213",
+  "historical_allocated_gpu_count": 2,
+  "allocation_active": false,
+  "actual_end_utc": "2026-11-30T04:46:35Z",
+  "terminal_exit_code": "1:0"
+}

@@ -18,6 +18,10 @@ set -euo pipefail
 test "$#" -gt 0 # explicit reviewed context/scope, never silently repeat C128
 repo=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100
 cd "$repo"
+# Fail before staging/model startup if metadata quota cannot support this run.
+# Keep this receipt node-local so EDQUOT cannot prevent recording rejection.
+/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B scripts/h200_quota_guard.py \
+  --minimum-files 10000 --output "/tmp/h200_quota_admission_${UID}_${SLURM_JOB_ID}.json"
 exec 9>.git/h200_priority_batch.lock
 flock -n 9
 test "$(git branch --show-current)" = codex/h200-phase01
