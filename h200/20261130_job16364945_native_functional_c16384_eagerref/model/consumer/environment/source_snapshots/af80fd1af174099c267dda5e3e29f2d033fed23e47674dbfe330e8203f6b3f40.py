@@ -1,0 +1,168 @@
+"""Explicit synchronized measurement completion, before process teardown.
+
+No missing-PID exemption: the actor stays alive while the supervisor takes its
+last strict sample. Legacy supervision is unchanged unless explicitly enabled.
+"""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import time
+
+PROTOCOL='synchronized_actor_completion_v1'
+VARIABLE='H200_ACTOR_COMPLETION_SPEC'
+FILES=('run.json','profiler_capture_gate.json','connector_host_spans.json','cleanup.json')
+
+
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def load(path):return json.loads(Path(path).read_text())
+
+
+def checked_path(path):
+    path=Path(path)
+    assert path.is_absolute() and path.parent.resolve()==path.parent
+    assert not path.parent.is_symlink() and not path.is_symlink(), 'completion path is symlinked'
+    return path
+
+
+def live_identity(pid):
+    fields=Path('/proc/'+str(pid)+'/stat').read_text().rsplit(')',1)[1].split()
+    assert fields[0] not in ('Z','X'), 'completion actor is no longer live'
+    status=Path('/proc/'+str(pid)+'/status').read_text().splitlines()
+    uid=int(next(s.split()[1] for s in status if s.startswith('Uid:')))
+    assert uid==os.getuid(), 'completion actor owner differs'
+    return {'start_ticks':int(fields[19]),'uid':uid}
+
+
+def atomic_new(path,data):
+    path=Path(path)
+    assert not path.exists() and not path.is_symlink(), 'completion artifact already exists'
+    temporary=path.with_name(path.name+'.tmp')
+    with temporary.open('x') as stream:json.dump(data,stream,sort_keys=True)
+    try:
+        os.link(temporary,path)
+    finally:temporary.unlink()
+
+
+def create(root,label,session,output,deadline):
+    assert re.fullmatch(r'[A-Za-z0-9_]+',label)
+    root=Path(root).resolve();output=Path(output).resolve()
+    assert (root/'results').resolve()==root/'results' and not (root/'results').is_symlink()
+    assert output.is_relative_to(root/'runs') and not output.exists()
+    folder=root/'results'/('actor_completion_'+label)
+    assert not folder.exists() and not folder.is_symlink()
+    folder.mkdir()
+    spec={'protocol':PROTOCOL,'nonce':secrets.token_hex(24),'job_id':session['slurm_job_id'],
+        'gpu_uuid':session['gpu_uuid'],'source_identity':session['frozen_source_identity'],
+        'label':label,'output':str(output),'ready':str(folder/'ready.json'),
+        'ack':str(folder/'ack.json'),'deadline_unix_s':deadline,'wait_s':15}
+    atomic_new(folder/'spec.json',spec)
+    return folder/'spec.json',spec
+
+
+def bindings(spec):
+    return {k:spec[k] for k in ('protocol','nonce','job_id','gpu_uuid','source_identity','label')}
+
+
+def actor_complete(output,synchronize):
+    spec_path=checked_path(os.environ[VARIABLE])
+    spec=load(spec_path);assert spec['protocol']==PROTOCOL
+    assert str(Path(output).resolve())==spec['output']
+    run=load(Path(output)/'run.json');gate=load(Path(output)/'profiler_capture_gate.json')
+    spans=load(Path(output)/'connector_host_spans.json');cleanup=load(Path(output)/'cleanup.json')
+    assert run['gpu_uuid']==spec['gpu_uuid'] and run['source_identity']==spec['source_identity']
+    assert run['status']=='native_model_functional_captured_pending_pair_review'
+    assert len(run['trials'])==12 and all(t['status']=='functional_phase_passed' for t in run['trials'])
+    assert gate['actor_pid']==spans['actor_pid']==os.getpid()
+    assert gate['capture_count']==1 and not gate['active'] and not gate.get('diagnostic_close_errors')
+    assert not spans.get('diagnostic_close_errors') and cleanup['status']=='complete'
+    assert cleanup['distributed_initialized_after'] is False
+    started=time.time_ns()
+    assert max(t['completed_unix_ns'] for t in run['trials'])<=started
+    assert gate['events'][0]['host_end_unix_ns']<=started
+    synchronize();ended=time.time_ns()
+    ready=dict(bindings(spec),actor_pid=os.getpid(),actor_start_ticks=live_identity(os.getpid())['start_ticks'],synchronize_started_unix_ns=started,
+        synchronize_returned_unix_ns=ended,files={name:sha(Path(output)/name) for name in FILES})
+    atomic_new(checked_path(spec['ready']),ready)
+    deadline=min(time.monotonic()+spec['wait_s'],
+        time.monotonic()+max(0,spec['deadline_unix_s']-time.time()))
+    while not Path(spec['ack']).exists():
+        if time.monotonic()>=deadline:raise TimeoutError('strict final ancestry acknowledgement missing')
+        time.sleep(.01)
+    checked_path(spec['ack'])
+    ack=load(spec['ack'])
+    assert all(ack[k]==v for k,v in bindings(spec).items())
+    assert ack['actor_pid']==os.getpid() and ack['ready_sha256']==sha(spec['ready'])
+    assert ack['final_sample_unix_ns']>=ended and ack['ack_unix_ns']>=ack['final_sample_unix_ns']
+
+
+def inspect_ready(spec,sample,owned,seen_owned):
+    path=checked_path(spec['ready'])
+    if not path.exists():return None
+    ready=load(path)
+    assert all(ready[k]==v for k,v in bindings(spec).items()), 'completion identity differs'
+    pid=ready['actor_pid'];assert type(pid) is int and pid>1
+    assert pid in seen_owned and owned(pid) is True, 'completion actor not verified alive and owned'
+    assert live_identity(pid)['start_ticks']==ready['actor_start_ticks'], 'completion process identity changed'
+    assert all(v is True for v in sample['owned_ancestry'].values()), 'strict sample rejected'
+    assert not sample.get('rejection')
+    assert type(ready['synchronize_started_unix_ns']) is int
+    assert type(ready['synchronize_returned_unix_ns']) is int
+    assert ready['synchronize_started_unix_ns']<=ready['synchronize_returned_unix_ns']
+    assert set(ready['files'])==set(FILES)
+    for name,digest in ready['files'].items():
+        target=Path(spec['output'])/name
+        assert not target.is_symlink() and sha(target)==digest, 'completed output changed'
+    if sample['unix_ns']<ready['synchronize_returned_unix_ns']:return None
+    return ready
+
+
+def acknowledge(spec_path,spec,ready,sample):
+    ack=dict(bindings(spec),actor_pid=ready['actor_pid'],ready_sha256=sha(spec['ready']),
+        final_sample_unix_ns=sample['unix_ns'],ack_unix_ns=time.time_ns())
+    atomic_new(checked_path(spec['ack']),ack)
+    return {'protocol':PROTOCOL,'spec':str(spec_path),'spec_sha256':sha(spec_path),
+        'ready':spec['ready'],'ready_sha256':sha(spec['ready']),
+        'ack':spec['ack'],'ack_sha256':sha(spec['ack']),
+        'actor_pid':ready['actor_pid'],'final_sample_unix_ns':sample['unix_ns'],
+        'scope':'Strict GPU measurement window through synchronized actor completion; subsequent process teardown is separate. No unknown/foreign sample exempted.'}
+
+
+def verify(process,samples,session):
+    assert process['actor_completion_required'] is True
+    proof=process['monitor']['completion_boundary'];assert proof and proof['protocol']==PROTOCOL
+    for name in ('spec','ready','ack'):
+        path=checked_path(proof[name]);assert sha(path)==proof[name+'_sha256']
+    spec=load(proof['spec']);ready=load(proof['ready']);ack=load(proof['ack'])
+    assert spec['gpu_uuid']==session['gpu_uuid'] and spec['job_id']==session['slurm_job_id']
+    assert spec['source_identity']==session['frozen_source_identity'] and spec['label']==process['label']
+    assert process['actor_completion_spec']==proof['spec']
+    assert spec['ready']==proof['ready'] and spec['ack']==proof['ack']
+    command=process['command']
+    assert Path(spec['output']).resolve()==Path(command[command.index('--output')+1]).resolve()
+    assert all(ready[k]==ack[k]==v for k,v in bindings(spec).items())
+    assert ready['actor_pid']==ack['actor_pid']==proof['actor_pid']
+    assert ack['ready_sha256']==proof['ready_sha256']
+    assert set(ready['files'])==set(FILES)
+    for name,digest in ready['files'].items():assert sha(Path(spec['output'])/name)==digest
+    run=load(Path(spec['output'])/'run.json');gate=load(Path(spec['output'])/'profiler_capture_gate.json')
+    spans=load(Path(spec['output'])/'connector_host_spans.json');cleanup=load(Path(spec['output'])/'cleanup.json')
+    assert run['status']=='native_model_functional_captured_pending_pair_review'
+    assert len(run['trials'])==12 and all(t['status']=='functional_phase_passed' for t in run['trials'])
+    assert max(t['completed_unix_ns'] for t in run['trials'])<=ready['synchronize_started_unix_ns']
+    assert gate['actor_pid']==spans['actor_pid']==ready['actor_pid']
+    assert gate['events'][0]['host_end_unix_ns']<=ready['synchronize_started_unix_ns']
+    assert cleanup['status']=='complete' and cleanup['distributed_initialized_after'] is False
+    last=samples[-1]
+    assert last['completion_actor_pid']==ready['actor_pid'] and last['completion_actor_owned'] is True
+    assert last['completion_actor_start_ticks']==ready['actor_start_ticks'] and type(ready['actor_start_ticks']) is int
+    assert last['completion_ready_sha256']==proof['ready_sha256']
+    assert last['unix_ns']==ack['final_sample_unix_ns']==proof['final_sample_unix_ns']
+    assert ready['synchronize_started_unix_ns']<=ready['synchronize_returned_unix_ns']<=last['unix_ns']<=ack['ack_unix_ns']
+    assert any(v is True and (p==str(ready['actor_pid']) or
+        s.get('process_identities',{}).get(p,{}).get('Tgid')==str(ready['actor_pid']))
+        for s in samples for p,v in s['owned_ancestry'].items())
+    assert all(not s.get('rejection') and all(v is True for v in s['owned_ancestry'].values()) for s in samples)
+    return proof
