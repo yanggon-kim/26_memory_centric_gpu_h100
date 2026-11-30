@@ -1,0 +1,7 @@
+# Full32K physical traffic
+
+B1/C32704,64outputs,capacity32768. Three independent conditioned optimized physical DRAM/L2 captures required. Full64dynamic/unchangedStaticCache reference and actual graph placement required. Clean bandwidth and energy remain NA without a matched clean window and intrusion calibration.
+
+- Limitation traffic32k_timing_join_pending: Raw3tick physical byte counts have no matched clean3tick wall/clock endpoints and measured intrusion calibration; cleanGB/s and energy stayNA.. Evidence: results/P2a_graph_b1_c32704_a*.json. Tried: Fresh currentUUID/source known-byte control, actual graph placement proof, full64strict dualHF and3independent raw ranges. Prior single32Kcapture and rejected timing cohorts retained separately.. Resume: Versioned exact-window timing/clock/intrusion adapter at safe source boundary; no63tick/profiler denominator or crossUUID/source pooling..
+
+- Limitation context_capacity_comparison_scope: Current32Kmax_model_len32768 differs from previous8Kmax_model_len8256. Raw rows are separate workload/capacity observations, not an isolated context-length comparison.. Evidence: configs and results/current_reference; prior8Kexternalreview. Tried: Explicitly retain configured capacities, same actualGPU/source and full64proofs; do not pool/difference old rows as causal context effect. Resume: Prepare matched fixed-capacity context controls in a new versioned treatment before causal context/BW inference..
