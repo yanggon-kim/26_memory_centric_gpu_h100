@@ -1,0 +1,9 @@
+# Prospective producer prequeue conditioning
+
+Current job16386463 and canonical numerical source c030 are unchanged. Prior producer pilots/partial cohorts failed original clocks; the original unconditioned ratio remains blocked. This candidate introduces one different, explicitly labelled cache-history treatment: fixed1s/256MiB private read/write work on the stock/producer GPU before each request and outside primary host timing/raw-energy brackets. The consumer receives no conditioning. No setting changes, fitted sensor rescaling, selective samples or weaker clock gates.
+
+Producer stock/native/stock must all use the identical declared treatment. A conditioned producer ratio cannot establish an ordinary/unconditioned producer penalty, clean decoder event latency, wire bandwidth, energy or serving goodput. Existing full64/strict source/model/runtime/pair and query correctness remain required. Preserve original failed cases. Before any promotion, finish capture-declaration/runtime-budget integration and independent conditional-reader CPU tests; require fresh source freezing and matched long-context functional references, a bounded pilot, then complete3x10if runtime/thermal/clock gates admit it. No GPU execution is authorized by this preparation alone; the existing campaign authorization and fresh actual session still govern execution.
+
+## CPU disposition
+
+23 CPU contracts passed, including retained original producer/reference/clock/drift checks and new missing/changed/mixed conditioning rejection. Capture pilot opt-in and comparison treatment propagation are implemented; budget adds seven extra conditioning costs using the slowest actual pilot receipt with1.25x margin and5s, retaining660srole watchdog. Candidate bytes and unfulfilled GPU prerequisites are in results/CPU_contracts.json. No source promotion, numerical execution, scientific acceptance or progress increase.
