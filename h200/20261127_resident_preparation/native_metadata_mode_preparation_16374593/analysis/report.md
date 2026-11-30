@@ -1,0 +1,7 @@
+# Future metadata-only native control: certificate admission
+
+CPUpreparation only. Two unit tests passed against the actual completed concurrent payload proof, including six negative variants for changed source,pair,job,outputs,engine settings or evidence hash. No actual metadata-only GPUactor or timing result exists yet. Current canonical scripts and both active numerical producers remain unchanged.
+
+The candidate demands a passing external functional review with unchanged inputs, the same actual job/host/UUIDpair/frozen source identity, original full64distinct reference signatures and identical engine/runtime settings. It returns expected per-role native transport settings for a future actor to verify. Removing intrusive hashes/copies can expose races; the metadata GPUroute still needs its own full-output/phase/transfer/cleanup pilot and independent review. No clean decoder GPUstep,throughput,capacity,intrusion/clock or energy acceptance is granted.
+
+Next: at a terminal safe source boundary, integrate the explicit metadata observation mode into the actor/pair/controller, preserving the existing payload-proof route and requiring a same-new-source functional certificate. Add metadata-specific layer/phase/output checks without fabricated injected hashes, then run a bounded actual GPUcontrol before quantitative stock/native producer and full/restricted consumer comparisons. Keep host engine spans, decoder GPUevents and offered-clock goodput distinct.
