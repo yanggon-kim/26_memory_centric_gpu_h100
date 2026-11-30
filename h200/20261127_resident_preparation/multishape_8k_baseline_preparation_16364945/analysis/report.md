@@ -1,0 +1,3 @@
+# New8K full-GPU graph baseline pilot
+
+One spare allocated H200; existing frozen controlled-vLLM and independent HF entrypoints,3warm/3diagnostic and64outputs. New context8192with canonical capacity8256, no precision/seed/source change. The other UUID runs the separately recorded serving-controller path repair. This new-shape readiness case does not repeat clock-rejected4K/16K/32K cohorts and is not the unintegrated8Kprefill/chunk campaign. No numerical comparison qualified at submission. Preserve all partial outcomes and require strictdynamic/unchangedStaticCache and current source/UUID before further captures.
