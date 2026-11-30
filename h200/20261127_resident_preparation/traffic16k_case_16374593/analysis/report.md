@@ -1,0 +1,9 @@
+# Prospective16Kphysical traffic replication
+
+Pending3independent conditioned optimized fullGPU B1/C16384ticks4-6DRAM/L2ranges on assignedGPU0. Previous8Kstep must be terminal and independently reviewed before new launch. New context gets its own current known-byte control, actual graph placement and strict full64HF reference, and original replay/source/output/ownership checks. All numerical producers remain frozen.
+
+No clean3tick timing/clock/intrusion calibration. No bandwidth,energy or causal context ratio. Canonical config capacity at this shape is16448, while earlier8Kconfig used8256; these are separately identified workload/capacity rows, not an isolated context-length treatment. Matching fixed-capacity context controls remain pending.
+
+- Limitation traffic16k_timing_join_pending: Raw3tick physical byte counts have no matched clean3tick wall/clock endpoints and measured intrusion calibration; cleanGB/s and energy stayNA.. Evidence: results/P2a_graph_b1_c16384_a*.json. Tried: Fresh currentUUID/source known-byte control, actual graph placement proof, full64strict dualHF and3independent raw ranges. Prior single16Kcapture and rejected timing cohorts retained separately.. Resume: Versioned exact-window timing/clock/intrusion adapter at safe source boundary; no63tick/profiler denominator or crossUUID/source pooling..
+
+- Limitation context_capacity_comparison_scope: Current16Kmax_model_len16448 differs from previous8Kmax_model_len8256. Raw rows are separate workload/capacity observations, not an isolated context-length comparison.. Evidence: configs and results/current_reference; prior8Kexternalreview. Tried: Explicitly retain configured capacities, same actualGPU/source and full64proofs; do not pool/difference old rows as causal context effect. Resume: Prepare matched fixed-capacity context controls in a new versioned treatment before causal context/BW inference..
