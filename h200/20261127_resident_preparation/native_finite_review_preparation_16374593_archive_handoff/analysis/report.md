@@ -1,0 +1,5 @@
+# Archive handoff
+
+Source evidence: /storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/native_finite_review_preparation_16374593. No new measurements.
+
+Verified receipt: /storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/native_finite_review_preparation_16374593/results/archive_transfer_d59a5747e390.json.
