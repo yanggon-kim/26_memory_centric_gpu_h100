@@ -1,0 +1,78 @@
+{
+  "observed_utc": "2026-11-30T07:30:51+00:00",
+  "recorded_utc": "2026-11-30T07:31:37.150270+00:00",
+  "job_id": "16364945",
+  "state": "RUNNING",
+  "node": "atl1-1-02-012-9-0",
+  "hostname": "atl1-1-02-012-9-0.pace.gatech.edu",
+  "allocated_gpus": 2,
+  "gpu_uuids": [
+    "GPU-3f473dd6-9110-6695-28bd-4f6c73dbb46d",
+    "GPU-a84242f4-d510-9ef0-e0ed-68009f99d212"
+  ],
+  "UUID_evidence": "h200-connector-16364945.out allocated_pair_validated from h200_allocated_visibility.py",
+  "start_utc": "2026-11-30T07:23:39+00:00",
+  "scheduled_end_utc": "2026-11-30T09:23:40+00:00",
+  "first_preemption_eligible_utc": "2026-11-30T08:23:39+00:00",
+  "launch_cutoff_utc": "2026-11-30T09:08:40+00:00",
+  "allocated_TRES": "cpu=16,mem=392G,node=1,billing=104762,gres/gpu=2,gres/gpu:h200=2",
+  "scheduler": "Backfill",
+  "stage_receipt": "h200/20261130_job16364945_locality_stage/results/locality_receipt.json",
+  "stage_receipt_sha256": "ac69b5a61eb2b10711e4db71f85f612aafc9b3da72de84855ff70b997771d258",
+  "stage_status": "node_local_assets_verified",
+  "runtime_extraction_verified": true,
+  "board_properties_topology_and_profiler_control": "pending controller inventory/control on these UUIDs",
+  "startup_quota_guard": {
+    "status": "passed",
+    "checked_utc": "2026-11-30T07:23:45.422131+00:00",
+    "files_used": 967064,
+    "files_limit": 1000000,
+    "files_available": 32936,
+    "minimum_files": 10000
+  },
+  "scientific_qualified": false,
+  "scope": "Fresh allocation observation only; scheduled end is a maximum and firsthour preemption remains possible.",
+  "stage_elapsed_s": 358.33610090380535,
+  "runtime_check": {
+    "exit_code": 0,
+    "elapsed_s": 7.954530715942383,
+    "command": [
+      "/tmp/h200_assets_3449576_16364945_do77hoba/runtime/bin/python",
+      "-u",
+      "-c",
+      "import torch,vllm,transformers,numpy,os,sys; from pathlib import Path; assert torch.__version__=='2.11.0+cu130'; assert vllm.__version__=='0.22.1'; assert transformers.__version__=='4.57.6'; assert numpy.__version__=='2.2.6'; assert torch.version.cuda=='13.0'; assert torch.cuda.device_count()==2; assert not os.environ.get('H200_LOCAL_RUNTIME_PYTHON') or all(Path(m.__file__).resolve().is_relative_to(Path(sys.prefix)) for m in (torch,vllm,transformers,numpy)); print(torch.__version__,vllm.__version__,transformers.__version__,numpy.__version__,torch.version.cuda); print([(str(torch.cuda.get_device_properties(i).uuid),torch.cuda.get_device_properties(i).name,torch.cuda.get_device_properties(i).multi_processor_count) for i in range(2)])"
+    ],
+    "classification": "environment preparation; no model result"
+  },
+  "board_properties": {
+    "model": "NVIDIA H200",
+    "SMs_each": 132,
+    "evidence": "h200/20261130_job16364945_native_functional_c16384_eagerref/logs/runtime_check.log"
+  },
+  "topology": {
+    "pair_connection": "NV18",
+    "evidence": "h200/20261130_job16364945_native_functional_c16384_eagerref/environment/topology.json"
+  },
+  "profiler_permissions": {
+    "driver_admin_only": 0,
+    "counter_permission_exercised": true,
+    "evidence": "h200/20261130_job16364945_native_functional_c16384_eagerref/environment/profiler_permissions.json",
+    "counter_device_uuid": "GPU-a84242f4-d510-9ef0-e0ed-68009f99d212",
+    "counter_review": "h200/20261130_job16364945_native_functional_c16384_eagerref/gpu1/results/native_counter_disposition.json",
+    "scope": "GPU1known512MiB functional control only; no model traffic or clean bandwidth"
+  },
+  "source_numerical_identity": "225d881f1a3fafa7720963e63079e064286a9721820172a913044cc29ee0a10e",
+  "role_sessions_verified": true,
+  "freeze_manifests": [
+    {
+      "path": "h200/20261130_job16364945_native_functional_c16384_eagerref/gpu0/environment/source_freeze_225d881f1a3f.json",
+      "sha256": "8a76052ba601c589ed2e7637277bb4c93057dccf814903a746d7a354ccd76c51"
+    },
+    {
+      "path": "h200/20261130_job16364945_native_functional_c16384_eagerref/gpu1/environment/source_freeze_225d881f1a3f.json",
+      "sha256": "95c2b1d36c0f38ed1ca425df881f920f214776bf050524662573ffd5f8318b0f"
+    }
+  ],
+  "coordinator_status": "running_stock_reference",
+  "prerequisite_observation": "h200/20261127_resident_preparation/results/current_prerequisites_16364945_latest.json"
+}

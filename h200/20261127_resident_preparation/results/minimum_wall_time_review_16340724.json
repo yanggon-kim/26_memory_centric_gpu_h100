@@ -1,0 +1,49 @@
+{
+  "utc": "2026-11-29T21:22:24.795491+00:00",
+  "job_id": "16340724",
+  "classification": "analytical scheduling review, not a GPU/runtime measurement",
+  "decision": "Preserve queued2hmaximum/90minminimum; no scheduler/source mutation",
+  "basis": "Actual submitted code requires >=2400s remaining after startup, with900s closeout deducted from EndTime. Listed startup bounds plus functional launch minimum total4890s(81.5min), excluding small extra overhead. CPUpreflight timings do not prove future allocated-node staging time.",
+  "overhead_bounds": {
+    "node_local_asset_stage_bound_s": 900,
+    "runtime_check_bound_s": 600,
+    "runtime_manifest_bound_s": 90,
+    "closeout_reserve_s": 900
+  },
+  "nominal_admission_estimates": [
+    {
+      "nominal_allocation_s": 3600,
+      "remaining_after_listed_bounds_s": 1110,
+      "required_functional_launch_budget_s": 2400,
+      "admission_margin_s": -1290,
+      "fits_listed_bounds": false
+    },
+    {
+      "nominal_allocation_s": 4500,
+      "remaining_after_listed_bounds_s": 2010,
+      "required_functional_launch_budget_s": 2400,
+      "admission_margin_s": -390,
+      "fits_listed_bounds": false
+    },
+    {
+      "nominal_allocation_s": 5400,
+      "remaining_after_listed_bounds_s": 2910,
+      "required_functional_launch_budget_s": 2400,
+      "admission_margin_s": 510,
+      "fits_listed_bounds": true
+    },
+    {
+      "nominal_allocation_s": 7200,
+      "remaining_after_listed_bounds_s": 4710,
+      "required_functional_launch_budget_s": 2400,
+      "admission_margin_s": 2310,
+      "fits_listed_bounds": true
+    }
+  ],
+  "source_sha256": {
+    "batch/h200_priority_connector_20261128.sbatch": "db5a4c163305b5874bd05b793742a4b4c5038e580d48cd129334c2b22837d22b",
+    "scripts/h200_native_functional_campaign.py": "ea153d4b365ce1c5158ca0f6774cb4afb4fd3af387a7e0b49295e74ab992406a"
+  },
+  "preemption_note": "Any granted walltime remains preemptible after firsthour; nominal budget does not promise uninterrupted completion.",
+  "scientific_qualified_coverage_percent_estimate": 20
+}

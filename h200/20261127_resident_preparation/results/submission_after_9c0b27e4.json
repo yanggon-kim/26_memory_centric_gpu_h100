@@ -1,0 +1,43 @@
+{
+  "status": "submitted",
+  "checked_utc": "2026-11-30T05:19:39.227377+00:00",
+  "source_commit": "9c0b27e4a3b7e3e42a254920645cf69e8249b8c2",
+  "preceding_terminal_accounting": "16340724|FAILED|1:0|00:14:56|2026-11-29T23:46:35",
+  "queue_before_submission": "",
+  "quota": {
+    "checked_utc": "2026-11-30T05:19:39.163624+00:00",
+    "uid": 3449576,
+    "mount": "/storage/scratch1",
+    "scope": "Storage admission only; no GPU, correctness or performance qualification",
+    "raw_quota": "Disk quotas for usr 3449576 (uid 3449576):\n      Filesystem  kbytes   bquota  blimit  bgrace   files   iquota  ilimit  igrace\n/storage/scratch1 786750272  16106127360 16106127360       -  989419  1000000 1000000       -\n",
+    "files_used": 989419,
+    "files_limit": 1000000,
+    "files_available": 10581,
+    "minimum_files": 10000,
+    "status": "passed"
+  },
+  "asset_plan": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_locality_launch_preparation/results/node_asset_plan.json",
+  "asset_plan_sha256": "8a4e0f95d39a288a4d4a4d15ddfcdd83e77138dd809c6565cba1ae6fade0e380",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--time=02:00:00",
+    "--time-min=01:30:00",
+    "--export=ALL,H200_LOCAL_ASSET_PLAN=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_locality_launch_preparation/results/node_asset_plan.json",
+    "batch/h200_priority_connector_20261128.sbatch",
+    "--context",
+    "16384",
+    "--preceding-job",
+    "16340724",
+    "--reference-engine",
+    "eager",
+    "--semantic-modules",
+    "--continue-allocation"
+  ],
+  "duration_basis": "Retain2h maximum/90min minimum; complete bounded stage/runtime/reference/model/capture path fits planned wall time. Eligible preemption after firsthour is still possible.",
+  "deferred_scope": "No4/8GPU or TP; finite actor draft remains unsubmitted.",
+  "sbatch_exit_code": 0,
+  "sbatch_stdout": "16364945\n",
+  "sbatch_stderr": "",
+  "job_id": "16364945"
+}
