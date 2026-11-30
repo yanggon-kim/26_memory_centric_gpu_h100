@@ -28,11 +28,17 @@ def main(root):
     assert session['gpu_uuid']==UUID and session['expected_hostname']==socket.gethostname()
     assert session['frozen_source_identity']==EXPECTED_NUM
     outcome=json.loads((source/'results/worker_outcome.json').read_text())
-    assert outcome['status']=='functional_captured_pending_CPU_review'
+    assert outcome['status'] in ('functional_captured_pending_CPU_review','blocked_functional_or_reference')
     review_path=PREPARATION/'serving_input_review/results/serving_pilot_CPU_review.json'
     review=json.loads(review_path.read_text())
-    assert review['functional_evidence_valid'] is True and not review['errors']
-    assert review['completed_development_traces']==18 and review['source_identity']==EXPECTED_NUM
+    assert type(review['functional_evidence_valid']) is bool
+    assert review['source_identity']==EXPECTED_NUM
+    # A terminal blocked serving outcome does not block an independent shape.
+    # Preserve its actual CPU verdict; the new prefill case has its own gates.
+    if review['functional_evidence_valid']:
+        assert not review['errors'] and review['completed_development_traces']==18
+    else:
+        assert review['errors']
     assert review['gpu_uuid']==UUID
     assert review['session_sha256']==hashlib.sha256((source/'session.json').read_bytes()).hexdigest()
     assert review['disposition_sha256']==hashlib.sha256((source/'results/serving_pilot_disposition.json').read_bytes()).hexdigest()

@@ -1,3 +1,5 @@
 # Planned8Kprefill continuation on allocatedGPU1
 
 Preparation only. Preserve parent16372520and GPU0SMcohort. Admit only after GPU1bounded servingproducer/strictHF/CPUreview and worker outcome are terminal; verify actual GPU1idle/no foreign processes before launch. Use existing canonical h200_prefill_campaign.capture(worker,8192), immutable numerical61cb1a678a763d2054d4e67c1aec64214e1b0f1089c2aeaacb84453e69e0ffb3, own session/workspace/root and unchanged prospective8Ksmoke/strictfull64dualHF/prefixcoverage/actualpilot-budget gates before fresh3x5conditionsx10trials. All prior1Kclock-rejected cohorts stay separate. Full prefll+first selectedtoken,63decode ticks, ordinaryTTFT and physicaltraffic are separate. No GPUlaunch or qualification at preparation.
+
+The prior serving CPUverdict is required for evidence closeout, but its success does not transfer to or gate scientific correctness of the independent8Kshape. A terminal blocked serving result is retained with its review errors; the independent prefillcase still requires its own inventory, actualidleGPU/source, smoke, full64strictdualHF, prefixcoverage and quantitative gates.
