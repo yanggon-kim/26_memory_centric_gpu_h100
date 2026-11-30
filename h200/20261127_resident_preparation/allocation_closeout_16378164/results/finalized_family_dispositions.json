@@ -1,0 +1,110 @@
+{
+  "P2a": {
+    "id": "P2a",
+    "status": "partial",
+    "reason": "RetainedR3fulloptimized4KrawDRAM/L2totalsandprovenancereproduced; oldfull64DynamicCacheartifactdoesnotestablishcurrentunchangedStaticCachegate, cleanclockjoinfailed, controlledresident/restricted/retunedcomparisonstillpending.",
+    "evidence": "h200/20261127_resident_preparation/results/retained_R3_counter_replay_audit_20261129.json",
+    "active_attempt": {
+      "job_id": "16330883",
+      "status": "three_acquisitions_captured_independently_reproduced_clean_clock_rejected",
+      "engine": "optimized_fullGPU_graph",
+      "batch": 1,
+      "context": 4096,
+      "conditioning": "memory_settle_v3",
+      "counter_acquisitions": 3,
+      "qualified_comparison": false,
+      "review": "h200/20261127_resident_preparation/results/short_traffic_verification_a3_16330883.json"
+    },
+    "current_8K_physical_attempt": {
+      "status": "three_independent8Kphysical_captures_verified",
+      "review": "h200/20261127_resident_preparation/traffic8k_review_preparation_16374593/results/external_review.json",
+      "archive_sha256": "6158659a90fb3f86f3a1ef54b93ae3a7b2d414eb9c5905728c4de35b3e60c3d6",
+      "clean_bandwidth_GB_s": null
+    },
+    "current_16K_physical_attempt": {
+      "status": "three_independent16Kphysical_captures_verified",
+      "review": "h200/20261127_resident_preparation/traffic16k_review_preparation_16374593/results/external_review.json",
+      "physical_bandwidth": null
+    },
+    "current_native_service": {
+      "status": "ten_qualified_native_curves",
+      "timed_native_trials": 1200,
+      "review": "h200/20261127_resident_preparation/native_service_review_preparation_16374593/results/external_review.json",
+      "physical_HBM_bandwidth_GB_s": null
+    },
+    "current_device_native_service": {
+      "status": "qualified_standalone_native_service",
+      "job_id": "16378164",
+      "step_id": "1",
+      "gpu_uuid": "GPU-3f473dd6-9110-6695-28bd-4f6c73dbb46d",
+      "curves": 10,
+      "trials": 1200,
+      "evidence": "h200/20261127_resident_preparation/native_supply_review_16378164/results/external_review.json",
+      "scope": "Same-board standalone native132/80/40SMpatterns plus full end references. Original source/output/ownership/clocks and<=5%end-reference drift required. Useful payload rate is not physical HBM bandwidth or BF16decoder throughput; no area/energy/serving transfer."
+    },
+    "R25_32k_physical": {
+      "evidence": "h200/20261127_resident_preparation/longoutput_first_review_preparation_16378164/results/R25_32k_traffic_external_review.json",
+      "captures": 3,
+      "context": 32704,
+      "clean_bandwidth_GB_s": null,
+      "scope": "Actual physical3tick DRAM/L2counts; no matched clean denominator/intrusion/clock join or causal context ratio"
+    }
+  },
+  "P4b": {
+    "id": "P4b",
+    "status": "partial",
+    "current_2048_attempt": {
+      "status": "budget_partial_two_acquisitions_verified",
+      "timed_trials": 20,
+      "full2048dualHF": true,
+      "all_completed_clock_gates_passed": true,
+      "third_acquisition_pending": true,
+      "review": "h200/20261127_resident_preparation/longoutput_review_preparation_16374593/results/partial2048_independent_review.json"
+    },
+    "reason": "Qualified512and2048output aggregate eager baselines in their separate UUID/source scopes; full4096dualHFreference verified but4096timing cohort, tails,injection,mixed-step fractions and lowP:Dserving remain unfinished.",
+    "qualified_512_baseline": {
+      "status": "qualified_aggregate_conditioned_eager512_baseline",
+      "review": "h200/20261127_resident_preparation/longoutput512_case_16372520/results/longoutput512_CPU_review.json",
+      "review_sha256": "b0ecb3a8b2696f574f4d37ee6e5e7acdb9fe9cae87944622860f61eaf35bbb9a",
+      "job_id": "16372520",
+      "source_identity": "61cb1a678a763d2054d4e67c1aec64214e1b0f1089c2aeaacb84453e69e0ffb3",
+      "gpu_uuid": "GPU-5fdf3697-20d4-8564-a920-317ecda4e1a9",
+      "independent_acquisitions": 3,
+      "timed_trials": 30,
+      "pure_decode_timed_tokens": 15330,
+      "aggregate_ms_per_tick": {
+        "value": 20.69789041635633,
+        "ci95": [
+          20.616830563092506,
+          20.724271677449025
+        ],
+        "bootstrap_draws": 10000,
+        "seed": 20261013,
+        "statistic": "median of acquisition medians",
+        "resampling": "acquisitions then trials within chosen acquisition"
+      },
+      "archive_sha256": "e659c6a28cf77babd7114476081f562c5d8fce1bc825b6ac91bee8a658405371",
+      "scope": "Unrestricted GPU1, B1/C4096, fixed memory_settle_v3 outside timed decode. Aggregate511tick means only, firstselectedtoken/prefill/conditioning excluded. Not per-token tails,2048/4096outputs,8Kprompt injection,optimized graph,ordinaryTTFT,loadedgoodput,physicalBW or energy. No old/differentUUID/source timing pooled.",
+      "primary_J_per_token": null
+    },
+    "next": "Preserve queued16378164. Complete2048cohort under its declared same-device/source eligibility or fresh identified cohort; then eligible4096/injection/prefix/load work. Do not repeat qualified512aggregate by default.",
+    "R25_2048_qualified": {
+      "evidence": "h200/20261127_resident_preparation/longoutput_first_review_preparation_16378164/results/R25_2048_external_review.json",
+      "independent_acquisitions": 3,
+      "timed_trials": 30,
+      "pure_decode_timed_ticks": 61410,
+      "ms_per_tick": 20.877788969737345,
+      "ci95": [
+        20.846175032603664,
+        20.919177652772063
+      ],
+      "cross_shape_ratio_qualified": false
+    },
+    "R25_4096_reference": {
+      "evidence": "h200/20261127_resident_preparation/longoutput_first_review_preparation_16378164/results/R25_4096_reference_external_review.json",
+      "timing_qualified": false
+    }
+  },
+  "closed_allocated_gpu_hours": 42.6711111111111,
+  "coverage_percent": 28
+}
