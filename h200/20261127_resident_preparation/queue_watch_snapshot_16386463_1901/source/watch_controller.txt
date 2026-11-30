@@ -1,0 +1,56 @@
+"""Read-only five-minute watcher; never submit, cancel or touch run roots."""
+import datetime as dt
+import fcntl
+import json
+from pathlib import Path
+import shlex
+import subprocess
+import time
+
+ROOT=Path(__file__).resolve().parent
+JOB='16386463'
+TERMINAL={'COMPLETED','FAILED','PREEMPTED','CANCELLED','TIMEOUT','OUT_OF_MEMORY','NODE_FAIL','BOOT_FAIL','DEADLINE','REVOKED'}
+COMMAND=['timeout','25s','squeue','-h','-j',JOB,'-o','%i|%T|%l|%Q|%M|%R']
+
+
+def run(command):
+    print('$ '+shlex.join(command),flush=True)
+    try:
+        result=subprocess.run(command,text=True,capture_output=True,timeout=35)
+        print(result.stdout.rstrip() or '(no rows)',flush=True)
+        if result.stderr:print(result.stderr.rstrip(),flush=True)
+        return dict(command=command,returncode=result.returncode,stdout=result.stdout,stderr=result.stderr)
+    except subprocess.TimeoutExpired:
+        print('Observation timeout; job state remains unknown, no restart.',flush=True)
+        return dict(command=command,error='observation_timeout')
+
+
+def main():
+    with (ROOT/'results/watcher.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        previous=ROOT.parent/'results/live_scheduler_16386463.json'
+        record=json.loads(previous.read_text())
+        due=dt.datetime.fromisoformat(record['observed_utc']).timestamp()+300
+        print('Watching existing job '+JOB+'; first due '+dt.datetime.fromtimestamp(due,dt.timezone.utc).isoformat()+'. Source and Slurm job remain unchanged.',flush=True)
+        while True:
+            time.sleep(max(0,due-time.time()))
+            observation=dict(job_id=JOB,observed_utc=dt.datetime.now(dt.timezone.utc).isoformat(),state='UNKNOWN',scientific_progress_percent=28)
+            result=run(COMMAND);observation['squeue']=result
+            if result.get('returncode')==0:
+                rows=[row.split('|') for row in result['stdout'].splitlines() if row.startswith(JOB+'|')]
+                if len(rows)==1:observation['state']=rows[0][1]
+                elif not rows:
+                    accounting=run(['timeout','25s','sacct','-n','-P','-j',JOB,'-o','JobIDRaw,State,ExitCode'])
+                    observation['accounting']=accounting
+                    if accounting.get('returncode')==0:
+                        parents=[r.split('|') for r in accounting['stdout'].splitlines() if r.split('|')[0]==JOB]
+                        if len(parents)==1:observation.update(state=parents[0][1].split()[0].rstrip('+'),exit_code=parents[0][2])
+            with (ROOT/'results/observations.jsonl').open('a') as stream:stream.write(json.dumps(observation)+'\n')
+            (ROOT/'results/latest.json').write_text(json.dumps(observation,indent=2)+'\n')
+            if observation['state']=='RUNNING' or observation['state'] in TERMINAL:
+                print('Watcher boundary: '+observation['state']+'. Inspect actual allocation/results before any next action.',flush=True);return
+            due=time.time()+300
+            print('Next visible query '+dt.datetime.fromtimestamp(due,dt.timezone.utc).isoformat(),flush=True)
+
+
+if __name__=='__main__':main()
