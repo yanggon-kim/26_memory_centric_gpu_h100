@@ -46,6 +46,9 @@ def actor(root,pair,inputs,expected_sources):
     idle=inputs.read(root/'results/idle_checks/native_distinct_finite.json')
     assert idle['passed'] is True and idle['required_idle_s']>=10
     assert inputs.read(root/'results/current_process.json')['status']=='idle'
+    cleanup=inputs.read(root/'runs/finite/cleanup.json')
+    assert cleanup['status']=='complete' and not cleanup['errors']
+    assert cleanup['distributed_initialized_after'] is False
     assert hashlib.sha256(inputs.data(root/'logs/native_distinct_finite.log')).hexdigest()==process['log_sha256']
     for name,digest in process['script_sha256'].items():
         assert hashlib.sha256(inputs.data(root/'environment/source_snapshots'/(digest+'.py'))).hexdigest()==digest
@@ -55,6 +58,24 @@ def actor(root,pair,inputs,expected_sources):
     assert not run['performance_qualified'] and not run['clean_timing_qualified']
     assert run['primary_J_per_token'] is None and not run['transfer_drain_qualified']
     return session,run
+
+
+def reference_process(root,label,session,inputs):
+    process=inputs.read(root/'results/processes'/(label+'.json'))
+    assert process['status']=='complete' and process['exit_code']==0 and not process['monitor']['failure']
+    assert process['source_freeze_identity']==session['frozen_source_identity']
+    allocation=process['allocation_verification']
+    assert allocation['job_id']==session['slurm_job_id'] and allocation['hostname']==session['expected_hostname']
+    assert allocation['state']=='RUNNING'
+    monitor=[json.loads(line) for line in inputs.data(process['monitor']['source']).splitlines()]
+    assert monitor and any(row['pids'] for row in monitor)
+    assert all(row['gpu_uuid']==session['gpu_uuid'] and not row.get('rejection')
+               and all(value is True for value in row['owned_ancestry'].values()) for row in monitor)
+    idle=inputs.read(root/'results/idle_checks'/(label+'.json'))
+    assert idle['passed'] is True and idle['required_idle_s']>=10
+    assert hashlib.sha256(inputs.data(root/'logs'/(label+'.log'))).hexdigest()==process['log_sha256']
+    for name,digest in process['script_sha256'].items():
+        assert hashlib.sha256(inputs.data(root/'environment/source_snapshots'/(digest+'.py'))).hexdigest()==digest
 
 
 def review(core):
@@ -87,8 +108,13 @@ def review(core):
     for request in pair['requests']:
         reference=inputs.checked(request['reference_run'],request['reference_run_sha256'])
         hf=inputs.checked(request['HF_reference'],request['HF_reference_sha256'])
-        inputs.checked(request['reference_session'],request['reference_session_sha256'])
+        session=inputs.checked(request['reference_session'],request['reference_session_sha256'])
         assert valid_tokens(reference) and strict_reference_record(hf,request['reference_run_sha256'])
+        assert reference['hardware']['uuid']==hf['gpu_uuid']==session['gpu_uuid']
+        base=Path(request['reference_session']).parent
+        for label in ('finite_stock_reference','finite_HF_reference'):
+            reference_process(base,label,session,inputs)
+        assert inputs.read(base/'results/current_process.json')['status']=='idle'
     runs={};descriptors={}
     for role in ('producer','consumer'):
         root=core/'finite/pair'/role

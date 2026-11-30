@@ -21,6 +21,7 @@ class Reader(unittest.TestCase):
                  hardware=dict(uuid='GPU-a',name='H200'),allocation=proof,performance_qualified=False,
                  clean_timing_qualified=False,transfer_drain_qualified=False,primary_J_per_token=None)
         put('runs/finite/run.json',run)
+        put('runs/finite/cleanup.json',dict(status='complete',errors=[],distributed_initialized_after=False))
         monitor=root/'results/monitor.jsonl';monitor.parent.mkdir(parents=True,exist_ok=True)
         monitor.write_text(json.dumps(dict(gpu_uuid='GPU-a',pids=[123],owned_ancestry={'123':True}))+'\n')
         source=b'CPU source fixture\n';digest=hashlib.sha256(source).hexdigest()
@@ -44,7 +45,7 @@ class Reader(unittest.TestCase):
             self.assertIsNone(run['primary_J_per_token'])
 
     def test_wrong_device_foreign_ancestry_changed_source_and_busy_state_reject(self):
-        for mode in ('uuid','foreign','source','busy'):
+        for mode in ('uuid','foreign','source','busy','cleanup'):
             with self.subTest(mode=mode),tempfile.TemporaryDirectory() as folder:
                 root,pair,sources=self.fixture(folder)
                 if mode=='uuid':pair['roles']['producer']['gpu_uuid']='GPU-b'
@@ -52,6 +53,7 @@ class Reader(unittest.TestCase):
                     path=root/'results/monitor.jsonl';row=json.loads(path.read_text());row['owned_ancestry']['123']=False;path.write_text(json.dumps(row)+'\n')
                 if mode=='source':sources['scripts/actor.py']='b'*64
                 if mode=='busy':(root/'results/current_process.json').write_text('{"status":"running"}')
+                if mode=='cleanup':(root/'runs/finite/cleanup.json').write_text('{"status":"failed","errors":["failed shutdown"],"distributed_initialized_after":true}')
                 with self.assertRaises(AssertionError):actor(root,pair,Inputs(),sources)
 
     def test_input_mutation_is_detected_without_rewriting_original(self):
