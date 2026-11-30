@@ -190,7 +190,7 @@ def main(args):
     baseline.run_trial = trial
     baseline.dump = labeled_dump
     try:
-        baseline.main(args)
+        baseline.main(args, record_validator=baseline.validate_instrumented_serving)
     finally:
         baseline.run_trial = original
         baseline.dump = original_dump

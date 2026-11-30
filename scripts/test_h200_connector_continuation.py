@@ -71,8 +71,9 @@ class Continuation(unittest.TestCase):
             def stop(*args):sequence.append('cleanup')
             def archive(*args,**kwargs):sequence.append('archive')
             session={'python':'fixture-python'}
-            with patch.dict('os.environ',SLURM_JOB_ID='123'),patch.object(follow,'role_environment',return_value=(session,Path('/frozen/scripts'),{})),patch.object(follow.subprocess,'Popen',return_value=process),patch.object(follow,'continue_allocation',side_effect=queue),patch.object(follow,'stop_owned_role',side_effect=stop),patch.object(follow,'publish'),patch.object(follow.subprocess,'run',side_effect=archive):
+            with patch.dict('os.environ',SLURM_JOB_ID='123'),patch.object(follow,'role_environment',return_value=(session,Path('/frozen/scripts'),{})),patch.object(follow,'serving_controller_command',return_value=['fixture-python','live-controller']) as controller,patch.object(follow.subprocess,'Popen',return_value=process),patch.object(follow,'continue_allocation',side_effect=queue),patch.object(follow,'stop_owned_role',side_effect=stop),patch.object(follow,'publish'),patch.object(follow.subprocess,'run',side_effect=archive):
                 root=follow.continue_after(core)
+            controller.assert_called_once_with(session,Path('/frozen/scripts'),root)
             self.assertEqual(sequence,['queue','cleanup','archive'])
             self.assertEqual(json.loads((root/'results/serving_coordinator.json').read_text())['exit_code'],0)
 

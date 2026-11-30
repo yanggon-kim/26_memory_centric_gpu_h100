@@ -773,6 +773,7 @@ def resident_flags(args):
     if getattr(args,'resident_conditioned',False):flags.append('--resident-conditioned')
     if getattr(args,'resident_pilot_only',False):flags.append('--resident-pilot-only')
     if getattr(args,'spare_traffic_first',False):flags.append('--spare-traffic-first')
+    if getattr(args,'spare_serving_first',False):flags.append('--spare-serving-first')
     if getattr(args,'resident_capacity_profile','default')!='default':
         flags+=['--resident-capacity-profile',args.resident_capacity_profile]
     if getattr(args,'spare_prefill_first',False):flags.append('--spare-prefill-first')
@@ -785,10 +786,13 @@ def resident_flags(args):
 
 def resident_worker(worker,index,args):
     import h200_resident_campaign
-    if index==1 and (getattr(args,'spare_prefill_first',False) or getattr(args,'spare_resident_batch',None) or getattr(args,'spare_traffic_first',False)):
+    if index==1 and (getattr(args,'spare_prefill_first',False) or getattr(args,'spare_resident_batch',None) or getattr(args,'spare_traffic_first',False) or getattr(args,'spare_serving_first',False)):
         previous=worker.settings['published_core_gate']
         assert sha(previous['review'])==previous['review_sha256']
         h200_resident_campaign.verify_published_core(Path(previous['review']))
+        if getattr(args,'spare_serving_first',False):
+            from h200_spare_serving_followup import capture
+            return capture(worker,worker.hs.verify_allocation()['effective_launch_cutoff_unix_s'])
         if getattr(args,'spare_traffic_first',False):
             from h200_short_traffic_campaign import capture
             return capture(worker)
@@ -820,6 +824,8 @@ def coordinator(args):
     if getattr(args,'spare_traffic_first',False):
         scope=scope.replace('spare full-GPU contexts after core disposition.',
             'spare conditioned optimized full-GPU traffic with own actual-kernel/strictHF gates and3paired clean/counter acquisitions; no duplicate full-context cohort.')
+    if getattr(args,'spare_serving_first',False):
+        scope=scope.replace('spare full-GPU contexts after core disposition.', 'spare fresh bounded three-policy finite serving pilot with own strictHF. Original failed serving producer remains failed; quantitative timing/SLO/energy qualification is separate.')
     if getattr(args,'resident_pilot_only',False):
         scope+=' Primary is a bounded pilot/reference only; no automatic fullcurve admission.'
     if getattr(args,'resident_capacity_profile','default')!='default':
@@ -896,7 +902,7 @@ def coordinator(args):
                 limitation(root,'published_core_gate','Prior broad curve certificate could not be verified: '+str(error),
                     str(candidate),'Retain the current-allocation ordering gate instead',
                     'Inspect prior source records; no cross-allocation timing qualification')
-        if (getattr(args,'resident_batch',1),getattr(args,'resident_context',4096))!=(1,4096) or getattr(args,'spare_prefill_first',False) or getattr(args,'spare_resident_batch',None) or getattr(args,'spare_traffic_first',False):
+        if (getattr(args,'resident_batch',1),getattr(args,'resident_context',4096))!=(1,4096) or getattr(args,'spare_prefill_first',False) or getattr(args,'spare_resident_batch',None) or getattr(args,'spare_traffic_first',False) or getattr(args,'spare_serving_first',False):
             assert base.get('published_core_gate'),'expanded shapes/spare prefill require the verified published first broad curve'
     jobs=[]
     for i, device in enumerate(devices):
@@ -1072,6 +1078,7 @@ def main():
     p.add_argument('--resident-conditioned',action='store_true',help='separate prospectively fixed memory_settle_v3 decode scope')
     p.add_argument('--resident-pilot-only',action='store_true',help='bounded actual-kernel pilot and strict reference; no fullcurve launch')
     p.add_argument('--spare-traffic-first',action='store_true',help='independent conditioned fullGPU physical traffic with own proof/reference and3paired clean/counter acquisitions')
+    p.add_argument('--spare-serving-first',action='store_true',help='after verified published core, independent bounded three-policy serving pilot with own strictHF')
     p.add_argument('--resident-capacity-profile',choices=('default','b32_headroom087_v1'),default='default',
                    help='explicit primary B32/C4096 capacity repair; separate config/route, unchanged scientific gates')
     p.add_argument('--reuse-full-context-certificate',type=Path,action='append',default=[],
@@ -1086,9 +1093,9 @@ def main():
         p.error('resident shape/conditioning options require --resident-first')
     if a.resident_capacity_profile!='default' and (not a.resident_first or (a.resident_batch,a.resident_context)!=(32,4096)):
         p.error('--resident-capacity-profile requires --resident-first --resident-batch32 --resident-context4096')
-    if (a.resident_pilot_only or a.spare_traffic_first) and not a.resident_first:
+    if (a.resident_pilot_only or a.spare_traffic_first or a.spare_serving_first) and not a.resident_first:
         p.error('bounded resident pilot/spare traffic require --resident-first')
-    if sum(bool(x) for x in (a.spare_prefill_first,a.spare_resident_batch,a.spare_traffic_first))>1:
+    if sum(bool(x) for x in (a.spare_prefill_first,a.spare_resident_batch,a.spare_traffic_first,a.spare_serving_first))>1:
         p.error('select one spare-worker scope')
     if a.resident_batch!=1 and a.resident_context!=4096:p.error('resident width sweeps currently require context4096')
     if a.core_first and a.worker is None and a.prior_kv_pilot is None:p.error('--core-first coordinator/bootstrap requires --prior-kv-pilot')

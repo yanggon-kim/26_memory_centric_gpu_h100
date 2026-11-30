@@ -77,12 +77,31 @@ def serving_worker(root):
         publish(root,'H200 post-diagnostic serving: preserve actual pilot disposition')
 
 
+def serving_controller_command(session, frozen_scripts, root):
+    """Use repository paths for orchestration; numerical children stay frozen."""
+    names = ('h200_connector_continuation.py', 'h200_priority_campaign.py',
+             'h200_spare_serving_followup.py', 'h200_session.py')
+    checked = {}
+    import hashlib
+    for name in names:
+        source = PACKAGE/'scripts'/name
+        frozen = frozen_scripts/name
+        assert source.read_bytes() == frozen.read_bytes(), 'controller differs from frozen source: '+name
+        checked[name] = hashlib.sha256(source.read_bytes()).hexdigest()
+    write(root/'environment/serving_controller_path_admission.json', {
+        'live_paths_equal_frozen': checked,
+        'source_identity': session['frozen_source_identity'],
+        'scope': 'Repository orchestration paths only; Worker numerical producer/reference commands remain immutable frozen entrypoints.'})
+    return [session['python'], PACKAGE/'scripts/h200_connector_continuation.py',
+            '--serving-worker', root/'gpu0']
+
+
 def continue_after(core):
     root=core.with_name(core.name+'_continuation')
     sessions=prepare(core,root)
     session,scripts,env=role_environment(root/'gpu0')
     # Independent import-time session identity; numerical source remains frozen.
-    command=[session['python'],scripts/'h200_connector_continuation.py','--serving-worker',root/'gpu0']
+    command=serving_controller_command(session,scripts,root)
     process=None
     with (root/'logs/serving_coordinator.log').open('x') as log:
         try:

@@ -14,7 +14,46 @@ from software_decode_experiments import Sensor, digest, dump
 
 def validate(path):
     data = json.loads((Path(path)/'run.json').read_text())
-    assert data['status'] == 'complete' and data['classification'] == 'measured-real-GPU'
+    assert data['classification'] == 'measured-real-GPU'
+    return _validate_common(data)
+
+
+def validate_instrumented_serving(path):
+    """Validate serial correctness without promoting instrumented serving."""
+    path = Path(path)
+    data = json.loads((path/'run.json').read_text())
+    assert data['classification'] == 'measured-real-GPU-instrumented'
+    assert data['baseline_comparison_eligible'] is False
+    assert data['experimental_scope'].startswith('finite open-loop instrumented policy capture')
+    manifest = json.loads((path/'serving_load.json').read_text())
+    assert manifest['protocol'] == 'finite_open_loop_policy_v2'
+    assert manifest['status'] == 'captured_pending_CPU_and_intrusion_review'
+    assert manifest['quantitative_qualified'] is False
+    assert type(manifest['pilot']) is bool
+    rows = manifest['captures']
+    count = 18 if manifest['pilot'] else 39
+    assert len(rows) == count
+    expected = {(phase, trial, policy)
+                for phase, number in [('warmup', 3),
+                    ('functional' if manifest['pilot'] else 'judging', 3 if manifest['pilot'] else 10)]
+                for trial in range(number)
+                for policy in ('whole_separate', 'chunked_separate', 'chunked_mixed')}
+    assert {(r['phase'], r['trial'], r['policy']) for r in rows} == expected
+    assert all(r['status'] == 'finite_trace_exact_outputs_and_composition_passed' for r in rows)
+    for row in rows:
+        source = Path(row['path'])
+        assert source.resolve().parent == path.resolve(), 'capture outside its own run root'
+        assert hashlib.sha256(source.read_bytes()).hexdigest() == row['sha256']
+        capture = json.loads(source.read_text())
+        assert capture['classification'] == 'measured-real-GPU-instrumented'
+        assert capture['clean_serving_qualified'] is False
+        assert capture['status'] == row['status']
+        assert capture['trace']['sha256'] == row['trace_sha256']
+    return _validate_common(data)
+
+
+def _validate_common(data):
+    assert data['status'] == 'complete'
     assert data['engine_client_class'] == 'InprocClient'
     assert data['engine_settings']['async_scheduling'] is False
     assert data['engine_settings']['distributed_executor_backend'] == 'uni'
@@ -180,7 +219,7 @@ def cleanup_owned_engine(engine, output_dir):
                                    'scope':'owned standalone in-process engine; outside all measured windows'})
 
 
-def main(args):
+def main(args, *, record_validator=None):
     config=json.loads(Path(args.config).read_text())
     assert config['warmup_trials']>=3 and config['trials']>=3
     os.environ.update(HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',VLLM_NO_USAGE_STATS='1',DO_NOT_TRACK='1',
@@ -328,7 +367,8 @@ def main(args):
         print(f'controlled vLLM B={batch} C={context}: {[round(t["wall_ms"],2) for t in case["trials"]]} ms',flush=True)
     data['status']='complete'
     dump(args.output/'run.json',data)
-    print(f'Validated {validate(args.output)} controlled vLLM cases',flush=True)
+    validator = validate if record_validator is None else record_validator
+    print(f'Validated {validator(args.output)} controlled vLLM cases',flush=True)
     cleanup_callback()
     atexit.unregister(cleanup_callback)
     nvml.nvmlShutdown()

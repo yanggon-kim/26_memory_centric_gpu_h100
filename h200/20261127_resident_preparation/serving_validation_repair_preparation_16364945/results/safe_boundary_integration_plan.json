@@ -1,5 +1,5 @@
 {
-  "status": "CPU_only_pending_terminal_boundary",
+  "status": "promoted_69canonical_CPUtests_passed_pending_source_publication_and_single_submission",
   "promote_only_when": "Slurm16364945 and all owned numerical steps terminal; all current run evidence preserved and archived first",
   "files": [
     "h200/20261127_resident_preparation/serving_validation_repair_preparation_16364945/candidate/controlled_vllm_experiments.py",
@@ -20,6 +20,7 @@
   "old_failed_R22_producer_remains_failed": true,
   "no_current_global_source_edits": true,
   "new_GPU_validation_required": true,
-  "next_submission_after_terminal_closeout_source_promotion_and_remote_verification": "sbatch --parsable --time=02:00:00 --time-min=01:30:00 --export=ALL,H200_LOCAL_ASSET_PLAN=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_locality_launch_preparation/results/node_asset_plan.json batch/h200_priority_resident_local_20261130.sbatch --resident-context 16384 --resident-conditioned --spare-serving-first",
-  "must_not_submit_currently": "Job16364945 and own steps69250/1021 still live; preserve them and wait for actual terminal state"
+  "next_submission_after_terminal_closeout_source_promotion_and_remote_verification": "sbatch --parsable --time=01:30:00 --time-min=01:30:00 --export=ALL,H200_LOCAL_ASSET_PLAN=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_locality_launch_preparation/results/node_asset_plan.json batch/h200_priority_resident_local_20261130.sbatch --resident-context 16384 --resident-conditioned --spare-serving-first",
+  "must_not_submit_currently": "Submit only after source push/remoteSHA verification and fresh empty scheduler check; preceding job16364945alreadyterminal",
+  "duration_strategy": "90minute fixed maximum/minimum gives75minutes before closeout, comfortably above observed~50to55minute resident-first startup/proofs/HF/3curves estimate; shorter than2hour request for backfill. First-hour preemption remains possible, so publish each fullcurve immediately."
 }

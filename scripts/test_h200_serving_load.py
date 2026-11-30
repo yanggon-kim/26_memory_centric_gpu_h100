@@ -13,7 +13,8 @@ class CaptureLabels(unittest.TestCase):
         original_trial,original_dump=baseline.run_trial,baseline.dump
         with tempfile.TemporaryDirectory() as folder:
             output=Path(folder)
-            def stopped(args):
+            def stopped(args, *, record_validator):
+                self.assertIs(record_validator, baseline.validate_instrumented_serving)
                 baseline.dump(args.output/'run.json',{'status':'running','baseline_comparison_eligible':True})
                 raise RuntimeError('CPU-only early-stop fixture')
             with patch.object(baseline,'main',stopped):
