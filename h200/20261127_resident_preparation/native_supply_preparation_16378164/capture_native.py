@@ -38,11 +38,11 @@ def idle_slot(parent,session,now):
         if not started or not process.get('pid'):continue
         age=now-dt.datetime.fromisoformat(started).timestamp()
         eligible=(peer['name']=='longoutput2048' and label in ('P4b_eager2048_a0','P4b_eager2048_a1')) or (
-            peer['name']=='longoutput4096_reference' and label=='P4b_eager4096_pilot_hf' and 0<=age<=900)
+            peer['name']=='longoutput4096_reference' and label=='P4b_eager4096_pilot_hf' and 0<=age<=1080)
         if eligible:admitted.append(dict(peer=peer['name'],label=label,pid=process['pid'],elapsed_s=age))
     assert admitted,'peer phase gives no declared short-case opportunity'
     return dict(parent=str(parent),target_gpu_uuid=uuid,peers=admitted,estimated_case_s=600,
-        basis='R24same numerical native bundle completed in319s; allow600s. Peer phase is an analytical scheduling opportunity, not a lease guarantee. Parent failure/end or preemption can interrupt; all partials retained.')
+        basis='R24same numerical native bundle completed in319s; allow600s. R24full2048dualHF took881s; doubling output length suggests about1762s for4096, so admit only its first1080s. This is an analytical scheduling estimate, not a lower bound or lease guarantee. Parent failure/end or preemption can interrupt; all partials retained.')
 
 
 def statistical_environment():
