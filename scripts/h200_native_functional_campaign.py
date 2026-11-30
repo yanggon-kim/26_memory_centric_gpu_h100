@@ -166,7 +166,10 @@ def main(args):
     assert context in (128,16384,32704) and context+64<=32768
     reference_engine=getattr(args,'reference_engine','graph')
     assert reference_engine in ('graph','eager')
+    from h200_finite_dispatch import scope, admission
+    finite = scope(args)
     suffix=('' if context==128 else '_c'+str(context))+('_eagerref' if reference_engine=='eager' else '')
+    if finite: suffix += '_finite_distinct'
     root = PACKAGE/'h200'/f'{dt.datetime.now():%Y%m%d}_job{job}_native_functional{suffix}'
     for name in ('environment','results','logs','analysis','configs'):
         (root/name).mkdir(parents=True,exist_ok=False)
@@ -204,9 +207,11 @@ def main(args):
         write(root/'environment/storage.json',budgets)
         from h200_resident_campaign import verify_published_core
         gate = verify_published_core(PACKAGE/'h200/20261127_job16228671_priority/gpu0/results/resident_curve_CPU_review.json')
-        assert remaining(cutoff)>=2400, 'complete functional pipeline budget no longer fits after staging'
-        write(root/'results/admission.json',{'available_s':remaining(cutoff),'required_s':2400,
-            'basis':'Bounded component540s, stock600s, reference240s, model720s plus preparation/publication/cleanup margin. The earlier300second cold stock bound timed out during initialization on job16238357; no numerical gate is changed.'})
+        required = admission(args)
+        assert remaining(cutoff)>=required, 'complete functional pipeline budget no longer fits after staging'
+        write(root/'results/admission.json',{'available_s':remaining(cutoff),'required_s':required,
+            'basis':('Component540s, concurrent distinct-reference/controller1860s, preparation/publication240s.' if finite else
+            'Bounded component540s, stock600s, reference240s, model720s plus preparation/publication/cleanup margin. The earlier300second cold stock bound timed out during initialization on job16238357; no numerical gate is changed.')})
         write(root/'environment/topology.json',{'command':['nvidia-smi','topo','-m'],
             'output':subprocess.check_output(['nvidia-smi','topo','-m'],text=True,timeout=25)})
         params = Path('/proc/driver/nvidia/params')
@@ -251,6 +256,14 @@ def main(args):
         reviewed = review_component(component); assert reviewed['status']=='known_data_transport_functional_review_passed'
         publish(root,'H200 native component: publish independently reviewed known-data pair')
         outcome.update(status='component_passed_model_pending')
+        if finite:
+            from h200_finite_dispatch import run as run_finite
+            active_root = root
+            write(root/'STATUS.json',dict(outcome,status='running_finite_distinct_functional'))
+            outcome.update(run_finite(root,bases,component,cutoff))
+            # This explicit branch replaces the old serialized model pilot.
+            # Every distinct request receives its own full-length HF oracle.
+            return root
         if getattr(args,'spare_native_counter',False):
             try:
                 counter_task=start_spare_counter(root,bases[1],cutoff)
@@ -313,17 +326,9 @@ def main(args):
         with (root/'analysis/report.md').open('a') as stream:
             stream.write('\n## Handoff\n\n'+outcome['status']+'. '+outcome['completed_scope']+'\n\nNext: '+outcome['next_command']+'.\n')
         publish(root,'H200 native prerequisites: publish completed and unresolved functional stages')
-        try:
-            subprocess.run([PYTHON,PACKAGE/'scripts/archive_h200_priority.py','--root',root,
-                '--destination','/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives'],check=True,timeout=180)
-        except Exception as error:
-            write(root/'results/archive_failure.json',{'error':str(error),'traceback':traceback.format_exc()})
-            limitation(root,'native_archive_transfer',str(error),'results/archive_failure.json',
-                'Bounded checksum-verified archive transfer; originals retained',
-                'Resume archive verification from preserved originals; do not claim successful transfer')
-            publish(root,'H200 native prerequisites: preserve archive transfer limitation')
-            raise
-        publish(root,'H200 native prerequisites: publish verified archive receipt and handoff')
+        from h200_sealed_handoff import archive_and_handoff
+        # No publisher or failure handler may rewrite a successfully sealed root.
+        archive_and_handoff(root,PYTHON)
 
 
 if __name__ == '__main__':
@@ -332,9 +337,11 @@ if __name__ == '__main__':
     parser.add_argument('--context',type=int,choices=(128,16384,32704),default=128)
     parser.add_argument('--reference-engine',choices=('graph','eager'),default='graph')
     parser.add_argument('--spare-native-counter',action='store_true',help='Independent known512MiB DRAM/L2 counter control on GPU1while GPU0runs its required stock/HFreference')
+    parser.add_argument('--finite-distinct-first',action='store_true',help='After current-pair component, acquire distinct eager full64references and run one bounded concurrent functional pair')
     args=parser.parse_args()
     main(args)
     # The original case is fully published and archived before considering
     # a separately planned, job-specific continuation on the same allocation.
-    from h200_planned_producer_followup import run_if_planned
-    run_if_planned(args.context)
+    if not args.finite_distinct_first:
+        from h200_planned_producer_followup import run_if_planned
+        run_if_planned(args.context)
