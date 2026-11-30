@@ -29,7 +29,7 @@ class FakeCUDA:
 
 
 class ExactWindow(unittest.TestCase):
-    def execute(self,enabled=True,fail=None):
+    def execute(self,enabled=True,fail=None,wall_only=False):
         with tempfile.TemporaryDirectory() as tmp:
             output=Path(tmp);cuda=FakeCUDA();result={};engine=NS(counter=0)
             def step():
@@ -54,7 +54,7 @@ class ExactWindow(unittest.TestCase):
             worker=ModuleType('shoreline_worker');worker.ACTIVE_WORKERS=[];worker.install_ranges=lambda *args:None
             def dump(path,value):Path(path).write_text(json.dumps(value))
             software=ModuleType('software_decode_experiments');software.dump=dump
-            args=NS(window_endpoints=enabled,ordinary_control=True,generated_tokens=64,mode='timing',external_profiler=False)
+            args=NS(window_endpoints=enabled,window_wall_control=wall_only,ordinary_control=True,generated_tokens=64,mode='timing',external_profiler=False)
             spec=importlib.util.spec_from_file_location('candidate_window_runner',Path(__file__).with_name('shoreline_decode.py'))
             module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
             error=None
@@ -91,6 +91,18 @@ class ExactWindow(unittest.TestCase):
         def sequence(cuda):
             return [(r[0],r[-1]) if r[0]=='event' else r for r in cuda.records if r[0]!='clock']
         self.assertEqual(sequence(before),sequence(after))
+
+    def test_wall_control_omits_selected_events_without_losing_outputs_or_clocks(self):
+        result,cuda,saved,error=self.execute(wall_only=True);self.assertIsNone(error)
+        self.assertFalse(any(r[0]=='event' for r in cuda.records))
+        self.assertFalse(saved['selected_GPU_events_recorded'])
+        self.assertEqual(cuda.synchronizations,1)
+        self.assertEqual(len(saved['windows']),3)
+        for row in saved['windows']:
+            self.assertIsNone(row['gpu_event_ms']);self.assertGreater(row['wall_ms'],0)
+            self.assertEqual(row['hardware_before']['sm_clock_mhz'],1980)
+            self.assertEqual(row['hardware_after']['memory_clock_mhz'],3201)
+        self.assertTrue(all(r['gpu_event_ms'] is None for r in result['ordinary_decode_windows']))
 
     def test_output_failure_is_retained_and_hook_restored(self):
         result,cuda,saved,error=self.execute(fail='outputs');self.assertIsInstance(error,AssertionError)

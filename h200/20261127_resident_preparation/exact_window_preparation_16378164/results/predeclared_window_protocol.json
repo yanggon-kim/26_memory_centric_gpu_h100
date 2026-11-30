@@ -31,7 +31,8 @@
   "conditioning": "memory_settle_v3",
   "routes": [
     "ordinary_event_control",
-    "ordinary_event_control_plus_exact_clock_endpoints_and_ledger"
+    "exact_window_host_wall_control_without_selected_GPU_events",
+    "exact_window_event_treatment"
   ],
   "local_intrusion_upper95_paired_latency_ratio_max": 1.05,
   "full63tick_intrusion_upper95_paired_latency_ratio_max": 1.05,
@@ -43,5 +44,25 @@
   "no_cost_subtraction": true,
   "no_automatic_retry_for_favorable_clocks": true,
   "clean_bandwidth_GB_s": null,
-  "primary_J_per_token": null
+  "primary_J_per_token": null,
+  "protocol_version": "exact_decode_step_windows_v2",
+  "amendment_before_any_GPU_measurements": true,
+  "per_acquisition_order": [
+    "control_before",
+    "wall_control",
+    "event_treatment",
+    "control_after"
+  ],
+  "local_endpoint_ledger_intrusion_metric": "event_treatment/event_control selected CUDA-event elapsed",
+  "local_event_insertion_metric": "event_treatment/wall_control selected host wall elapsed",
+  "full_control_metrics": [
+    "63tick_host_wall",
+    "63tick_CUDA_event_elapsed"
+  ],
+  "all_control_drift_upper_ratio_max": 1.05,
+  "pilot_trials": 3,
+  "pilot_samples_in_estimator": 0,
+  "large_capture_requires_same_job_pilot_and_actual_event_kernel_coverage": true,
+  "initial_comparison_is_single_allocation": true,
+  "missing_coverage_never_fabricated": true
 }

@@ -9,6 +9,7 @@ import traceback
 
 
 def main(a):
+    if getattr(a,'window_wall_control',False):assert a.window_endpoints,'wall control requires exact-window route'
     if getattr(a,"window_endpoints",False):
         assert a.ordinary_control and a.generated_tokens==64 and a.mode=="timing", "exact windows require ordinary64-token timing control"
     if getattr(a,'ordinary_control',False):
@@ -67,7 +68,8 @@ def main(a):
         window_book=None
         if getattr(a,"window_endpoints",False) and not profile_capture:
             from shoreline_exact_window import Windows
-            window_book=Windows(ordinary_windows,[f"{prefix}_{i}" for i in range(len(prompts))],hardware_sampler)
+            window_book=Windows(ordinary_windows,[f"{prefix}_{i}" for i in range(len(prompts))],hardware_sampler,
+                record_events=not getattr(a,'window_wall_control',False))
 
         def step():
             nonlocal calls,capturing,selected_result
@@ -126,13 +128,14 @@ def main(a):
             assert calls==sampling.max_tokens
             assert not capturing and len(ledger)==3
             if not profile_capture:
-                selected_result['gpu_event_ms']=range_start.elapsed_time(range_end)
-                selected_result['scope_note']='event-marked three-step interval; no synchronous file publication inside timed decode'
+                wall_only=getattr(a,'window_wall_control',False)
+                selected_result['gpu_event_ms']=None if wall_only else range_start.elapsed_time(range_end)
+                selected_result['scope_note']=('host timestamp control; no selected CUDA-event records' if wall_only else 'event-marked three-step interval')+'; no synchronous file publication inside timed decode'
                 if not getattr(a,'external_profiler',False):dump(output_dir/'selected_interval.json',selected_result)
                 result['selected_three_step_event_interval']=selected_result
                 result['ordinary_decode_windows']=[{'ticks':list(range(first,last+1)),
-                    'gpu_event_ms':begin.elapsed_time(end),
-                    'scope':'separate unprofiled but event-instrumented complete-step window; all direct costs retained'}
+                    'gpu_event_ms':None if wall_only else begin.elapsed_time(end),
+                    'scope':('host-timestamp control without selected CUDA-event records' if wall_only else 'separate unprofiled but event-instrumented complete-step window')+'; all direct costs retained'}
                     for (first,last),(begin,end) in ordinary_windows.items()]
             if window_book is not None:
                 result['exact_decode_step_windows']=window_book.snapshot(resolve_events=True)
@@ -161,6 +164,7 @@ if __name__=='__main__':
     p.add_argument('--layer-events',action='store_true')
     p.add_argument('--empty-layer-events',action='store_true')
     p.add_argument('--window-endpoints',action='store_true',help='new intrusive exact-window wall/clock treatment; separate validation required')
+    p.add_argument('--window-wall-control',action='store_true',help='with --window-endpoints: omit selected-window CUDA-event records; full-trial events remain')
     p.add_argument('--ordinary-control',action='store_true',help='no external profiler; separately labeled matched treatment timing')
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False)
     try:main(a)
