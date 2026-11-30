@@ -1,0 +1,3 @@
+# Serving classification postcheck repair candidate
+
+CPU-only candidate for promotion after job16364945 and all numerical cases are terminal. No active global scripts changed. Original failed producer, labels, gates and archives stay immutable. Default controlled validator remains clean-only. Explicit instrumented-serving validator preserves all shared numerical/barrier/output/energy gates and additionally requires noneligible classification, completed exact policy/trial matrix and matching instrumented trace bytes. This validates serial correctness and capture completeness only; independent CPU/intrusion/clock/isolation and3acquisitions10trials remain required for quantitative work.
