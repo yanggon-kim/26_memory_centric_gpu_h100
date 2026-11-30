@@ -1,3 +1,19 @@
 # R22 conditioned16K eager resident sweep
 
 Fresh separate GPU0cohort on this allocated pair, immutable numerical source225d881f1a3f. Existing canonical memory_settle_v3 protocol changes cache history and adds untimedTTFT; not unconditioned or optimized timing. Fresh stock/fullGreen/40SM pilot, unchanged64token dynamic/StaticCacheHF and all7actual-decoder placements precede the complete3acquisition x9condition x10timed curve. Reuse only this cohort's qualified pilot points under existing pilot_reuse_v1; never pool R15/R16/R17partial/cohort data. Canonical observed-duration staged budget gates every acquisition; retain full partial/failing evidence and do not claim threshold until allgates pass. This is unfinished eager16Kwork, not a favorable retry of clock-rejected optimized4K/16K/32K cohorts. Numerical source/clock/output/isolation gates are unchanged. Livepath controller fixes repository config/reporting paths only.
+
+- Limitation resident_protocol_scope: Prior optimized graph restriction remains blocked; repeated model initialization prevented a complete fresh-model-per-point curve before preemption.. Evidence: h200/20261127_job16210814_priority/analysis/current_work_20261127.md. Tried: Versioned one-resident-model-per-acquisition eager protocol; bounded stock/full-green/40SM pilot before full proof and3fresh acquisitions. Resume: Never pool prior timings; retain exact outputs, actual decoder placement, all references and clock/isolation gates; optimized restriction remains independently blocked.
+
+- Limitation conditioned_scope: Fixed memory_settle_v3 changes cache history and adds untimed TTFT; it does not repair the original unconditioned latency scope.. Evidence: session.json; configs/*memory_settle_v3.json. Tried: Separate prospectively fixed protocol, own actual-decoder proof and dynamic/unchanged StaticCache references. Resume: Report thresholds only for this conditioned decode scope, preserving all rejected unconditioned trials.
+
+## eager B1/C16384 curve
+
+| Requested fraction | Actual SMs | Qualified | ms/tick | Ratio 95% CI |
+|---|---:|---|---:|---|
+| stock | NA | False | NA | 1 (normalization) |
+| 1.0 | 132 | False | NA | NA |
+| 0.85 | 112 | False | NA | NA |
+| 0.75 | 96 | False | NA | NA |
+| 0.6 | 80 | False | NA | NA |
+| 0.45 | 56 | False | NA | NA |
+| 0.3 | 40 | False | NA | NA |
