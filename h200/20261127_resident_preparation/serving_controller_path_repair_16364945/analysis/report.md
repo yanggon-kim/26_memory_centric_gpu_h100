@@ -1,0 +1,3 @@
+# R22 separate serving controller path repair
+
+Original continuation GPU0attempt failed before measurement because its frozen controller derived PACKAGE from the frozen tree, which has no h200 configuration or .git reporting paths. Its failure remains preserved. This separate cohort runs the byte-identical existing controller from the live repository for orchestration/configuration/reporting; all GPU producer/reference commands remain in a newly verified immutable numerical snapshot. No precision/output/source/clock/intrusion/SLO gate is weakened. One bounded original660s producer plus240s strictHF control; actual allocation/UUID/idle/lock and complete budget gates remain binding. No quantitative, clean serving or primary energy claim from pilot exit status.
