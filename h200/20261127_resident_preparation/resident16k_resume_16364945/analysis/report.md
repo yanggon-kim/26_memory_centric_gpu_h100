@@ -41,3 +41,9 @@ Fresh separate GPU0cohort on this allocated pair, immutable numerical source225d
 | 0.6 | 80 | False | NA | NA |
 | 0.45 | 56 | False | NA | NA |
 | 0.3 | 40 | False | NA | NA |
+
+## Terminal partial-cohort review
+
+Two complete nine-condition acquisitions:180timed trials, all18point output/source/UUID/isolation/conditioning/SM-grant/clock checks passed, with seven actual-decoder placement proofs and strict full64dualHF. Third acquisition was not admitted:270.76s available versus918.26s estimate before protected cutoff. Full cohort and thresholds remain unqualified; no pooling older partials. Evidence: results/partial_curve_CPU_review.json. Parent allocation COMPLETED0:0 at09:05:31UTC.
+
+- Limitation P1b_conditioned16K_missing_third_acquisition: Two full9condition acquisitions/180timed trials passed all18point gates, seven actual decoder placement proofs and strictfull64dualHF. Third independent acquisition not admitted:270.76s remained versus918.26s estimated; no qualified threshold/CI from incomplete cohort.. Evidence: results/partial_curve_CPU_review.json; results/resident_budget.json; parent16364945COMPLETED0:0 at09:05:31UTC. Tried: Preserved and published each full curve, retained unchanged3acquisitions10trials and clock/source/isolation/conditioning gates, ended normally after no complete eligible case fit. Resume: Next allocation prioritize this conditioned16KSMcohort immediately after verified asset/runtime staging. Use a fresh identified full3acquisition cohort; never pool older differentUUID/source partials or weaken counts.
