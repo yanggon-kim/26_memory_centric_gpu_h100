@@ -15,3 +15,7 @@ CUDA_VISIBLE_DEVICES='' /storage/scratch1/6/jkim4112/envs/h200_priority_20261125
 ```
 
 For physical capture, use review_traffic.py with --job16378164 and --context32704, plus actual root and a fresh observer output. Placeholder paths require discovery from actual results/children.json; they are not executable commands. Independent review of new GPU evidence remains pending. Submitted CPU orchestration and global numerical sources remain unchanged.
+
+## Actual R25 terminal reviews
+
+All three actual external reviews passed: qualified2048aggregate baseline (30trials/61410ticks),32Kphysical3capture counts and full4096dynamic+unchanged StaticCache correctness reference. The4096timing cohort remains unfinished. Exact accepted scopes and complete SHA-pinned inputs are recorded in results/R25_*_external_review.json. Clean bandwidth,serving and primary energy are not accepted by these reviews.
