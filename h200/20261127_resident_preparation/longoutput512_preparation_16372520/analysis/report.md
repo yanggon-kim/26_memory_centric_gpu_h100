@@ -1,0 +1,5 @@
+# Prospective512-output conditioned eager baseline
+
+Independent pending P4b/P5cbaseline: Qwen2.5-32B BF16, B1/C4096,512generatedtokens, fixed seed20261013, unrestricted full ownedGPU1, existing memory_settle_v3 outside timed decode. This changes cache history/untimedTTFT and is not an optimized ordinary-serving or per-token-tail measurement. Pure decode511ticks after strict all-request first-token barrier. Keep512/2048/4096, injected8Kprompt, per-step tails, mixed/load/energy rows pending.
+
+Own3warm/3diagnostic pilot and full-length dynamic/unchangedStaticCacheHF precede expansion. Original full-window clock gate must pass before new3independent3warm/10timed acquisitions; no retries for favorable clocks. SameUUID/source/engine/output/conditioning and pooled5%clock envelopes required for a qualified aggregate baseline. No ratio to older64-output/differentUUID/protocol cohorts. Staged complete-acquisition admission uses observed runtime and actual10:27:55UTCcutoff; preemption may happen earlier. Launch only after independent8Kprefill step is terminal, CPUreview recorded and GPU1is actually idle.
