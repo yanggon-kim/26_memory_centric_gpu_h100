@@ -77,7 +77,14 @@ def main(args):
         raise
     finally:
         write(root/'results/outcome.json',outcome)
-        with (root/'analysis/report.md').open('a') as stream:stream.write('\nDisposition: '+outcome['status']+'\n')
+        with (root/'analysis/report.md').open('a') as stream:
+            stream.write('\nDisposition: '+outcome['status']+'\n')
+            if outcome.get('error'):
+                stream.write('\nLimitation: '+outcome['error']+'; evidence: results/outcome.json, '
+                    'results/finite_pair_supervision.json and per-role process/run logs. '
+                    'Tried the same-source intrusive certificate and bounded metadata-only pair. '
+                    'Metadata correctness and performance remain unaccepted. Resume only after '
+                    'reviewing the first actual failure and a versioned bounded repair.\n')
 
 
 if __name__=='__main__':
