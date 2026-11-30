@@ -118,4 +118,131 @@ class Validation(unittest.TestCase):
                 with self.assertRaises(AssertionError): module.validate_instrumented_serving(self.root)
 
 
+class ControllerAndAdapter(unittest.TestCase):
+    def test_adapter_restores_hooks_after_exception_and_selects_explicit_validator(self):
+        from unittest.mock import patch
+        import types
+        spec = importlib.util.spec_from_file_location('candidate_serving', ROOT/'candidate/h200_serving_load.py')
+        adapter = importlib.util.module_from_spec(spec); spec.loader.exec_module(adapter)
+        original_trial, original_dump = module.run_trial, module.dump
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder)
+            def stopped(args, *, record_validator):
+                self.assertIs(record_validator, module.validate_instrumented_serving)
+                module.dump(args.output/'run.json', {'status':'running'})
+                raise RuntimeError('CPU fixture early stop')
+            with patch.dict(sys.modules, {'controlled_vllm_experiments': module}), patch.object(module, 'main', stopped):
+                with self.assertRaisesRegex(RuntimeError, 'CPU fixture early stop'):
+                    adapter.main(types.SimpleNamespace(output=output))
+            record = json.loads((output/'run.json').read_text())
+            self.assertEqual(record['classification'], 'measured-real-GPU-instrumented')
+            self.assertFalse(record['baseline_comparison_eligible'])
+            self.assertIs(module.run_trial, original_trial)
+            self.assertIs(module.dump, original_dump)
+
+    def test_controller_uses_live_paths_only_after_every_frozen_byte_check(self):
+        import ast
+        tree = ast.parse((ROOT/'candidate/h200_connector_continuation.py').read_text())
+        function = next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='serving_controller_command')
+        with tempfile.TemporaryDirectory() as folder:
+            repo = Path(folder); (repo/'scripts').mkdir(); frozen = repo/'frozen'; frozen.mkdir()
+            names = ('h200_connector_continuation.py','h200_priority_campaign.py',
+                     'h200_spare_serving_followup.py','h200_session.py')
+            for name in names:
+                (repo/'scripts'/name).write_text(name); (frozen/name).write_text(name)
+            receipts = []
+            namespace = {'PACKAGE':repo, 'write':lambda path,value:receipts.append((path,value))}
+            exec(compile(ast.Module(body=[function],type_ignores=[]),'<controller candidate>','exec'),namespace)
+            session = {'python':'owned_python','frozen_source_identity':'NUM'}
+            command = namespace['serving_controller_command'](session,frozen,repo/'run')
+            self.assertEqual(command,[session['python'],repo/'scripts/h200_connector_continuation.py','--serving-worker',repo/'run/gpu0'])
+            self.assertEqual(set(receipts[0][1]['live_paths_equal_frozen']),set(names))
+            for name in names:
+                with self.subTest(name=name):
+                    (frozen/name).write_text('changed')
+                    with self.assertRaisesRegex(AssertionError,'differs from frozen'):
+                        namespace['serving_controller_command'](session,frozen,repo/'run')
+                    (frozen/name).write_text(name)
+            self.assertEqual(len(receipts),1)
+
+
+class SpareServingRoute(unittest.TestCase):
+    def setUp(self):
+        import ast
+        tree = ast.parse((ROOT/'candidate/h200_priority_campaign.py').read_text())
+        functions = [n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in ('resident_flags','resident_worker')]
+        self.namespace = {'Path':Path,'sha':lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()}
+        exec(compile(ast.Module(body=functions,type_ignores=[]),'<priority candidate>','exec'),self.namespace)
+
+    def test_flag_is_forwarded_to_worker(self):
+        import types
+        args = types.SimpleNamespace(resident_first=True,spare_serving_first=True)
+        self.assertIn('--spare-serving-first',self.namespace['resident_flags'](args))
+
+    def test_serving_spare_requires_retained_core_and_uses_own_cutoff(self):
+        from unittest.mock import patch
+        import types
+        with tempfile.TemporaryDirectory() as folder:
+            review=Path(folder)/'review.json';review.write_text('CPU fixture')
+            calls=[]
+            worker=types.SimpleNamespace(settings={'published_core_gate':{'review':str(review),
+                'review_sha256':hashlib.sha256(review.read_bytes()).hexdigest()}},
+                hs=types.SimpleNamespace(verify_allocation=lambda:{'effective_launch_cutoff_unix_s':12345}))
+            args=types.SimpleNamespace(spare_serving_first=True)
+            resident=types.SimpleNamespace(verify_published_core=lambda p:calls.append(('verify',p)))
+            serving=types.SimpleNamespace(capture=lambda w,c:('serving',w,c))
+            with patch.dict(sys.modules,{'h200_resident_campaign':resident,'h200_spare_serving_followup':serving}):
+                result=self.namespace['resident_worker'](worker,1,args)
+                self.assertEqual(result,('serving',worker,12345));self.assertEqual(len(calls),1)
+                review.write_text('changed')
+                with self.assertRaises(AssertionError):self.namespace['resident_worker'](worker,1,args)
+
+    def test_primary_retains_full_requested_curve(self):
+        from unittest.mock import patch
+        import types
+        worker=object();args=types.SimpleNamespace(resident_conditioned=True,resident_batch=1,
+            resident_context=16384,spare_serving_first=True)
+        resident=types.SimpleNamespace(primary=lambda w,**kw:(w,kw))
+        with patch.dict(sys.modules,{'h200_resident_campaign':resident}):
+            result=self.namespace['resident_worker'](worker,0,args)
+        self.assertEqual(result,(worker,{'conditioned':True,'batch':1,'context':16384}))
+
+    def test_CLI_rejects_competing_spare_scopes_without_GPU_imports(self):
+        import subprocess
+        script=ROOT/'candidate/h200_priority_campaign.py'
+        env=__import__('os').environ.copy();env['PYTHONPATH']=str(ROOT.parents[2]/'scripts')
+        result=subprocess.run([sys.executable,'-B',str(script),'--core-first','--eager-first',
+            '--resident-first','--spare-serving-first','--spare-traffic-first'],env=env,capture_output=True,text=True)
+        self.assertEqual(result.returncode,2);self.assertIn('select one spare-worker scope',result.stderr)
+
+
+class LocalEntrypoint(unittest.TestCase):
+    def test_runtime_failure_never_launches_coordinator(self):
+        from unittest.mock import patch
+        import datetime as dt
+        import os
+        import socket
+        import types
+        spec=importlib.util.spec_from_file_location('local_entry_candidate',ROOT/'candidate/h200_resident_local_entrypoint.py')
+        entry=importlib.util.module_from_spec(spec);spec.loader.exec_module(entry)
+        args=['--core-first','--eager-first','--resident-first','--prior-kv-pilot','retained.json','--resident-context','16384','--resident-conditioned','--spare-serving-first']
+        end=(dt.datetime.now().astimezone()+dt.timedelta(hours=2)).isoformat()
+        state=f'JobState=RUNNING UserId=owner({os.getuid()}) NodeList={socket.gethostname().split(".")[0]} AllocTRES=cpu=16,gres/gpu:h200=2 EndTime={end}'
+        with tempfile.TemporaryDirectory() as folder:
+            repo=Path(folder);(repo/'h200').mkdir();calls=[]
+            def fail(command,**kwargs):
+                calls.append(command);return types.SimpleNamespace(returncode=1)
+            with patch.object(entry,'PACKAGE',repo),patch.object(entry,'active_receipt',return_value={'status':'verified_CPU_fixture'}),patch.object(entry.subprocess,'check_output',return_value=state),patch.object(entry.subprocess,'run',side_effect=fail),patch.object(entry,'publish'),patch.object(entry,'limitation'),patch.dict(os.environ,{'SLURM_JOB_ID':'123','H200_LOCAL_RUNTIME_PYTHON':sys.executable}):
+                with self.assertRaisesRegex(AssertionError,'runtime check failed'):entry.main(args)
+            self.assertEqual(len(calls),1);self.assertIn('-c',calls[0])
+
+    def test_entrypoint_refuses_bootstrap_and_worker_bypasses(self):
+        spec=importlib.util.spec_from_file_location('local_entry_candidate',ROOT/'candidate/h200_resident_local_entrypoint.py')
+        entry=importlib.util.module_from_spec(spec);spec.loader.exec_module(entry)
+        good=['--core-first','--eager-first','--resident-first','--prior-kv-pilot','retained.json']
+        entry.validate_scope(good)
+        for flag in ('--bootstrap','--worker','--session','--root'):
+            with self.subTest(flag=flag),self.assertRaises(AssertionError):entry.validate_scope(good+[flag])
+
+
 if __name__ == '__main__': unittest.main()
