@@ -21,3 +21,5 @@ sbatch --export=ALL,H200_LOCAL_ASSET_PLAN=/storage/scratch1/6/jkim4112/gpullm/02
 ```
 
 Overall rough qualified coverage remains26%; this preparation adds no scientific coverage. Metadata-only producer timing, actual restricted live consumer placement, matched traffic timing, scheduling/load/capacity and other eligible long-context/heldout/calibration/energy rows remain open. Four/eightGPU and optionalTP remain deferred.
+
+- Limitation git_safe_boundary_pull_configuration: Initial git pull --ff-only rejected dirty worktree because configured pull.rebase requested rebase. Existing dirty results preserved.. Evidence: results/preparation.json. Tried: git -c pull.rebase=false pull --ff-only completed: Already up to date.. Resume: Resolved; retain command-scoped non-rebase --ff-only at safe boundaries..
