@@ -1,0 +1,38 @@
+{
+  "controller_observation": {
+    "job_id": "16386463",
+    "observed_utc": "2026-12-01T07:27:20.943664+00:00",
+    "state": "UNKNOWN",
+    "scientific_progress_percent": 28,
+    "squeue": {
+      "command": [
+        "timeout",
+        "25s",
+        "squeue",
+        "-h",
+        "-j",
+        "16386463",
+        "-o",
+        "%i|%T|%l|%Q|%M|%R"
+      ],
+      "returncode": 124,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "accounting_observed_utc": "2026-12-01T07:29:09.738594+00:00",
+  "accounting_command": [
+    "timeout",
+    "25s",
+    "sacct",
+    "-n",
+    "-P",
+    "-j",
+    "16386463",
+    "-o",
+    "JobIDRaw,State,Start,End,Elapsed,NodeList"
+  ],
+  "accounting_returncode": 0,
+  "accounting_stdout": "16386463|PENDING|Unknown|Unknown|00:00:00|None assigned\n",
+  "scope": "Accounting reports nonterminal PENDING, but controller visibility remains unavailable. No GPU access or terminal closeout."
+}

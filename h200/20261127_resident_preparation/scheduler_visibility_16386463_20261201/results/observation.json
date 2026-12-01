@@ -1,0 +1,35 @@
+{
+  "observed_utc": "2026-12-01T07:22:00.535655+00:00",
+  "job_id": "16386463",
+  "state": "UNKNOWN",
+  "squeue": {
+    "command": [
+      "timeout",
+      "25s",
+      "squeue",
+      "-h",
+      "-j",
+      "16386463",
+      "-o",
+      "%i|%T|%l|%Q|%M|%R"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "slurm_load_jobs error: Socket timed out on send/recv operation\n"
+  },
+  "independent_scontrol": {
+    "command": [
+      "timeout",
+      "25s",
+      "scontrol",
+      "show",
+      "job",
+      "16386463",
+      "-o"
+    ],
+    "returncode": 1,
+    "stderr": "slurm_load_jobs error: Socket timed out on send/recv operation\n"
+  },
+  "consequence": "Cannot infer pending, running, allocation UUIDs/deadline or terminal state from these failed observations.",
+  "action": "Preserve job and queued source; continue same live monitor. No cancel, duplicate submission, GPU access or terminal closeout. Resume only on successful authoritative Slurm observation."
+}
