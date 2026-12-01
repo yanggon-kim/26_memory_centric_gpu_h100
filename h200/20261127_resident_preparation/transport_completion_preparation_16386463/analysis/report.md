@@ -7,3 +7,5 @@ The known-data transport worker now synchronizes after all6x64layer transfers an
 38CPUcontracts passed; see results/CPU_checks.json. These use fakeNVML, so actual visibility remains unqualified until a fresh allocated pair passes. The new complete source identity and all fileSHA256 values are in results/activation.json. FF-only pull completed at terminal boundary; both7843c845 andf2bc4f90 were verified ancestors.
 
 Resume: publish this source, verify live scheduler empty andR27FAILED accounting, then submit exactly one2H200 continuation using the unchanged thermal-guarded window pipeline. Fresh source/ownership/native/full64HF gates precede4K/32Kpilot and complete comparisons; failed prerequisite remains failed and no favorable-clock retry is allowed.
+
+Submitted job16428155 after terminalR27 and empty campaign queue; see results/submission.json for exact command, source and batchSHA. Queue admission is not GPUqualification.
