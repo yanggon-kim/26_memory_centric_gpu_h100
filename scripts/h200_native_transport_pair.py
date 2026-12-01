@@ -221,7 +221,7 @@ def main(args):
                 for key, name in (('CC', 'h200_host_cc.sh'), ('CXX', 'h200_host_cxx.sh')):
                     (scripts/name).chmod(0o700); env[key] = str(scripts/name)
                 command = [session['python'], scripts/'h200_session.py', '--root', root,
-                           '--label', LABEL, '--gpu', '--timeout', '500', '--',
+                           '--label', LABEL, '--gpu', '--transport-completion', '--timeout', '500', '--',
                            session['python'], scripts/'h200_native_transport_probe.py',
                            '--pair-config', pair_path, '--role', role, '--gpu-uuid', session['gpu_uuid'],
                            '--output', root/'runs/component']

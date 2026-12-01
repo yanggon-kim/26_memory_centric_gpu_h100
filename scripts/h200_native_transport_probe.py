@@ -184,6 +184,9 @@ def main(args):
         dump(args.output/'run.json',ledger)
         dump(shared/f'{args.role}_complete.json',{'status':ledger['status'],'gpu_uuid':args.gpu_uuid})
         wait_json(shared/f'{opposite}_complete.json',deadline)
+        from h200_actor_completion import VARIABLE,transport_complete
+        if VARIABLE in os.environ:
+            transport_complete(args.output,torch.cuda.synchronize)
         # All six sends/receives and checks are complete. Native daemon threads
         # remain process-lifetime resources; no unbounded transport close call.
     except BaseException as error:

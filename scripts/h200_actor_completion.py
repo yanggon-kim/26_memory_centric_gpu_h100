@@ -16,6 +16,12 @@ VARIABLE='H200_ACTOR_COMPLETION_SPEC'
 FILES=('run.json','profiler_capture_gate.json','connector_host_spans.json','cleanup.json')
 
 
+def completion_files(spec):
+    kind=spec.get('kind','connector')
+    assert kind in ('connector','known_data_transport'), 'unknown completion kind'
+    return ('run.json',) if kind=='known_data_transport' else FILES
+
+
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def load(path):return json.loads(Path(path).read_text())
 
@@ -46,7 +52,7 @@ def atomic_new(path,data):
     finally:temporary.unlink()
 
 
-def create(root,label,session,output,deadline):
+def create(root,label,session,output,deadline,kind='connector'):
     assert re.fullmatch(r'[A-Za-z0-9_]+',label)
     root=Path(root).resolve();output=Path(output).resolve()
     assert (root/'results').resolve()==root/'results' and not (root/'results').is_symlink()
@@ -58,12 +64,43 @@ def create(root,label,session,output,deadline):
         'gpu_uuid':session['gpu_uuid'],'source_identity':session['frozen_source_identity'],
         'label':label,'output':str(output),'ready':str(folder/'ready.json'),
         'ack':str(folder/'ack.json'),'deadline_unix_s':deadline,'wait_s':15}
+    if kind!='connector':spec['kind']=kind
+    completion_files(spec)
     atomic_new(folder/'spec.json',spec)
     return folder/'spec.json',spec
 
 
 def bindings(spec):
-    return {k:spec[k] for k in ('protocol','nonce','job_id','gpu_uuid','source_identity','label')}
+    keys=('protocol','nonce','job_id','gpu_uuid','source_identity','label')
+    if 'kind' in spec:keys+=('kind',)
+    return {k:spec[k] for k in keys}
+
+
+def transport_outputs(spec):
+    assert spec['kind']=='known_data_transport'
+    run=load(Path(spec['output'])/'run.json')
+    assert run['gpu_uuid']==spec['gpu_uuid']
+    assert run['numerical_source_identity']==spec['source_identity']
+    assert run['status']=='known_data_transport_probe_passed'
+    assert run['synthetic_payload'] is True and run['qualified_performance'] is False
+    assert len(run['trials'])==6
+    assert all(t['status']=='known_data_transport_passed' and len(t['layers'])==64 for t in run['trials'])
+    return max(t['wall_end_unix_ns'] for t in run['trials'])
+
+
+def transport_complete(output,synchronize):
+    spec=load(checked_path(os.environ[VARIABLE]))
+    assert spec['protocol']==PROTOCOL and spec['kind']=='known_data_transport'
+    assert str(Path(output).resolve())==spec['output']
+    completed=transport_outputs(spec)
+    started=time.time_ns();assert completed<=started
+    synchronize();ended=time.time_ns()
+    ready=dict(bindings(spec),actor_pid=os.getpid(),
+        actor_start_ticks=live_identity(os.getpid())['start_ticks'],
+        synchronize_started_unix_ns=started,synchronize_returned_unix_ns=ended,
+        files={name:sha(Path(output)/name) for name in completion_files(spec)})
+    atomic_new(checked_path(spec['ready']),ready)
+    await_ack(spec,ready)
 
 
 def actor_complete(output,synchronize):
@@ -86,6 +123,10 @@ def actor_complete(output,synchronize):
     ready=dict(bindings(spec),actor_pid=os.getpid(),actor_start_ticks=live_identity(os.getpid())['start_ticks'],synchronize_started_unix_ns=started,
         synchronize_returned_unix_ns=ended,files={name:sha(Path(output)/name) for name in FILES})
     atomic_new(checked_path(spec['ready']),ready)
+    await_ack(spec,ready)
+
+
+def await_ack(spec,ready):
     deadline=min(time.monotonic()+spec['wait_s'],
         time.monotonic()+max(0,spec['deadline_unix_s']-time.time()))
     while not Path(spec['ack']).exists():
@@ -95,7 +136,7 @@ def actor_complete(output,synchronize):
     ack=load(spec['ack'])
     assert all(ack[k]==v for k,v in bindings(spec).items())
     assert ack['actor_pid']==os.getpid() and ack['ready_sha256']==sha(spec['ready'])
-    assert ack['final_sample_unix_ns']>=ended and ack['ack_unix_ns']>=ack['final_sample_unix_ns']
+    assert ack['final_sample_unix_ns']>=ready['synchronize_returned_unix_ns'] and ack['ack_unix_ns']>=ack['final_sample_unix_ns']
 
 
 def inspect_ready(spec,sample,owned,seen_owned):
@@ -104,14 +145,19 @@ def inspect_ready(spec,sample,owned,seen_owned):
     ready=load(path)
     assert all(ready[k]==v for k,v in bindings(spec).items()), 'completion identity differs'
     pid=ready['actor_pid'];assert type(pid) is int and pid>1
-    assert pid in seen_owned and owned(pid) is True, 'completion actor not verified alive and owned'
+    assert owned(pid) is True, 'completion actor not verified alive and owned'
     assert live_identity(pid)['start_ticks']==ready['actor_start_ticks'], 'completion process identity changed'
+    if spec.get('kind')=='known_data_transport' and pid not in seen_owned:
+        # Keep the CUDA actor alive until NVML supplies positive ownership
+        # evidence. The bounded actor wait fails if that evidence never arrives.
+        return None
+    assert pid in seen_owned, 'completion actor not verified alive and owned'
     assert all(v is True for v in sample['owned_ancestry'].values()), 'strict sample rejected'
     assert not sample.get('rejection')
     assert type(ready['synchronize_started_unix_ns']) is int
     assert type(ready['synchronize_returned_unix_ns']) is int
     assert ready['synchronize_started_unix_ns']<=ready['synchronize_returned_unix_ns']
-    assert set(ready['files'])==set(FILES)
+    assert set(ready['files'])==set(completion_files(spec))
     for name,digest in ready['files'].items():
         target=Path(spec['output'])/name
         assert not target.is_symlink() and sha(target)==digest, 'completed output changed'
@@ -145,16 +191,20 @@ def verify(process,samples,session):
     assert all(ready[k]==ack[k]==v for k,v in bindings(spec).items())
     assert ready['actor_pid']==ack['actor_pid']==proof['actor_pid']
     assert ack['ready_sha256']==proof['ready_sha256']
-    assert set(ready['files'])==set(FILES)
+    assert set(ready['files'])==set(completion_files(spec))
     for name,digest in ready['files'].items():assert sha(Path(spec['output'])/name)==digest
-    run=load(Path(spec['output'])/'run.json');gate=load(Path(spec['output'])/'profiler_capture_gate.json')
-    spans=load(Path(spec['output'])/'connector_host_spans.json');cleanup=load(Path(spec['output'])/'cleanup.json')
-    assert run['status']=='native_model_functional_captured_pending_pair_review'
-    assert len(run['trials'])==12 and all(t['status']=='functional_phase_passed' for t in run['trials'])
-    assert max(t['completed_unix_ns'] for t in run['trials'])<=ready['synchronize_started_unix_ns']
-    assert gate['actor_pid']==spans['actor_pid']==ready['actor_pid']
-    assert gate['events'][0]['host_end_unix_ns']<=ready['synchronize_started_unix_ns']
-    assert cleanup['status']=='complete' and cleanup['distributed_initialized_after'] is False
+    if spec.get('kind')=='known_data_transport':
+        assert process['actor_completion_kind']=='known_data_transport'
+        assert transport_outputs(spec)<=ready['synchronize_started_unix_ns']
+    else:
+        run=load(Path(spec['output'])/'run.json');gate=load(Path(spec['output'])/'profiler_capture_gate.json')
+        spans=load(Path(spec['output'])/'connector_host_spans.json');cleanup=load(Path(spec['output'])/'cleanup.json')
+        assert run['status']=='native_model_functional_captured_pending_pair_review'
+        assert len(run['trials'])==12 and all(t['status']=='functional_phase_passed' for t in run['trials'])
+        assert max(t['completed_unix_ns'] for t in run['trials'])<=ready['synchronize_started_unix_ns']
+        assert gate['actor_pid']==spans['actor_pid']==ready['actor_pid']
+        assert gate['events'][0]['host_end_unix_ns']<=ready['synchronize_started_unix_ns']
+        assert cleanup['status']=='complete' and cleanup['distributed_initialized_after'] is False
     last=samples[-1]
     assert last['completion_actor_pid']==ready['actor_pid'] and last['completion_actor_owned'] is True
     assert last['completion_actor_start_ticks']==ready['actor_start_ticks'] and type(ready['actor_start_ticks']) is int

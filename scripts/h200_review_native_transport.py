@@ -55,6 +55,9 @@ def review(root):
             assert samples and any(row['pids'] for row in samples)
             assert all(row['gpu_uuid'] == session['gpu_uuid'] and not row.get('rejection')
                 and all(value is True for value in row['owned_ancestry'].values()) for row in samples)
+            if process.get('actor_completion_kind')=='known_data_transport':
+                from h200_actor_completion import verify
+                verify(process,samples,session)
             assert sha(subroot/'logs/native_known_data_transport.log') == process['log_sha256']
             idle = load(subroot/'results/idle_checks/native_known_data_transport.json')
             assert idle['passed'] is True and idle['required_idle_s'] >= 10
