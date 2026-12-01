@@ -1,0 +1,42 @@
+{
+  "job_id": "16386463",
+  "terminal_state": "FAILED",
+  "elapsed_s": 721,
+  "allocated_gpu_count": 2,
+  "allocated_gpu_hours": 0.40055555555555555,
+  "scientific_progress_increment": 0,
+  "status": "known_data_component_isolation_coverage_failed",
+  "model_or_window_comparisons_started": false,
+  "monitor_evidence": {
+    "producer": {
+      "path": "h200/20261201_job16386463_native_functional_eagerref/transport/producer/results/monitors/native_known_data_transport.jsonl",
+      "sha256": "df787b3e7b00ebdb6f2883e4ee30cb403daa3e26625bcba748047b331c466089",
+      "samples": 170,
+      "samples_with_pids": 52,
+      "first_unix_ns": 1796143181393439984,
+      "last_unix_ns": 1796143190443663044
+    },
+    "consumer": {
+      "path": "h200/20261201_job16386463_native_functional_eagerref/transport/consumer/results/monitors/native_known_data_transport.jsonl",
+      "sha256": "0b2f29691013321680b43ea302880ed7018106a49b8c34a2de6426319253230f",
+      "samples": 61,
+      "samples_with_pids": 0,
+      "first_unix_ns": 1796143181392321529,
+      "last_unix_ns": 1796143184835653309
+    }
+  },
+  "verified_archives": [
+    {
+      "source": "h200/20261201_job16386463_native_functional_eagerref/results/archive_transfer_7e418aacef9d.json",
+      "sha256": "b3eb218e40f7f5769bf7122a3ed8b4b734f439f247bd1a03777990de8c2492a6",
+      "archive_sha256_recomputed": "bf0160255cc9d6388f7abcdd6874b3acf11d9996c8f6d1f41b82acb67208ff10"
+    },
+    {
+      "source": "h200/20261201_job16386463_guarded_windows/results/archive_transfer_9bd84c2ff968.json",
+      "sha256": "1817b83c3155e2b5e3083f6b9a8d087f6275c6ea0eff0dc9f99f4695e72d8d28",
+      "archive_sha256_recomputed": "df8c45a611cb9a3e068c7251bd4a58d34e50e58e5f6a2bbe36fff20cdf97a840"
+    }
+  ],
+  "cause_scope": "Consumer monitor observed no GPU PIDs. Both workers exit0; this does not establish isolation or model correctness. Sampling gap mechanism unresolved; do not waive gate.",
+  "bounded_remedy": "Add a source-versioned synchronized known-data transport completion handshake and retain actor until supervisor observes owned GPU process; test before fresh paired cohort."
+}
