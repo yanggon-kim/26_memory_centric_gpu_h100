@@ -1,8 +1,13 @@
 {
-  "status": "preparing",
+  "status": "blocked_or_partial_functional",
   "job_id": "16386463",
   "quantitative_qualified": false,
   "serving_qualified": false,
   "reference_engine": "eager",
-  "timing_scope": "instrumented eager diagnostic; no optimized timing transfer"
+  "timing_scope": "instrumented eager diagnostic; no optimized timing transfer",
+  "error": "",
+  "traceback": "Traceback (most recent call last):\n  File \"/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_native_functional_campaign.py\", line 256, in main\n    reviewed = review_component(component); assert reviewed['status']=='known_data_transport_functional_review_passed'\nAssertionError\n",
+  "next_command": "/tmp/h200_assets_3449576_16386463_xcjmngy6/runtime/bin/python -m json.tool /storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261201_job16386463_native_functional_eagerref/results/worker_outcome.json",
+  "next_required_work": "Inspect the first failing stage; after functional gates pass, implement matched clean producer/connector timing controls before loaded serving. This exact next command inspects evidence; no unimplemented experiment is presented as ready.",
+  "completed_scope": "Only the component/model functional stages explicitly passed by their CPU readers count; no producer-penalty, full-versus-restricted live worker or goodput comparison is completed here"
 }

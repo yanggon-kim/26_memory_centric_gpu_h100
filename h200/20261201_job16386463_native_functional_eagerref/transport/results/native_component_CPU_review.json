@@ -1,0 +1,38 @@
+{
+  "status": "failed_CPU_review",
+  "classification": "CPU review of synthetic native transport component",
+  "job_id": "16386463",
+  "gpu_uuids": [
+    "GPU-8e5cac81-cc9d-82dc-45a8-108649b3111e",
+    "GPU-f65c641d-03ef-a4d7-e672-8d6671993248"
+  ],
+  "implementation_sha256": "4ddfbb886245d90e43572b4aa7f92737419615fff73e040e93fceeaaa4106c8c",
+  "pair_sha256": "5e8606b6597af94ba5a30ec0f0998f1008b65a535a54c01cef76ff0890218d23",
+  "roles": [
+    {
+      "role": "producer",
+      "gpu_uuid": "GPU-8e5cac81-cc9d-82dc-45a8-108649b3111e",
+      "session": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261201_job16386463_native_functional_eagerref/transport/producer/session.json",
+      "session_sha256": "050f0a30d09cdeef95cb8b958e16ac9f17eae40b60b04fe514e98888f95f0aab",
+      "run": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261201_job16386463_native_functional_eagerref/transport/producer/runs/component/run.json",
+      "run_sha256": "29ded86a6745bedb2ae753dd7b5566a35abf5e7ad75fec93723a2d457432b661",
+      "process": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261201_job16386463_native_functional_eagerref/transport/producer/results/processes/native_known_data_transport.json",
+      "process_sha256": "e09844bf01a39c103e65eff17cdff9a7f8c8268f75f7fa2cc2cc175b8a138d7e",
+      "monitor": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261201_job16386463_native_functional_eagerref/transport/producer/results/monitors/native_known_data_transport.jsonl",
+      "monitor_sha256": "df787b3e7b00ebdb6f2883e4ee30cb403daa3e26625bcba748047b331c466089"
+    }
+  ],
+  "errors": [
+    {
+      "type": "AssertionError",
+      "message": "",
+      "traceback": "Traceback (most recent call last):\n  File \"/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_review_native_transport.py\", line 55, in review\n    assert samples and any(row['pids'] for row in samples)\nAssertionError\n"
+    }
+  ],
+  "optional_dependencies": null,
+  "model_KV_verified": false,
+  "serving_qualified": false,
+  "quantitative_performance_qualified": false,
+  "physical_HBM_or_NVLink_bytes": null,
+  "scope": "Six known-data transfer trials per role:3warm/3diagnostic, one process per device. Independently recomputed BF16 payload hashes, paired completion and source/isolation checks only. No model KV injection, serving, clean latency or calibrated bandwidth."
+}
