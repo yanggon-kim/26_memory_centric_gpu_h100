@@ -51,8 +51,12 @@ Measured BW per CU = E4 `seqread4g` at the full device / CUs (jobs 483498, 48349
 | `amd_20261125_mi300x_lc_lc2` | - | 20261125 | - | [lc_campaign_design_20261124](../docs/amd/lc_campaign_design_20261124.md), [lc_campaign_results_20261124](../docs/amd/lc_campaign_results_20261124.md) |
 | `amd_20261125_mi300x_lc_lc3` | - | 20261125 | - | [lc_campaign_design_20261124](../docs/amd/lc_campaign_design_20261124.md), [lc_campaign_results_20261124](../docs/amd/lc_campaign_results_20261124.md) |
 | `amd_20261126_mi300x_lc_lc3fx` | - | 20261126 | - | [lc_campaign_results_20261124](../docs/amd/lc_campaign_results_20261124.md) |
-| `amd_20261126_mi300x_lc_ld` | - | 20261126 | - | - |
-| `amd_20261127_mi300x_lc_ldfx` | - | 20261127 | - | - |
+| `amd_20261126_mi300x_lc_ld` | - | 20261126 | - | [experiment_log](../docs/amd/experiment_log.md), [lc_campaign_results_20261124](../docs/amd/lc_campaign_results_20261124.md) |
+| `amd_20261127_mi300x_lc_ld2a` | - | 20261127 | - | - |
+| `amd_20261127_mi300x_lc_ld2b` | - | 20261127 | - | - |
+| `amd_20261127_mi300x_lc_ldfx` | - | 20261127 | - | [experiment_log](../docs/amd/experiment_log.md), [lc_campaign_results_20261124](../docs/amd/lc_campaign_results_20261124.md) |
+| `amd_20261128_mi300x_lc_ld2bfx` | - | 20261128 | - | - |
+| `amd_20261128_mi300x_lc_ld2c` | - | 20261128 | - | - |
 
 ## MI325X
 

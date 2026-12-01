@@ -1,7 +1,9 @@
 # Long-context and long-output chunked prefill on MI300X — results
 
 Status: **FINAL** (lc1, lc2, lc3 and the lc3fx re-runs in). Section 10 adds the follow-on disaggregation experiment
-(ld and ldfx, amendments 5–6). Design and pre-registration: `docs/amd/lc_campaign_design_20261124.md` (amendments 1–6). Handoff: `docs/amd/long_context_chunked_prefill_20261124.md`. Baseline: the November 18 campaign.
+(ld and ldfx, amendments 5–6). Section 11 adds the scenario search: connector settings, 8-GPU prefill:decode ratios,
+bursty arrivals, half-CU decode and mixed tenants (ld2, amendments 7–9). Design and pre-registration:
+`docs/amd/lc_campaign_design_20261124.md` (amendments 1–9). Handoff: `docs/amd/long_context_chunked_prefill_20261124.md`. Baseline: the November 18 campaign.
 
 All numbers unless labelled "7B": Qwen2.5-32B, BF16, one MI300X per lane (TP1), vLLM 0.23.0 V1 in process, ROCM_ATTN, CUDA graphs
 FULL_AND_PIECEWISE ≤ 512 tokens unless "eager". 256 KiB of KV per token, 64 GB of weights. Clocks are not controlled.
@@ -59,6 +61,19 @@ MI300X only (mi3008x, 8 lanes × 1 GPU per job; smoke on mi3001x). Second model:
    worst gap between tokens stays ≤ 0.3 s, against 0.9–69 s for colocated whole. Under the 1 s stall cap, 3P1D beats the
    best colocated deployment on lprompt (0.3 vs 0.2 rps) and ties colocated mix2048 on lctx (0.4). The KV hand-off adds
    ≤ 0.12 s.
+7. **Where disaggregation wins** (section 11; eight MI300X).
+   - **Hard worst-case token-gap caps (≤ 0.5 s) with long prompts.** On long-context, long-output traffic (lclo,
+     Poisson or bursty), disaggregation is the only feasible deployment. No colocated deployment meets the cap at any
+     rate, while d2p6 sustains 0.4 rps (Poisson) and 0.2 (bursty) with worst gaps of 0.05–0.27 s.
+   - **Mixed chat and document tenants under any cap of 1 s or less.** d4p4 sustains 1.5 rps against 1.0 (mix2048) and
+     0.5 (whole). Chat requests' worst gap is 63–76 ms against 3.7–18.8 s with colocated whole prompts, and d4p4 uses
+     21–25% less energy per token.
+   - **Where it loses.** Without a stall cap, colocated engines win 4–8× (6.0 vs 1.5 rps on mixdoc; 3.2 vs ≤ 0.4 on
+     lclo).
+   - **Half-CU decode.** Consumers restricted to half the CUs lose nothing up to the crash limit.
+   - **Caveats.** Channel count and send type do not remove the 1.7–1.9× producer slowdown. A recurring consumer abort
+     limits every long-context disaggregated cell, so those capacities are lower bounds and the best ratio (2:6) is
+     the one that crashes last.
 
 ## 1. Platform, controls and failed cases
 
@@ -379,6 +394,15 @@ rather than a bandwidth term, takes most of the time.
   compute-rich prefill / bandwidth-rich decode design, the KV export path must not tax prefill. This is an
   implementation requirement the area model should carry: producer prefill efficiency is the dominant term. The
   link time (≤ 0.12 s p99 for 30 K-token prompts) is not.
+- **The decode part can be compute-light, and isolation is worth a premium where worst-case latency is contracted**
+  (section 11).
+  - Consumers on 152 of 304 CUs sustain the same rate as full-CU consumers on a 2–4 K-token-output workload. Only p99
+    ITL rises, from about 36 to about 48 ms. This directly supports a decode device with half the compute.
+  - With mixed tenants, a separate decode pool removes the document-prefill stalls that colocated scheduling imposes on
+    chat (worst gap 63–76 ms vs seconds). Under a ≤ 1 s cap it delivers 1.5–3× the capacity, at 21–25% less energy
+    per token.
+  - The area model should credit a split design only under stall-capped SLOs, and should carry producer prefill
+    efficiency as the term that decides the uncapped case.
 - **Prefill on long prefixes is limited by kernel efficiency, not bytes.** Chunked attention costs 1.9–3.6× at equal
   FLOPs, and request-side reads do not rise. A memory-centric decode part does not need extra bandwidth to absorb
   chunking. A prefill part needs efficient paged-prefix attention.
@@ -403,6 +427,12 @@ rather than a bandwidth term, takes most of the time.
   was not split between KV extraction and RCCL sends. lctx d2p2 is crash-limited (lower bound) because of a recurring
   consumer-engine HSA out-of-resources abort whose cause is unknown. A lower-overhead connector could change the
   primary-SLO answer.
+- Section 11: every long-context disaggregated cell is crash-limited by the same abort. It occurred in all 18
+  disaggregated ld2b/ld2c steps, and onset moves earlier with fewer consumers.
+  - The ratio sweep therefore measures crash onset, not steady-state capacity.
+  - Only mixdoc d4p4 is SLO-limited.
+  - The abort's cause, a suspected scratch allocation failure, was not tested.
+  - Two seeds per cell. Bursty is gamma CV 4 only. Half-CU decode was tested at one ratio.
 
 ## 9. Per-family summary
 
@@ -413,6 +443,7 @@ rather than a bandwidth term, takes most of the time.
 | L3 pure-decode tail | Pure decode is ≥ 99.5% of time with short prompts on either model. One 8 K injection drops it to 78–89% at O 512. Serving share falls from ≈ 100% (P:D < 0.3) to 1–36% (P:D 175) | at P:D 11, the share varies 0.39–0.86 with load and policy, so P:D alone does not set it | GPU-active time on profiled serving windows (execution time includes executor overhead) |
 | L4 memory service | 1.88 TB/s co-runner: +16–20% decode, +18–23% mixed, flat in S. Compute co-runner +1–5% | the co-runner lowers decoder SCLK 12–16% and MCLK 9% | no post-MALL counter (11 tested); clock-controlled dose response |
 | L5 serving | Chunking wins at P:D ≤ 0.6 (held-out lo2048 0.75 vs 0.5) and loses on long prompts under the p95 SLO (lctx 0.2 vs 0.3, lprompt 0.0375 vs 0.15, 7B 2–5×). Under a 1 s stall cap only small-budget chunking is feasible on lctx | the 7B lctx stall result ties; bursty arrivals make nearly all policies infeasible | multi-seed 7B; a stall cap derived from users rather than chosen |
+| Scenario search (ld2) | Disaggregation wins under worst-gap caps ≤ 0.5 s on lclo (only feasible deployment, Poisson and bursty) and under caps ≤ 1 s on mixed tenants (1.5 vs ≤ 1.0 rps; chat worst gap 63–76 ms vs 3.7–18.8 s; −21–25% J/token). Half-CU decode costs nothing up to the crash limit. RCCL channels and send type do not remove the 1.7–1.9× producer slowdown | uncapped: colocated 4–8× higher (6.0 vs 1.5 mixdoc; 3.2 vs 0.4 lclo) | consumer abort bounds all lclo disaggregated cells; ratio sweep confounded by crash onset |
 | Disaggregation (ld) | Removes stalls: max ITL ≤ 0.3 s vs 0.9–69 s colocated whole. 3P1D wins lprompt under the 1 s cap (0.3 vs 0.2) and ties lctx. It loses 2.7–4× under the p95 SLO because producer prefill is 1.6–2.0× slower | colo4_whole saturates the top of its ladder on both workloads (≥ 1.6, ≥ 0.8) | consumer-engine abort (lctx d2p2 lower bound); producer slowdown breakdown; a second connector |
 
 ## 10. Disaggregation at long prompts (amendments 5–6)
@@ -538,3 +569,196 @@ slower on producers. On lctx, d2p2 is 15–20% lower. The energy key in the tabl
 - The lprompt d3p1 re-run (seed 201) ran clean and replaces the crashed original.
 - The single consumer of lprompt d3p1 seed 202 overflowed its 2 × 10¹⁰ B receive buffer 58 times. The overflow
   spilled to the host pool as designed, and that seed passed 0.3 rps.
+
+## 11. Scenarios that may favour disaggregation (amendments 7–9)
+
+Eight MI300X GPUs per deployment. P2pNccl KV transfer with 16 RCCL channels and PUT_ASYNC, kept by the phase A rule.
+Held-out seeds 201 and 202. Colocated deployments: eight independent engines (`colo8_whole`, `colo8_mix2048`,
+`colo8_mix8192`). Disaggregated deployments: `dKpM`, with K producers (prefill) and M consumers (decode).
+
+Workloads:
+- `lclo`: prompt 8–16 K tokens, output 2–4 K, P:D ≈ 4.
+- `mixdoc`: 10% documents (prompt 16–30 K, output 128–512) and 90% chat turns (prompt 128–512, output 512–1024).
+
+SLOs:
+- Primary: TTFT ≤ 25 s on lclo. On mixdoc, ≤ 2 s for chat and ≤ 41 s for documents. p95 ITL ≤ 110 ms throughout.
+- Stall caps add a limit on each request's worst gap between tokens (max ITL): 250 ms, 500 ms, 1 s (pre-registered)
+  or 2 s.
+- `itl50` tightens p95 ITL to 50 ms.
+
+Sources (analysis: `lc_analyze.py ld --root <ld2b> <ld2bfx> <ld2c>`):
+- `results_published/amd_20261127_mi300x_lc_ld2a/ld2a_tables.json` (job 562877);
+- `results_published/amd_20261128_mi300x_lc_ld2c/ld_tables.json`: phases B and C, with the ld2bfx re-run replacing
+  its original (jobs 563412, 565566, 565569, 572794, 577700).
+
+Figure: `docs/amd/figs/lc/goodput_ld2.png`.
+
+### 11.1 Phase A: the producer slowdown is not the RCCL configuration
+
+lprompt d3p1 at 0.1 rps, 30 requests, four GPUs:
+
+| Setting | Producer prefill (ms per 1 K tokens, p50) | Complete | Consumer crash |
+|---|---|---|---|
+| colocated whole | 195 | 30/30 | – |
+| 16 channels, PUT_ASYNC | 338 | 18/30 | yes |
+| 16 channels, PUT | 348 | 20/30 | yes |
+| 4 channels, PUT_ASYNC | 360 | 30/30 | no |
+| 2 channels, PUT_ASYNC | 342 | 20/30 | yes |
+| 1 channel, PUT_ASYNC | 361 | 30/30 | no |
+
+- Producers prefill 1.7–1.9× slower than colocated engines with every channel count and send type.
+- HA (≤ 4 channels cuts the slowdown by ≥ 10%) is **refuted**, and the control was kept.
+- The KV hand-off is 0.08–0.09 s at p99 throughout.
+- What causes the slowdown remains open: KV extraction, the connector's synchronisation, or the producer scheduler.
+
+### 11.2 Phase B: prefill:decode ratio on lclo (8 GPUs)
+
+All-seed sustained rate (rps). "–" means infeasible at every offered rate (0.2–3.2):
+
+| SLO | colo8_whole | colo8_mix2048 | colo8_mix8192 | d2p6 | d3p5 | d4p4 | d5p3 | d6p2 |
+|---|---|---|---|---|---|---|---|---|
+| primary | 3.2 | 3.2 | 3.2 | 0.4 | 0.2 | 0.2 | – | – |
+| stall 1 s | – | 0.4 | – | 0.4 | 0.2 | 0.2 | – | – |
+| stall 250 / 500 ms | – | – | – | **0.4** | 0.2 | 0.2 | – | – |
+| stall 2 s | – | 3.2 | 0.2 | 0.4 | 0.2 | 0.2 | – | – |
+| itl50 | 3.2 | 3.2 | 3.2 | 0.4 | 0.2 | 0.2 | – | – |
+
+- Every disaggregated cell is **crash-limited**. The consumer abort of section 10.5 occurred in all 10 disaggregated
+  steps, and each cell's first failing rate failed with incomplete requests. Each disaggregated number is therefore a
+  lower bound. Under the pre-registered rule, a loss that rests on it is reported as uncertain, and a win stands.
+- Crash onset moves earlier as the number of consumers falls: d2p6 at 0.6–0.8 rps, d6p2 at 0.2 rps.
+- The abort always occurs in the same kernel dispatch (grid 2048 × 256, 1 KB private segment, 19.5 KB LDS,
+  `HSA_STATUS_ERROR_OUT_OF_RESOURCES`), 1–26 minutes after the consumer's last RCCL communicator set-up. It occurred
+  with 0 to 14 running requests and KV cache usage 0–69%.
+- The ratio ordering (d2p6 > d3p5 = d4p4 > d5p3, d6p2) is the crash ordering, not a steady-state capacity ordering.
+- Worst gap between tokens (p99 of per-request max ITL, over passing cells):
+
+  | Deployment | Worst gap |
+  |---|---|
+  | disaggregated | 0.06–0.27 s (one d4p4 cell 0.65 s) |
+  | colo8_whole | 2.8–9.5 s |
+  | colo8_mix8192 | 2.1–4.8 s |
+  | colo8_mix2048 | 0.7–1.5 s |
+
+- Colocated engines meet p95 ITL ≤ 50 ms to 3.2 rps, so the tight-ITL SLO does not favour disaggregation on this
+  workload.
+
+**Hypotheses (best disaggregated vs best colocated):**
+
+| Hypothesis | Predicted | Observed | Status |
+|---|---|---|---|
+| HB1 | stall win | win at 250 and 500 ms (0.4 vs infeasible); uncertain at 1 s (0.4 vs 0.4); uncertain at 2 s (0.4 vs 3.2, a crash-limited loss) | supported at caps ≤ 500 ms |
+| HB2 | primary not a loss; predicted loss | measured 0.4 vs 3.2, crash-limited | formally uncertain; consistent with the predicted loss |
+| HB3 | best ratio between 3:5 and 5:3 | 2:6 | refuted, confounded by crash onset |
+| HB4 | itl50 uncertain | 0.4 vs 3.2, crash-limited | uncertain |
+
+### 11.3 Phase C1: bursty arrivals (gamma, CV 4), lclo
+
+Sustained rate (rps):
+
+| SLO | colo8_whole | colo8_mix2048 | d2p6 |
+|---|---|---|---|
+| primary | 3.2 | 3.2 | 0.2 |
+| stall 1 s | – | 0.2 | 0.2 |
+| stall 250 / 500 ms | – | – | **0.2** |
+| stall 2 s | – | 3.2 | 0.2 |
+| itl50 | 3.2 | 3.2 | 0.2 |
+
+- d2p6 is crash-limited on both seeds, at 0.4 rps.
+- Bursts make the colocated stalls worse:
+
+  | Deployment | Worst gap |
+  |---|---|
+  | colo8_whole | 5.0–22.6 s |
+  | colo8_mix2048 | 0.9–1.5 s |
+  | d2p6 | 0.05–0.07 s |
+
+- d2p6's TTFT p99 reaches 25.6–26.3 s, at the limit, because bursts queue on the two producers.
+- **HC1** (stall win, primary uncertain): stall win at 250 and 500 ms; uncertain at 1 s. The primary comparison is
+  crash-limited and so uncertain, as predicted.
+
+### 11.4 Phase C2: decode on half the CUs
+
+d2p6 with every consumer restricted to 152 of 304 CUs (`HSA_CU_MASK` and grid override), lclo, Poisson:
+
+- Sustained rate matches full-CU d2p6 under the primary SLO and every stall cap: 0.4 rps on both seeds, both
+  crash-limited at 0.6.
+- Only itl50 falls one step (0.2 vs 0.4). This is a genuine SLO miss, not a crash: p99 ITL rises from 32–40 ms to
+  41–50 ms.
+- Worst gaps stay at 0.07–0.19 s.
+- **HC2** (not a loss against the same ratio at 304 CUs, both SLOs) is **supported**. Within the crash-limited range,
+  a decode GPU with half the compute serves this long-output workload at the same rate.
+
+### 11.5 Phase C3: mixed tenants (`mixdoc`)
+
+Sustained rate (rps):
+
+| SLO | colo8_whole | colo8_mix2048 | d4p4 | d6p2 |
+|---|---|---|---|---|
+| primary | **6.0** | 3.0 | 1.5 | 0.5 |
+| stall 1 s | 0.5 | 1.0 | **1.5** | 0.5 |
+| stall 250 / 500 ms | 0.5 | 0.5 | **1.5** | 0.5 |
+| stall 2 s | 0.5 | **3.0** | 1.5 | 0.5 |
+| itl50 | **6.0** | 2.0 | 1.5 | 0.5 |
+
+- **d4p4 is the one disaggregated cell limited by an SLO rather than the crash.** It fails at 2.0 rps with all
+  requests complete. Chat TTFT p99 rises to 15–16 s, which is consistent with chat prompts queuing behind 16–30 K-token
+  document prefills on four producers. Its consumers crashed only at 3 rps (seed 202) and 8 rps (seed 201).
+- Under every stall cap of 1 s or less, d4p4 beats the best colocated deployment: 1.5 vs 1.0 rps at 1 s, and 1.5 vs
+  0.5 at 250–500 ms. These are clean wins at one to two ladder steps.
+- Chat requests' worst gap between tokens (p99 of per-request max ITL):
+
+  | Deployment | Worst gap (chat) |
+  |---|---|
+  | d4p4 | 63–76 ms up to 2 rps, ≤ 0.26 s at any rate |
+  | d6p2 | ≤ 0.27 s |
+  | colo8_mix2048 | 0.74–4.6 s |
+  | colo8_whole | 3.7–18.8 s |
+
+  Every document prefill stalls every chat decode sharing its engine.
+- Without a stall cap, colo8_whole is 4× better (6.0 vs 1.5) and also meets itl50 at 6.0. Only the worst-case gap
+  separates the deployments.
+- **HC3:**
+  - stall win: **supported** (clean);
+  - chat max ITL ≤ 0.3 s disaggregated vs ≥ 1 s colo8_whole: **supported** (≤ 0.27 s vs 3.7–18.8 s);
+  - primary uncertain: **not supported**. It is a genuine loss, 1.5 vs 6.0.
+- Energy (joules per output token, all eight boards, mean of seeds, same caveats as section 10.4):
+
+  | Rate (rps) | d4p4 | colocated |
+  |---|---|---|
+  | 0.5 | 11.5 | 14.3–14.4 |
+  | 1.0 | 6.3 | 8.4–8.5 |
+  | 1.5 | 5.3 | 6.9 |
+
+  d4p4 uses 21–25% less energy per token. On lclo at 0.2 rps, d2p6–d4p4 use 10–27% less than colocated (9.3–7.6
+  vs 10.3). At higher rates the disaggregated cells are crash-affected, so they are not compared.
+
+### 11.6 Scenario guide (this stack: vLLM 0.23 V1, P2pNccl, Qwen2.5-32B, MI300X)
+
+| If the service is judged on… | Prefer | Evidence |
+|---|---|---|
+| throughput at p95 TTFT/ITL, any workload here | colocated engines (whole, or mix2048) | 3.2 vs ≤ 0.4 rps (lclo); 6.0 vs 1.5 (mixdoc); 1.6–4× in section 10 |
+| a hard worst-case token gap ≤ 0.5 s with long prompts | disaggregated | the only feasible deployments on lclo and bursty lclo; 1.5 vs 0.5 rps on mixdoc |
+| a 1 s worst-case gap | mixed tenants: disaggregated (1.5 vs 1.0). Long-context only: tie with colo mix2048 | sections 11.2 and 11.5 |
+| a 2 s worst-case gap | colocated mix2048 | 3.2 vs 0.4 (lclo); 3.0 vs 1.5 (mixdoc) |
+| chat latency next to document traffic | disaggregated, with enough producers to keep chat TTFT low | chat worst gap 63–76 ms vs 3.7–18.8 s |
+| decode hardware with less compute | half-CU decode costs nothing up to the crash limit | section 11.4 |
+
+All long-context disaggregated capacities are lower bounds, set by the consumer abort. A connector without the
+producer slowdown, or a fix for the abort, could move every primary-SLO comparison here.
+
+### 11.7 Failures and deviations (kept)
+
+- **Consumer abort.** It occurred in 18 of 18 disaggregated ld2b/ld2c steps and in 3 of 5 ld2a disaggregated settings.
+  It is the same signature as section 10.5, and its cause is unknown.
+  - It does not track running requests or KV cache usage.
+  - The geometry of the failing dispatch (1 KB private segment per thread) suggests a scratch-memory allocation failure
+    on the consumer. This was not tested.
+- **Startup compile-cache race (amendment 8).** `ld2b_lclo_colo8_mix8192_s202` failed both attempts during engine
+  initialisation, before serving any request. Its re-run with one compile cache per worker replaces it.
+- **Project quota exhaustion (amendment 9).** Job 572794 died at 100% of the shared `$WORK` quota while writing
+  `ld2c_bursty_lclo_d2p6_s201`.
+  - Our per-process compile caches held 165 GB. They were deleted, and the container wrapper now removes them.
+  - The partial attempt is preserved as `lost_job572794_quota`, and the step re-ran in job 577700.
+- **Analysis correction.** An `EngineDeadError` logged during normal shutdown was counted as an engine death. It is now
+  excluded, and the ld/ldfx decisions are unchanged.

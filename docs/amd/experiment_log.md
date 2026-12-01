@@ -587,3 +587,33 @@ All times CDT. Result root: `results/amd_20261018_mi300x/` (large raw files stay
   - consumer-engine `hipErrorLaunchOutOfResources` in 4 ld steps and again in both lctx d2p2 re-runs (as in s5
     deviation 15);
   - lprompt d3p1 seed 202 receive-buffer overflow spilled to the host pool (no failure).
+
+### 2026-11-27 → 2026-11-30 — lc follow-on: scenarios that may favour disaggregation (ld2a/b/c)
+
+- Design amendments 7–9 (sections 17–19) of `docs/amd/lc_campaign_design_20261124.md`, each committed before its data.
+  Phase selections (A → `ld2_kv`, B → `ld2c`) were recorded before the next phase was submitted. Results: report
+  section 11.
+- Jobs, all on mi3008x:
+  - ld2a 562877 (0:37, 6/6);
+  - ld2b 563412 (11:04, 11/16, one step failed both attempts at startup) + 565566 (4:25, 4 resumed);
+  - ld2bfx 565569 (0:40, 1/1 re-run);
+  - ld2c 572794 (5:14, 6/16, died at 100% project quota) + 577700 (7:43, 10 resumed).
+- Published: `results_published/amd_20261127_mi300x_lc_ld2a`, `…_ld2b`, `amd_20261128_mi300x_lc_ld2bfx` and
+  `…_ld2c`. The ld2c `ld_tables.json` holds phases B and C combined.
+- Headline results:
+  - HA refuted: 16/4/2/1 RCCL channels and PUT vs PUT_ASYNC leave producer prefill at 1.7–1.9× colocated.
+  - lclo 8 GPUs: colocated 3.2 rps (primary) vs best disaggregated d2p6 0.4. Under worst-gap caps ≤ 500 ms, only
+    disaggregated deployments are feasible (d2p6 0.4).
+  - Bursty lclo: the same pattern (d2p6 0.2, colocated infeasible at ≤ 500 ms).
+  - Half-CU decode (152 CUs) matches full-CU d2p6 under every SLO except itl50 (−1 step).
+  - mixdoc: d4p4 1.5 rps vs colocated ≤ 1.0 under every cap ≤ 1 s (clean, not crash-limited), with chat worst gap
+    63–76 ms vs 3.7–18.8 s and −21–25% J/token. Uncapped, colo8_whole wins 6.0 vs 1.5.
+  - Hypotheses: HB1 supported at caps ≤ 500 ms; HB2 and HB4 uncertain (crash-limited); HB3 refuted (confounded); HC1
+    supported (stall); HC2 supported; HC3 supported except primary (genuine loss).
+- Failures kept:
+  - Consumer `HSA_STATUS_ERROR_OUT_OF_RESOURCES` abort in all 18 disaggregated ld2b/ld2c steps and in 3 of 5 ld2a
+    disaggregated settings. Same dispatch signature throughout; cause unknown.
+  - ld2b colo8_mix8192_s202 compile-cache startup race (both attempts), re-run under amendment 8.
+  - ld2c bursty d2p6_s201 lost to quota exhaustion. Preserved as `lost_job572794_quota` and re-run.
+  - Our auto compile caches (165 GB) were removed, and the wrapper now cleans up after itself.
+  - The engine-death detector's shutdown false positive was fixed; ld decisions are unchanged.
