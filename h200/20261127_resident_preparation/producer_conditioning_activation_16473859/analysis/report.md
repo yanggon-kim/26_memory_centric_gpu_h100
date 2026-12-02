@@ -1,0 +1,7 @@
+# Producer conditioning source activation
+
+At verified terminal boundary after16473859, the fullb4source epoch was already checksum-archived and the live campaign queue was empty. Fast-forward-only pull was current;7843c845/f2bc4f90 ancestry verified. Seven versioned candidate files and the new receipt-rejection test were promoted. The candidate adds fixed1s/256MiB producer/stock prequeue conditioning before primary host/raw-energy brackets, consumer unchanged. A conditioned ratio cannot establish an ordinary producer penalty or loaded serving result. All62producer/archive/transport compatibility checks pass.
+
+The two producer controllers also had a prospective sealing defect: they invoked their original-root publisher after archive creation. Both now finish writes/publication before archive_and_handoff; verified receipts publish from a separate open unit, with no later writes to sealed source. The prior failed original producer cases remain intact and no historical archive success is newly inferred.
+
+The actual freezer reproduced a new315-file source identity recorded in results/CPU_compatibility.json and freeze_check/environment. No GPU launched, no quantitative coverage added. Before submission: finish the separately pinned parent controller, validate thermal/ownership/deadline and pilot-first/3x10budget contracts, publish launcher/source, check scheduler again, and submit only one two-H200 job. Fresh long-context functional controls and a bounded conditioned pilot are mandatory before quantitative expansion.

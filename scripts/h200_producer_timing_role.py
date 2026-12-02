@@ -53,6 +53,9 @@ def check_step_accounting(row,role,context):
 
 def descriptor_scope(pair,session,role,uuid,job,hostname):
     assert pair['protocol']=='matched_native_producer_host_timing_v1'
+    if pair.get('producer_prequeue_conditioning') is not None:
+        from producer_prequeue_condition import validate
+        validate(pair['producer_prequeue_conditioning'])
     assert role in ('stock','producer','consumer')
     proxy=dict(pair,protocol='native_model_KV_long_context_functional_v2')
     validate_scope(proxy,session,'producer' if role=='stock' else role,uuid,job,hostname)
@@ -192,6 +195,12 @@ def main(args):
             peer='consumer' if args.role=='producer' else 'producer'
             ready=wait_json(shared/(peer+'_timing_ready.json'),deadline)
             assert ready['job_id']==pair['job_id'] and ready['gpu_uuid']==pair['roles'][peer]['gpu_uuid']
+        condition=None
+        conditioning=pair.get('producer_prequeue_conditioning')
+        ledger['producer_prequeue_conditioning']=conditioning
+        if conditioning is not None and args.role in ('stock','producer'):
+            from producer_prequeue_condition import create
+            condition=create(torch,conditioning)
         total=pair['warmup_trials']+pair['timed_trials']
         energy_notice_written=False
         def energy_notice(raw):
@@ -207,9 +216,10 @@ def main(args):
                     'Qualify declared aligned energy windows, cadence and counter/power agreement before any primary energy claim; latency gates remain independent')
                 energy_notice_written=True
         for trial in range(total):
+            conditioning_receipt=condition() if condition is not None else None
             marker='a'+str(pair['acquisition'])+'_t'+str(trial)
             rid=request_id(pair['request_prefix']+'_'+marker,pair['host'],pair['roles']['producer']['port'],pair['host'],pair['roles']['consumer']['port'])
-            row={'trial':trial,'warmup':trial<3,'request_id':rid,'status':'running','outputs':[],
+            row={'producer_prequeue_conditioning':conditioning_receipt,'trial':trial,'warmup':trial<3,'request_id':rid,'status':'running','outputs':[],
                 'host_step_intervals':[],'warmup_scheduler_rows':None,'observer_present':trial<3,
                 'producer_first_step_return_unix_ns':None,'all_native_sends_observed_unix_ns':None,'engine_request_preemptions':None,
                 'raw_energy_counter':{'before':energy_readout(nv,handle),'after':None,
@@ -277,6 +287,8 @@ def main(args):
                 assert len(row['outputs'])==63 and expected[:1]+actual==expected
                 dump(shared/(marker+'_ack.json'),{'request_id':rid,'canonical_output_ids':expected,
                     'completion_unix_ns':after_unix})
+            from producer_prequeue_condition import receipt as validate_conditioning_receipt
+            validate_conditioning_receipt(conditioning,row,args.role)
             row['raw_energy_counter']['after']=energy_readout(nv,handle)
             energy_notice(row['raw_energy_counter'])
             row['status']='exact_output_passed';row['completed_unix_ns']=time.time_ns()

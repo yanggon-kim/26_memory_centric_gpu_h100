@@ -84,6 +84,13 @@ def main(args):
             warmup_trials=3,timed_trials=3,request_prefix='h200_producer_'+job+'_'+str(time.time_ns()),
             roles={role:{'gpu_uuid':session['gpu_uuid'],'port':port} for role,session,port in zip(('producer','consumer'),sessions,ports)},
             functional_CPU_review=str(cert_path),functional_CPU_review_sha256=sha(cert_path))
+        if getattr(args,'condition_producer_prequeue',False):
+            from producer_prequeue_condition import CONFIG
+            pair['producer_prequeue_conditioning']=dict(CONFIG)
+            for session in sessions:
+                assert sha(Path(session['frozen_source_root'])/'scripts/producer_prequeue_condition.py')==sha(PACKAGE/'scripts/producer_prequeue_condition.py')
+            with (root/'analysis/report.md').open('a') as stream:
+                stream.write('\nTreatment: producer_prequeue_memory_v1 before every stock/producer request; consumer unchanged. Outside primary host timing; cache-history-conditioned result only, no ordinary producer or decoder latency/serving/energy transfer.\n')
         captures=[];outcome={'status':'preparing_producer_timing_pilot','performance_qualified':False,'serving_qualified':False}
         def prepare(base,target,name):
             copy_role(base,target)
@@ -136,22 +143,14 @@ def main(args):
             write(root/'results/worker_outcome.json',outcome)
             with (root/'analysis/report.md').open('a') as stream:stream.write('\n'+outcome['status']+'. '+outcome['next_required']+'\n')
             publish(root,'H200 producer pilot: preserve completed and unresolved stages')
-            try:
-                subprocess.run([sessions[0]['python'],PACKAGE/'scripts/archive_h200_priority.py','--root',root,
-                    '--destination','/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives'],check=True,timeout=180)
-            except Exception as error:
-                write(root/'results/archive_failure.json',{'error':str(error),'traceback':traceback.format_exc()})
-                limitation(root,'producer_timing_archive',str(error),'results/archive_failure.json',
-                    'Bounded archive transfer with original evidence retained',
-                    'Retry checksum-verified transfer from preserved originals; no transfer success claimed')
-                publish(root,'H200 producer pilot: preserve archive transfer failure')
-                raise
-            publish(root,'H200 producer pilot: publish verified closed-pilot archive receipt')
+            from h200_sealed_handoff import archive_and_handoff
+            archive_and_handoff(root)
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--functional-root',type=Path,required=True)
+    parser.add_argument('--condition-producer-prequeue',action='store_true')
     parser.add_argument('--root',type=Path,required=True)
     args=parser.parse_args()
     try:main(args)

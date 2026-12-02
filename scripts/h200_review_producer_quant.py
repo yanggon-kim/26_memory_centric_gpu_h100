@@ -69,7 +69,7 @@ def read_capture(capture):
     metrics=check_trials(run,pair,reference['cases'][0]['trials'][0]['output_ids'][0])
     windows=[dict(t,wall_start_unix_ns=t['submit_unix_ns'],wall_end_unix_ns=t['final_step_return_unix_ns']) for t in run['trials'] if not t['warmup']]
     from shoreline_campaign import clock_qualification
-    return {'acquisition':pair['acquisition'],'condition':capture['condition'],'role':capture['role'],'context':pair['context'],
+    return {'acquisition':pair['acquisition'],'condition':capture['condition'],'role':capture['role'],'context':pair['context'],'producer_prequeue_conditioning':pair.get('producer_prequeue_conditioning'),
         'gpu_uuid':run['gpu_uuid'],'source_identity':run['source_identity'],'reference_run_sha256':sha(source),
         'functional_CPU_review_sha256':sha(cert),'source_verified':True,'metrics':metrics,
         'clock':clock_qualification({'cases':[{'trials':windows}]},provenance['monitor']),
@@ -80,7 +80,9 @@ def analyze(rows,errors,draws=10000):
     expected={(a,c,r) for a in range(3) for c,r in KEYS}
     keys=[(r['acquisition'],r['condition'],r['role']) for r in rows]
     complete=set(keys)==expected and len(keys)==len(expected) and not errors
-    sources_ok=bool(rows) and len({r['source_identity'] for r in rows})==1 and len({r['reference_run_sha256'] for r in rows})==1 and len({r['functional_CPU_review_sha256'] for r in rows})==1 and len({r['context'] for r in rows})==1 and all(r['source_verified'] for r in rows)
+    from producer_prequeue_condition import CONFIG
+    conditioning_ok=all(r.get('producer_prequeue_conditioning') is None or r['producer_prequeue_conditioning']==CONFIG for r in rows) and len({json.dumps(r.get('producer_prequeue_conditioning'),sort_keys=True) for r in rows})==1
+    sources_ok=conditioning_ok and bool(rows) and len({r['source_identity'] for r in rows})==1 and len({r['reference_run_sha256'] for r in rows})==1 and len({r['functional_CPU_review_sha256'] for r in rows})==1 and len({r['context'] for r in rows})==1 and all(r['source_verified'] for r in rows)
     producer_UUIDs={r['gpu_uuid'] for r in rows if r['role']!='consumer'}
     consumer_UUIDs={r['gpu_uuid'] for r in rows if r['role']=='consumer'}
     pair_ok=len(producer_UUIDs)==len(consumer_UUIDs)==1 and producer_UUIDs.isdisjoint(consumer_UUIDs)
@@ -103,7 +105,7 @@ def analyze(rows,errors,draws=10000):
         'complete':complete,'source_gate':sources_ok,'same_physical_pair_gate':pair_ok,'clock_gate':clocks_ok,
         'pooled_clock_ratios_by_UUID':pooled,'stock_before_after_drift_by_acquisition':drift,'pooled_stock_drift':pooled_drift,
         'performance_qualified':qualified,'qualified_producer_ratio':None,'qualified_stock_host_ms':None,'qualified_native_host_ms':None,
-        'rows':rows,'errors':errors,'pilot_samples_in_estimator':0,'primary_J_per_token':None,'serving_qualified':False,
+        'rows':rows,'errors':errors,'producer_prequeue_conditioning':rows[0].get('producer_prequeue_conditioning') if rows else None,'ordinary_unconditioned_ratio_scope':bool(rows) and all(r.get('producer_prequeue_conditioning') is None for r in rows),'pilot_samples_in_estimator':0,'primary_J_per_token':None,'serving_qualified':False,
         'primary_anchor':'Same-acquisition stock-before; stock-after is a <=5percent within/across-acquisition drift guard',
         'scope':'Producer first step return host latency only. Actual send-readiness observation, consumer first handoff query and following62host calls remain separate raw fields. File IPC/CPU bookkeeping is not HTTP/deployed TTFT, serving goodput, GPU-event elapsed or all-board energy.'}
     if qualified:

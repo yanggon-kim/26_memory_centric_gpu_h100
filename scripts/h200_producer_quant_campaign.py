@@ -52,6 +52,7 @@ def main(args):
     names=(ENTRY,Path(__file__).name,'h200_producer_quant_budget.py','h200_review_producer_quant.py','shoreline_statistics.py')
     if getattr(args,'startup_failure_root',None) is not None:
         names+=('h200_producer_runtime_observations_v2.py','h200_producer_startup_budget_v2.py')
+    if estimate.get('producer_prequeue_conditioning') is not None:names+=('producer_prequeue_condition.py',)
     for session in sessions:
         for name in names:assert sha(Path(session['frozen_source_root'])/'scripts'/name)==sha(PACKAGE/'scripts'/name)
     with contextlib.ExitStack() as stack:
@@ -70,7 +71,9 @@ def main(args):
         write(root/'environment/admission.json',{'job_id':job,'slurm':raw,'cutoff_unix_s':cutoff,'available_s':cutoff-time.time(),
             'functional_certificate':str(cert),'functional_certificate_sha256':sha(cert),'runtime_estimate':estimate,
             'scope':'Pilot data estimate startup/timeouts only; no cross-UUID performance pooling or pilot samples in comparison'})
-        captures=[];result={'status':'running_fixed3x10','performance_qualified':False,'serving_qualified':False}
+        with (root/'analysis/report.md').open('a') as stream:
+            stream.write('\nDeclared producer prequeue treatment: '+str(estimate.get('producer_prequeue_conditioning'))+'. Conditioned rows establish no ordinary/unconditioned producer ratio.\n')
+        captures=[];result={'producer_prequeue_conditioning':estimate.get('producer_prequeue_conditioning'),'status':'running_fixed3x10','performance_qualified':False,'serving_qualified':False}
         def prepare(base,target,tag):
             copy_role(base,target);session=load(target/'session.json')
             workspace=Path('/tmp')/('h200_quant_'+str(os.getuid())+'_'+job+'_'+tag)
@@ -92,6 +95,8 @@ def main(args):
                     acquisition=acquisition,warmup_trials=3,timed_trials=10,request_prefix='h200_quant_'+job+'_a'+str(acquisition)+'_'+str(time.time_ns()),
                     roles={role:{'gpu_uuid':session['gpu_uuid'],'port':port} for role,session,port in zip(('producer','consumer'),sessions,ports)},
                     functional_CPU_review=str(cert),functional_CPU_review_sha256=sha(cert))
+                if estimate.get('producer_prequeue_conditioning') is not None:
+                    pair['producer_prequeue_conditioning']=estimate['producer_prequeue_conditioning']
                 for condition in ('stock_before','native','stock_after'):
                     current=acquisition_root/condition
                     for name in ('results','logs','analysis','shared'):(current/name).mkdir(parents=True,exist_ok=True)
@@ -150,15 +155,8 @@ def main(args):
                 next_required='Read-only verification of the actual fixed cohort; inspect blocked/rejected gates and preserve all partial acquisitions. After allocation closeout choose a bounded repair or next eligible comparison; never pool physical UUIDs or repeat a complete comparison by default.')
             write(root/'results/worker_outcome.json',result)
             publish(root,'H200 producer3x10: publish complete/rejected/partial fixed cohort and interpretation')
-            try:
-                subprocess.run([sessions[0]['python'],PACKAGE/'scripts/archive_h200_priority.py','--root',root,
-                    '--destination','/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives'],check=True,timeout=180)
-            except Exception as error:
-                write(root/'results/archive_failure.json',{'error':str(error),'traceback':traceback.format_exc()})
-                limitation(root,'producer_quant_archive',str(error),'results/archive_failure.json','Bounded checksum-verified transfer, originals retained',
-                    'Resume transfer verification from preserved originals; no successful archive claim')
-                publish(root,'H200 producer3x10: preserve archive transfer failure');raise
-            publish(root,'H200 producer3x10: publish verified archive receipt')
+            from h200_sealed_handoff import archive_and_handoff
+            archive_and_handoff(root)
 
 
 if __name__=='__main__':

@@ -56,6 +56,7 @@ def checked_certificate(path,pair,session):
 
 
 def check_trials(run,pair,expected):
+    assert run.get('producer_prequeue_conditioning')==pair.get('producer_prequeue_conditioning')
     role=run['role'];count=pair['warmup_trials']+pair['timed_trials']
     assert run['status']=='complete' and len(run['trials'])==count
     assert run['mode']==pair['mode'] and run['protocol']==pair['protocol']
@@ -63,6 +64,8 @@ def check_trials(run,pair,expected):
     assert run['request_accounting_source_sha256']==ACCOUNTING_SOURCES
     primary=[];first=[];decoder=[];readiness=[];energy=[]
     for index,row in enumerate(run['trials']):
+        from producer_prequeue_condition import receipt
+        receipt(pair.get('producer_prequeue_conditioning'),row,role)
         assert row['trial']==index and row['warmup'] is (index<3)
         assert row['status']=='exact_output_passed' and row['observer_present'] is (index<3)
         assert row['query_accounting']==check_step_accounting(row,role,pair['context'])
