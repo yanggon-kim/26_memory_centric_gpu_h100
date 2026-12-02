@@ -1,0 +1,9 @@
+# Terminal producer comparison review preparation
+
+This observer-only adapter prepares review of job 16495807. No GPU measurement or coverage increment is claimed; queued numerical source and launcher remain unchanged.
+
+The original pilot reader writes its report/certificate/limitation into its input root. Its certificate helper also hashes a node-local frozen source path, which is unavailable from a login-node observer after the allocation. Direct reuse on a sealed run is unsuitable. The observer copy preserves the complete validation AST through result construction, removes only trailing output writes, and binds the certificate helper to the existing quantitative reader's portable process-source plus archived-snapshot checks. Original sessions, numerical paths and commands are never rewritten.
+
+The wrapper refuses a live or different parent, requires source epoch 7c6d4251ec345b574e4d65ce286ba81a6ace3453575191047a82a1951596660e and the owned two-device/16K/full64 scope, verifies case and prerequisite archives member by member, checks local inputs against the sealed manifests, reproduces the recorded pilot or quantitative verdict, and verifies all original inputs unchanged. Seven CPU checks pass, including rejection of local input drift. A pilot never qualifies a three-acquisition performance comparison. Partial/clock-rejected outcomes stay unqualified.
+
+After terminal-parent and writer verification, use `review_case.py --kind pilot` or `--kind quant`, supplying the actual dated run root and a fresh output path under this observer preparation. Never run the original pilot reader on a sealed root. Actual review remains pending; CPU checks do not prove GPU correctness, performance, serving or energy. Scientific scope remains conditioned producer host timing, separate from ordinary producer penalty, clean decoder GPU-step latency and end-to-end goodput.
