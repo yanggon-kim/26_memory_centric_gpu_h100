@@ -27,7 +27,7 @@ The rows have **different physical UUIDs/source epochs**. They are separate acce
 
 ## Physical traffic and hardware service
 
-Three independent optimized full GPU DRAM/L2 captures are retained at 8K, 16K and 32K. The [32K review](../../longoutput_first_review_preparation_16378164/results/R25_32k_traffic_external_review.json) verifies physical selected-token traffic in its own scope. Clean timing/intrusion/clock joins remain unresolved, so no clean GB/s, calibrated J/token or causal context ratio follows from those totals.
+Three independent optimized full GPU DRAM/L2 captures are retained at [8K](../../traffic8k_review_preparation_16374593/results/external_review.json), [16K](../../traffic16k_review_preparation_16374593/results/external_review.json) and32K. The [32K review](../../longoutput_first_review_preparation_16378164/results/R25_32k_traffic_external_review.json) verifies physical selected-token traffic in its own scope. Clean timing/intrusion/clock joins remain unresolved, so no clean GB/s, calibrated J/token or causal context ratio follows from those totals.
 
 The [native supply review](../../native_supply_review_16378164/results/external_review.json) qualifies ten standalone132/80/40 SMcurves with1,200 timed trials and placement/end-reference guards. Useful native payload rate is distinct from physical HBM traffic, model throughput or freed area. Legacy J6 contention contrasts remain accepted only for their original bridge model/shape; they do not qualify current 32B contention.
 
