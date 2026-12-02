@@ -1,0 +1,9 @@
+# R29 32K clock rejection: observer evidence
+
+The first optimizedC32704control pilot is correctly rejected under the unchanged5percent gate. Independent reconstruction finds timed interior SM ranges1935–1980,1740–1980 and1755–1980MHz across its three trials. Endpoint-only reinterpretation cannot repair it: the1740MHz minimum is inside the actual timed interval. Observed timed temperatures are42–45C; continuous thermal qualification passed. This does not establish the cause. Power samples and raw clock-reason masks are retained in results/review.json without a causal or calibrated-energy claim.
+
+The failed pilot and its sealed inputs remain untouched. No actual stream coverage or complete3x10intrusion comparison followed. No unchanged favourable-clock retry or system setting change is authorized. Resume after the active long-output case at a safe boundary: retain this block, investigate a versioned mechanism if supported by new evidence, and continue independent eligible fullGPU measurements. The4096-output measurement on the other allocated UUID remains active and independent.
+
+## Recorded NVML power-cap indication
+
+Read-only reproduction: `python3 -B h200/20261127_resident_preparation/clock_rejection_review_16473859/review_power_reason.py`. The pinned installed NVML binding defines nvmlClocksThrottleReasonSwPowerCap as0x4, matching the actual guard API. Timed guard samples report this bit1/5,1/5 and2/6 times in trials0,1,2; none report thermal_active. Results and input hashes are in results/power_reason_decode.json. This establishes a reported software power-cap condition during each rejected trial, without attributing every clock excursion to it. Timing, BW, energy, serving and exact-window coverage remain unqualified. No clocks/power/system changes, selective sample removal or favourable-clock retry are made.
