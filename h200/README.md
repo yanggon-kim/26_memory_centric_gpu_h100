@@ -53,3 +53,7 @@ Both full optimized C4096/C16384triplicates on GPU1were captured, but pooled clo
 ## November 28 campaign handoff snapshot
 
 The [consolidated handoff](20261127_resident_preparation/analysis/campaign_handoff_20261128.md) preserves the complete two-H200 scope, qualified conditioned-eager thresholds, partial/rejected paired evidence, per-family remaining work, actual closed GPU-hours, archive hashes and exact monitoring command. The [machine-readable input snapshot](20261127_resident_preparation/results/campaign_handoff_snapshot_20261128.json) pins its evidence. This is a dated snapshot; consult the linked campaign manifest and live scheduler before any launch.
+
+### R29 qualified 4096-output baseline — 2026-12-02
+
+[Independent report](20261127_resident_preparation/longoutput4096_review_16473859/analysis/report.md): conditioned eager B1/initialC4096/full4096outputs,3x10trials,20.848011ms/tick (95%CI20.806122–20.933975),47.966207tokens/s. Full-length dynamic/unchangedStaticCache and pooled1980/3201MHz pass. Scope excludes tails/injection/ordinaryserving/physicalBW/energy and causal comparison with separate512/2048UUID/source cohorts. The companion32Kclock pilot remains rejected. [Allocation/archive closeout](20261127_resident_preparation/allocation_closeout_16473859/analysis/report.md): COMPLETED0:0,3.991667allocatedGPU-hours, all five archives independently verified.
