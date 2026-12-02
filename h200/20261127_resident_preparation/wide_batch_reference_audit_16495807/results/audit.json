@@ -1,0 +1,44 @@
+{
+  "classification": "CPU_source_capability_and_retained_evidence_audit",
+  "observed_utc": "2026-12-02T22:11:21.407086+00:00",
+  "retained_failure": {
+    "job_id": "16330883",
+    "deterministic_dynamic_static_internally_agree": true,
+    "matches_vLLM": false,
+    "differing_IDs_first_trial": 916,
+    "first_difference": {
+      "request": 6,
+      "token_index": 36,
+      "reference": 8903,
+      "actual": 101129
+    },
+    "separate_HF_top2_margin": 0.0,
+    "vLLM_raw_logits_available": false
+  },
+  "source_findings": {
+    "vLLM_greedy": "Tensor.argmax(dim=-1)",
+    "HF_greedy": "torch.argmax(next_token_scores, dim=-1)",
+    "same_PyTorch_primitive_at_source_level": true,
+    "identical_runtime_or_numeric_logits_proved": false,
+    "installed_vLLM_raw_logits_mode_present": true,
+    "installed_selected_token_score_API_present": true,
+    "current_campaign_runner_exposes_raw_logits": false
+  },
+  "next_diagnostic": "After current queued comparison closes: version a bounded diagnostic adapter using raw_logits mode and fixed selected-token IDs on the original full inputs. Record complete outputs; check instrumentation perturbation and prefix alignment; preserve all failed gates. No prompt/output selection or oracle weakening.",
+  "limits": "Installed source capability only, not a GPU-path test or proof of the original mismatch cause. No sampler repair or timing qualification is justified by HF ties alone.",
+  "new_GPU_execution": false,
+  "queued_source_changed": false,
+  "scientific_coverage_increment": 0,
+  "input_sha256": {
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/results/B32_reference_component_refinement_16330883.json": "0735c274f95fe9c390d03f01dacfd0882b6d47a1ec5f67bb04cb66800a87a905",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16330883_priority/gpu0/results/resident_pilot_hf.json": "b655e04a3052ab31e036138984c88f76131f490e8f417b35bf9e598a8b8c69bd",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16330883_priority/gpu0/runs/resident_b32_c4096_a0_pilot/stock/run.json": "27b03a07a9a632066aef83e51819d83e7c0e87b9c71e99e5130ec625ba129c8e",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_job16330883_priority/gpu0/results/B32_deterministic_HF_reference.json": "e9d9b44a8cf749d4436319b86818a39ec11171c4e4e6e9e893cc893a45a96892",
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/v1/sample/sampler.py": "8156d16b6eeda2aad0226b2a08e68c7052f00a0ecac5effced1d0f97ce354703",
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/transformers/generation/utils.py": "55fd5c50aa785e226afa03e4507b8d27c0328714c0bd048bc60af9e8813a1173",
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/config/model.py": "183b4a3e6b7f281e8fbce498c171da725d6231c49c9a47ac105534e8afef6d6f",
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/engine/arg_utils.py": "ee107df77e59d1ca860d826feda540158bdefbdcaa3a2b786967396d83315d16",
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/sampling_params.py": "c5f9be229115230eccc33788d30fb2b399d71d7c1093962e9bf8f125fceb19a6",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/controlled_vllm_experiments.py": "ec950020db0b4e331a3502d95c3306470be4ccde183441132582a9e26b0209ae"
+  }
+}
