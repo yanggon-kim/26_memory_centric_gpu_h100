@@ -95,7 +95,25 @@ class RemoteVerification(unittest.TestCase):
     def test_persistent_mismatch_is_bounded_and_records_actual_values(self):
         with patch.object(checkpoint_h200.subprocess,'run',return_value=self.response('other')) as run,patch.object(checkpoint_h200.time,'sleep'):
             with self.assertRaisesRegex(RuntimeError,'wanted.*observations.*other'):checkpoint_h200.verify_remote_commit('wanted')
-        self.assertEqual(run.call_count,4)
+        self.assertEqual(run.call_count,8)
+
+    def test_four_stale_reads_then_exact_match_are_retained_without_write_retry(self):
+        with patch.object(checkpoint_h200.subprocess,'run',side_effect=[self.response('stale')]*4+[self.response('wanted')]) as run,patch.object(checkpoint_h200.time,'sleep') as sleeping:
+            observations=checkpoint_h200.verify_remote_commit('wanted')
+        self.assertEqual([r['remote'] for r in observations],['stale']*4+['wanted'])
+        self.assertEqual([c.args[0] for c in sleeping.call_args_list],[1,2,4,8])
+        self.assertTrue(all(c.args[0][1]=='ls-remote' for c in run.call_args_list))
+
+    def test_deadline_stops_reads_even_with_attempts_left(self):
+        with patch.object(checkpoint_h200.time,'monotonic',side_effect=[0,0,60]),patch.object(checkpoint_h200.subprocess,'run',return_value=self.response('stale')) as run,patch.object(checkpoint_h200.time,'sleep') as sleeping:
+            with self.assertRaisesRegex(RuntimeError,'remote verification failed'):
+                checkpoint_h200.verify_remote_commit('wanted')
+        self.assertEqual(run.call_count,1);sleeping.assert_not_called()
+
+    def test_read_timeout_is_capped_by_remaining_deadline(self):
+        with patch.object(checkpoint_h200.time,'monotonic',side_effect=[0,59]),patch.object(checkpoint_h200.subprocess,'run',return_value=self.response('wanted')) as run:
+            checkpoint_h200.verify_remote_commit('wanted')
+        self.assertEqual(run.call_args.kwargs['timeout'],1)
 
     def test_timeout_then_exact_match_retains_failed_observation(self):
         with patch.object(checkpoint_h200.subprocess,'run',side_effect=[subprocess.TimeoutExpired('CPU fixture',10),self.response('wanted')]),patch.object(checkpoint_h200.time,'sleep'):

@@ -36,19 +36,30 @@ def git(*args):
         time.sleep(min(.5, max(0, deadline-time.monotonic())))
 
 
-def verify_remote_commit(commit, attempts=4):
-    """Bounded read-only verification; never retry the commit or push."""
-    observations=[]
+def verify_remote_commit(commit, attempts=8, budget_s=60):
+    """Require the exact remote SHA within bounded reads; never retry writes.
+
+    R28 observed four stale predecessor reads after a successful push. Retain
+    every observation and allow read propagation time, without accepting an
+    ancestor, descendant, absent branch or persistent mismatch as success.
+    """
+    assert attempts > 0 and 0 < budget_s <= 60
+    observations=[];deadline=time.monotonic()+budget_s
     for attempt in range(attempts):
+        remaining=deadline-time.monotonic()
+        if remaining<=0:break
         try:
             result=subprocess.run(['git','ls-remote','origin','refs/heads/codex/h200-phase01'],
-                cwd=PACKAGE,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=10)
+                cwd=PACKAGE,text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=min(10,remaining))
             remote=result.stdout.split()[0] if result.returncode==0 and result.stdout.split() else None
             observations.append({'attempt':attempt,'returncode':result.returncode,'remote':remote})
             if remote==commit:return observations
         except subprocess.TimeoutExpired:
             observations.append({'attempt':attempt,'error':'TimeoutExpired'})
-        if attempt+1<attempts:time.sleep(.5)
+        if attempt+1<attempts:
+            remaining=deadline-time.monotonic()
+            if remaining<=0:break
+            time.sleep(min(2**attempt,8,remaining))
     raise RuntimeError('remote verification failed: '+json.dumps({'expected':commit,'observations':observations}))
 
 
