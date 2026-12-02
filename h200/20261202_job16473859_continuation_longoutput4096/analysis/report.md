@@ -1,3 +1,9 @@
 # Conditioned eager output4096
 
 B1/C4096/BF16,seed20261013,memory_settle_v3. Original source/output/conditioning/clock/isolation gates.3independent acquisitions/10timed trials required. Retained HF is correctness-only, never timing transfer. Same-device resumption records verified relocation and preserves old sealed roots. No crossUUID/source timing pooling; no tails,injection,ordinaryserving,physicalBW or energy acceptance.
+
+## Actual disposition
+
+{"status": "complete_pending_independent_review", "complete_acquisition_set": true, "qualified_timing_baseline": true, "acquisitions": 3, "pooled_clock_ratios": {"sm_clock_mhz": 1.0, "memory_clock_mhz": 1.0}, "generated_tokens": 4096, "timed_ticks_per_trial": 4095, "conditioning": "memory_settle_v3", "reference_admission": {"status": "fresh_full_length_dualHF_passed", "HF_reference": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261202_job16473859_continuation_longoutput4096/results/P4b_eager4096_pilot_hf.json", "HF_reference_sha256": "415afb5610c32e48a904725e2bf177656484e11b0ea32a13d25e5f6d6309cab1"}, "scope": "Aggregate fullGPU conditioned eager decode at this output length only. No per-token tails,prompt injection,other output lengths,cleanserving,physicalBW or primaryenergy qualification.", "ms_per_tick": {"value": 20.848011005282068, "ci95": [20.806121586688928, 20.93397483197797], "bootstrap_draws": 10000, "seed": 20261013, "statistic": "median of acquisition medians", "resampling": "acquisitions then trials within chosen acquisition"}, "tokens_per_s": {"value": 47.96620715336951, "ci95": [47.76923675633911, 48.06277792177172], "bootstrap_draws": 10000, "seed": 20261013, "statistic": "median of acquisition medians", "resampling": "acquisitions then trials within chosen acquisition"}}
+
+Thermal qualification: True; final status: complete_pending_independent_review
