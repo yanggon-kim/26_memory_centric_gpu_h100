@@ -5,3 +5,5 @@ One sequential3hour maximum/2h30minimum job after terminalR28. FreshC128paired p
 R28retained32Kpilot remains its own independently verified scope. New job/UUID/source requires fresh admission, references and paired source-bound coverage.3hours leaves capacity for the full32Kmatrix and4096output cohort; preemption after1hour remains possible, so every completed acquisition is published. Startup/pilots are not scientific percentage progress. Producer/worker live-serving, traffic joins, energy and other pending families remain unresolved.
 
 This is launch preparation only; actual GPU validation and allocation are pending.
+
+Submitted job16473859 after terminalR28 and empty campaign queue; see results/submission.json for exact command, source and batchSHA. Queue admission is not GPUqualification.
