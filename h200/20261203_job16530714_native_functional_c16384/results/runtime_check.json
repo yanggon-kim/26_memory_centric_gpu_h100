@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "elapsed_s": 8.07390284538269,
+  "command": [
+    "/tmp/h200_assets_3449576_16530714_kfd903lg/runtime/bin/python",
+    "-u",
+    "-c",
+    "import torch,vllm,transformers,numpy,os,sys; from pathlib import Path; assert torch.__version__=='2.11.0+cu130'; assert vllm.__version__=='0.22.1'; assert transformers.__version__=='4.57.6'; assert numpy.__version__=='2.2.6'; assert torch.version.cuda=='13.0'; assert torch.cuda.device_count()==2; assert not os.environ.get('H200_LOCAL_RUNTIME_PYTHON') or all(Path(m.__file__).resolve().is_relative_to(Path(sys.prefix)) for m in (torch,vllm,transformers,numpy)); print(torch.__version__,vllm.__version__,transformers.__version__,numpy.__version__,torch.version.cuda); print([(str(torch.cuda.get_device_properties(i).uuid),torch.cuda.get_device_properties(i).name,torch.cuda.get_device_properties(i).multi_processor_count) for i in range(2)])"
+  ],
+  "classification": "environment preparation; no model result"
+}
