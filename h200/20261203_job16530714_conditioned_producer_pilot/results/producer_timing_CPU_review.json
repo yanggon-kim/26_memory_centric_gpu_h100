@@ -1,0 +1,572 @@
+{
+  "classification": "CPU review of producer host pilot; timed rows have no scheduler/connector hooks, but retain CPU timing/output bookkeeping",
+  "status": "pilot_partial_or_rejected",
+  "capture_complete_and_correct": true,
+  "clock_gate_passed": false,
+  "pooled_clock_ratios_by_UUID": {
+    "GPU-bfc878be-4dfd-7b1e-b2c9-0b39d6605283": {
+      "sm_clock_mhz": 2.4444444444444446,
+      "memory_clock_mhz": 1.0
+    },
+    "GPU-b41cb0f3-af52-68f6-fa70-da6f0e12cb2e": {
+      "sm_clock_mhz": 1.0,
+      "memory_clock_mhz": 1.0
+    }
+  },
+  "same_GPU_stock_before_after_drift_ratio": 1.001747930043354,
+  "rows": [
+    {
+      "condition": "stock_before",
+      "role": "stock",
+      "gpu_uuid": "GPU-bfc878be-4dfd-7b1e-b2c9-0b39d6605283",
+      "source_identity": "199e840985ab8df83af4000f60b4b269ca5f2e663426fd6d26fabf7cbcd01a3e",
+      "run": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/stock_before/runs/timing/run.json",
+      "run_sha256": "82f5ae1c5e8e09e6fad8b389c42187b2b74126859e81b49ef29de953a3a22ffa",
+      "provenance": {
+        "process": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/stock_before/results/processes/matched_producer_timing.json",
+        "process_sha256": "7d24ac6784a1092ab8f2cad47f6964214df59da83b9f425579e5faf9c68b1187",
+        "monitor": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/stock_before/results/monitors/matched_producer_timing.jsonl",
+        "monitor_sha256": "4528bd8d81e4a7b9f7dff82e45241cbc12c8a1230910934981dfed346e8983c5",
+        "log": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/stock_before/logs/matched_producer_timing.log",
+        "log_sha256": "e888e5a97e9c6e51143116d22d5b80c87cf730c7d65c08bcf05770ef00d0bfbf",
+        "entry_snapshot": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/stock_before/environment/source_snapshots/74f28cd0134bff21b6ed5b0a5bc1f5490e86d8bc0be077d83e332d9883f24575.py",
+        "entry_sha256": "74f28cd0134bff21b6ed5b0a5bc1f5490e86d8bc0be077d83e332d9883f24575",
+        "idle_check": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/stock_before/results/idle_checks/matched_producer_timing.json",
+        "idle_check_sha256": "10c1230d9119bf4eed776c1c33b63be7e1a955548d3ecf51904127fe8e5dbfe7"
+      },
+      "metrics": {
+        "submit_to_final_step_return_host_ms": [
+          2136.799936,
+          2140.220963,
+          2140.610373
+        ],
+        "consumer_first_handoff_query_host_ms": [],
+        "consumer_following62query_host_ms": [],
+        "producer_all_native_sends_observed_host_ms": [],
+        "raw_energy_per_warmup_and_timed_request": [
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1205490,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1221687,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1169344,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1216898,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1169783,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1169703,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          }
+        ],
+        "scope": "Raw host intervals. Consumer first query includes native handoff/load; following62are separate decode calls. No GPU-event timing, HTTP TTFT, serving goodput, physical link/HBM bytes or primary energy."
+      },
+      "clock": {
+        "passed": false,
+        "clocks": {
+          "sm_clock_mhz": {
+            "minimum": 1080,
+            "maximum": 1980,
+            "max_min_ratio": 1.8333333333333333,
+            "samples": 132
+          },
+          "memory_clock_mhz": {
+            "minimum": 3201,
+            "maximum": 3201,
+            "max_min_ratio": 1.0,
+            "samples": 132
+          }
+        },
+        "reason": "predeclared <=5% clock envelope; all trials retained"
+      }
+    },
+    {
+      "condition": "native",
+      "role": "producer",
+      "gpu_uuid": "GPU-bfc878be-4dfd-7b1e-b2c9-0b39d6605283",
+      "source_identity": "199e840985ab8df83af4000f60b4b269ca5f2e663426fd6d26fabf7cbcd01a3e",
+      "run": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/native/producer/runs/timing/run.json",
+      "run_sha256": "f887102c2b1871e7cc9f7b3ecbf18a966ddd5dbc376ae02bec08cd1d208991fb",
+      "provenance": {
+        "process": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/native/producer/results/processes/matched_producer_timing.json",
+        "process_sha256": "302e6519aefce8ba7d979aa8077a24d34fdbd0c3fc439df5901cda35491d82c4",
+        "monitor": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/native/producer/results/monitors/matched_producer_timing.jsonl",
+        "monitor_sha256": "85a0eef92ff671ae31b836d96e715001f726abcb3d9fffdd8c5b776d58913520",
+        "log": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/native/producer/logs/matched_producer_timing.log",
+        "log_sha256": "c499482ac7089664d3a525a71e485f92c59a84ad8543d90f02ab24a7b7932bc1",
+        "entry_snapshot": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/native/producer/environment/source_snapshots/74f28cd0134bff21b6ed5b0a5bc1f5490e86d8bc0be077d83e332d9883f24575.py",
+        "entry_sha256": "74f28cd0134bff21b6ed5b0a5bc1f5490e86d8bc0be077d83e332d9883f24575",
+        "idle_check": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/native/producer/results/idle_checks/matched_producer_timing.json",
+        "idle_check_sha256": "c901d2e6b33b7462f61cbc68ba2d854e5b9e9153f2230731175b91a37f3db06f"
+      },
+      "metrics": {
+        "submit_to_final_step_return_host_ms": [
+          2234.119706,
+          2231.713337,
+          2241.800247
+        ],
+        "consumer_first_handoff_query_host_ms": [],
+        "consumer_following62query_host_ms": [],
+        "producer_all_native_sends_observed_host_ms": [
+          2236.356562,
+          2234.453655,
+          2243.970659
+        ],
+        "raw_energy_per_warmup_and_timed_request": [
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1443332,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1426168,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1435815,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1462932,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1451245,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1433096,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          }
+        ],
+        "scope": "Raw host intervals. Consumer first query includes native handoff/load; following62are separate decode calls. No GPU-event timing, HTTP TTFT, serving goodput, physical link/HBM bytes or primary energy."
+      },
+      "clock": {
+        "passed": false,
+        "clocks": {
+          "sm_clock_mhz": {
+            "minimum": 810,
+            "maximum": 1980,
+            "max_min_ratio": 2.4444444444444446,
+            "samples": 138
+          },
+          "memory_clock_mhz": {
+            "minimum": 3201,
+            "maximum": 3201,
+            "max_min_ratio": 1.0,
+            "samples": 138
+          }
+        },
+        "reason": "predeclared <=5% clock envelope; all trials retained"
+      }
+    },
+    {
+      "condition": "native",
+      "role": "consumer",
+      "gpu_uuid": "GPU-b41cb0f3-af52-68f6-fa70-da6f0e12cb2e",
+      "source_identity": "199e840985ab8df83af4000f60b4b269ca5f2e663426fd6d26fabf7cbcd01a3e",
+      "run": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/native/consumer/runs/timing/run.json",
+      "run_sha256": "e3fdc7802f41c86b70efe447841f826ac14874df7611e9284448a3ec7fb21a15",
+      "provenance": {
+        "process": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/native/consumer/results/processes/matched_producer_timing.json",
+        "process_sha256": "ba23b198eab5d43d79112014a7c9263436f9d7ddf75c9340a63f3aed0f93db66",
+        "monitor": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/native/consumer/results/monitors/matched_producer_timing.jsonl",
+        "monitor_sha256": "4ec5f79df56f1c0e7880ff05fa9e701730ffd28cc8066e4792c64d1ae77f1f55",
+        "log": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/native/consumer/logs/matched_producer_timing.log",
+        "log_sha256": "441447390607f1063e27ed86c61e17935c24f6b89f6e885b2f1b8cff8a0d1874",
+        "entry_snapshot": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/native/consumer/environment/source_snapshots/74f28cd0134bff21b6ed5b0a5bc1f5490e86d8bc0be077d83e332d9883f24575.py",
+        "entry_sha256": "74f28cd0134bff21b6ed5b0a5bc1f5490e86d8bc0be077d83e332d9883f24575",
+        "idle_check": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/native/consumer/results/idle_checks/matched_producer_timing.json",
+        "idle_check_sha256": "f5c72c856bec3af0ba8354244a5f010b85086ac5cf8b0a8ac7a4d0065ca8c1cf"
+      },
+      "metrics": {
+        "submit_to_final_step_return_host_ms": [
+          1371.040029,
+          1403.793241,
+          1355.174171
+        ],
+        "consumer_first_handoff_query_host_ms": [
+          95.624151,
+          98.31667,
+          95.685949
+        ],
+        "consumer_following62query_host_ms": [
+          20.713501,
+          20.483316,
+          20.691629,
+          20.847403,
+          20.797933,
+          20.375621,
+          20.545313,
+          20.217446,
+          20.531046,
+          20.654255,
+          20.224699,
+          20.413067,
+          20.354267,
+          20.299928,
+          20.432892,
+          20.21936,
+          20.262633,
+          20.270213,
+          20.243424,
+          20.316433,
+          20.40481,
+          20.446784,
+          20.220401,
+          20.266266,
+          20.248448,
+          20.445196,
+          20.244006,
+          20.261366,
+          20.39936,
+          20.380322,
+          20.434279,
+          20.507492,
+          20.706991,
+          20.395189,
+          20.666726,
+          20.7099,
+          20.669411,
+          20.767291,
+          20.90927,
+          20.664643,
+          20.308965,
+          20.254352,
+          20.261644,
+          20.28912,
+          20.207246,
+          20.445151,
+          20.74532,
+          20.622028,
+          20.923202,
+          20.645011,
+          20.284359,
+          20.734585,
+          20.829816,
+          20.639729,
+          21.173412,
+          20.813636,
+          20.704855,
+          20.544361,
+          20.22719,
+          20.236647,
+          20.377662,
+          21.341085,
+          21.418543,
+          21.24804,
+          20.66029,
+          20.659452,
+          20.44271,
+          20.926005,
+          20.947068,
+          20.83296,
+          20.729768,
+          21.06854,
+          21.058805,
+          21.201571,
+          20.895842,
+          21.204994,
+          20.901939,
+          21.05329,
+          21.068555,
+          20.879772,
+          21.115103,
+          21.090742,
+          21.029065,
+          20.987273,
+          21.107209,
+          21.200289,
+          20.876934,
+          20.617744,
+          21.01609,
+          20.998254,
+          20.88421,
+          21.021516,
+          20.363231,
+          20.69204,
+          20.831551,
+          20.66039,
+          20.939139,
+          20.942798,
+          20.879813,
+          21.038173,
+          20.982454,
+          20.941446,
+          20.947593,
+          21.223589,
+          20.898004,
+          21.069562,
+          20.834456,
+          21.033069,
+          21.073782,
+          21.088493,
+          20.929062,
+          20.986556,
+          21.156303,
+          20.937246,
+          20.858804,
+          20.573273,
+          20.803481,
+          20.596071,
+          21.457605,
+          21.318908,
+          20.986942,
+          20.832167,
+          20.422049,
+          21.472056,
+          20.444015,
+          20.255962,
+          20.235444,
+          20.224824,
+          20.257168,
+          20.25109,
+          20.305621,
+          20.257602,
+          20.273873,
+          20.253153,
+          20.235041,
+          20.218173,
+          20.250842,
+          20.266309,
+          20.185972,
+          20.204011,
+          20.18179,
+          20.225265,
+          20.250836,
+          20.208963,
+          20.215867,
+          20.222047,
+          20.218576,
+          20.23945,
+          20.239138,
+          20.262427,
+          20.234242,
+          20.261576,
+          20.212737,
+          20.319273,
+          20.258776,
+          20.27748,
+          20.250426,
+          20.247271,
+          20.233771,
+          20.209829,
+          20.20585,
+          20.236582,
+          20.220723,
+          20.24791,
+          20.220016,
+          20.232474,
+          20.26608,
+          20.225246,
+          20.278135,
+          20.283008,
+          20.189714,
+          20.28398,
+          20.231739,
+          20.194059,
+          20.240794,
+          20.190767,
+          20.252065,
+          20.263418,
+          20.309608,
+          20.424644,
+          20.233733,
+          20.255319,
+          20.248515,
+          20.211367,
+          20.271185,
+          20.625803
+        ],
+        "producer_all_native_sends_observed_host_ms": [],
+        "raw_energy_per_warmup_and_timed_request": [
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1186948,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1174636,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1170286,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1163899,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1153776,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1179346,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          }
+        ],
+        "scope": "Raw host intervals. Consumer first query includes native handoff/load; following62are separate decode calls. No GPU-event timing, HTTP TTFT, serving goodput, physical link/HBM bytes or primary energy."
+      },
+      "clock": {
+        "passed": true,
+        "clocks": {
+          "sm_clock_mhz": {
+            "minimum": 1980,
+            "maximum": 1980,
+            "max_min_ratio": 1.0,
+            "samples": 88
+          },
+          "memory_clock_mhz": {
+            "minimum": 3201,
+            "maximum": 3201,
+            "max_min_ratio": 1.0,
+            "samples": 88
+          }
+        },
+        "reason": "predeclared <=5% clock envelope; all trials retained"
+      }
+    },
+    {
+      "condition": "stock_after",
+      "role": "stock",
+      "gpu_uuid": "GPU-bfc878be-4dfd-7b1e-b2c9-0b39d6605283",
+      "source_identity": "199e840985ab8df83af4000f60b4b269ca5f2e663426fd6d26fabf7cbcd01a3e",
+      "run": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/stock_after/runs/timing/run.json",
+      "run_sha256": "1e45bc8388d364a42e4144631ab7c17673ebc7dd0ebc6280d44793b38085f397",
+      "provenance": {
+        "process": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/stock_after/results/processes/matched_producer_timing.json",
+        "process_sha256": "089816c2980e84b27e25621559a2b71361bb42f74a869cca5d9d127b505d7d5d",
+        "monitor": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/stock_after/results/monitors/matched_producer_timing.jsonl",
+        "monitor_sha256": "401ada354294c6354802d2b276ad258b76289387f442366103e1d5ca279716eb",
+        "log": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/stock_after/logs/matched_producer_timing.log",
+        "log_sha256": "2d74b21b96e31e65ca609ef97c67fe8e5e9bd67a0cf082610cd5f302674704a9",
+        "entry_snapshot": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/stock_after/environment/source_snapshots/74f28cd0134bff21b6ed5b0a5bc1f5490e86d8bc0be077d83e332d9883f24575.py",
+        "entry_sha256": "74f28cd0134bff21b6ed5b0a5bc1f5490e86d8bc0be077d83e332d9883f24575",
+        "idle_check": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16530714_conditioned_producer_pilot/stock_after/results/idle_checks/matched_producer_timing.json",
+        "idle_check_sha256": "ab835c2d0f7b78c3b3fee1898fd55c367259cc14c8fda31751d2ee4d279470d1"
+      },
+      "metrics": {
+        "submit_to_final_step_return_host_ms": [
+          2136.486534,
+          2138.643035,
+          2135.357332
+        ],
+        "consumer_first_handoff_query_host_ms": [],
+        "consumer_following62query_host_ms": [],
+        "producer_all_native_sends_observed_host_ms": [],
+        "raw_energy_per_warmup_and_timed_request": [
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1213123,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1159127,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1168314,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1222863,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1166334,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          },
+          {
+            "status": "available_unqualified",
+            "raw_counter_delta_mj": 1176231,
+            "primary_J_per_token": null,
+            "scope": "Per-role lifecycle counter difference only, including waiting. No aligned primary/all-board window, update cadence or counter/power agreement qualification; no rescaling."
+          }
+        ],
+        "scope": "Raw host intervals. Consumer first query includes native handoff/load; following62are separate decode calls. No GPU-event timing, HTTP TTFT, serving goodput, physical link/HBM bytes or primary energy."
+      },
+      "clock": {
+        "passed": false,
+        "clocks": {
+          "sm_clock_mhz": {
+            "minimum": 1095,
+            "maximum": 1980,
+            "max_min_ratio": 1.8082191780821917,
+            "samples": 134
+          },
+          "memory_clock_mhz": {
+            "minimum": 3201,
+            "maximum": 3201,
+            "max_min_ratio": 1.0,
+            "samples": 134
+          }
+        },
+        "reason": "predeclared <=5% clock envelope; all trials retained"
+      }
+    }
+  ],
+  "errors": [],
+  "performance_comparison_qualified": false,
+  "qualified_producer_penalty_ratio": null,
+  "reason": "Pilot3warm+3timed only; even passed pilot gates do not replace3independent acquisitions/10timed per condition",
+  "serving_qualified": false,
+  "primary_J_per_token": null,
+  "raw_energy_status_counts": {
+    "available_unqualified": 24
+  },
+  "next_required": "After actual pilot time/clock/source/drift review, budget a fresh complete3x10matched stock/native/stock cohort on the same physical producer UUID. Keep connector profiling separate."
+}
