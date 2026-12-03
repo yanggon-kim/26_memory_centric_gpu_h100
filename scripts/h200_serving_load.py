@@ -19,8 +19,17 @@ POLICIES = ('whole_separate', 'chunked_separate', 'chunked_mixed')
 SLO = {'ttft_s': 5., 'maximum_inter_token_s': .1}
 
 
+def hardware_snapshot(ledger, name, sampler):
+    """Preserve failed sensor evidence; the reader rejects a missing endpoint."""
+    try:
+        ledger[name] = sampler() if sampler else None
+    except Exception as error:
+        ledger[name] = None
+        ledger[name + '_error'] = {'type': type(error).__name__, 'message': str(error)}
+
+
 def run_trace(engine, prompt, sampling, torch, output, policy_name, budget,
-              trace, expected, timeout_s=180.):
+              trace, expected, timeout_s=180., hardware_sampler=None):
     from h200_serving_policy import Policy
     from h200_scheduler_observer import Observer
     from software_decode_experiments import dump
@@ -45,6 +54,7 @@ def run_trace(engine, prompt, sampling, torch, output, policy_name, budget,
         dump(output, ledger)
     save()
     torch.cuda.synchronize()
+    hardware_snapshot(ledger, 'hardware_before', hardware_sampler)
     start_unix_ns = time.time_ns()
     start = time.perf_counter()
     next_flush = start+1.
@@ -110,6 +120,7 @@ def run_trace(engine, prompt, sampling, torch, output, policy_name, budget,
         raise
     finally:
         ledger['end_unix_ns'] = time.time_ns()
+        hardware_snapshot(ledger, 'hardware_after', hardware_sampler)
         ledger['summary'] = summarize(requests, time.perf_counter()-start, SLO)
         observer.close()
         policy.close()
@@ -176,7 +187,8 @@ def main(args):
                     try:
                         data = run_trace(engine, prompts[0], sampling, torch, path, name,
                                          whole_budget if name == 'whole_separate' else args.chunk_budget,
-                                         trace, expected, args.trace_timeout)
+                                         trace, expected, args.trace_timeout,
+                                         hardware_sampler=kwargs.get('hardware_sampler'))
                         row.update(status=data['status'], sha256=hashlib.sha256(path.read_bytes()).hexdigest())
                     except BaseException as error:
                         row.update(status='failed', error=str(error))
