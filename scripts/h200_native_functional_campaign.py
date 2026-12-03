@@ -7,6 +7,7 @@ through the dedicated Slurm entrypoint after the current comparison closes.
 import argparse
 import contextlib
 import datetime as dt
+import json
 import os
 from pathlib import Path
 import signal
@@ -27,6 +28,20 @@ CUDA = '/usr/local/pace-apps/spack/packages/linux-rhel9-x86_64_v3/none-none/cuda
 
 def remaining(cutoff):
     return cutoff-time.time()
+
+
+def initialize_base_process_record(base):
+    """Record a fresh coordinator's initial lifecycle, never overwrite a child.
+
+    This says no child has launched in this base. Actual GPU idleness remains
+    subject to the later cooperating lock and positive NVML process checks.
+    """
+    session=load(base/'session.json')
+    record=dict(status='idle',lifecycle='initialized_before_first_child',
+        slurm_job_id=session['slurm_job_id'],gpu_uuid=session['gpu_uuid'],
+        initialized_utc=dt.datetime.now(dt.timezone.utc).isoformat())
+    with (base/'results/current_process.json').open('x') as stream:
+        json.dump(record,stream,indent=2);stream.write('\n')
 
 
 def role_environment(root):
@@ -235,6 +250,7 @@ def main(args):
                     local_launchers_dir=locality['launchers_dir'],model_storage_relocation=locality['model'])
             Path(session['workspace']).mkdir(exist_ok=False)
             write(base/'session.json',session)
+            initialize_base_process_record(base)
             subprocess.run([PYTHON,PACKAGE/'scripts/freeze_shoreline.py','--session',base/'session.json','--activate'],check=True,timeout=120)
             bases.append(base)
         publish(root,'H200 native prerequisites: publish allocated pair and frozen source before producers')

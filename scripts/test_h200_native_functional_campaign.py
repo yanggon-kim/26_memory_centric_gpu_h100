@@ -1,15 +1,50 @@
 from pathlib import Path
+import json
+import os
 import subprocess
 import sys
 import tempfile
 import time
 import unittest
 from unittest.mock import patch
-from h200_native_functional_campaign import run_pair,run_one,start_spare_counter,finish_spare_counter
+from h200_native_functional_campaign import run_pair,run_one,start_spare_counter,finish_spare_counter,initialize_base_process_record
+from h200_producer_timing_followup import admission
 from unittest.mock import Mock
 
 
 class PairedSupervisor(unittest.TestCase):
+    def test_unused_direct_reference_base_has_explicit_idle_lifecycle(self):
+        with tempfile.TemporaryDirectory() as folder:
+            bases=[Path(folder)/('gpu'+str(i)) for i in range(2)]
+            sessions=[dict(slurm_job_id='123',expected_hostname='node',gpu_uuid=uuid,
+                python='python',cuda_home='cuda',frozen_source_identity='same') for uuid in ('GPU-a','GPU-b')]
+            for base,session in zip(bases,sessions):
+                (base/'results').mkdir(parents=True)
+                (base/'session.json').write_text(json.dumps(session))
+                initialize_base_process_record(base)
+            # Only gpu0 runs the direct full-reference child, which later exits.
+            (bases[0]/'results/current_process.json').write_text(json.dumps(dict(status='idle')))
+            current=[json.loads((base/'results/current_process.json').read_text()) for base in bases]
+            self.assertEqual(current[1]['lifecycle'],'initialized_before_first_child')
+            pair=dict(job_id='123',hostname='node',protocol='native_model_KV_long_context_functional_v2',
+                context=16384,generated_tokens=64,roles={'producer':{'gpu_uuid':'GPU-a'},'consumer':{'gpu_uuid':'GPU-b'}})
+            state='JobId=123 JobState=RUNNING UserId=user('+str(os.getuid())+') NodeList=node AllocTRES=gres/gpu:h200=2'
+            admission(sessions,current,'123','node',os.getuid(),state,
+                dict(status='functional_prerequisites_passed'),pair,
+                dict(status='native_model_functional_review_passed',job_id='123'))
+            (bases[1]/'results/current_process.json').unlink()
+            with self.assertRaises(FileNotFoundError):
+                [json.loads((base/'results/current_process.json').read_text()) for base in bases]
+
+    def test_lifecycle_initialization_cannot_hide_an_existing_child(self):
+        with tempfile.TemporaryDirectory() as folder:
+            base=Path(folder);(base/'results').mkdir()
+            (base/'session.json').write_text(json.dumps(dict(slurm_job_id='123',gpu_uuid='GPU-a')))
+            path=base/'results/current_process.json';original=json.dumps(dict(status='running',pid=1234))
+            path.write_text(original)
+            with self.assertRaises(FileExistsError):initialize_base_process_record(base)
+            self.assertEqual(path.read_text(),original)
+
     def test_optional_counter_short_budget_never_launches(self):
         with patch('h200_native_functional_campaign.subprocess.Popen') as spawn:
             with self.assertRaises(AssertionError):
