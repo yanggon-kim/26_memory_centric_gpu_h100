@@ -19,3 +19,6 @@ After publishing source and verifying the remote SHA, the exact guarded submissi
 ```
 
 The submitter first verifies terminal R31 accounting, its independent rejected-pilot review, all three archived checksums, the empty live queue, CPU checks, exact source bytes, required ancestors and remote HEAD. It records an exclusive attempt before calling sbatch; an uncertain attempt must be inspected rather than repeated. A five-minute visible watcher will follow the submitted job. Qualified campaign coverage remains 29% during preparation and until a new comparison is independently accepted.
+
+
+Submitted job **16567079** at2026-12-03T13:38:33.147615UTC from remote-verified source commit7ec065c9ae7600194f6e55e584ffce01d1b51026, after the guarded check-only and actual submission checks both passed. See results/submission.json. No GPU is presumed allocated from submission; the five-minute watcher is queue_watch_16567079/watch.py.
