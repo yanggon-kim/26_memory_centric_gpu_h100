@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-03T03:07:01.028013+00:00",
+  "updated_utc": "2026-12-03T13:20:16.146208+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "closed_job_ids": [
@@ -32,9 +32,10 @@
     "16386463",
     "16428155",
     "16473859",
-    "16495807"
+    "16495807",
+    "16530714"
   ],
-  "closed_allocated_gpu_hours": 50.572777777777766,
+  "closed_allocated_gpu_hours": 51.51333333333332,
   "families": [
     {
       "id": "P0",
@@ -1028,7 +1029,7 @@
     "basis": "Approximate qualified scientific coverage of all eligible two-H200 families, not wall time or raw capture count. Blocked and clock-rejected comparisons do not count as qualified completion."
   },
   "R18_verified_archives": "h200/20261127_resident_preparation/results/allocation_archive_receipts_16330883.json",
-  "latest_closed_job_id": "16495807",
+  "latest_closed_job_id": "16530714",
   "runtime_source_immutable_while_nonterminal": true,
   "B32_reference_component_refinement": "h200/20261127_resident_preparation/results/B32_reference_component_refinement_16330883.json",
   "R18_physical_logical_accounting": {
@@ -1151,7 +1152,7 @@
     "next": "Publish and recheck scheduler/source; submit reviewed2H200job; no4+GPUorTPwork.",
     "classification": "Historical snapshot at its own utc; not current allocation state or current coverage"
   },
-  "last_scheduler_poll_utc": "2026-12-03T03:06:39.472586+00:00",
+  "last_scheduler_poll_utc": "2026-12-03T12:07:36.785394+00:00",
   "unsubmitted_finite_native_actor": {
     "CPU_tests": 49,
     "GPU_validated": false,
@@ -1162,21 +1163,17 @@
     "integration_plan": "h200/20261129_native_drain_control_preparation/results/safe_boundary_integration_plan.json"
   },
   "last_scheduler_observation": {
-    "checked_utc": "2026-12-03T03:06:39.472586+00:00",
+    "checked_utc": "2026-12-03T13:20:16.146208+00:00",
     "job_id": "16530714",
-    "state": "PENDING",
-    "priority": 1,
+    "state": "COMPLETED",
     "allocated_gpu_count": 0,
-    "node": null,
-    "allocation_start_utc": null,
-    "allocation_end_utc": null,
-    "raw": "16530714|PENDING|3:00:00|1|0:00|(Priority)\n",
-    "next_poll_due_utc": "2026-12-03T03:11:39.472586+00:00"
+    "actual_end_utc": "2026-12-03T13:16:04+00:00",
+    "source": "h200/20261127_resident_preparation/allocation_closeout_16530714/results/final_slurm_accounting.psv"
   },
-  "latest_status": "R31submitted conditioned16Kproducer pilot-first comparison after missing-lifecycle admission repair and verifiedR30closeout;29percent rough qualified coverage.",
-  "last_closed_job_id": "16495807",
-  "last_closed_outcome": "FAILED1:0;fresh16Kfunctional passed;pilot admission missing GPU1 lifecycle record before timing",
-  "last_closed_results": "h200/20261202_job16495807_conditioned_producer",
+  "latest_status": "R31 COMPLETED by controller after conditioned pilot clock rejection; functional checks passed; 29% qualified coverage",
+  "last_closed_job_id": "16530714",
+  "last_closed_outcome": "COMPLETED; conditioned producer pilot clock-rejected; no quantitative expansion",
+  "last_closed_results": "h200/20261203_job16530714_conditioned_producer",
   "last_closed_archives": {
     "core": {
       "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/20261129_job16340724_native_functional_c16384_eagerref_738047d34c99.tar.gz",
@@ -1220,13 +1217,13 @@
     }
   },
   "last_closed_bootstrap": "h200/20261202_job16495807_locality_stage",
-  "next_job_id": "16530714",
-  "next_job_state": "PENDING",
+  "next_job_id": null,
+  "next_job_state": "NOT_SUBMITTED",
   "next_scope": "Finish and review the currently submitted comparison; preserve and publish completed/partial cases at terminal boundaries, then select highest eligible unfinished row.",
   "next_command": "timeout 25s squeue -h -j 16530714 -o '%i|%T|%l|%Q|%M|%R'",
   "next_prepared_command": "timeout 25s squeue -h -j 16364945 -o '%i|%T|%l|%Q|%M|%R'",
   "next_command_scope": "Read-only observation of queued job16364945; preserve submitted source/run roots. No GPU allocation or replacement inferred from timeout.",
-  "next_scheduler_poll_due_utc": "2026-12-02T21:52:38.155719+00:00",
+  "next_scheduler_poll_due_utc": "2026-12-03T12:12:36.785394+00:00",
   "next_scheduler_poll_not_before_utc": null,
   "next_scheduler_poll_interval_s": 300,
   "next_experiment_command_after_current_job_closes": "Prepare/test/publish2hour long-output-first adapter, checking exact-scope retained fullHF proof and matchingUUID/source cohort before reuse. No overlapping submission; no unimplemented GPUcommand is claimed ready.",
@@ -1239,7 +1236,7 @@
     "sha256": "3859810e8c2a7f31749b6957760e365776a08ea848f62758529c659e607f7b3e",
     "scope": "Live fields only; numerical evidence/family dispositions and scientific coverage unchanged"
   },
-  "next_required_action": "Publish and seal observer4096review/terminalcloseout; safe ff-only pull and ancestor checks; then prepare bounded conditioned producer pilot under new source, fresh long-context prerequisites and actual allocated pair. Do not repeat qualified4096 cohort or rejected32K pilot by default.",
+  "next_required_action": "Publish R31 rejected conditioned producer pilot and terminal closeout; safe ff-only pull and source preservation; select independent eligible full-GPU traffic/scheduling comparison. No unchanged producer retry.",
   "last_scheduler_terminal_observation": {
     "job_id": "16495807",
     "state": "FAILED",
@@ -1277,7 +1274,7 @@
     },
     "last_closed_bootstrap": null
   },
-  "next_poll_due_utc": "2026-12-03T03:11:39.472586+00:00",
+  "next_poll_due_utc": "2026-12-03T10:12:21.506377+00:00",
   "storage_recovery_evidence": "h200/20261127_resident_preparation/results/bytecode_cleanup_final_16340724.json",
   "live_alias_reconciliation_16364945": "h200/20261127_resident_preparation/results/manifest_live_alias_reconciliation_16364945.json",
   "retained_treatment_reconstruction_continuity": {
@@ -1445,19 +1442,22 @@
     "scope": "Historical prior-allocation display fields, not current device or source evidence. Authoritative closeout recorded separately."
   },
   "current_job_id": "16530714",
-  "current_job_state": "PENDING",
-  "current_observed_state": "SUBMITTED_PENDING_LIVE_OBSERVATION",
+  "current_job_state": "COMPLETED",
+  "current_observed_state": "COMPLETED",
   "current_allocation_active": false,
   "current_allocation_running": false,
   "current_allocated_gpu_count": 0,
-  "current_allocation_start": null,
-  "current_allocation_end": null,
-  "current_launch_cutoff": null,
-  "current_first_preemption_eligible": null,
-  "current_node": null,
-  "current_GPU_UUIDs": [],
-  "current_UUID_roles_verified": false,
-  "current_allocation_UUIDs_verified": false,
+  "current_allocation_start": "2026-12-03T12:47:51+00:00",
+  "current_allocation_end": "2026-12-03T15:47:53+00:00",
+  "current_launch_cutoff": "2026-12-03T15:32:53+00:00",
+  "current_first_preemption_eligible": "2026-12-03T13:47:51+00:00",
+  "current_node": "atl1-1-02-012-16-0",
+  "current_GPU_UUIDs": [
+    "GPU-bfc878be-4dfd-7b1e-b2c9-0b39d6605283",
+    "GPU-b41cb0f3-af52-68f6-fa70-da6f0e12cb2e"
+  ],
+  "current_UUID_roles_verified": true,
+  "current_allocation_UUIDs_verified": true,
   "current_submitted_source_commit": "5570bef093642e8688c33afd9ae4cb1ff075888e",
   "current_source_frozen": false,
   "current_expected_root": "h200/*_job16530714_native_functional_c16384",
@@ -1466,13 +1466,21 @@
   "current_scheduler_observation": "h200/20261127_resident_preparation/results/live_scheduler_16530714.json",
   "current_startup_status": "queued_no_measurements",
   "current_scope": "Fresh16Kgraph/full64pair controls; bounded producer_prequeue_memory_v1 stock/native-realKV/stock pilot; only passed original pilot gates and actual measured budget admit fresh3x10. Separate host timing from clean decoder latency/serving/energy. No rejected32Kwindow retry or qualified4096recapture.",
-  "current_workers": {},
+  "current_workers": [],
   "current_frozen_numerical_source_identity": null,
   "current_source_freeze_verification": null,
   "current_source_commit_at_freeze": null,
-  "current_prerequisite_evidence": null,
-  "current_native_functional_disposition": null,
-  "current_comparison_disposition": "Queued: actualGPUvisibility/ownership/fresh16Kfull64HF/source/conditionedpilot/clock/drift qualification pending.",
+  "current_prerequisite_evidence": "h200/20261127_resident_preparation/allocation_observer_16530714/results/functional_pass_pilot_started.json",
+  "current_native_functional_disposition": {
+    "status": "functional_prerequisites_passed",
+    "root": "h200/20261203_job16530714_native_functional_c16384",
+    "scope": "fresh16K/full64 correctness and realKV only; no performance or serving qualification"
+  },
+  "current_comparison_disposition": {
+    "status": "pilot_clock_rejected",
+    "root": "h200/20261203_job16530714_conditioned_producer_pilot",
+    "performance_qualified": false
+  },
   "current_8K_physical_disposition": {
     "status": "three_independent8Kphysical_captures_verified",
     "review": "h200/20261127_resident_preparation/traffic8k_review_preparation_16374593/results/external_review.json",
@@ -1482,19 +1490,22 @@
   "next_job_duration_strategy": "Current two-H200 allocation requests2h30max/2hmin with15minute closeout reserve and both rejected nodes excluded. Preemption after first hour remains possible. Replacement only after terminal accounting; choose next duration from actual completed/remaining case budgets.",
   "current_native_service_disposition": null,
   "current_2048_disposition": null,
-  "current_actual_end": null,
-  "current_results": "h200/*_job16530714_conditioned_producer",
+  "current_actual_end": "2026-12-03T13:16:04+00:00",
+  "current_results": "h200/20261203_job16530714_conditioned_producer",
   "rough_qualified_scientific_coverage_percent": 29,
-  "current_queue_reason": "(Priority)",
+  "current_queue_reason": null,
   "next_visible_scheduler_poll_not_before": "2026-12-02T21:52:38.155719+00:00",
   "last_family_metadata_reconciliation": {
     "utc": "2026-12-02T16:44:25.734323+00:00",
     "scope": "P4b2048partial superseded by qualifiedR25; current4096R29, old prerequisite runtime status marked historical. No new scientific qualification."
   },
   "progress_percentage_interpretation": "Approximate qualified scientific subcase coverage inherited from latest closeout; not jobs completed, GPU utilization or fraction of entire families finished. Metadata reconciliation adds no scientific coverage.",
-  "current_start_utc": null,
-  "current_preemption_eligible": null,
-  "current_gpu_uuids": [],
+  "current_start_utc": "2026-12-03T12:47:51+00:00",
+  "current_preemption_eligible": "2026-12-03T13:47:51+00:00",
+  "current_gpu_uuids": [
+    "GPU-bfc878be-4dfd-7b1e-b2c9-0b39d6605283",
+    "GPU-b41cb0f3-af52-68f6-fa70-da6f0e12cb2e"
+  ],
   "current_children": [],
   "observer_current_children": [],
   "observer_longoutput2048_16378164": {
@@ -1676,25 +1687,20 @@
   "next_command_context": "Preserve queued source and job. Monitor5minutes; inspect actual allocation and fresh gates onRUNNING.",
   "current_requested_GPU_count": 2,
   "next_numerical_source_identity": "199e840985ab8df83af4000f60b4b269ca5f2e663426fd6d26fabf7cbcd01a3e",
-  "previous_allocation_closeout": "h200/20261127_resident_preparation/allocation_closeout_16495807/analysis/report.md",
+  "previous_allocation_closeout": "h200/20261127_resident_preparation/allocation_closeout_16530714/analysis/report.md",
   "current_requested_time_max": "03:00:00",
   "current_requested_time_min": "02:30:00",
-  "current_hardware_inventory": null,
+  "current_hardware_inventory": "h200/20261127_resident_preparation/allocation_observer_16530714/results/initial_allocation.json",
   "next_job_exclude_nodes": [
     "atl1-1-02-014-9-0",
     "atl1-1-02-012-23-0"
   ],
   "current_native_metadata_disposition": null,
-  "current_scheduler_verified_utc": "2026-12-02T21:47:38.155719+00:00",
+  "current_scheduler_verified_utc": "2026-12-03T12:53:30.008962+00:00",
   "latest_manifest_evidence_audit": "h200/20261127_resident_preparation/manifest_evidence_audit_16386463/results/audit.json",
-  "current_queue_watcher": {
-    "session_id": 30588,
-    "path": "h200/20261127_resident_preparation/queue_watch_16530714/watch.py",
-    "interval_s": 300,
-    "classification": "read-only pending/running/terminal watcher"
-  },
+  "current_queue_watcher": null,
   "latest_evidence_summary": "h200/20261127_resident_preparation/campaign_summary_20261130_1730/analysis/report.md",
-  "current_queue_priority": 1,
+  "current_queue_priority": 13,
   "prepared_P2b_candidate": "h200/20261127_resident_preparation/competition_lifecycle_preparation_16386463/results/CPU_contracts.json",
   "prepared_publisher_candidate": "h200/20261127_resident_preparation/checkpoint_staging_preparation_16386463/results/CPU_contracts.json",
   "queue_observation_snapshot": "h200/20261127_resident_preparation/queue_watch_snapshot_16386463_1901/results/snapshot.json",
@@ -1704,13 +1710,13 @@
   "current_accounting_state": null,
   "current_accounting_evidence": null,
   "current_scheduler_visibility_status": "recovered",
-  "current_state": "PENDING",
-  "current_expected_end_utc": null,
-  "current_asset_stage": "h200/20261202_job16473859_locality_stage/results/locality_receipt.json",
-  "current_stage": "queued_no_measurements",
+  "current_state": "COMPLETED",
+  "current_expected_end_utc": "2026-12-03T15:47:53+00:00",
+  "current_asset_stage": "h200/20261203_job16530714_locality_stage/results/locality_receipt.json",
+  "current_stage": "terminal_closed_reviewed; preparing independent comparison",
   "current_transport_component_disposition": null,
-  "current_parent_results": null,
-  "current_scheduler_observed_state": "PENDING",
+  "current_parent_results": "h200/20261203_job16530714_conditioned_producer",
+  "current_scheduler_observed_state": "COMPLETED",
   "current_window32K_disposition": null,
   "current_active_timing_process": {},
   "current_4096_timing_disposition": null,
@@ -1726,5 +1732,11 @@
     "allocated_gpu_count": 2,
     "raw": "JobId=16374593 JobName=yg-h200-finite UserId=jkim4112(3449576) GroupId=pace-dmahajan7(450745) MCS_label=N/A Priority=1 Nice=0 Account=gts-dmahajan7 QOS=embers JobState=RUNNING Reason=None Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:04:42 TimeLimit=01:30:00 TimeMin=01:30:00 SubmitTime=2026-11-30T05:40:14 EligibleTime=2026-11-30T05:40:14 AccrueTime=2026-11-30T05:40:16 StartTime=2026-11-30T05:40:50 EndTime=2026-11-30T07:10:51 Deadline=N/A PreemptEligibleTime=2026-11-30T06:40:50 PreemptTime=None SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-11-30T05:40:50 Scheduler=Backfill Partition=gpu-h200 AllocNode:Sid=login-phoenix-gnr-3.pace.gatech.edu:2100910 ReqNodeList=(null) ExcNodeList=atl1-1-02-014-9-0 NodeList=atl1-1-02-012-9-0 BatchHost=atl1-1-02-012-9-0 NumNodes=1 NumCPUs=16 NumTasks=1 CPUs/Task=16 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=16,mem=392G,node=1,billing=104762,gres/gpu=2,gres/gpu:h200=2 AllocTRES=cpu=16,mem=392G,node=1,billing=104762,gres/gpu=2,gres/gpu:h200=2 Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=16 MinMemoryTRES=196G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=NO Exclusive=NO Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/batch/h200_native_finite_local_20261130.sbatch SubmitLine=sbatch --parsable --time=01:30:00 --time-min=01:30:00 --export=ALL,H200_LOCAL_ASSET_PLAN=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_locality_launch_preparation/results/node_asset_plan.json batch/h200_native_finite_local_20261130.sbatch --preceding-job 16372520 --continue-allocation WorkDir=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100 StdErr= StdIn=/dev/null StdOut=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200-finite-local-16374593.out MemPerTres=gres/gpu:200704 TresPerNode=gres/gpu:h200:2 TresPerTask=cpu=16\n",
     "next_poll_due_utc": "2026-11-30T10:50:32.414996+00:00"
+  },
+  "R31_closed_evidence": {
+    "closeout": "h200/20261127_resident_preparation/allocation_closeout_16530714/results/closeout.json",
+    "independent_pilot_review": "h200/20261127_resident_preparation/producer_external_review_preparation_16530714/results/R31_pilot_external_review.json",
+    "scope": "correctness passed; producer clocks810-1980MHz failed original gate; no scientific coverage increase",
+    "archives_verified": 3
   }
 }
