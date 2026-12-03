@@ -1,0 +1,35 @@
+[
+  {
+    "name": "functional",
+    "root": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261202_job16495807_native_functional_c16384",
+    "command": [
+      "/tmp/h200_assets_3449576_16495807_zvxyvcga/runtime/bin/python",
+      "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_native_functional_campaign.py",
+      "--context",
+      "16384",
+      "--reference-engine",
+      "graph",
+      "--preceding-job",
+      "16473859"
+    ],
+    "started_utc": "2026-12-03T02:43:32.349535+00:00",
+    "pid": 2662109,
+    "exit_code": 0
+  },
+  {
+    "name": "pilot",
+    "root": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261202_job16495807_conditioned_producer_pilot",
+    "command": [
+      "/tmp/h200_assets_3449576_16495807_zvxyvcga/runtime/bin/python",
+      "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_producer_timing_followup.py",
+      "--functional-root",
+      "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261202_job16495807_native_functional_c16384",
+      "--root",
+      "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261202_job16495807_conditioned_producer_pilot",
+      "--condition-producer-prequeue"
+    ],
+    "started_utc": "2026-12-03T02:56:34.207170+00:00",
+    "pid": 2677786,
+    "exit_code": 1
+  }
+]
