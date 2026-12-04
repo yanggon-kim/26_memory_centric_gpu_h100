@@ -1,0 +1,120 @@
+{
+  "job_id": "16616778",
+  "terminal_state": "FAILED",
+  "exit_code": "1:0",
+  "start": "2026-12-04T12:32:20",
+  "end": "2026-12-04T13:11:45",
+  "elapsed_s": 2365,
+  "allocated_gpu_count": 2,
+  "allocated_gpu_hours": 1.3138888888888889,
+  "alloc_tres": "billing=104762,cpu=16,gres/gpu:h200=2,gres/gpu=2,mem=392G,node=1",
+  "reviewed_utc": "2026-12-04T13:27:24.727942+00:00",
+  "verified_archives": [
+    {
+      "root": "h200/20261204_job16616778_contention_prefill_competition",
+      "receipt": "h200/20261204_job16616778_contention_prefill_competition/results/archive_transfer_ba91d3554ccb.json",
+      "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/20261204_job16616778_contention_prefill_competition_ba91d3554ccb.tar.gz",
+      "archive_sha256": "ac52ff1ae83336133613be6441e3bad869a06b5d95acac9266af404fe80cabe4",
+      "manifest_sha256": "41ca60207276f28e0cda1b7e922b61a159934950dab62df791e8ec6c17a7a771",
+      "members_verified": 371
+    },
+    {
+      "root": "h200/20261204_job16616778_contention_prefill_prefill_traffic",
+      "receipt": "h200/20261204_job16616778_contention_prefill_prefill_traffic/results/archive_transfer_d60a6940cc85.json",
+      "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/20261204_job16616778_contention_prefill_prefill_traffic_d60a6940cc85.tar.gz",
+      "archive_sha256": "0f646b20e8e0938e1219f8b61ea7037633a9c09cec1b946cc7f72b0f22ad1f7b",
+      "manifest_sha256": "d5e3536c9c74178033a209dc5c6e28c6fc20bac11c024d2686a45f3d31200596",
+      "members_verified": 507
+    },
+    {
+      "root": "h200/20261204_job16616778_contention_prefill",
+      "receipt": "h200/20261204_job16616778_contention_prefill/results/archive_transfer_35bf7ea657ae.json",
+      "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/20261204_job16616778_contention_prefill_35bf7ea657ae.tar.gz",
+      "archive_sha256": "877b2e950029119424eca6632a290b731ec74dc1ce601c4ec56635574453d075",
+      "manifest_sha256": "af5351aa974dc585776bb34ecdc35fe8ee7cd199a36875c159c480d11b7d861d",
+      "members_verified": 16
+    },
+    {
+      "root": "h200/20261127_resident_preparation/job16616778_clean_contention",
+      "receipt": "h200/20261127_resident_preparation/job16616778_clean_contention/results/archive_transfer_049403d01d55.json",
+      "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/job16616778_clean_contention_049403d01d55.tar.gz",
+      "archive_sha256": "e0f56e020fca0c1c6217d873618d53dd04b33e98d0534d500322d15048fce7ed",
+      "manifest_sha256": "2f47c84d5957768aa0900c174a90a489b2fbb8a12fbc0b4093ce87a0eba5d142",
+      "members_verified": 362
+    },
+    {
+      "root": "h200/20261127_resident_preparation/source_epoch_preservation_676d_16616778",
+      "receipt": "h200/20261127_resident_preparation/source_epoch_preservation_676d_16616778/results/archive_transfer_9135229601c9.json",
+      "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/source_epoch_preservation_676d_16616778_9135229601c9.tar.gz",
+      "archive_sha256": "8e46a2f957ea3811ca011bf08661be9d19c8a9822b42d0082b1db6e54ffb804f",
+      "manifest_sha256": "7447b6a807cdd5f78d81d1a58735769eaa23f95266688b15b7d9b16a7901d8cd",
+      "members_verified": 347
+    }
+  ],
+  "numerical_identity": "676d8de21e951cc681d6b629203e12c90ed73767708bedde3ed8720860f0bba6",
+  "numerical_file_count": 322,
+  "parent_outcome": {
+    "status": "independent_cases_finished_pending_external_review",
+    "performance_qualified": false,
+    "serving_qualified": false,
+    "children": [
+      {
+        "kind": "competition",
+        "root": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261204_job16616778_contention_prefill_competition",
+        "exit_code": 0
+      },
+      {
+        "kind": "prefill_traffic",
+        "root": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261204_job16616778_contention_prefill_prefill_traffic",
+        "exit_code": 0
+      }
+    ],
+    "safe_to_archive": true,
+    "thermal_qualification": [
+      {
+        "gpu_uuid": "GPU-90510df2-57d7-8d2a-2e07-fc0c5dc97cf5",
+        "passed": true,
+        "blocked": null
+      },
+      {
+        "gpu_uuid": "GPU-748207af-6539-3f5f-d264-911646f90a4c",
+        "passed": true,
+        "blocked": null
+      }
+    ]
+  },
+  "source_epoch_preserved": true,
+  "preempted": false,
+  "terminal_cause": "Archive source280636889bytes exceeded default256MiB after completed original cases; recovered with explicit512MiB after storage inspection",
+  "scientific_disposition": {
+    "contention": "three-arm placement/overlap pilot independently reproduced; not quantitative",
+    "prefill8K_physical": "three independent whole/chunk256 physical DRAM/L2 captures per arm independently reproduced",
+    "clean_idle_memory": "five of six arms;50timed trials; final arm interrupted by parent failure; unqualified"
+  },
+  "independent_reviews": {
+    "pilot": {
+      "path": "h200/20261127_resident_preparation/external_review_16616778/results/terminal_competition.json",
+      "sha256": "d48b722b6d34f6a9454659018d80709e062e267a62ac9c40d4504d2ca8063211"
+    },
+    "physical": {
+      "path": "h200/20261127_resident_preparation/external_review_16616778/results/terminal_prefill_traffic.json",
+      "sha256": "81135759efa1c74cac32cf0a3c53f4e8766c603749cf405793c954748981d75e"
+    },
+    "physical_summary": {
+      "path": "h200/20261127_resident_preparation/external_review_16616778/results/prefill_physical_summary.json",
+      "sha256": "83a9a68ba9018c958c224ab4cdc2eb482a2771b2d9b9a3be35128a4c23ec6ed6"
+    },
+    "clean_partial": {
+      "path": "h200/20261127_resident_preparation/clean_contention_review_16616778/results/terminal_review.json",
+      "sha256": "3acafc9af4675278a383212f1d0c8448076c7f6a5f62ca86da3bb218efbeaca7"
+    }
+  },
+  "campaign_GPU_hours_updated": false,
+  "original_run_metadata_changed_by_this_review": false,
+  "qualified_physical_prefill_totals": true,
+  "qualified_clean_timing_comparison": false,
+  "ordinary_TTFT": null,
+  "achieved_HBM_GB_s": null,
+  "serving_goodput": null,
+  "primary_J_per_token": null
+}
