@@ -17,3 +17,7 @@ physical_capture_passed_pending_external_review. Physical selected-range DRAM/L2
 ## P4a_prefill8K_a1_chunk256
 
 physical_capture_passed_pending_external_review. Physical selected-range DRAM/L2 totals only; native output/prefix/replay and supervisor checks required. Clock variability and profiler/event intrusion prevent clean timing or causal bandwidth inference. Cold means no KV/prefix reuse, not cold weights. Evidence: results/P4a_prefill8K_a1_chunk256.json.
+
+## P4a_prefill8K_a2_whole
+
+physical_capture_passed_pending_external_review. Physical selected-range DRAM/L2 totals only; native output/prefix/replay and supervisor checks required. Clock variability and profiler/event intrusion prevent clean timing or causal bandwidth inference. Cold means no KV/prefix reuse, not cold weights. Evidence: results/P4a_prefill8K_a2_whole.json.
