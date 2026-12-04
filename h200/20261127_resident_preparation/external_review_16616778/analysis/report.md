@@ -15,3 +15,16 @@ After exact terminal state and archive/writer closeout, with current source stil
     /usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B h200/20261127_resident_preparation/external_review_16616778/review.py --kind prefill_traffic --root h200/ACTUAL_DATE_job16616778_contention_prefill_prefill_traffic --output h200/20261127_resident_preparation/external_review_16616778/results/FRESH_prefill_review.json
 
 Use --kind competition and the _contention_prefill_competition root for an eligible recorded contention pilot. Never modify sealed originals or rerun a writer on them. Output is exclusively a fresh observer file; the reviewer refuses overwrite.
+
+## Actual terminal review: physical prefill traffic
+
+All6 captures (3independent acquisitions×whole/chunk256) passed source, model/full64 outputs, prefix coverage, application-replay, NCU parsing, positive owned GPU process, thermal and archive checks. GPU `GPU-748207af-6539-3f5f-d264-911646f90a4c`, source676d8de2. Complete8192-input prefill plus first-selected-token physical totals; cold means no prefix/KV reuse, not cold weights.
+
+| Condition | Median DRAM read GB | Median DRAM write GB | Median total DRAM GB | Median L2 traffic GB |
+|---|---:|---:|---:|---:|
+| whole | 672.062 | 135.497 | 807.560 | 4691.094 |
+| chunk256 | 2178.543 | 181.011 | 2359.554 | 5934.374 |
+
+Decimal GB. Paired read-byte ratios range 3.2395–3.2462; these are physical-traffic ratios, not latency or bandwidth speedups. Raw full-process SM clocks span345–1980MHz; one capture records3199–3201MHz memory. NCU instrumented duration and process clocks do not qualify ordinary TTFT, clean latency, achievedGB/s, goodput or energy. All raw clocks are retained without filtering.
+
+The native context repair and all3model contention pilot arms independently reproduced, but remain3-trial pilots. The separate clean timing comparison has5/6arms and is unqualified; no final latency ratio is published. Terminal parent FAILED due archive source allowance; recovered archive0f646b20e8e0938e1219f8b61ea7037633a9c09cec1b946cc7f72b0f22ad1f7b verified with all members. See results/terminal_prefill_traffic.json and results/prefill_physical_summary.json.
