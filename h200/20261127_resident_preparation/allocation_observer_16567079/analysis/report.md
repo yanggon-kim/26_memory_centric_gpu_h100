@@ -1,0 +1,7 @@
+# R32 allocation observer
+
+Two actual allocated H200s; parent coordinator owns run roots. Observer snapshots do not qualify measurements.
+
+## 2026-12-04 — R32 contention worker context and failure-reporting errors
+
+Evidence: h200/20261127_resident_preparation/allocation_observer_16567079/results/contention_failure.json pins the idle pilot log, failure.json, competition ledger and controller outcome. The native disjoint80SM probe passed, but first warmup competitor startup raised CUDA_ERROR_INVALID_CONTEXT; NSYS reported no generated reports. A second FileNotFoundError occurred because competition_failed_trials was not created before the per-trial dump. No decoder contention placement/overlap, fullHF/clock-qualified pilot or quantitative performance conclusion follows from the native probe alone. Tried: bounded source-c2e241 pilot, retained raw exception/ledger and supervised failure; no unchanged retry, source mutation or gate waiver. The independent serving peer continues. Resume after parent terminal state and archive/writer closeout: reproduce thread-context binding with a bounded native diagnostic, implement a versioned fix plus failure-directory creation, and require fresh complete correctness/placement/overlap/clock gates. The observer cannot edit the active run report; its controller already recorded the case failure, and detailed affected-comparison closeout must precede archive finalization where ownership permits.
