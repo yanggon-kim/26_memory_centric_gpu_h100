@@ -1,0 +1,101 @@
+WARNING 12-03 22:27:18 [config.py:70] Support for Transformers v4 is deprecated. The Transformers v4 codepath will become unmaintained in vLLM v0.22.0 and will be removed in vLLM v0.24.0. Please upgrade to Transformers v5: pip install --upgrade transformers
+INFO 12-03 22:27:20 [utils.py:278] non-default args: {'dtype': 'bfloat16', 'seed': 20261013, 'max_model_len': 8192, 'distributed_executor_backend': 'uni', 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.85, 'max_num_batched_tokens': 8192, 'max_num_seqs': 8, 'enforce_eager': True, 'enable_chunked_prefill': True, 'compilation_config': {'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': None, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'generation_config': 'vllm', 'async_scheduling': False, 'model': '/tmp/h200_assets_3449576_16567079_b1u2orhv/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd'}
+WARNING 12-03 22:27:20 [arg_utils.py:1552] The global random seed is set to 20261013. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+INFO 12-03 22:27:30 [model.py:617] Resolved architecture: Qwen2ForCausalLM
+INFO 12-03 22:27:30 [model.py:1752] Using max model len 8192
+INFO 12-03 22:27:30 [scheduler.py:239] Chunked prefill is enabled with max_num_batched_tokens=8192.
+INFO 12-03 22:27:30 [vllm.py:977] Asynchronous scheduling is disabled.
+WARNING 12-03 22:27:30 [vllm.py:1033] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none
+WARNING 12-03 22:27:30 [vllm.py:1058] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+INFO 12-03 22:27:30 [kernel.py:270] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'])
+INFO 12-03 22:27:30 [vllm.py:1234] Cudagraph is disabled under eager mode
+INFO 12-03 22:27:30 [compilation.py:312] Enabled custom fusions: norm_quant, act_quant
+INFO 12-03 22:27:32 [core.py:112] Initializing a V1 LLM engine (v0.22.1) with config: model='/tmp/h200_assets_3449576_16567079_b1u2orhv/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd', speculative_config=None, tokenizer='/tmp/h200_assets_3449576_16567079_b1u2orhv/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=20261013, served_model_name=/tmp/h200_assets_3449576_16567079_b1u2orhv/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native']), enable_flashinfer_autotune=True, moe_backend='auto', linear_backend='auto')
+INFO 12-03 22:27:32 [parallel_state.py:1422] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.27.159.253:42021 backend=nccl
+INFO 12-03 22:27:32 [parallel_state.py:1735] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+INFO 12-03 22:27:33 [topk_topp_sampler.py:45] Using FlashInfer for top-p & top-k sampling.
+INFO 12-03 22:27:33 [gpu_model_runner.py:5037] Starting to load model /tmp/h200_assets_3449576_16567079_b1u2orhv/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd...
+INFO 12-03 22:27:33 [cuda.py:378] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+INFO 12-03 22:27:33 [flash_attn.py:636] Using FlashAttention version 3
+INFO 12-03 22:27:33 [weight_utils.py:922] Filesystem type for checkpoints: XFS. Checkpoint size: 61.03 GiB. Available RAM: 1880.81 GiB.
+INFO 12-03 22:27:33 [weight_utils.py:945] Auto-prefetch is disabled because the filesystem (XFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/17 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:   6% Completed | 1/17 [00:00<00:08,  1.91it/s]
+Loading safetensors checkpoint shards:  12% Completed | 2/17 [00:01<00:08,  1.80it/s]
+Loading safetensors checkpoint shards:  18% Completed | 3/17 [00:01<00:07,  1.78it/s]
+Loading safetensors checkpoint shards:  24% Completed | 4/17 [00:02<00:07,  1.77it/s]
+Loading safetensors checkpoint shards:  29% Completed | 5/17 [00:02<00:06,  1.77it/s]
+Loading safetensors checkpoint shards:  35% Completed | 6/17 [00:03<00:06,  1.76it/s]
+Loading safetensors checkpoint shards:  41% Completed | 7/17 [00:03<00:05,  1.77it/s]
+Loading safetensors checkpoint shards:  47% Completed | 8/17 [00:04<00:05,  1.77it/s]
+Loading safetensors checkpoint shards:  53% Completed | 9/17 [00:05<00:04,  1.76it/s]
+Loading safetensors checkpoint shards:  59% Completed | 10/17 [00:05<00:03,  1.77it/s]
+Loading safetensors checkpoint shards:  65% Completed | 11/17 [00:06<00:03,  1.76it/s]
+Loading safetensors checkpoint shards:  71% Completed | 12/17 [00:06<00:02,  1.73it/s]
+Loading safetensors checkpoint shards:  76% Completed | 13/17 [00:07<00:02,  1.72it/s]
+Loading safetensors checkpoint shards:  82% Completed | 14/17 [00:07<00:01,  1.73it/s]
+Loading safetensors checkpoint shards:  88% Completed | 15/17 [00:08<00:01,  1.74it/s]
+Loading safetensors checkpoint shards:  94% Completed | 16/17 [00:09<00:00,  1.75it/s]
+Loading safetensors checkpoint shards: 100% Completed | 17/17 [00:09<00:00,  1.85it/s]
+Loading safetensors checkpoint shards: 100% Completed | 17/17 [00:09<00:00,  1.78it/s]
+
+INFO 12-03 22:27:43 [default_loader.py:397] Loading weights took 9.61 seconds
+INFO 12-03 22:27:43 [gpu_model_runner.py:5132] Model loading took 61.04 GiB memory and 9.890258 seconds
+INFO 12-03 22:29:14 [gpu_worker.py:466] Available KV cache memory: 56.16 GiB
+INFO 12-03 22:29:14 [kv_cache_utils.py:1733] GPU KV cache size: 230,000 tokens
+INFO 12-03 22:29:14 [kv_cache_utils.py:1734] Maximum concurrency for 8,192 tokens per request: 28.08x
+2026-12-03 22:29:14,188 - INFO - autotuner.py:615 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-03 22:29:14,212 - INFO - autotuner.py:634 - flashinfer.jit: [Autotuner]: Autotuning process ends
+INFO 12-03 22:29:15 [jit_monitor.py:54] Kernel JIT monitor activated — Triton JIT compilations during inference will be logged as warnings.
+INFO 12-03 22:29:15 [core.py:309] init engine (profile, create kv cache, warmup model) took 91.65 s
+WARNING 12-03 22:29:15 [input_processor.py:274] Passing raw prompts to InputProcessor is deprecated and will be removed in v0.18. You should instead pass the outputs of Renderer.render_cmpl() or Renderer.render_chat().
+WARNING 12-03 22:29:16 [jit_monitor.py:103] Triton kernel JIT compilation during inference: _compute_slot_mapping_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/tmp/h200_independent_3449576_16567079_0/frozen/c2e241df308e6f9f2c371166a5ee0399c629207e105e723cf92b797e15973813/scripts/competition_lifecycle.py", line 32, in measured_trial
+[rank0]:     result=original(engine,*args,**kwargs)
+[rank0]:   File "/tmp/h200_independent_3449576_16567079_0/frozen/c2e241df308e6f9f2c371166a5ee0399c629207e105e723cf92b797e15973813/scripts/controlled_vllm_experiments.py", line 124, in run_trial
+[rank0]:     conditioning=engine._h200_predecode_condition() if hasattr(engine,'_h200_predecode_condition') else None
+[rank0]:   File "/tmp/h200_independent_3449576_16567079_0/frozen/c2e241df308e6f9f2c371166a5ee0399c629207e105e723cf92b797e15973813/scripts/competition_lifecycle.py", line 27, in prepare
+[rank0]:     runner.start();started=True
+[rank0]:   File "/tmp/h200_independent_3449576_16567079_0/frozen/c2e241df308e6f9f2c371166a5ee0399c629207e105e723cf92b797e15973813/scripts/competition_worker.py", line 40, in start
+[rank0]:     assert not self.errors and not self.expired,(self.errors,self.expired)
+[rank0]: AssertionError: (["CUDAError('CUDA_ERROR_INVALID_CONTEXT: This most frequently indicates that there is no context bound to the current thread. This can also be returned if the context passed to an API call is not a valid handle (such as a context that has had cuCtxDestroy() invoked on it). This can also be returned if a user mixes different API versions (i.e. 3010 context with 3020 API calls). See cuCtxGetApiVersion() for more details. This can also be returned if the green context passed to an API call was not converted to a CUcontext using cuCtxFromGreenCtx API.')"], False)
+
+[rank0]: During handling of the above exception, another exception occurred:
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/tmp/h200_independent_3449576_16567079_0/frozen/c2e241df308e6f9f2c371166a5ee0399c629207e105e723cf92b797e15973813/scripts/shoreline_competition_v3.py", line 119, in trial
+[rank0]:     result=measured_trial(original,runner,engine,prompts,sampling,prefix,torch,*args,**kwargs)
+[rank0]:   File "/tmp/h200_independent_3449576_16567079_0/frozen/c2e241df308e6f9f2c371166a5ee0399c629207e105e723cf92b797e15973813/scripts/competition_lifecycle.py", line 37, in measured_trial
+[rank0]:     try:runner.stop()
+[rank0]:   File "/tmp/h200_independent_3449576_16567079_0/frozen/c2e241df308e6f9f2c371166a5ee0399c629207e105e723cf92b797e15973813/scripts/competition_worker.py", line 47, in stop
+[rank0]:     assert not self.errors,self.errors
+[rank0]: AssertionError: ["CUDAError('CUDA_ERROR_INVALID_CONTEXT: This most frequently indicates that there is no context bound to the current thread. This can also be returned if the context passed to an API call is not a valid handle (such as a context that has had cuCtxDestroy() invoked on it). This can also be returned if a user mixes different API versions (i.e. 3010 context with 3020 API calls). See cuCtxGetApiVersion() for more details. This can also be returned if the green context passed to an API call was not converted to a CUcontext using cuCtxFromGreenCtx API.')"]
+
+[rank0]: During handling of the above exception, another exception occurred:
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/tmp/h200_independent_3449576_16567079_0/frozen/c2e241df308e6f9f2c371166a5ee0399c629207e105e723cf92b797e15973813/scripts/shoreline_competition_v3.py", line 165, in <module>
+[rank0]:     try:main(a)
+[rank0]:   File "/tmp/h200_independent_3449576_16567079_0/frozen/c2e241df308e6f9f2c371166a5ee0399c629207e105e723cf92b797e15973813/scripts/shoreline_competition_v3.py", line 146, in main
+[rank0]:     shoreline_decode.main(a)
+[rank0]:   File "/tmp/h200_independent_3449576_16567079_0/frozen/c2e241df308e6f9f2c371166a5ee0399c629207e105e723cf92b797e15973813/scripts/shoreline_decode.py", line 171, in main
+[rank0]:     baseline.main(a)
+[rank0]:   File "/tmp/h200_independent_3449576_16567079_0/frozen/c2e241df308e6f9f2c371166a5ee0399c629207e105e723cf92b797e15973813/scripts/controlled_vllm_experiments.py", line 343, in main
+[rank0]:     reference=run_trial(engine,prompts,sampling,f'B{batch}C{context}_warmup{trial}',torch,args.output)
+[rank0]:   File "/tmp/h200_independent_3449576_16567079_0/frozen/c2e241df308e6f9f2c371166a5ee0399c629207e105e723cf92b797e15973813/scripts/shoreline_decode.py", line 53, in trial
+[rank0]:     return original(engine,prompts,sampling,prefix,torch,output_dir,sensor,
+[rank0]:   File "/tmp/h200_independent_3449576_16567079_0/frozen/c2e241df308e6f9f2c371166a5ee0399c629207e105e723cf92b797e15973813/scripts/shoreline_competition_v3.py", line 132, in trial
+[rank0]:     dump(a.output/'competition_failed_trials'/(hashlib.sha256(prefix.encode()).hexdigest()+'.json'),
+[rank0]:   File "/tmp/h200_independent_3449576_16567079_0/frozen/c2e241df308e6f9f2c371166a5ee0399c629207e105e723cf92b797e15973813/scripts/software_decode_experiments.py", line 27, in dump
+[rank0]:     with tempfile.NamedTemporaryFile(mode='w',dir=path.parent,
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/tempfile.py", line 559, in NamedTemporaryFile
+[rank0]:     file = _io.open(dir, mode, buffering=buffering,
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/tempfile.py", line 556, in opener
+[rank0]:     fd, name = _mkstemp_inner(dir, prefix, suffix, flags, output_type)
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/tempfile.py", line 256, in _mkstemp_inner
+[rank0]:     fd = _os.open(file, flags, 0o600)
+[rank0]: FileNotFoundError: [Errno 2] No such file or directory: '/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261203_job16567079_independent_cases_competition/runs/P2b_pilot_idle/competition_failed_trials/.c516e97fd7b749d7c20310302aee1ea9d5b0ff1ac7daa31c25b7444e4edc64be.json.dsbtq3ll.tmp'
+Processing events...
+Generated:
+	No reports were generated
