@@ -1,0 +1,3 @@
+# R33 terminal recovery procedure
+
+Slurm parent and steps are terminal. Both original GPU cases completed; six physical prefill captures await archive recovery. The source is280633433bytes before terminal notes, over the original268435456-byte limit. Project free storage exceeds208GB. This versioned procedure admits only this exact root and512MiB, then invokes the unchanged canonical archive implementation. It preserves every-member and destination checksums and publishes receipts from a new handoff without rewriting sealed inputs. The earlier failed handoff remains intact. No new GPU measurements or qualification.
