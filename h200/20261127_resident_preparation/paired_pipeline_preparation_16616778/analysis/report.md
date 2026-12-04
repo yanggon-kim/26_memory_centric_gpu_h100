@@ -11,3 +11,7 @@ Conservative case admission requires3600seconds for the first comparison and5400
 Safe pull: plain git pull --ff-only was rejected because this checkout has pull.rebase enabled and a preserved observer modification. git -c pull.rebase=false pull --ff-only succeeded (already up to date); no existing result was stashed, reverted or overwritten. Required ancestors7843c845 andf2bc4f90 were verified. Source epoch676d8de2 is sealed separately before activating this version. CPU tests cover ownership lifetimes, full acquisition ordering, stop-at-deadline, archive failure isolation, explicit limits, invalid budget rejection and retained physical-counter controls. GPU qualification remains pending.
 
 After these controls, preserve the owner priority: versioned producer/connector compute/packing/copy/synchronization/blocking timing repair at16K–32K, then full versus restricted decode worker where supported, tracking step latency separately from goodput. Previous clock-rejected producer/serving attempts need a distinct mechanism before another pilot; do not repeat them unchanged.
+
+## Submitted job16636550
+
+Source commit0ddbf5e8234418d9fd9404ae13c2490b12feee7d; numerical identity14424e93249c66c64d581a01df9a46548ca77123de4b6c2ef957e7ddb6384023. Actual sbatch command, submission return code and job ID are in results/submission.json. No GPU result is inferred from submission. Visible observer: h200/20261127_resident_preparation/queue_watch_16636550/watch.py, five-minute interval.
