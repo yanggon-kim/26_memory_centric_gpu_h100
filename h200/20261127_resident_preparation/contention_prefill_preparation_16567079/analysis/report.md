@@ -19,3 +19,5 @@ Exact next command after source publication and submission guard check:
 No overlapping submission or retry after an uncertain sbatch response is allowed. On preemption retain completed captures, close writers and independently verify archives before replacement. Full campaign P0–P5 scope remains active; >=4GPU/optionalTP remain deferred.
 
 Numerical identity: 676d8de21e951cc681d6b629203e12c90ed73767708bedde3ed8720860f0bba6 (322 files). CPU tests: 60.
+
+Submitted job16616778 at2026-12-04T03:56:38.514922UTC, pinned source commit17111940f31e43b3b4afbef122642bf57532b6c8. One successful attempt; see results/submission.json. No actual node/UUID/deadline or measurement exists until live allocation. Numerical/private launch files are now immutable while queued/running. Five-minute watcher: ../queue_watch_16616778/watch.py.
