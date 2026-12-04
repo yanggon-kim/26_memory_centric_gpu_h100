@@ -35,5 +35,15 @@ class ReviewContracts(unittest.TestCase):
         with patch.object(reader,'helper',return_value=SimpleNamespace(terminal_rows=reject)),patch.object(reader.subprocess,'check_output',return_value='16616778|RUNNING|0:0\n'),patch.object(reader,'load',side_effect=RuntimeError('measurement read too early')):
             with self.assertRaisesRegex(AssertionError,'live parent'):reader.verify(Path('/unused'))
 
+    def test_profiled_command_rejected(self):
+        session=dict(python='/python',frozen_source_root='/frozen',gpu_uuid='GPU-owned')
+        command=['nsys','profile','/python']
+        with self.assertRaises(AssertionError):reader.clean_command(dict(command=command),session,Path('/root'),'arm','idle')
+
+    def test_wrong_device_command_rejected(self):
+        session=dict(python='/python',frozen_source_root='/frozen',gpu_uuid='GPU-owned')
+        command=['/python','/frozen/scripts/shoreline_competition_v3.py','--gpu-uuid','GPU-other','--output','/root/runs/arm','--decoder-sms','80','--config','/root/configs/qwen32b_eager_b1_c4096_t10_memory_settle_v3.json','--treatment','idle','--generated-tokens','64']
+        with self.assertRaises(AssertionError):reader.clean_command(dict(command=command),session,Path('/root'),'arm','idle')
+
 
 if __name__=='__main__':unittest.main()

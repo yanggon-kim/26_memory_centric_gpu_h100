@@ -19,6 +19,14 @@ def load(path): return json.loads(Path(path).read_text())
 def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def clean_command(process, session, root, label, treatment):
+    expected = [session['python'], str(Path(session['frozen_source_root'])/'scripts/shoreline_competition_v3.py'),
+                '--gpu-uuid',session['gpu_uuid'],'--output',str(root/'runs'/label),
+                '--decoder-sms','80','--config',str(root/'configs/qwen32b_eager_b1_c4096_t10_memory_settle_v3.json'),
+                '--treatment',treatment,'--generated-tokens','64']
+    assert process['command'] == expected, 'clean command differs or has profiler/instrumentation flags'
+
+
 def pairs(rows):
     keys = [(r['acquisition'], r['treatment']) for r in rows]
     assert len(keys) == len(set(keys))
@@ -106,6 +114,13 @@ def verify(root):
         assert clock == row['clock']
         provenance = verified_process(root,label,'shoreline_competition_v3.py',session)
         assert provenance['entry_sha256'] == sha(REPO/'scripts/shoreline_competition_v3.py')
+        process = load(root/'results/processes'/(label+'.json'))
+        clean_command(process,session,root,label,row['treatment'])
+        expected_sources = {Path(name).name:digest for name,digest in declaration['numerical_files'].items()
+                            if Path(name).parent == Path('scripts') and Path(name).suffix == '.py'}
+        assert process['script_sha256'] == expected_sources
+        assert process['actual_loaded_supervisor_source_sha256'] == declaration['numerical_files']['scripts/h200_session.py']
+        for digest in expected_sources.values(): assert sha(root/'environment/source_snapshots'/(digest+'.py')) == digest
         lifecycle = [t['competition_lifecycle'] for t in trials]
         assert all(x['protocol']=='post_barrier_pre_timing_competitor_v3' and x['startup_inside_primary_window'] is False and x['drain_inside_primary_window'] is False for x in lifecycle)
         assert all(x['ready_unix_ns']<=t['wall_start_unix_ns']<t['wall_end_unix_ns']<=x['stop_requested_unix_ns'] for x,t in zip(lifecycle,trials))
