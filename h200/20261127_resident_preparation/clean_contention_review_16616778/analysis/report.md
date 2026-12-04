@@ -9,3 +9,7 @@ Report the three paired acquisition means and Student-t df2 interval on their lo
 ```bash
 /usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B h200/20261127_resident_preparation/clean_contention_review_16616778/review.py --root h200/20261127_resident_preparation/job16616778_clean_contention --output h200/20261127_resident_preparation/clean_contention_review_16616778/results/terminal_review.json
 ```
+
+## Actual terminal result
+
+Five of six arms (50timed trials) independently reproduced with full64 outputs, native80/52SM resource receipts, exact uninstrumented commands, all300Python source snapshots, positive owned process isolation, original clocks and thermal checks. Parent archive failure aborted the final memory100 arm. The required third pair is incomplete, so no final latency ratio, uncertainty interval or quantitative comparison is qualified. Interrupted raw outputs and failures remain in the sealed archivee0f56e020fca0c1c6217d873618d53dd04b33e98d0534d500322d15048fce7ed. A future UUID requires a fresh complete cohort; no pooling of these partials.
