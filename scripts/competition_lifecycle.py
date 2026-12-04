@@ -52,3 +52,16 @@ def enclosure_overlap(samples,start,end):
     """Necessary CPU-enclosure intersection only; not a GPU overlap proof."""
     assert type(start) is int and type(end) is int and start<end
     return sum(sample['start_unix_ns']<end and sample['end_unix_ns']>start for sample in samples)
+
+
+@contextmanager
+def activate_worker(device,context,torch,stream):
+    """Initialize this dedicated worker thread before explicit context replacement.
+
+    Device.set_current(ctx) pops a prior context. A fresh competitor thread must
+    establish its primary context first. This is outside the decode window.
+    Main-thread/nested decoder bindings continue using activate unchanged.
+    """
+    device.set_current()
+    with activate(device,context,torch,stream):
+        yield

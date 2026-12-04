@@ -9,6 +9,16 @@ import time
 import traceback
 
 
+
+def write_failed_trial(output,prefix,record):
+    import hashlib
+    from software_decode_experiments import dump
+    directory=output/'competition_failed_trials'
+    directory.mkdir(parents=True,exist_ok=True)
+    path=directory/(hashlib.sha256(prefix.encode()).hexdigest()+'.json')
+    dump(path,record)
+    return path
+
 def main(a):
     os.environ.update(CUDA_VISIBLE_DEVICES=a.gpu_uuid,CUDA_DEVICE_ORDER='PCI_BUS_ID',VLLM_ENABLE_V1_MULTIPROCESSING='0')
     import hashlib
@@ -26,7 +36,7 @@ def main(a):
     verify_cuda(torch,a.gpu_uuid)
     device=Device(0);device.set_current();resource=device.resources.sm
     from competition_partition import requested_split
-    from competition_lifecycle import activate,measured_trial,enclosure_overlap
+    from competition_lifecycle import activate,activate_worker,measured_trial,enclosure_overlap
     from competition_worker import Worker as Competitor
     count=requested_split(resource.sm_count,resource.min_partition_size,resource.coscheduled_alignment,a.decoder_sms)
     groups,remainder=resource.split(SMResourceOptions(count=count))
@@ -95,7 +105,7 @@ def main(a):
         duty=0 if treatment=='idle' else .5 if treatment.endswith('50') else 1.0
         @contextmanager
         def binding():
-            with activate(device,cc,torch,competitor):
+            with activate_worker(device,cc,torch,competitor):
                 actual=stream_proof(torch.cuda.current_stream())
                 assert actual['green_context_id']==proof['competitor']['green_context_id']
                 assert actual['actual_sm_count']==proof['competitor']['actual_sm_count']
@@ -129,7 +139,7 @@ def main(a):
             assert duty==0 or overlap>0,'no competitor CPU-enclosure intersection with primary window; no GPU-overlap inference'
             return result
         except BaseException as error:
-            dump(a.output/'competition_failed_trials'/(hashlib.sha256(prefix.encode()).hexdigest()+'.json'),
+            write_failed_trial(a.output,prefix,
                 dict(prefix=prefix,error=repr(error),primary_result=runner.primary_result,
                     samples=list(runner.samples),worker_errors=list(runner.errors),expired=runner.expired,
                     performance_qualified=False,scope='Failed/partial trial preserved; no acceptance or GPU overlap inferred.'))
