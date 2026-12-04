@@ -15,3 +15,7 @@ srun --jobid=16616778 --overlap --nodes=1 --ntasks=1 --cpus-per-task=4 --gpus-pe
 ```
 
 Result root: `h200/20261127_resident_preparation/job16616778_clean_contention`. Maximum per process660s; require4500s scheduler budget initially and900s before any arm. The two-GPU step exposes only the selected UUID to each numerical process; GPU1 remains exclusively the original prefill case.
+
+## Terminal disposition
+
+Launched as step16616778.1 after the original child exited and the device was idle. Five of six clean arms completed,50timed trials passed review, and the final memory100 arm was aborted when the original parent failed archive closeout. Step return143 is retained in results/step_outcome.json and results/step.log. No complete timing contrast or ratio is qualified. The next coordinator must own and wait for all follow-up work before closing the allocation; do not repeat an untracked separate step.
