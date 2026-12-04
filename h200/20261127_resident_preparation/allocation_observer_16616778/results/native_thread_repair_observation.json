@@ -1,0 +1,61 @@
+{
+  "observed_utc": "2026-12-04T12:45:43.651734+00:00",
+  "job_id": "16616778",
+  "status": "native_thread_repair_passed_pending_terminal_external_review",
+  "probe": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261204_job16616778_contention_prefill_competition/runs/native_split80/thread_binding_probe.json",
+  "probe_sha256": "b0b2c80df3b610bfeb470bcd3dd8f03d92695fa87a65fe9d2d5595864b6b1d8c",
+  "rows": [
+    {
+      "role": "decoder",
+      "binding": "original",
+      "status": "failed",
+      "actual_sm_count": 80,
+      "iterations": 0,
+      "thread_alive_after_join": false,
+      "error": "CUDAError('CUDA_ERROR_INVALID_CONTEXT: This most frequently indicates that there is no context bound to the current thread. This can also be returned if the context passed to an API call is not a valid handle (such as a context that has had cuCtxDestroy() invoked on it). This can also be returned if a user mixes different API versions (i.e. 3010 context with 3020 API calls). See cuCtxGetApiVersion() for more details. This can also be returned if the green context passed to an API call was not converted to a CUcontext using cuCtxFromGreenCtx API.')"
+    },
+    {
+      "role": "decoder",
+      "binding": "initialized_worker",
+      "status": "passed",
+      "actual_sm_count": 80,
+      "iterations": 3,
+      "thread_alive_after_join": false,
+      "error": null
+    },
+    {
+      "role": "competitor",
+      "binding": "original",
+      "status": "failed",
+      "actual_sm_count": 52,
+      "iterations": 0,
+      "thread_alive_after_join": false,
+      "error": "CUDAError('CUDA_ERROR_INVALID_CONTEXT: This most frequently indicates that there is no context bound to the current thread. This can also be returned if the context passed to an API call is not a valid handle (such as a context that has had cuCtxDestroy() invoked on it). This can also be returned if a user mixes different API versions (i.e. 3010 context with 3020 API calls). See cuCtxGetApiVersion() for more details. This can also be returned if the green context passed to an API call was not converted to a CUcontext using cuCtxFromGreenCtx API.')"
+    },
+    {
+      "role": "competitor",
+      "binding": "initialized_worker",
+      "status": "passed",
+      "actual_sm_count": 52,
+      "iterations": 3,
+      "thread_alive_after_join": false,
+      "error": null
+    }
+  ],
+  "child_sessions": {
+    "competition": {
+      "gpu_uuid": "GPU-90510df2-57d7-8d2a-2e07-fc0c5dc97cf5",
+      "frozen_source_identity": "676d8de21e951cc681d6b629203e12c90ed73767708bedde3ed8720860f0bba6",
+      "source_commit": "3fc64013bc677127c157733c8c966ab7ca4b4b05",
+      "workspace": "/tmp/h200_independent_3449576_16616778_0"
+    },
+    "prefill_traffic": {
+      "gpu_uuid": "GPU-748207af-6539-3f5f-d264-911646f90a4c",
+      "frozen_source_identity": "676d8de21e951cc681d6b629203e12c90ed73767708bedde3ed8720860f0bba6",
+      "source_commit": "3fc64013bc677127c157733c8c966ab7ca4b4b05",
+      "workspace": "/tmp/h200_independent_3449576_16616778_1"
+    }
+  },
+  "performance_qualified": false,
+  "scope": "Native dedicated-thread actions only; actual full-model nonidle overlap, three independent acquisitions and physical bandwidth remain unqualified."
+}
