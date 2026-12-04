@@ -248,6 +248,262 @@
       },
       "allocation_sha256": "ab119f35b68b828d3f57264beb3878dc95b5b65b48abc19560f6c0f196b31d9c",
       "quantitative_performance_qualified": false
+    },
+    {
+      "treatment": "memory100",
+      "run": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261204_job16616778_contention_prefill_competition/runs/P2b_pilot_memory100/run.json",
+      "run_sha256": "e963faf52aaa336177a9360780d16145bf4dbf02cc488e268fd7061d9c2d852d",
+      "source_identity": "676d8de21e951cc681d6b629203e12c90ed73767708bedde3ed8720860f0bba6",
+      "gpu_uuid": "GPU-90510df2-57d7-8d2a-2e07-fc0c5dc97cf5",
+      "placement_passed": true,
+      "timeline": {
+        "status": "complete",
+        "windows": [
+          {
+            "start_ns": 37546664,
+            "end_ns": 159461060,
+            "instrumented_wall_ms": 121.914396,
+            "kernel_union_ms": 107.84977,
+            "kernel_sum_ms": 174.915126,
+            "launches": 2977,
+            "green_context_ids": [
+              2,
+              3
+            ],
+            "distinct_green_context_kernel_overlap_ms": 66.457771,
+            "restriction_passed": null,
+            "graph_kernel_count": 0,
+            "kernels": {
+              "transfer": {
+                "launches": 424,
+                "duration_ns_sum": 80549524,
+                "green_context_ids": [
+                  3
+                ]
+              },
+              "void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>>(int, T2, T3)": {
+                "launches": 3,
+                "duration_ns_sum": 2336,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)4>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)": {
+                "launches": 3,
+                "duration_ns_sum": 21024,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 4)]::operator ()() const::[lambda(long) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)": {
+                "launches": 12,
+                "duration_ns_sum": 23040,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void at::native::vectorized_elementwise_kernel<(int)2, at::native::CUDAFunctor_add<long>, std::array<char *, (unsigned long)3>>(int, T2, T3)": {
+                "launches": 3,
+                "duration_ns_sum": 7936,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void at::native::vectorized_elementwise_kernel<(int)4, at::native::CUDAFunctor_add<int>, std::array<char *, (unsigned long)3>>(int, T2, T3)": {
+                "launches": 3,
+                "duration_ns_sum": 5856,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void at::native::unrolled_elementwise_kernel<at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>, (int)4, TrivialOffsetCalculator<(int)0, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, T1, T2, T4, T5, T6, T7)": {
+                "launches": 3,
+                "duration_ns_sum": 8320,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "_compute_slot_mapping_kernel": {
+                "launches": 3,
+                "duration_ns_sum": 15776,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void at::native::unrolled_elementwise_kernel<at::native::CUDAFunctorOnSelf_add<int>, std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>(int, T1, T2, T4, T5, T6, T7)": {
+                "launches": 3,
+                "duration_ns_sum": 2720,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void flash::prepare_varlen_num_blocks_kernel<(int)1, (bool)0>(int, int, int, const int *, const int *, const int *, const int *, const int *, const int *, int, int, int, int, int, cutlass::FastDivmod, cutlass::FastDivmod, int *, int *, int *, int *, int *, bool, bool, bool, int)": {
+                "launches": 3,
+                "duration_ns_sum": 11552,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void at::native::<unnamed>::indexSelectSmallIndex<c10::BFloat16, long, unsigned int, (int)2, (int)2, (int)-2>(at::cuda::detail::TensorInfo<T1, T3>, at::cuda::detail::TensorInfo<const T1, T3>, at::cuda::detail::TensorInfo<const T2, T3>, int, int, T3, long)": {
+                "launches": 3,
+                "duration_ns_sum": 16480,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void vllm::rms_norm_kernel<c10::BFloat16, (int)8, (int)2>(T1 *, const T1 *, long, long, long, long, long, const T1 *, float, int, int)": {
+                "launches": 3,
+                "duration_ns_sum": 7040,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "nvjet_sm90_tst_64x8_64x16_2x1_v_bz_splitK_bias_TNT": {
+                "launches": 192,
+                "duration_ns_sum": 9122390,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, float, __nv_bfloat16, float, __nv_bfloat16, (bool)0, float, __nv_bfloat16, __nv_bfloat16, (bool)1, (bool)1, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *)": {
+                "launches": 192,
+                "duration_ns_sum": 1384579,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void vllm::rotary_embedding_kernel<c10::BFloat16, c10::BFloat16, (bool)1>(const long *, T1 *, T1 *, const T2 *, int, long, long, long, int, int, int, long, bool)": {
+                "launches": 192,
+                "duration_ns_sum": 2108514,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void vllm::reshape_and_cache_flash_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(const T1 *, const T1 *, T2 *, T2 *, const long *, long, long, long, long, long, int, int, int, const float *, const float *, int)": {
+                "launches": 192,
+                "duration_ns_sum": 1291682,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<(int)2, cute::tuple<cute::C<(int)1>, cute::C<(int)1>, cute::C<(int)1>>, cute::tuple<cute::C<(int)64>, cute::C<(int)128>, cute::C<(int)128>>, (int)128, cutlass::bfloat16_t, float, cutlass::arch::Sm90, (bool)1, (bool)0, (bool)0, (bool)1, (bool)1, (bool)0, (bool)0, (bool)1, (bool)1, (bool)1, (bool)1, (bool)0, cutlass::bfloat16_t, (int)1>, flash::CollectiveEpilogueFwd<cute::tuple<cute::C<(int)64>, cute::C<(int)128>, cute::C<(int)128>>, cute::tuple<cute::C<(int)1>, cute::C<(int)1>, cute::C<(int)1>>, cutlass::bfloat16_t, cutlass::arch::Sm90, (int)128, (bool)1, (bool)1, (bool)1, (bool)0, (int)1>, flash::VarlenDynamicPersistentTileScheduler<(int)64, (int)128, (int)128, (int)128, (bool)1, (bool)1, (bool)1, (bool)1, (bool)0, (bool)1>>>>(T1::Params)": {
+                "launches": 192,
+                "duration_ns_sum": 6336783,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void cutlass::device_kernel<flash::FlashAttnFwdCombine<cute::tuple<cute::C<(int)8>, cute::C<(int)128>>, (int)5, (int)256, (int)1, (bool)0, (bool)1, cutlass::bfloat16_t, float, cutlass::arch::Sm90>>(T1::Params)": {
+                "launches": 192,
+                "duration_ns_sum": 823041,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "nvjet_sm90_tst_64x8_64x16_2x1_v_bz_TNT": {
+                "launches": 192,
+                "duration_ns_sum": 4009705,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "std::enable_if<T2>(int)0&&vllm::_typeConvert<T1>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::BFloat16, (int)8>(T1 *, long, T1 *, const T1 *, float, int, int)": {
+                "launches": 384,
+                "duration_ns_sum": 2335335,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "nvjet_sm90_tst_256x8_64x6_2x1_v_bz_TNT": {
+                "launches": 192,
+                "duration_ns_sum": 43241993,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void vllm::act_and_mul_kernel<c10::BFloat16, __nv_bfloat162, &vllm::silu_kernel<c10::BFloat16>, &vllm::packed_silu_kernel<__nv_bfloat162>, (bool)1, (bool)1, (bool)0, (bool)0>(T1 *, const T1 *, int, float)": {
+                "launches": 192,
+                "duration_ns_sum": 1194400,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "nvjet_sm90_tst_256x8_64x6_2x1_v_bz_splitK_TNT": {
+                "launches": 192,
+                "duration_ns_sum": 18869459,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, float, __nv_bfloat16, float, __nv_bfloat16, (bool)0, float, __nv_bfloat16, __nv_bfloat16, (bool)1, (bool)0, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *)": {
+                "launches": 192,
+                "duration_ns_sum": 1629987,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueType<(int)2>>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>)::[lambda(char *, const char *, long) (instance 1)]>(at::TensorIteratorBase &, c10::ArrayRef<long>, c10::ArrayRef<long>, const T1 &, bool)::[lambda(int) (instance 1)]>(long, T3)": {
+                "launches": 3,
+                "duration_ns_sum": 10208,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "nvjet_sm90_tst_384x8_64x4_2x1_v_bz_TNT": {
+                "launches": 3,
+                "duration_ns_sum": 1819045,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 7)]::operator ()() const::[lambda(float) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)": {
+                "launches": 3,
+                "duration_ns_sum": 19552,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, (int)4, (int)4>>(T3)": {
+                "launches": 3,
+                "duration_ns_sum": 41025,
+                "green_context_ids": [
+                  2
+                ]
+              },
+              "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() const::[lambda() (instance 3)]::operator ()() const::[lambda(int) (instance 1)], std::array<char *, (unsigned long)2>, (int)4, TrivialOffsetCalculator<(int)1, unsigned int>, TrivialOffsetCalculator<(int)1, unsigned int>, at::native::memory::LoadWithCast<(int)1>, at::native::memory::StoreWithCast<(int)1>>(int, T1, T2, T4, T5, T6, T7)": {
+                "launches": 3,
+                "duration_ns_sum": 5824,
+                "green_context_ids": [
+                  2
+                ]
+              }
+            },
+            "scope": "instrumented ticks 4/5/6; kernel union excludes copies; wall remainder is not entirely host idle"
+          }
+        ],
+        "expected_green_context_id": null,
+        "restriction_passed": null
+      },
+      "clock": {
+        "passed": true,
+        "clocks": {
+          "sm_clock_mhz": {
+            "minimum": 1980,
+            "maximum": 1980,
+            "max_min_ratio": 1.0,
+            "samples": 195
+          },
+          "memory_clock_mhz": {
+            "minimum": 3201,
+            "maximum": 3201,
+            "max_min_ratio": 1.0,
+            "samples": 195
+          }
+        },
+        "reason": "predeclared <=5% clock envelope; all trials retained"
+      },
+      "allocation_sha256": "5e5092e6c9c62e65145d1a7632fe2b5e68c295f3445361658040577d529b86e8",
+      "quantitative_performance_qualified": false
     }
   ],
   "quantitative_performance_qualified": false,
