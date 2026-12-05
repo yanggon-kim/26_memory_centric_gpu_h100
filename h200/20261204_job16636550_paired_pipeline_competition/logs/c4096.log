@@ -1,0 +1,77 @@
+START inventory
+END inventory complete 16.57
+START native_split80
+END native_split80 complete 4.52
+START P2b_pilot_idle
+END P2b_pilot_idle complete 141.96
+START P2b_pilot_idle_hf
+END P2b_pilot_idle_hf complete 55.86
+START P2b_pilot_idle_export
+END P2b_pilot_idle_export complete 0.74
+
+To https://github.com/yanggon-kim/26_memory_centric_gpu_h100.git
+   7682f95c..9aa2f148  HEAD -> codex/h200-phase01
+{"commit": "9aa2f148c81b8f2a4169976fa4ba3aa58b071f1e", "remote_verified": true, "remote_verification_observations": [{"attempt": 0, "returncode": 0, "remote": "9aa2f148c81b8f2a4169976fa4ba3aa58b071f1e"}], "selected_files": 640, "omitted_raw_file_count": 2}
+START P2b_pilot_memory100
+END P2b_pilot_memory100 complete 133.7
+START P2b_pilot_memory100_export
+END P2b_pilot_memory100_export complete 116.69
+
+To https://github.com/yanggon-kim/26_memory_centric_gpu_h100.git
+   9aa2f148..2f2286cd  HEAD -> codex/h200-phase01
+{"commit": "2f2286cdc2c19d2f3642610e78a64a4950462211", "remote_verified": true, "remote_verification_observations": [{"attempt": 0, "returncode": 0, "remote": "2f2286cdc2c19d2f3642610e78a64a4950462211"}], "selected_files": 651, "omitted_raw_file_count": 6}
+START P2b_pilot_arithmetic100
+END P2b_pilot_arithmetic100 complete 54.44
+START P2b_pilot_arithmetic100_export
+END P2b_pilot_arithmetic100_export complete 4.69
+
+To https://github.com/yanggon-kim/26_memory_centric_gpu_h100.git
+   ca6f976d..b018b0bf  HEAD -> codex/h200-phase01
+{"commit": "b018b0bf23743ac7f343b4c6993284e245394c53", "remote_verified": true, "remote_verification_observations": [{"attempt": 0, "returncode": 0, "remote": "b018b0bf23743ac7f343b4c6993284e245394c53"}], "selected_files": 663, "omitted_raw_file_count": 8}
+START P2b_clean_a0_idle
+END P2b_clean_a0_idle complete 68.23
+
+
+Traceback (most recent call last):
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/paired_pipeline_preparation_16616778/case.py", line 175, in main
+    outcome = competition(worker,args.context) if args.kind == 'competition' else prefill_traffic(worker,args.context)
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/paired_pipeline_preparation_16616778/case.py", line 102, in competition
+    return clean_comparison(worker, context, expected, allocation)
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/paired_pipeline_preparation_16616778/case.py", line 159, in clean_comparison
+    publish(root,'H200 owned contention: preserve complete clean acquisition arm')
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_priority_campaign.py", line 148, in publish
+    subprocess.run([sys.executable, PACKAGE / 'scripts/checkpoint_h200.py', '--root', root,
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 505, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 1154, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 2047, in _communicate
+    self.wait(timeout=self._remaining_time(endtime))
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 1209, in wait
+    return self._wait(timeout=timeout)
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 1951, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['/tmp/h200_assets_3449576_16636550_welgn7x1/runtime/bin/python', PosixPath('/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/checkpoint_h200.py'), '--root', PosixPath('/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261204_job16636550_paired_pipeline_competition/c4096'), '--message', 'H200 owned contention: preserve complete clean acquisition arm', '--push']' timed out after 299.9999764030799 seconds
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/paired_pipeline_preparation_16616778/case.py", line 194, in <module>
+    main(parser.parse_args())
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/paired_pipeline_preparation_16616778/case.py", line 185, in main
+    publish(args.root, 'H200 independent ' + args.kind + ': final completed/blocked disposition')
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_priority_campaign.py", line 148, in publish
+    subprocess.run([sys.executable, PACKAGE / 'scripts/checkpoint_h200.py', '--root', root,
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 505, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 1154, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 2047, in _communicate
+    self.wait(timeout=self._remaining_time(endtime))
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 1209, in wait
+    return self._wait(timeout=timeout)
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 1951, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['/tmp/h200_assets_3449576_16636550_welgn7x1/runtime/bin/python', PosixPath('/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/checkpoint_h200.py'), '--root', PosixPath('/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261204_job16636550_paired_pipeline_competition/c4096'), '--message', 'H200 independent competition: final completed/blocked disposition', '--push']' timed out after 299.9999779830687 seconds
+To https://github.com/yanggon-kim/26_memory_centric_gpu_h100.git
+   b018b0bf..ca062a3b  HEAD -> codex/h200-phase01
