@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-05T02:39:24.384714+00:00",
+  "updated_utc": "2026-12-05T03:20:26.227444+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "closed_job_ids": [
@@ -35,9 +35,10 @@
     "16495807",
     "16530714",
     "16567079",
-    "16616778"
+    "16616778",
+    "16636550"
   ],
-  "closed_allocated_gpu_hours": 53.55333333333332,
+  "closed_allocated_gpu_hours": 55.08444444444443,
   "families": [
     {
       "id": "P0",
@@ -1530,11 +1531,11 @@
     "scope": "Historical prior-allocation display fields, not current device or source evidence. Authoritative closeout recorded separately."
   },
   "current_job_id": "16636550",
-  "current_job_state": "RUNNING",
-  "current_observed_state": "RUNNING_ASSET_STAGING",
-  "current_allocation_active": true,
-  "current_allocation_running": true,
-  "current_allocated_gpu_count": 2,
+  "current_job_state": "COMPLETED",
+  "current_observed_state": "TERMINAL_PARTIAL_PENDING_REVIEW",
+  "current_allocation_active": false,
+  "current_allocation_running": false,
+  "current_allocated_gpu_count": 0,
   "current_allocation_start": "2026-12-05T02:29:22+00:00",
   "current_allocation_end": "2026-12-05T05:29:25+00:00",
   "current_launch_cutoff": "2026-12-05T05:14:25+00:00",
@@ -1578,7 +1579,7 @@
   "next_job_duration_strategy": "Current two-H200 allocation requests2h30max/2hmin with15minute closeout reserve and both rejected nodes excluded. Preemption after first hour remains possible. Replacement only after terminal accounting; choose next duration from actual completed/remaining case budgets.",
   "current_native_service_disposition": null,
   "current_2048_disposition": null,
-  "current_actual_end": null,
+  "current_actual_end": "2026-12-05T03:15:18+00:00",
   "current_results": "h200/*_job16636550_paired_pipeline",
   "rough_qualified_scientific_coverage_percent": 29,
   "current_queue_reason": null,
@@ -1802,7 +1803,7 @@
   },
   "current_32K_physical_disposition": null,
   "current_4096_reference_disposition": null,
-  "next_exact_command": "timeout 25s squeue -h -j 16636550 -o '%i|%T|%l|%Q|%M|%R'",
+  "next_exact_command": "TZ=UTC timeout 25s sacct -n -P -j 16636550 --format=JobIDRaw,State,ExitCode,Start,End,ElapsedRaw,NodeList",
   "next_command_context": "Preserve queued source; five-minute visible watcher; inspect actual pair/deadline onRUNNING.",
   "current_requested_GPU_count": 2,
   "next_numerical_source_identity": "14424e93249c66c64d581a01df9a46548ca77123de4b6c2ef957e7ddb6384023",
@@ -1833,13 +1834,13 @@
   "current_scheduler_estimated_start": null,
   "current_scheduler_last_attempt_utc": "2026-12-04T11:43:06.002136+00:00",
   "current_scheduler_visibility_limitation": "h200/20261127_resident_preparation/scheduler_visibility_16386463_20261201/results/observation.json",
-  "current_accounting_state": null,
-  "current_accounting_evidence": null,
+  "current_accounting_state": "accounted_once",
+  "current_accounting_evidence": "h200/20261127_resident_preparation/allocation_closeout_16636550/results/accounting.json",
   "current_scheduler_visibility_status": "recovered",
-  "current_state": "RUNNING",
+  "current_state": "COMPLETED",
   "current_expected_end_utc": null,
   "current_asset_stage": "h200/20261204_job16636550_locality_stage/results/locality_receipt.json",
-  "current_stage": "c4096_competition_and_c16384_physical_prefill",
+  "current_stage": "terminal_independent_review_and_recovery_preparation",
   "current_transport_component_disposition": null,
   "current_parent_results": "h200/20261204_job16636550_paired_pipeline",
   "current_scheduler_observed_state": "RUNNING",
@@ -1883,13 +1884,13 @@
   "last_closed_evidence": "h200/20261127_resident_preparation/allocation_closeout_16616778/results/closeout.json",
   "current_allocation_node": "atl1-1-02-012-16-0",
   "current_allocation_observer": "h200/20261127_resident_preparation/allocation_observer_16636550",
-  "current_phase": "R34 running: two independent parent-owned measurement pipelines",
+  "current_phase": "R34 terminal: partial checkpoint-timeout evidence; R35 candidate unactivated",
   "current_results_root": "h200/20261204_job16636550_paired_pipeline",
   "current_source_identity": "14424e93249c66c64d581a01df9a46548ca77123de4b6c2ef957e7ddb6384023",
   "current_source_frozen_verified": true,
   "current_additional_case": null,
-  "current_terminal_evidence": null,
-  "current_results_disposition": null,
+  "current_terminal_evidence": "h200/20261127_resident_preparation/allocation_closeout_16636550/results/accounting.json",
+  "current_results_disposition": "Three pilots and one clean idle arm retained;16K smoke/reference retained; no complete clean or physical comparison.",
   "current_scheduled_allocation_end": "2026-12-05T05:29:25+00:00",
   "R33_closeout": {
     "review": "h200/20261127_resident_preparation/allocation_closeout_16616778/results/closeout.json",
@@ -1913,7 +1914,7 @@
     "archive_budget_repair_prepared": "h200/20261127_resident_preparation/paired_pipeline_preparation_16616778",
     "GPU_validation_pending": true
   },
-  "next_launch_preparation": "h200/20261127_resident_preparation/paired_pipeline_preparation_16616778",
+  "next_launch_preparation": "h200/20261127_resident_preparation/publication_recovery_16636550",
   "current_allocation_GPU_UUIDs": [
     "GPU-6e5475ca-a64d-a0ae-703f-11f530975536",
     "GPU-13c37dbe-a840-eba2-c9e5-9976e695fa0a"
