@@ -1,0 +1,15 @@
+{
+  "observed_utc": "2026-12-05T02:39:05.961513+00:00",
+  "job_id": "16636550",
+  "limitation": "initial_checkpoint_delays_measurement_launch",
+  "evidence": {
+    "compute_node_ps": "checkpoint_h200.py -> git push -> git lfs pre-push -> rev-list --objects in cl_sync_io_wait",
+    "checkpoint_elapsed_s_at_process_observation": 75,
+    "lfs_rev_list_elapsed_s_at_process_observation": 61,
+    "committed_startup_sha": "7682f95c5bc627c790ba148913a6fb93ac186f60",
+    "children_record_absent_at_last_check": true
+  },
+  "conclusion_limit": "Startup publication latency consumes interruptible allocation; no new GPU scientific result yet. No push failure or permanent hang is established.",
+  "tried": "Read-only allocated-node process tree and shared-file observations; preserved active publisher and source.",
+  "resume": "Let bounded parent publication finish; verify both children. If publication fails, retain terminal evidence and version a bounded repair at a safe boundary."
+}

@@ -1,0 +1,72 @@
+{
+  "observed_utc": "2026-12-05T02:41:50.293725+00:00",
+  "job_id": "16636550",
+  "topology": {
+    "output": "\t\u001b[4mGPU0\tGPU1\tNIC0\tNIC1\tNIC2\tNIC3\tNIC4\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNV18\tPIX\tNODE\tSYS\tSYS\tSYS\t2,6,26,30,34\t1\t\tN/A\nGPU1\tNV18\t X \tSYS\tSYS\tSYS\tNODE\tSYS\t19,23,27,31\t3\t\tN/A\nNIC0\tPIX\tSYS\t X \tNODE\tSYS\tSYS\tSYS\t\t\t\t\nNIC1\tNODE\tSYS\tNODE\t X \tSYS\tSYS\tSYS\t\t\t\t\nNIC2\tSYS\tSYS\tSYS\tSYS\t X \tSYS\tSYS\t\t\t\t\nNIC3\tSYS\tNODE\tSYS\tSYS\tSYS\t X \tSYS\t\t\t\t\nNIC4\tSYS\tSYS\tSYS\tSYS\tSYS\tSYS\t X \t\t\t\t\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n\nNIC Legend:\n\n  NIC0: mlx5_0\n  NIC1: mlx5_1\n  NIC2: mlx5_2\n  NIC3: mlx5_3\n  NIC4: mlx5_4\n\n"
+  },
+  "profiling_admin_only": [
+    "RmProfilingAdminOnly: 0"
+  ],
+  "counter_permission_exercised": false,
+  "cases": {
+    "competition": {
+      "root": "h200/20261204_job16636550_paired_pipeline_competition/c4096",
+      "pipeline_log_tail": "START inventory\nEND inventory complete 16.57\nSTART native_split80\nEND native_split80 complete 4.52\nSTART P2b_pilot_idle\n",
+      "current_process": {
+        "label": "P2b_pilot_idle",
+        "command": [
+          "/usr/local/pace-apps/spack/packages/linux-rhel9-x86_64_v3/none-none/cuda-13.0.1-ne4hey4ce57lmd34nixeikyfribdqln3/bin/nsys",
+          "profile",
+          "--sample=none",
+          "--cpuctxsw=none",
+          "--trace=cuda,nvtx",
+          "--cuda-graph-trace=node",
+          "--capture-range=cudaProfilerApi",
+          "--capture-range-end=stop",
+          "--output=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261204_job16636550_paired_pipeline_competition/c4096/profiles/P2b_pilot_idle",
+          "/tmp/h200_assets_3449576_16636550_welgn7x1/runtime/bin/python",
+          "/tmp/h200_independent_3449576_16636550_0/frozen/14424e93249c66c64d581a01df9a46548ca77123de4b6c2ef957e7ddb6384023/scripts/shoreline_competition_v3.py",
+          "--gpu-uuid",
+          "GPU-6e5475ca-a64d-a0ae-703f-11f530975536",
+          "--output",
+          "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261204_job16636550_paired_pipeline_competition/c4096/runs/P2b_pilot_idle",
+          "--decoder-sms",
+          "80",
+          "--config",
+          "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261204_job16636550_paired_pipeline_competition/c4096/configs/qwen32b_eager_b1_c4096_t3_memory_settle_v3.json",
+          "--treatment",
+          "idle",
+          "--generated-tokens",
+          "64",
+          "--external-profiler"
+        ],
+        "started_utc": "2026-12-05T02:39:30.434030+00:00",
+        "source_freeze_identity": "14424e93249c66c64d581a01df9a46548ca77123de4b6c2ef957e7ddb6384023",
+        "pid": 4146746
+      }
+    },
+    "prefill_traffic": {
+      "root": "h200/20261204_job16636550_paired_pipeline_prefill_traffic/c16384",
+      "pipeline_log_tail": "START inventory\nEND inventory complete 15.9\nSTART P4a_prefill_c16384_smoke\n",
+      "current_process": {
+        "label": "P4a_prefill_c16384_smoke",
+        "command": [
+          "/tmp/h200_assets_3449576_16636550_welgn7x1/runtime/bin/python",
+          "/tmp/h200_independent_3449576_16636550_1/frozen/14424e93249c66c64d581a01df9a46548ca77123de4b6c2ef957e7ddb6384023/scripts/h200_prefill_resident.py",
+          "--config",
+          "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261204_job16636550_paired_pipeline_prefill_traffic/c16384/configs/qwen32b_graph_b1_c16384_t3.json",
+          "--gpu-uuid",
+          "GPU-13c37dbe-a840-eba2-c9e5-9976e695fa0a",
+          "--output",
+          "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261204_job16636550_paired_pipeline_prefill_traffic/c16384/runs/P4a_prefill_c16384_smoke",
+          "--acquisition",
+          "0",
+          "--pilot"
+        ],
+        "started_utc": "2026-12-05T02:39:15.310927+00:00",
+        "source_freeze_identity": "14424e93249c66c64d581a01df9a46548ca77123de4b6c2ef957e7ddb6384023",
+        "pid": 4146627
+      }
+    }
+  }
+}
