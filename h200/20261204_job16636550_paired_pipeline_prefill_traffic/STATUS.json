@@ -1,0 +1,28 @@
+{
+  "status": "stopped_after_failed_or_partial_context",
+  "performance_qualified": false,
+  "next_context": 16384,
+  "rows": [
+    {
+      "context": 16384,
+      "root": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261204_job16636550_paired_pipeline_prefill_traffic/c16384",
+      "exit_code": 1,
+      "outcome": {
+        "status": "failed_or_partial",
+        "performance_qualified": false,
+        "error": "TimeoutExpired(['/tmp/h200_assets_3449576_16636550_welgn7x1/runtime/bin/python', PosixPath('/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/checkpoint_h200.py'), '--root', PosixPath('/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261204_job16636550_paired_pipeline_prefill_traffic/c16384'), '--message', 'H200 context-specific physical prefill: preserve fresh whole/chunk256 smoke and full64 reference', '--push'], 299.9999788417481)",
+        "traceback": "Traceback (most recent call last):\n  File \"/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/paired_pipeline_preparation_16616778/case.py\", line 175, in main\n    outcome = competition(worker,args.context) if args.kind == 'competition' else prefill_traffic(worker,args.context)\n  File \"/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/paired_pipeline_preparation_16616778/prefill_traffic.py\", line 35, in capture\n    publish(root,'H200 context-specific physical prefill: preserve fresh whole/chunk256 smoke and full64 reference')\n  File \"/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_priority_campaign.py\", line 148, in publish\n    subprocess.run([sys.executable, PACKAGE / 'scripts/checkpoint_h200.py', '--root', root,\n  File \"/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py\", line 505, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n  File \"/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py\", line 1154, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n  File \"/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py\", line 2047, in _communicate\n    self.wait(timeout=self._remaining_time(endtime))\n  File \"/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py\", line 1209, in wait\n    return self._wait(timeout=timeout)\n  File \"/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py\", line 1951, in _wait\n    raise TimeoutExpired(self.args, timeout)\nsubprocess.TimeoutExpired: Command '['/tmp/h200_assets_3449576_16636550_welgn7x1/runtime/bin/python', PosixPath('/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/checkpoint_h200.py'), '--root', PosixPath('/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261204_job16636550_paired_pipeline_prefill_traffic/c16384'), '--message', 'H200 context-specific physical prefill: preserve fresh whole/chunk256 smoke and full64 reference', '--push']' timed out after 299.9999788417481 seconds\n"
+      },
+      "command": [
+        "/tmp/h200_assets_3449576_16636550_welgn7x1/runtime/bin/python",
+        "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/paired_pipeline_preparation_16616778/case.py",
+        "--root",
+        "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261204_job16636550_paired_pipeline_prefill_traffic/c16384",
+        "--kind",
+        "prefill_traffic",
+        "--context",
+        "16384"
+      ]
+    }
+  ]
+}
