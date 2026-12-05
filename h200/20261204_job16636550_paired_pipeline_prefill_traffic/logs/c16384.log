@@ -1,0 +1,30 @@
+START inventory
+END inventory complete 15.9
+START P4a_prefill_c16384_smoke
+END P4a_prefill_c16384_smoke complete 259.64
+START P4a_prefill_c16384_smoke_hf
+END P4a_prefill_c16384_smoke_hf complete 88.38
+
+To https://github.com/yanggon-kim/26_memory_centric_gpu_h100.git
+   2f2286cd..02d31bd0  HEAD -> codex/h200-phase01
+{"commit": "02d31bd0143302e2f6a9bf8e8486b4fd2a7039ba", "remote_verified": true, "remote_verification_observations": [{"attempt": 0, "returncode": 0, "remote": "02d31bd0143302e2f6a9bf8e8486b4fd2a7039ba"}], "selected_files": 645, "omitted_raw_file_count": 0}
+Traceback (most recent call last):
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/paired_pipeline_preparation_16616778/case.py", line 194, in <module>
+    main(parser.parse_args())
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/paired_pipeline_preparation_16616778/case.py", line 175, in main
+    outcome = competition(worker,args.context) if args.kind == 'competition' else prefill_traffic(worker,args.context)
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/paired_pipeline_preparation_16616778/prefill_traffic.py", line 35, in capture
+    publish(root,'H200 context-specific physical prefill: preserve fresh whole/chunk256 smoke and full64 reference')
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_priority_campaign.py", line 148, in publish
+    subprocess.run([sys.executable, PACKAGE / 'scripts/checkpoint_h200.py', '--root', root,
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 505, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 1154, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 2047, in _communicate
+    self.wait(timeout=self._remaining_time(endtime))
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 1209, in wait
+    return self._wait(timeout=timeout)
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 1951, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['/tmp/h200_assets_3449576_16636550_welgn7x1/runtime/bin/python', PosixPath('/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/checkpoint_h200.py'), '--root', PosixPath('/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261204_job16636550_paired_pipeline_prefill_traffic/c16384'), '--message', 'H200 context-specific physical prefill: preserve fresh whole/chunk256 smoke and full64 reference', '--push']' timed out after 299.9999788417481 seconds
