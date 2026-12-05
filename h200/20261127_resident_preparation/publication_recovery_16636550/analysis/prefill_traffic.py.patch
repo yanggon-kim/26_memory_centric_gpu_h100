@@ -1,0 +1,36 @@
+--- R34/prefill_traffic.py
++++ candidate/prefill_traffic.py
+@@ -2,6 +2,7 @@
+ import time
+ from pathlib import Path
+ from h200_priority_campaign import config,load,write,sha,valid_tokens,publish,limitation
++from publication import journal
+ from h200_prefill_replay_review import qualify
+ from h200_ncu_read import parse_csv,resolve_report
+ 
+@@ -32,7 +33,7 @@
+     assert worker.reference(source,label),'Fresh full64 strict reference failed'
+     expected=load(source)
+     write(root/'results/prefill_smoke.json',dict(status='strict_full64_smoke_passed',run=str(source),sha256=sha(source),ordinary_latency_qualified=False))
+-    publish(root,'H200 context-specific physical prefill: preserve fresh whole/chunk256 smoke and full64 reference')
++    journal(root,'H200 context-specific physical prefill: preserve fresh whole/chunk256 smoke and full64 reference')
+     records=[];observed=[]
+     for acquisition in range(3):
+         for condition in CONDITIONS:
+@@ -42,7 +43,7 @@
+             if available(worker)<estimate+120:
+                 write(root/'results/prefill_traffic.json',dict(status='partial_budget',records=records,physical_comparison_complete=False,ordinary_latency=None,bandwidth_GB_s=None))
+                 limitation(root,'P4a_physical_budget','Next complete physical-prefill arm does not fit protected budget','results/prefill_traffic.json','Preserve every completed arm and app replay, no repetition-count trimming','Resume incomplete acquisition only in a fresh identified same-source cohort; no crossUUID pooling')
+-                publish(root,'H200 context-specific prefill traffic: publish partial budget disposition')
++                journal(root,'H200 context-specific prefill traffic: publish partial budget disposition')
+                 return dict(status='prefill_physical_partial_budget',performance_qualified=False)
+             label='P4a_prefill_c'+str(context)+'_a'+str(acquisition)+'_'+condition
+             target=root/'runs'/label;report=root/'profiles'/(label+'.ncu-rep')
+@@ -65,6 +66,6 @@
+             write(root/'results/prefill_traffic.json',dict(status='complete_capture_pending_external_review' if complete else 'partial_capture',records=records,physical_comparison_complete=complete,ordinary_latency=None,bandwidth_GB_s=None,primary_J_per_token=None,three_independent_acquisitions_per_arm=complete))
+             with (root/'analysis/report.md').open('a') as stream:stream.write('\n## '+label+'\n\n'+row['status']+'. '+row['scope']+' Evidence: results/'+label+'.json.\n')
+             if not passed:limitation(root,label,'Physical app-range counter/replay/output gate failed','results/'+label+'.json','Fresh strictHF, original full outputs and every per-pass selected range; no analytical-byte substitution','Inspect exact failed pass/NCU permission/range evidence before a distinct bounded repair; preserve completed arms')
+-            publish(root,'H200 context-specific physical-prefill '+label+': publish actual counter/replay disposition')
++            journal(root,'H200 context-specific physical-prefill '+label+': publish actual counter/replay disposition')
+             if not passed:return dict(status='prefill_physical_counter_or_replay_failed',performance_qualified=False)
+     return dict(status='prefill_physical_complete_pending_external_review',performance_qualified=False,independent_acquisitions=3,conditions=list(CONDITIONS))

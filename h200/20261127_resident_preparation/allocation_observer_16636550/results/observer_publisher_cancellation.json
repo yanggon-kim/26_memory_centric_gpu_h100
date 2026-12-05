@@ -1,0 +1,10 @@
+{
+  "observed_utc": "2026-12-05T02:49:30.770518+00:00",
+  "job_id": "16636550",
+  "limitation": "observer_checkpoint_lock_delayed_case_publication",
+  "evidence": "Own observer checkpoint PID144688 held h200_checkpoint.lock while GitLFS rev-list waited on shared storage. Allocated-node prefill checkpoint PID4152557 waited189seconds in ldlm_flock_completion; competition checkpoint PID4153606 also waited.",
+  "action": "Validated own observer publisher command and process group144688, sent SIGTERM to that group only. Numerical parent and both pipelines preserved. No index lock removed.",
+  "git_outcome": "Observer commit/push may have partially completed; reconcile local and remote SHA before any independent observer retry.",
+  "resume": "Give measurement publishers priority; avoid independent observer publication during active allocations. Preserve any timeout/failure and handle at terminal safe boundary.",
+  "scientific_qualification": false
+}

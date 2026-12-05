@@ -1,0 +1,19 @@
+--- R34/pipeline.py
++++ candidate/pipeline.py
+@@ -12,6 +12,7 @@
+ REPO=next(p for p in HERE.parents if (p/'.git').is_dir())
+ sys.path.insert(0,str(REPO/'scripts'))
+ from h200_priority_campaign import load,write,publish,limitation
++from publication import publish, journal
+ 
+ 
+ def contexts(kind):
+@@ -59,7 +60,7 @@
+             row=dict(context=context,root=str(root),exit_code=result.returncode,outcome=actual,command=list(map(str,command)))
+             rows.append(row)
+             write(args.root/'results/contexts.json',rows)
+-            publish(args.root,'H200 owned pipeline: publish actual context disposition before expansion')
++            journal(args.root,'H200 owned pipeline: publish actual context disposition before expansion')
+             passed=(actual['status']=='contention_clean_3x3x10_complete_pending_external_review' if args.kind=='competition'
+                     else actual['status']=='prefill_physical_complete_pending_external_review')
+             if result.returncode or not passed:

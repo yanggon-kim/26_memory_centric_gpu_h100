@@ -12,3 +12,6 @@ Both tracked pipelines launched after the initial checkpoint completed: competit
 
 
 Inventory: allocated pair topology NV18; driver RmProfilingAdminOnly:0. Actual profiler captures still required. Both cases have passed inventory; native80/52 split proof completed, idle real-decoder pilot and16K prefill smoke started. Evidence results/live_cases.json; no quantitative qualification inferred. Initial publication delay cleared when both children launched at02:38:38UTC.
+
+
+Terminal reconciliation: Slurm16636550 completed0:0 at03:15:18UTC; no policy preemption. Independent review reproduces three accepted contention pilots and16K smoke/full64 reference only. One clean idle arm cannot qualify a contrast; no16K physical NCU capture began. Four source/run archives verified. See allocation_closeout_16636550 and pipeline_review_16636550 for final scope, publication timeout evidence and bounded recovery. Observer Git writes are prohibited while future campaign parents are nonterminal.

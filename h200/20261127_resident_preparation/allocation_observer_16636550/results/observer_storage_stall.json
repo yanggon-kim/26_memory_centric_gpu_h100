@@ -1,0 +1,9 @@
+{
+  "observed_utc": "2026-12-05T02:48:53.981058+00:00",
+  "job_id": "16636550",
+  "classification": "observer_storage_stall",
+  "evidence": "Login-node ps: observer log reader PID156474 in cl_sync_io_wait after90seconds; observer publisher GitLFS rev-list PID150311 in cl_sync_io_wait after160seconds. Both handles remain live.",
+  "limitation": "Shared-storage latency delays observer reads and publication; no scientific performance effect or failed experiment is established by these observer waits.",
+  "tried": "Polled same live handles and inspected OS wait channels; no active writer killed or index lock removed.",
+  "resume": "Await reads and publisher; inspect allocated-node process state and retained case outputs. Preserve actual case timeouts if any."
+}

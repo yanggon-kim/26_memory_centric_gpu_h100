@@ -1,0 +1,5 @@
+
+
+## R34 16K prefill checkpoint timeout — 2026-12-05T02:52:30.389725+00:00
+
+Checkpoint timeout after engine smoke and full64 HF reference; physical NCU acquisitions not reached. No16K whole/chunk256 physical-traffic comparison or clean timing qualification. Completed smoke/reference and any failed publication remain evidence. Terminated own observer publisher only after detecting189seconds of prefill publication lock wait; parent measurement process and index locks preserved. The case subsequently recorded its declared300second checkpoint timeout. Resume: At terminal safe source boundary verify writers and Git/remote state, recover retained smoke/reference, version bounded checkpoint repair and reuse qualified prerequisite evidence. No observer publishing while measurement parents are active. Evidence: h200/20261127_resident_preparation/allocation_observer_16636550/results/prefill_checkpoint_timeout.json. The active case report remains parent-owned; its worker outcome records the timeout and observer comparison note is here for terminal reconciliation.

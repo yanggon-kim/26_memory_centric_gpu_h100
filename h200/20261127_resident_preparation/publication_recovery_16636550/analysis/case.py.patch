@@ -1,0 +1,28 @@
+--- R34/case.py
++++ candidate/case.py
+@@ -11,6 +11,7 @@
+ REPO = next(p for p in Path(__file__).resolve().parents if (p / '.git').is_dir())
+ sys.path.insert(0, str(REPO / 'scripts'))
+ from h200_priority_campaign import Worker, config, load, write, sha, publish, limitation, valid_tokens
++from publication import publish, journal
+ 
+ 
+ def admit(worker, seconds):
+@@ -90,7 +91,7 @@
+         rows.append(row)
+         write(root / 'results/contention_pilot.json', dict(status='partial_pilot', rows=rows,
+               quantitative_performance_qualified=False, physical_HBM_bytes=None))
+-        publish(root, 'H200 32B contention: preserve ' + treatment + ' actual placement/overlap pilot')
++        journal(root, 'H200 32B contention: preserve ' + treatment + ' actual placement/overlap pilot')
+         if not clock['passed']:
+             limitation(root, 'P2b_pilot_clock', 'Original 5% clock envelope failed; no unchanged retry or quantitative expansion',
+                        'results/contention_pilot.json', 'Bounded current-source disjoint80SM pilot with actual kernel placement/overlap and full64 correctness',
+@@ -156,7 +157,7 @@
+                     'Independent terminal review before a distinct versioned remedy; no favorable retry')
+             with (root/'analysis/report.md').open('a') as stream:
+                 stream.write('\n'+label+': ten timed trials retained; clock passed='+str(clock['passed'])+'. Clean step timing pending independent review; no goodput or physical HBM claim. Evidence: results/clean_comparison.json.\n')
+-            publish(root,'H200 owned contention: preserve complete clean acquisition arm')
++            journal(root,'H200 owned contention: preserve complete clean acquisition arm')
+             if not clock['passed']:return dict(status='contention_clean_clock_rejected',performance_qualified=False)
+     return dict(status='contention_clean_3x3x10_complete_pending_external_review',performance_qualified=False)
+ 
