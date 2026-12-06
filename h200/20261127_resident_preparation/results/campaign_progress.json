@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-06T01:47:19.420680+00:00",
+  "updated_utc": "2026-12-06T01:51:27.969246+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "closed_job_ids": [
@@ -1377,7 +1377,7 @@
   "next_job_id": null,
   "next_job_state": null,
   "next_scope": "Finish and review the currently submitted comparison; preserve and publish completed/partial cases at terminal boundaries, then select highest eligible unfinished row.",
-  "next_command": "Finalize reviewed evidence publication and source/archive handoffs before preparing successor",
+  "next_command": "flock -w60 .git/h200_checkpoint.lock git -c pull.rebase=false pull --ff-only",
   "next_prepared_command": "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B h200/20261127_resident_preparation/independent_cases_preparation_16530714/submit.py",
   "next_command_scope": "Read-only observation of queued job16364945; preserve submitted source/run roots. No GPU allocation or replacement inferred from timeout.",
   "next_scheduler_poll_due_utc": null,
@@ -1446,7 +1446,7 @@
     "historical_path_still_differs": true,
     "scope": "Already recovered alternative copy and original small bridge scopes verified. Prior72-serialization probe at historical path does not require new GPU recapture. No32B/local-intrusion transfer; no percentage increase."
   },
-  "latest_remote_progress_commit": "32eb870fd609ef6959fa447b9b237e665a331201",
+  "latest_remote_progress_commit": "65e4b1274e142273ae5070000cded6899463642b",
   "R22_closed_evidence": {
     "functional_pair": "12requests passed, archived5e7256475d35d3720a357dc93a2c85acbc65dfdfed537d56c24605b87398bc41",
     "semantic_capture": "Functional and structural review passed;386module paths observed,16producer/1008consumer kernels unassigned. Partial attribution only; archived10b0b33c52136334c9bc96114e572f5558ff0f84fb052142422d842d28e3fe4b",
@@ -1841,7 +1841,7 @@
   },
   "current_32K_physical_disposition": null,
   "current_4096_reference_disposition": null,
-  "next_exact_command": null,
+  "next_exact_command": "flock -w60 .git/h200_checkpoint.lock git -c pull.rebase=false pull --ff-only",
   "next_command_context": "Current parent terminal and independent reviews passed; preserve completed16Kphysical comparison; no repeated8Kcapture or arithmetic100retry",
   "current_requested_GPU_count": 2,
   "next_numerical_source_identity": "14424e93249c66c64d581a01df9a46548ca77123de4b6c2ef957e7ddb6384023",
@@ -1919,7 +1919,7 @@
   "last_closed_evidence": "h200/20261127_resident_preparation/allocation_closeout_16673999/results/closeout.json",
   "current_allocation_node": null,
   "current_allocation_observer": null,
-  "current_phase": "R35terminalreview_passed_publication_closeout",
+  "current_phase": "R35reviewed_closed_source_epoch_sealed",
   "current_results_root": "h200/20261205_job16673999_paired_pipeline",
   "current_source_identity": "14424e93249c66c64d581a01df9a46548ca77123de4b6c2ef957e7ddb6384023",
   "current_source_frozen_verified": true,
@@ -2183,15 +2183,17 @@
     "figure": "h200/20261127_resident_preparation/nvidia_curve_handoff_16673999/results/retained_eager_sm_curves_v2.png",
     "pdf": "h200/20261127_resident_preparation/nvidia_curve_handoff_16673999/results/retained_eager_sm_curves_v2.pdf",
     "review": "h200/20261127_resident_preparation/nvidia_curve_handoff_16673999/results/handoff_review.json",
-    "status": "presentation_ready_pending_safe_publication"
+    "status": "published_and_archived",
+    "archive": {
+      "root": "h200/20261127_resident_preparation/nvidia_curve_handoff_16673999",
+      "receipt": "h200/20261127_resident_preparation/nvidia_curve_handoff_16673999/results/archive_transfer_908404a185c2.json",
+      "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/nvidia_curve_handoff_16673999_908404a185c2.tar.gz",
+      "archive_sha256": "ff1842e1d74bf4720be1878624cc9dba5068cdd670ba9a925b58c7d49777e836",
+      "manifest_sha256": "06c53dfde5850c66cb6f5630630c87bd668a765aff7f8ea507c9c5c50fda1628",
+      "members_verified": 18
+    }
   },
-  "observer_pending_publication_roots": [
-    "h200/20261127_resident_preparation/pipeline_review_16673999",
-    "h200/20261127_resident_preparation/nvidia_curve_handoff_16673999",
-    "h200/20261127_resident_preparation/queue_watch_16673999",
-    "h200/20261127_resident_preparation/producer_phase_protocol_audit_16673999",
-    "h200/20261127_resident_preparation/producer_compute_phase_preparation_16673999"
-  ],
+  "observer_pending_publication_roots": [],
   "current_queue_watcher_tmux_window": "h200-watch-16673999",
   "current_queue_watcher_log": "h200/20261127_resident_preparation/queue_watch_16673999/results/watch.log",
   "current_queue_watcher_restart": "h200/20261127_resident_preparation/queue_watch_16673999/results/observer_restart.json",
@@ -2271,7 +2273,59 @@
       "elapsed_s": 2759,
       "accounting_utc": "16673999|COMPLETED|0:0|2026-12-06T00:54:22|2026-12-06T01:40:21|2759|atl1-1-02-014-2-0\n16673999.batch|COMPLETED|0:0|2026-12-06T00:54:22|2026-12-06T01:40:21|2759|atl1-1-02-014-2-0\n16673999.extern|COMPLETED|0:0|2026-12-06T00:54:22|2026-12-06T01:40:21|2759|atl1-1-02-014-2-0\n16673999.0|COMPLETED|0:0|2026-12-06T00:54:56|2026-12-06T01:40:21|2725|atl1-1-02-014-2-0\n"
     },
-    "verified_run_archives": 3
+    "verified_run_archives": 3,
+    "completed_unit_archives": [
+      {
+        "root": "h200/20261127_resident_preparation/source_epoch_preservation_14424_16673999",
+        "receipt": "h200/20261127_resident_preparation/source_epoch_preservation_14424_16673999/results/archive_transfer_a177ad0da8e2.json",
+        "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/source_epoch_preservation_14424_16673999_a177ad0da8e2.tar.gz",
+        "archive_sha256": "6eb9e7c5d1ee20408527a5f4faea707240d18335eb42c369c791281f1fd9f633",
+        "manifest_sha256": "470316fbe9b56f4746e71cd55184b756a3cb52f42161357f142419c29b12821d",
+        "members_verified": 338
+      },
+      {
+        "root": "h200/20261127_resident_preparation/pipeline_review_16673999",
+        "receipt": "h200/20261127_resident_preparation/pipeline_review_16673999/results/archive_transfer_5e9c5679333d.json",
+        "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/pipeline_review_16673999_5e9c5679333d.tar.gz",
+        "archive_sha256": "99f08297212e4d4a52295ef27b2d278408ac3e01d94028585edcd12518dd9fd9",
+        "manifest_sha256": "35e95e58268b9faa2f1d9371988cf5b0d361599563439a30ecc87a8fdb116444",
+        "members_verified": 20
+      },
+      {
+        "root": "h200/20261127_resident_preparation/nvidia_curve_handoff_16673999",
+        "receipt": "h200/20261127_resident_preparation/nvidia_curve_handoff_16673999/results/archive_transfer_908404a185c2.json",
+        "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/nvidia_curve_handoff_16673999_908404a185c2.tar.gz",
+        "archive_sha256": "ff1842e1d74bf4720be1878624cc9dba5068cdd670ba9a925b58c7d49777e836",
+        "manifest_sha256": "06c53dfde5850c66cb6f5630630c87bd668a765aff7f8ea507c9c5c50fda1628",
+        "members_verified": 18
+      },
+      {
+        "root": "h200/20261127_resident_preparation/queue_watch_16673999",
+        "receipt": "h200/20261127_resident_preparation/queue_watch_16673999/results/archive_transfer_7d508a541003.json",
+        "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/queue_watch_16673999_7d508a541003.tar.gz",
+        "archive_sha256": "0c1dd7dda8d9ba875883debeb1b7f5bd4b119b6cfb08cc7909671de8473c483b",
+        "manifest_sha256": "38570eb3e95b07ff1154ecfb796c2378901c0c099c373d6067f4d98607eb20b7",
+        "members_verified": 12
+      },
+      {
+        "root": "h200/20261127_resident_preparation/producer_phase_protocol_audit_16673999",
+        "receipt": "h200/20261127_resident_preparation/producer_phase_protocol_audit_16673999/results/archive_transfer_e112eb48ee10.json",
+        "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/producer_phase_protocol_audit_16673999_e112eb48ee10.tar.gz",
+        "archive_sha256": "6eb09c2d4cd92de5f9c1ab1d1c726b4499a4ba3b61ad152c12228ea98875e195",
+        "manifest_sha256": "03e2f4c5a84678fac26499f65e453d3a48b290bf8426e774bf241059533db9bd",
+        "members_verified": 4
+      },
+      {
+        "root": "h200/20261127_resident_preparation/producer_compute_phase_preparation_16673999",
+        "receipt": "h200/20261127_resident_preparation/producer_compute_phase_preparation_16673999/results/archive_transfer_febfef4c0531.json",
+        "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/producer_compute_phase_preparation_16673999_febfef4c0531.tar.gz",
+        "archive_sha256": "f1958c43846faa811a1139db6e1812d2920c2cad555584795d1eee533b022264",
+        "manifest_sha256": "21e88c915a1384ee086d88dc919bdd742f17eb7e054604f8da66005563419730",
+        "members_verified": 32
+      }
+    ],
+    "all_nine_archives_verified": true,
+    "source_epoch": "h200/20261127_resident_preparation/source_epoch_preservation_14424_16673999"
   },
   "R35_pre_closeout_display_alias_snapshot": {
     "current_start_utc": null,
