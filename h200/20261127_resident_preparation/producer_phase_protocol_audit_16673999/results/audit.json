@@ -1,0 +1,42 @@
+{
+  "status": "existing_producer_phase_protocol_audited",
+  "created_utc": "2026-12-05T05:32:14.395490+00:00",
+  "GPU_execution": false,
+  "queued_job_id": "16673999",
+  "queued_source_changed": false,
+  "input_sha256": {
+    "scripts/producer_prequeue_condition.py": "c63daaaed6c82cc4b37de734ad435d2be0c883c37dededb74a50f122d74fe88c",
+    "scripts/decode_precondition.py": "d9df402b9633a2a991436500e320433ee3560f7dbeaecf2cbb6ca2e60ec6e70a",
+    "scripts/h200_producer_timing_role.py": "74f28cd0134bff21b6ed5b0a5bc1f5490e86d8bc0be077d83e332d9883f24575",
+    "scripts/h200_review_producer_timing.py": "e56901c4cad90a71be5b06fe47b2d290d239ca57b3a8d9d177a9d114b73b4c4a",
+    "scripts/h200_producer_quant_budget.py": "02b24fc37191ee0fd874377612676ea8d81c90e9a0493ca1d211b7d70e413b18",
+    "h200/20261127_resident_preparation/producer_clock_diagnosis_16636550/results/retained_clock_diagnosis.json": "b13bc7deb69458cf8c7ba2ba1abc8d4879e6e19d4467030c2973c72ebdf889da",
+    "h200/20261127_resident_preparation/producer_clock_diagnosis_16636550/results/retained_reason_join.json": "40baca652d660a78c6e65ea30fc40afd7c464d9951e288370f93eded1b1e7ba0"
+  },
+  "existing_conditioner": {
+    "protocol": "producer_prequeue_memory_v1",
+    "seconds": 1.0,
+    "buffer_bytes": 268435456,
+    "workload": "fixed private-buffer FP32 transfer, not workload-matched prefill compute"
+  },
+  "actual_phase_order": [
+    "private memory conditioning",
+    "raw energy before read",
+    "run.json persistence",
+    "energy limitation check and sampling/observer setup",
+    "hardware_before",
+    "request submission",
+    "full prefill/native send work",
+    "hardware_after"
+  ],
+  "retained_clock_conclusion": "All18 pre-submit endpoints1980MHz; post-prefill1140-1350MHz and software power-cap bit4 observed in all18 windows. File-I/O relocation alone is not a demonstrated repair.",
+  "next_diagnostic_requirements": [
+    "Retain original5% clock/source/isolation and strict full64 dynamic+StaticHF gates; unchanged memory conditioning retry is ineligible.",
+    "Version and admit a bounded phase diagnostic only after current job terminal and source preserved.",
+    "Record read-only clock/power/reason samples around conditioning, host gap, actual submit and full prefill return; do not infer duty cycle from sparse samples.",
+    "Any compute surrogate is synthetic and must be declared separately; first qualify its clock behavior before integrating a conditioned producer pilot.",
+    "No system clock/power changes, endpoint filtering, posthoc normalization or unqualified producer ratio.",
+    "Reuse connector/semantic capture adapters; matched stock control, instrumentation calibration and replication remain unfinished."
+  ],
+  "qualification": "Source-protocol audit and retained evidence interpretation only; no new clock, producer latency, serving goodput, physical traffic or energy result."
+}

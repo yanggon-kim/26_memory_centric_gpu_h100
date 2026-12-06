@@ -1,0 +1,9 @@
+# Producer phase protocol audit while R35 waits
+
+No GPU work, activation or queued-source change. Exact input hashes and phase order are in results/audit.json. The current producer prequeue treatment wraps the one-second256MiB memory_settle_v3 transfer. It is not a prefill compute workload. The role then reads the raw energy counter, persists the in-progress run, performs host preparation and reads hardware_before before recording submit.
+
+The independently retained R31 diagnosis still governs: all18 pre-submit endpoints were1980MHz, with post-prefill1140–1350MHz and software power-cap events observed in every selected window. The source ordering identifies a phase to measure; it does not prove that file I/O caused the rejected clocks. Moving file I/O alone or repeating unchanged memory conditioning is not a demonstrated remedy.
+
+After current SM/traffic controls and terminal source preservation, admit a separately versioned bounded phase diagnostic. Preserve original5%clock, source, isolation and full64 strict dynamic/StaticHF gates. Capture read-only clocks, power and reason bits around conditioning, host gap, submit and prefill return. A synthetic compute surrogate, if tested, needs its own declaration and bounded GPU qualification before any conditioned producer cohort; it does not preserve the full model working set or ordinary TTFT. Never filter endpoints, normalize clocks after the fact or change system power/clocks.
+
+Existing connector and semantic capture adapters should be reused. A matched stock control, instrumentation calibration and independent replication remain required. Instrumented phase evidence, clean producer host latency, decoder step latency, end-to-end serving goodput, actual link traffic and primary energy remain separate quantities. No scientific coverage increase follows from this audit.

@@ -1,0 +1,74 @@
+{
+  "status": "independently_reviewed_sources_preserved_pending_final_handoff",
+  "job_id": "16673999",
+  "closed_utc": "2026-12-06T01:47:19.420680+00:00",
+  "accounting": {
+    "job_id": "16673999",
+    "previous_total": 55.08444444444443,
+    "added_gpu_hours": 1.5327777777777778,
+    "new_total": 56.61722222222221,
+    "accounted_once": true,
+    "gpu_count": 2,
+    "elapsed_s": 2759,
+    "accounting_utc": "16673999|COMPLETED|0:0|2026-12-06T00:54:22|2026-12-06T01:40:21|2759|atl1-1-02-014-2-0\n16673999.batch|COMPLETED|0:0|2026-12-06T00:54:22|2026-12-06T01:40:21|2759|atl1-1-02-014-2-0\n16673999.extern|COMPLETED|0:0|2026-12-06T00:54:22|2026-12-06T01:40:21|2759|atl1-1-02-014-2-0\n16673999.0|COMPLETED|0:0|2026-12-06T00:54:56|2026-12-06T01:40:21|2725|atl1-1-02-014-2-0\n"
+  },
+  "not_preempted": true,
+  "reviews": {
+    "c4096_pilot.json": {
+      "path": "h200/20261127_resident_preparation/pipeline_review_16673999/results/c4096_pilot.json",
+      "sha256": "931c3dec511f5d6807cb8f1c87fd83de0e567e44bb5517441e970fceed6e5e7c"
+    },
+    "c4096_clean.json": {
+      "path": "h200/20261127_resident_preparation/pipeline_review_16673999/results/c4096_clean.json",
+      "sha256": "3da312ec3912d1397b169dd4bd2c801327065a3760bc0c05bf6c33f6accd0538"
+    },
+    "c16384_prefill.json": {
+      "path": "h200/20261127_resident_preparation/pipeline_review_16673999/results/c16384_prefill.json",
+      "sha256": "2153f07155d4f1eead9c63f31b727f59370b428fc7535f872c544e16fbadf6ee"
+    }
+  },
+  "physical_summary": {
+    "path": "h200/20261127_resident_preparation/pipeline_review_16673999/results/c16384_physical_summary.json",
+    "sha256": "9fd27f545008271b956e3ba394da2942d55628c4bf5410ca2946b3405f5127cd"
+  },
+  "qualified_16K_physical_prefill_totals": true,
+  "qualified_32B_contention_contrast": false,
+  "contention_disposition": "Three placement pilots verified; acquisition0 three10trial arms retained; arithmetic1770\u20131980MHz rejected unchanged5%gate; incomplete3x3x10; no pooling",
+  "deferred": [
+    "C16384contention",
+    "C32704physical_prefill",
+    "producer_component_and_live_worker_comparisons"
+  ],
+  "source_preservation": {
+    "path": "h200/20261127_resident_preparation/source_epoch_preservation_14424_16673999/results/preservation.json",
+    "sha256": "5f0036305f9cd8b9c50d0c5bc78e9ea4fe986511e57cb1ecb0021a5f6fb31529"
+  },
+  "verified_run_archives": {
+    "h200/20261205_job16673999_paired_pipeline_competition": {
+      "root": "h200/20261205_job16673999_paired_pipeline_competition",
+      "receipt": "h200/20261205_job16673999_paired_pipeline_competition/results/archive_transfer_a13e4ff35e5f.json",
+      "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/20261205_job16673999_paired_pipeline_competition_a13e4ff35e5f.tar.gz",
+      "archive_sha256": "3ea0668bad7a1eb5076aeb1ae4315f0f652259b787ac93c488322464c9206667",
+      "manifest_sha256": "e915e6b25ab309975fbb5479612db20bb754c0873ff50f02a2e84da119638ef1",
+      "members_verified": 411
+    },
+    "h200/20261205_job16673999_paired_pipeline_prefill_traffic": {
+      "root": "h200/20261205_job16673999_paired_pipeline_prefill_traffic",
+      "receipt": "h200/20261205_job16673999_paired_pipeline_prefill_traffic/results/archive_transfer_e8fb4a4599b3.json",
+      "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/20261205_job16673999_paired_pipeline_prefill_traffic_e8fb4a4599b3.tar.gz",
+      "archive_sha256": "fcb2b5e2b162a49258ce3a89bbe4ecff16a80fdb6bbdb361710dae6ad76be00e",
+      "manifest_sha256": "ed4b0f8de630332cd8e9c4a2bb4dd057838740c6970280955e0daf12e9ba0110",
+      "members_verified": 519
+    },
+    "h200/20261205_job16673999_paired_pipeline": {
+      "root": "h200/20261205_job16673999_paired_pipeline",
+      "receipt": "h200/20261205_job16673999_paired_pipeline/results/archive_transfer_9b4ba6d68bd5.json",
+      "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/20261205_job16673999_paired_pipeline_9b4ba6d68bd5.tar.gz",
+      "archive_sha256": "cec58159bb06012c2f5432c1f85ef3356c278a578ce840d4fde5047e6f093684",
+      "manifest_sha256": "50f434561dd49bc1121dfea1708f038ccd5b31de44eb3862164ef246bb42f80c",
+      "members_verified": 19
+    }
+  },
+  "scope": "Physical whole/chunk256 selected16384-input prefill plus firsttoken totals only; no ordinaryTTFT,cleanlatency,BW,goodput or energy",
+  "next_required": "Publish reviewed16K comparison, preserve/archive source and terminal review, reconcile manifest, ff-onlypull at terminal boundary, select one sequential twoH200 successor with distinct bounded arithmetic50 pilot and unfinished32Kphysical traffic as eligible."
+}

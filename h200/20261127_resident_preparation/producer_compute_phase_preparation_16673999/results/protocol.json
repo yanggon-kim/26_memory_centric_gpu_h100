@@ -1,0 +1,53 @@
+{
+  "status": "CPU_prepared_not_activated_not_submitted",
+  "protocol": "synthetic_producer_clock_phase_v1",
+  "independent_processes": 3,
+  "arms": [
+    "idle",
+    "memory",
+    "gemm"
+  ],
+  "warmups_per_arm": 3,
+  "pilot_observations_per_arm": 3,
+  "stimulus_seconds": 1.0,
+  "nominal_host_gap_ms": 25,
+  "actual_endpoint_and_host_gap_timestamps_required": true,
+  "gemm_shape": [
+    16384,
+    5120,
+    5120
+  ],
+  "gemm_dtype": "bfloat16",
+  "gemm_fill": "ones",
+  "memory_bytes": 268435456,
+  "sampler_period_s": 0.025,
+  "process_timeout_s": 240,
+  "whole_pilot_admission_bound_s": 1080,
+  "qualified_model_or_performance_result": false,
+  "GPU_execution": false,
+  "queued_job_preserved": "16673999",
+  "activation_requirements": [
+    "Current job terminal, writers stopped, results reviewed/published/archived and exact source preserved.",
+    "Select next highest-priority eligible cases from actual completed R35 outcomes; do not delay unfinished primary controls.",
+    "Promote versioned runner/controller to a new frozen numerical source epoch; private entry refuses unfrozen execution.",
+    "Register the new runner in the next parent thermal guard using the retained patch, and test that exact future parent/case integration.",
+    "Wire through the existing Worker supervisor and owned single-GPU session; four240second process bounds plus120second margin must fit.",
+    "Test the exact future parent/case/thermal integration before GPU activation. Eight data contracts and ten provenance contracts (including a complete synthetic review fixture) pass. Real accounting/archive/GPU evidence and actual parent integration remain unvalidated.",
+    "Only after actual GPU pilot/source/sensor/phase review may a distinct conditioned producer/model pilot be proposed. Original5%clock and full64 dynamic/StaticHF gates remain unchanged."
+  ],
+  "resume_command": "/usr/bin/python3 -B -m unittest discover -s h200/20261127_resident_preparation/producer_compute_phase_preparation_16673999/candidate -p test_compute_phase.py -v",
+  "latest_CPU_checks": "results/CPU_checks_v5.json",
+  "native_memory_prerequisite": {
+    "entry": "shoreline_native.py",
+    "case": "stream_512mib",
+    "fraction": 1.0,
+    "warmups": 3,
+    "trials": 10,
+    "process_limit_s": 240,
+    "scope": "same-UUID/source fresh known-byte correctness only"
+  },
+  "independent_provenance_reader": "read_phase_provenance.py",
+  "independent_provenance_CPU_checks": "results/provenance_integration_CPU_checks.json",
+  "independent_provenance_integration_validated": false,
+  "independent_provenance_synthetic_fixture_validated": true
+}
