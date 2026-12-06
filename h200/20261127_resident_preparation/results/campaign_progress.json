@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-06T12:14:38.454015+00:00",
+  "updated_utc": "2026-12-06T22:52:07.876765+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "closed_job_ids": [
@@ -38,9 +38,10 @@
     "16616778",
     "16636550",
     "16673999",
-    "16698221"
+    "16698221",
+    "16710860"
   ],
-  "closed_allocated_gpu_hours": 58.68222222222221,
+  "closed_allocated_gpu_hours": 60.50222222222221,
   "families": [
     {
       "id": "P0",
@@ -195,9 +196,9 @@
       "id": "P2b",
       "status": "partial",
       "retained_original_scope_review": "h200/20261127_resident_preparation/memory_perturbation_reuse_review_16386463/results/review.json",
-      "current_32B_status": "R36qualified4Kconditioned_eager80_52SM_3x3x10;16Kpending",
-      "reason": "R36complete4K90timedtrials pass all strict gates. Memory100ratio1.66908[1.61654,1.72333]; arithmetic50ratio1.10958[1.08318,1.13662]. Original eager/UUID/source scope only; long context and mixed steps remain pending.",
-      "next": "Reuse qualifiedR36C4096; collect16Kdistinct arithmetic50comparison, then eligible fullGPU/producer controls; no unchanged4Kretry.",
+      "current_32B_status": "Separate qualified4K_R36_and16K_R37_eager80_52SM_3x3x10_cohorts",
+      "reason": "Both eager cohorts qualified separately. R37memory ratio1.623806[1.603899,1.643961]; arithmetic50ratio1.027354[0.955093,1.105083] spans unity. Mixed steps/dose/resource scope remains unfinished.",
+      "next": "Reuse qualified4K/16K; prioritize eligible producer/connector and worker comparisons, then remaining mixed-step/dose cases; no crossUUID/source pooling.",
       "R32_attempt": {
         "job_id": "16567079",
         "status": "native_split_passed_contention_context_startup_failed",
@@ -280,6 +281,24 @@
           16384
         ],
         "review": "h200/20261127_resident_preparation/pipeline_review_16698221/results/c4096_clean.json"
+      },
+      "R37_attempt": {
+        "job_id": "16710860",
+        "status": "independently_qualified_C16384_eager_contention",
+        "contexts": [
+          16384
+        ],
+        "treatments": [
+          "idle",
+          "memory100",
+          "arithmetic50"
+        ],
+        "qualification": true,
+        "reused_4K_R36": true,
+        "completed_contexts": [
+          16384
+        ],
+        "review": "h200/20261127_resident_preparation/pipeline_review_16710860/results/c16384_clean.json"
       }
     },
     {
@@ -351,9 +370,9 @@
     {
       "id": "P4a",
       "status": "partial",
-      "reason": "Retain earlier clock-rejected clean timing scopes. R33qualified8Kphysical totals and R35qualified16Kwhole/chunk2563captures/arm physical totals; no cleanTTFT/BW/energy inference.",
+      "reason": "8K_R33/16K_R35/32704_R37 physical whole/chunk256 cohorts qualified separately; R37selected-only history remains distinct. CleanTTFT/BW/energy and other chunk budgets remain unfinished.",
       "evidence": "h200/20261127_job16238357_priority/gpu1/results/prefill_CPU_review.json",
-      "next": "Reuse accepted8Kand16Kphysical cohorts separately. Next32704physical comparison plus remaining1024/4096chunk budgets, cleanTTFT and detailed attribution; no pooling acrossUUID/source.",
+      "next": "Reuse physical cohorts; producer/connector priority then remaining1024/4096chunk budgets, cleanTTFT and attribution; no crosscohort pooling.",
       "R33_physical_prefill": {
         "job_id": "16616778",
         "context": 8192,
@@ -433,6 +452,17 @@
         "required": 6,
         "qualified": false,
         "review": "h200/20261127_resident_preparation/pipeline_review_16698221/results/c32704_preempted.json"
+      },
+      "R37_attempt": {
+        "job_id": "16710860",
+        "status": "independently_qualified_C32704_physical_totals",
+        "context": 32704,
+        "capture_protocol": "resident_prefill_selected_v1",
+        "qualification": true,
+        "legacy32K_pooling": false,
+        "review": "h200/20261127_resident_preparation/pipeline_review_16710860/results/c32704_prefill.json",
+        "summary": "h200/20261127_resident_preparation/pipeline_review_16710860/results/c32704_physical_summary.json",
+        "ordinary_TTFT_qualified": false
       }
     },
     {
@@ -1115,7 +1145,7 @@
     "controlled_step_observed_live": true,
     "controlled_step": "16305398.1"
   },
-  "qualified_scientific_progress_estimate_percent": 32,
+  "qualified_scientific_progress_estimate_percent": 34,
   "progress_estimate_scope": "Approximate planning estimate of qualified scientific coverage; excludes queue time, CPU preparation and incomplete/unqualified GPU captures.",
   "latest_resident_16k_placement_reference": "h200/20261127_resident_preparation/results/combined_placement_verification_16327669_gpu0_b1_c16384.json",
   "latest_completed_full_GPU_context_comparison": {
@@ -1243,7 +1273,7 @@
     "basis": "R35 independently verified3acquisitions/arm16Kwhole/chunk256 physical DRAM/L2 totals adds one approximate planning point. Clock-rejected contention adds none; no family completion inferred."
   },
   "R18_verified_archives": "h200/20261127_resident_preparation/results/allocation_archive_receipts_16330883.json",
-  "latest_closed_job_id": "16698221",
+  "latest_closed_job_id": "16710860",
   "runtime_source_immutable_while_nonterminal": true,
   "B32_reference_component_refinement": "h200/20261127_resident_preparation/results/B32_reference_component_refinement_16330883.json",
   "R18_physical_logical_accounting": {
@@ -1389,7 +1419,7 @@
     "source": "h200/20261127_resident_preparation/allocation_closeout_16616778/results/closeout.json"
   },
   "latest_status": "R31 COMPLETED by controller after conditioned pilot clock rejection; functional checks passed; 29% qualified coverage",
-  "last_closed_job_id": "16698221",
+  "last_closed_job_id": "16710860",
   "last_closed_outcome": "COMPLETED0:0;16Kphysical_prefill_verified;4Kcontention_clock_rejected;32Kbudget_deferred",
   "last_closed_results": "h200/20261205_job16673999_paired_pipeline",
   "last_closed_archives": {
@@ -1419,12 +1449,12 @@
     }
   },
   "last_closed_bootstrap": "h200/20261205_job16673999_locality_stage",
-  "next_job_id": "16698221",
-  "next_job_state": "PENDING",
-  "next_scope": "Distinct arithmetic50clock-bounded4Kcontention plus unfinished32704physicalprefill; qualified8K/16Kreused",
-  "next_command": "Finish closeout archive handoff and ff-only pull; then prepare16Kcontention and an efficient32Kcompletion protocol without repeating qualified4K",
+  "next_job_id": "16710860",
+  "next_job_state": "RUNNING",
+  "next_scope": "Parent-owned GPU0 eager80SM16K only; reuse qualified4K; idle/memory100/arithmetic50nominal50%duty pilots and clean3x3x10; GPU1 optimized32704 whole/chunk256 selected-condition-only resident_prefill_selected_v1 physical-prefill3acq; no legacy32Kpooling. Journal intermediate arms; publish completed comparisons with tracked900second process groups. Wait all pipelines, thermal writers and publishers before archives. No clock-rejected producer/serving retry, no crossUUID pooling; step latency distinct from end-to-end goodput.",
+  "next_command": "/usr/bin/python3 -B h200/20261127_resident_preparation/allocation_closeout_16710860/publish_review.py",
   "next_prepared_command": "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B h200/20261127_resident_preparation/independent_cases_preparation_16530714/submit.py",
-  "next_command_scope": "Publish independently reviewed4Kcomparison, interrupted32Kscope, exact sources and verified run-archive receipts; finish completed-unit sealing before a successor",
+  "next_command_scope": "Follow existing tmux-owned five-minute observer; preserve submitted source and job",
   "next_scheduler_poll_due_utc": null,
   "next_scheduler_poll_not_before_utc": null,
   "next_scheduler_poll_interval_s": 300,
@@ -1438,7 +1468,7 @@
     "sha256": "3859810e8c2a7f31749b6957760e365776a08ea848f62758529c659e607f7b3e",
     "scope": "Live fields only; numerical evidence/family dispositions and scientific coverage unchanged"
   },
-  "next_required_action": "Publish R36private source, run submit.py --check-only, submit once, observe five-minute queue and actual allocation",
+  "next_required_action": "Publish reviewed comparisons and exact source, seal completed observer/review/source units, ff-only pull, then prepare one eligible producer/connector and worker successor",
   "last_scheduler_terminal_observation": {
     "job_id": "16567079",
     "state": "COMPLETED",
@@ -1532,7 +1562,7 @@
     "published_commit": "28b5c04c561a55b9f2ee85ce1cf7937680b86919",
     "archive_reverification": "h200/20261127_resident_preparation/results/prefill8k_archive_reverification_16372520.json"
   },
-  "next_job_scope": "Native fresh-thread diagnostic and bounded repaired32B eager80SM contention pilot; independent8K whole/chunk256 prefill physical DRAM/L2 captures3acquisitions/arm; no unchanged serving clock retry",
+  "next_job_scope": "Parent-owned GPU0 eager80SM16K only; reuse qualified4K; idle/memory100/arithmetic50nominal50%duty pilots and clean3x3x10; GPU1 optimized32704 whole/chunk256 selected-condition-only resident_prefill_selected_v1 physical-prefill3acq; no legacy32Kpooling. Journal intermediate arms; publish completed comparisons with tracked900second process groups. Wait all pipelines, thermal writers and publishers before archives. No clock-rejected producer/serving retry, no crossUUID pooling; step latency distinct from end-to-end goodput.",
   "next_job_source_commit": "17111940f31e43b3b4afbef122642bf57532b6c8",
   "previous_allocation_display_snapshot_16372520": {
     "known_closed_job_id": "16372520",
@@ -1645,42 +1675,58 @@
     },
     "scope": "Historical prior-allocation display fields, not current device or source evidence. Authoritative closeout recorded separately."
   },
-  "current_job_id": "16698221",
-  "current_job_state": "PREEMPTED",
-  "current_observed_state": "SUBMITTED_PENDING_LIVE_OBSERVATION",
+  "current_job_id": "16710860",
+  "current_job_state": "COMPLETED",
+  "current_observed_state": "RUNNING_BOTH_WORKERS_LAUNCHED",
   "current_allocation_active": false,
   "current_allocation_running": false,
   "current_allocated_gpu_count": 0,
-  "current_allocation_start": null,
-  "current_allocation_end": null,
-  "current_launch_cutoff": null,
-  "current_first_preemption_eligible": null,
-  "current_node": null,
-  "current_GPU_UUIDs": [],
-  "current_UUID_roles_verified": false,
-  "current_allocation_UUIDs_verified": false,
-  "current_submitted_source_commit": "6053d102b874cd5bad83226e91a68b596cb6cdd4",
+  "current_allocation_start": "2026-12-06T21:50:41+00:00",
+  "current_allocation_end": "2026-12-06T23:50:43+00:00",
+  "current_launch_cutoff": "2026-12-06T23:35:43+00:00",
+  "current_first_preemption_eligible": "2026-12-06T22:50:41+00:00",
+  "current_node": "atl1-1-02-012-16-0",
+  "current_GPU_UUIDs": [
+    "GPU-8e5cac81-cc9d-82dc-45a8-108649b3111e",
+    "GPU-d1f16788-6671-91c6-c6de-e02f74511741"
+  ],
+  "current_UUID_roles_verified": true,
+  "current_allocation_UUIDs_verified": true,
+  "current_submitted_source_commit": "cdef1e62592cc76f2a9ea9635855b59fd10f48c0",
   "current_source_frozen": false,
-  "current_expected_root": "h200/*_job16698221_paired_pipeline",
-  "current_bootstrap": "h200/*_job16698221_locality_stage",
-  "current_submission": "h200/20261127_resident_preparation/dose50_prefill32k_preparation_16673999/candidate/results/submission.json",
+  "current_expected_root": "h200/*_job16710860_paired_pipeline",
+  "current_bootstrap": "h200/20261206_job16710860_locality_stage",
+  "current_submission": "h200/20261127_resident_preparation/selected_prefill16k_preparation_16698221/candidate/results/submission.json",
   "current_scheduler_observation": null,
-  "current_startup_status": null,
-  "current_scope": "Parent-owned GPU0 eager80SM4K then16K idle/memory100/arithmetic50nominal50%duty pilots and clean3x3x10; GPU1 optimized32704 whole/chunk256 physical-prefill3acq. Journal intermediate arms; publish completed comparisons with tracked900second process groups. Wait all pipelines, thermal writers and publishers before archives. No clock-rejected producer/serving retry, no crossUUID pooling; step latency distinct from end-to-end goodput.",
-  "current_workers": null,
-  "current_frozen_numerical_source_identity": null,
-  "current_source_freeze_verification": null,
-  "current_source_commit_at_freeze": null,
+  "current_startup_status": "parent_admission_source_roles_and_children_recorded",
+  "current_scope": "Parent-owned GPU0 eager80SM16K only; reuse qualified4K; idle/memory100/arithmetic50nominal50%duty pilots and clean3x3x10; GPU1 optimized32704 whole/chunk256 selected-condition-only resident_prefill_selected_v1 physical-prefill3acq; no legacy32Kpooling. Journal intermediate arms; publish completed comparisons with tracked900second process groups. Wait all pipelines, thermal writers and publishers before archives. No clock-rejected producer/serving retry, no crossUUID pooling; step latency distinct from end-to-end goodput.",
+  "current_workers": [
+    {
+      "kind": "competition",
+      "root": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261206_job16710860_paired_pipeline_competition",
+      "pid": 956282,
+      "started_utc": "2026-12-06T21:59:36.013054+00:00"
+    },
+    {
+      "kind": "prefill_traffic",
+      "root": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261206_job16710860_paired_pipeline_prefill_traffic",
+      "pid": 956317,
+      "started_utc": "2026-12-06T21:59:36.330277+00:00"
+    }
+  ],
+  "current_frozen_numerical_source_identity": "f3cbd90fd542c3af0455601d33382a2045f5d0236fde3e18d8c2bf7e396aa6ad",
+  "current_source_freeze_verification": "Parent freeze_shoreline activated both sessions; observer verified recorded identities agree; independent terminal source audit remains required",
+  "current_source_commit_at_freeze": "99435d450c3805aceb9a06f1f3cd75644e0270fd",
   "current_prerequisite_evidence": null,
   "current_native_functional_disposition": null,
-  "current_comparison_disposition": null,
+  "current_comparison_disposition": "qualified_C16384_eager80_52SM_3x3x10",
   "current_8K_physical_disposition": null,
-  "next_job_duration_strategy": "Current two-H200 allocation requests2h30max/2hmin with15minute closeout reserve and both rejected nodes excluded. Preemption after first hour remains possible. Replacement only after terminal accounting; choose next duration from actual completed/remaining case budgets.",
+  "next_job_duration_strategy": "Current allocation is2h max/min with900second closeout reserve; preemption eligible after first hour. Sequential replacement only after terminal accounting and closeout.",
   "current_native_service_disposition": null,
   "current_2048_disposition": null,
-  "current_actual_end": null,
-  "current_results": "h200/*_job16698221_paired_pipeline",
-  "rough_qualified_scientific_coverage_percent": 32,
+  "current_actual_end": "2026-12-06T22:45:17+00:00",
+  "current_results": "h200/20261206_job16710860_paired_pipeline",
+  "rough_qualified_scientific_coverage_percent": 34,
   "current_queue_reason": null,
   "next_visible_scheduler_poll_not_before": null,
   "last_family_metadata_reconciliation": {
@@ -1692,12 +1738,41 @@
     ],
     "measurement_progress_changed": false
   },
-  "progress_percentage_interpretation": "Approximate qualified scientific subcase coverage; R36adds one qualified4K eager contention comparison. Not GPU utilization, jobs completed or fraction of fully completed families.",
+  "progress_percentage_interpretation": "Approximate qualified scientific subcase coverage; R37adds16Keagercontention and32Kphysicalprefill. Not runtime, capture count or fraction of fully completed families.",
   "current_start_utc": null,
   "current_preemption_eligible": null,
-  "current_gpu_uuids": [],
-  "current_children": [],
-  "observer_current_children": [],
+  "current_gpu_uuids": [
+    "GPU-8e5cac81-cc9d-82dc-45a8-108649b3111e",
+    "GPU-d1f16788-6671-91c6-c6de-e02f74511741"
+  ],
+  "current_children": [
+    {
+      "kind": "competition",
+      "root": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261206_job16710860_paired_pipeline_competition",
+      "pid": 956282,
+      "started_utc": "2026-12-06T21:59:36.013054+00:00"
+    },
+    {
+      "kind": "prefill_traffic",
+      "root": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261206_job16710860_paired_pipeline_prefill_traffic",
+      "pid": 956317,
+      "started_utc": "2026-12-06T21:59:36.330277+00:00"
+    }
+  ],
+  "observer_current_children": [
+    {
+      "kind": "competition",
+      "root": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261206_job16710860_paired_pipeline_competition",
+      "pid": 956282,
+      "started_utc": "2026-12-06T21:59:36.013054+00:00"
+    },
+    {
+      "kind": "prefill_traffic",
+      "root": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261206_job16710860_paired_pipeline_prefill_traffic",
+      "pid": 956317,
+      "started_utc": "2026-12-06T21:59:36.330277+00:00"
+    }
+  ],
   "observer_longoutput2048_16378164": {
     "status": "independently_qualified_and_archived",
     "completed_acquisitions": [
@@ -1871,16 +1946,21 @@
       "status": "full4096_dynamic_and_unchanged_StaticCache_reference_verified"
     }
   },
-  "current_32K_physical_disposition": null,
+  "current_32K_physical_disposition": "qualified_C32704_selected_protocol_3captures_per_arm_physical_totals_only",
   "current_4096_reference_disposition": null,
-  "next_exact_command": "timeout 25s squeue -h -j 16698221 -o '%i|%T|%l|%Q|%M|%R'",
-  "next_command_context": "All R36Slurmsteps terminal; no active/queued replacement yet. Never resubmit oldR36submit.py.",
+  "next_exact_command": "timeout 25s squeue -h -j 16710860 -o '%i|%T|%l|%Q|%M|%R'",
+  "next_command_context": "Follow existing five-minute watcher and inspect parent-owned startup evidence read-only",
   "current_requested_GPU_count": 2,
-  "next_numerical_source_identity": "14424e93249c66c64d581a01df9a46548ca77123de4b6c2ef957e7ddb6384023",
+  "next_numerical_source_identity": "f3cbd90fd542c3af0455601d33382a2045f5d0236fde3e18d8c2bf7e396aa6ad",
   "previous_allocation_closeout": "h200/20261127_resident_preparation/allocation_closeout_16530714/analysis/report.md",
   "current_requested_time_max": "02:00:00",
   "current_requested_time_min": "02:00:00",
-  "current_hardware_inventory": null,
+  "current_hardware_inventory": {
+    "topology": "h200/20261206_job16710860_paired_pipeline/environment/topology.json",
+    "link": "NV18",
+    "driver_profiling_admin_only": 0,
+    "actual_capture_permission_pending": true
+  },
   "next_job_exclude_nodes": [
     "atl1-1-02-014-9-0",
     "atl1-1-02-012-23-0"
@@ -1888,7 +1968,7 @@
   "current_native_metadata_disposition": null,
   "current_scheduler_verified_utc": null,
   "latest_manifest_evidence_audit": "h200/20261127_resident_preparation/manifest_evidence_audit_16386463/results/audit.json",
-  "current_queue_watcher": "h200/20261127_resident_preparation/queue_watch_16698221/watch.py",
+  "current_queue_watcher": null,
   "latest_evidence_summary": "h200/20261127_resident_preparation/campaign_summary_20261130_1730/analysis/report.md",
   "current_queue_priority": null,
   "prepared_P2b_candidate": "h200/20261127_resident_preparation/competition_lifecycle_preparation_16386463/results/CPU_contracts.json",
@@ -1900,13 +1980,13 @@
   "current_accounting_state": null,
   "current_accounting_evidence": null,
   "current_scheduler_visibility_status": null,
-  "current_state": "PREEMPTED",
+  "current_state": "COMPLETED",
   "current_expected_end_utc": null,
-  "current_asset_stage": null,
-  "current_stage": "queued_no_measurements",
+  "current_asset_stage": "node_local_assets_verified",
+  "current_stage": "independently_qualified_pending_unit_publication_and_sealing",
   "current_transport_component_disposition": null,
-  "current_parent_results": null,
-  "current_scheduler_observed_state": null,
+  "current_parent_results": "h200/20261206_job16710860_paired_pipeline",
+  "current_scheduler_observed_state": "RUNNING",
   "current_window32K_disposition": null,
   "current_active_timing_process": null,
   "current_4096_timing_disposition": null,
@@ -1931,8 +2011,14 @@
   },
   "current_queue_reason_last_observed": null,
   "current_frozen_source_identity": null,
-  "current_uuid_roles": {},
-  "current_case_roots": null,
+  "current_uuid_roles": {
+    "competition": "GPU-8e5cac81-cc9d-82dc-45a8-108649b3111e",
+    "prefill_traffic": "GPU-d1f16788-6671-91c6-c6de-e02f74511741"
+  },
+  "current_case_roots": {
+    "competition": "h200/20261206_job16710860_paired_pipeline_competition/c16384",
+    "prefill_traffic": "h200/20261206_job16710860_paired_pipeline_prefill_traffic/c32704"
+  },
   "R32_closed_evidence": {
     "closeout": "h200/20261127_resident_preparation/allocation_closeout_16567079/results/closeout.json",
     "serving_review": "h200/20261127_resident_preparation/finite_reader_repair_16567079/results/retained_acquisition_review.json",
@@ -1940,17 +2026,17 @@
     "scope": "Native split passed; contention context failed; serving39traces/full64 reference passed but original840-1980MHz clock envelope rejected. No scientific coverage increase.",
     "archives_verified": 3
   },
-  "current_source_identity_expected": "14424e93249c66c64d581a01df9a46548ca77123de4b6c2ef957e7ddb6384023",
+  "current_source_identity_expected": "f3cbd90fd542c3af0455601d33382a2045f5d0236fde3e18d8c2bf7e396aa6ad",
   "last_closed_evidence": "h200/20261127_resident_preparation/allocation_closeout_16673999/results/closeout.json",
-  "current_allocation_node": null,
-  "current_allocation_observer": null,
-  "current_phase": "R36queued:distinct_arithmetic50and32Kphysical_prefill",
-  "current_results_root": null,
-  "current_source_identity": null,
+  "current_allocation_node": "atl1-1-02-012-16-0",
+  "current_allocation_observer": "h200/20261127_resident_preparation/results/allocation_started_16710860.json",
+  "current_phase": "R37 workers launched:16K contention pilots and32K paired prefill smoke; actual measurement qualification pending",
+  "current_results_root": "h200/20261206_job16710860_paired_pipeline",
+  "current_source_identity": "f3cbd90fd542c3af0455601d33382a2045f5d0236fde3e18d8c2bf7e396aa6ad",
   "current_source_frozen_verified": false,
   "current_additional_case": null,
   "current_terminal_evidence": null,
-  "current_results_disposition": null,
+  "current_results_disposition": "running_no_new_qualified_comparison",
   "current_scheduled_allocation_end": null,
   "R33_closeout": {
     "review": "h200/20261127_resident_preparation/allocation_closeout_16616778/results/closeout.json",
@@ -1975,9 +2061,15 @@
     "GPU_validation_pending": true
   },
   "next_launch_preparation": "h200/20261127_resident_preparation/dose50_prefill32k_preparation_16673999",
-  "current_allocation_GPU_UUIDs": [],
-  "current_UUID_roles": null,
-  "current_launch_preparation": "h200/20261127_resident_preparation/dose50_prefill32k_preparation_16673999/candidate",
+  "current_allocation_GPU_UUIDs": [
+    "GPU-8e5cac81-cc9d-82dc-45a8-108649b3111e",
+    "GPU-d1f16788-6671-91c6-c6de-e02f74511741"
+  ],
+  "current_UUID_roles": {
+    "competition": "GPU-8e5cac81-cc9d-82dc-45a8-108649b3111e",
+    "prefill_traffic": "GPU-d1f16788-6671-91c6-c6de-e02f74511741"
+  },
+  "current_launch_preparation": "h200/20261127_resident_preparation/selected_prefill16k_preparation_16698221/candidate",
   "producer_clock_diagnosis": {
     "job_id": "16530714",
     "root": "h200/20261127_resident_preparation/producer_clock_diagnosis_16636550",
@@ -1989,41 +2081,31 @@
     "queued_job_source_unchanged": true
   },
   "previous_allocation_manifest_state": {
-    "current_job_id": "16673999",
-    "current_job_state": "COMPLETED",
-    "current_observed_state": "TERMINAL_INDEPENDENTLY_REVIEWED",
+    "current_job_id": "16698221",
+    "current_job_state": "PREEMPTED",
+    "current_observed_state": "SUBMITTED_PENDING_LIVE_OBSERVATION",
     "current_allocation_active": false,
     "current_allocation_running": false,
     "current_allocated_gpu_count": 0,
-    "current_allocation_start": "2026-12-06T00:54:22+00:00",
-    "current_allocation_end": "2026-12-06T01:40:21+00:00",
-    "current_launch_cutoff": "2026-12-06T02:39:24+00:00",
-    "current_first_preemption_eligible": "2026-12-06T01:54:22+00:00",
-    "current_node": "atl1-1-02-014-2-0",
-    "current_GPU_UUIDs": [
-      "GPU-6300ef52-c2c1-f9ea-1c11-38a886f00572",
-      "GPU-5ab89b6c-e4a6-4d35-9f7c-bd249ef49cb3"
-    ],
-    "current_UUID_roles_verified": true,
-    "current_allocation_UUIDs_verified": true,
-    "current_submitted_source_commit": "6b617d5654a9d2d20d6413b6332458353c8b3e7b",
-    "current_source_frozen": true,
-    "current_expected_root": "h200/20261205_job16673999_paired_pipeline",
-    "current_bootstrap": "h200/20261205_job16673999_locality_stage",
-    "current_submission": "h200/20261127_resident_preparation/publication_recovery_16636550/candidate/results/submission.json",
-    "current_scheduler_observation": {
-      "accounting_utc": "16673999|COMPLETED|0:0|2026-12-06T00:54:22|2026-12-06T01:40:21|2759|atl1-1-02-014-2-0\n16673999.batch|COMPLETED|0:0|2026-12-06T00:54:22|2026-12-06T01:40:21|2759|atl1-1-02-014-2-0\n16673999.extern|COMPLETED|0:0|2026-12-06T00:54:22|2026-12-06T01:40:21|2759|atl1-1-02-014-2-0\n16673999.0|COMPLETED|0:0|2026-12-06T00:54:56|2026-12-06T01:40:21|2725|atl1-1-02-014-2-0\n",
-      "parent_and_all_steps_terminal": true,
-      "no_live_login_campaign_writers": true
-    },
-    "current_startup_status": "node_local_assets_verified217.5seconds",
-    "current_scope": "Parent-owned GPU0 eager80SM4K then16K idle/memory/arithmetic pilots and clean3x3x10; GPU1 optimized16K then32704 whole/chunk256 physical-prefill3acq. Journal intermediate arms; publish completed comparisons with tracked900second process groups. Wait all pipelines, thermal writers and publishers before archives. No clock-rejected producer/serving retry, no crossUUID pooling; step latency distinct from end-to-end goodput.",
-    "current_workers": [],
-    "current_frozen_numerical_source_identity": "14424e93249c66c64d581a01df9a46548ca77123de4b6c2ef957e7ddb6384023",
-    "current_source_freeze_verification": {
-      "path": "h200/20261127_resident_preparation/source_epoch_preservation_14424_16673999/results/preservation.json",
-      "sha256": "5f0036305f9cd8b9c50d0c5bc78e9ea4fe986511e57cb1ecb0021a5f6fb31529"
-    },
+    "current_allocation_start": null,
+    "current_allocation_end": null,
+    "current_launch_cutoff": null,
+    "current_first_preemption_eligible": null,
+    "current_node": null,
+    "current_GPU_UUIDs": [],
+    "current_UUID_roles_verified": false,
+    "current_allocation_UUIDs_verified": false,
+    "current_submitted_source_commit": "6053d102b874cd5bad83226e91a68b596cb6cdd4",
+    "current_source_frozen": false,
+    "current_expected_root": "h200/*_job16698221_paired_pipeline",
+    "current_bootstrap": "h200/*_job16698221_locality_stage",
+    "current_submission": "h200/20261127_resident_preparation/dose50_prefill32k_preparation_16673999/candidate/results/submission.json",
+    "current_scheduler_observation": null,
+    "current_startup_status": null,
+    "current_scope": "Parent-owned GPU0 eager80SM4K then16K idle/memory100/arithmetic50nominal50%duty pilots and clean3x3x10; GPU1 optimized32704 whole/chunk256 physical-prefill3acq. Journal intermediate arms; publish completed comparisons with tracked900second process groups. Wait all pipelines, thermal writers and publishers before archives. No clock-rejected producer/serving retry, no crossUUID pooling; step latency distinct from end-to-end goodput.",
+    "current_workers": null,
+    "current_frozen_numerical_source_identity": null,
+    "current_source_freeze_verification": null,
     "current_source_commit_at_freeze": null,
     "current_prerequisite_evidence": null,
     "current_native_functional_disposition": null,
@@ -2031,15 +2113,12 @@
     "current_8K_physical_disposition": null,
     "current_native_service_disposition": null,
     "current_2048_disposition": null,
-    "current_actual_end": "2026-12-06T01:40:21+00:00",
-    "current_results": "h200/*_job16673999_paired_pipeline",
+    "current_actual_end": null,
+    "current_results": "h200/*_job16698221_paired_pipeline",
     "current_queue_reason": null,
-    "current_start_utc": "2026-12-06T00:54:22+00:00",
+    "current_start_utc": null,
     "current_preemption_eligible": null,
-    "current_gpu_uuids": [
-      "GPU-6300ef52-c2c1-f9ea-1c11-38a886f00572",
-      "GPU-5ab89b6c-e4a6-4d35-9f7c-bd249ef49cb3"
-    ],
+    "current_gpu_uuids": [],
     "current_children": [],
     "current_32K_physical_disposition": null,
     "current_4096_reference_disposition": null,
@@ -2049,66 +2128,49 @@
     "current_hardware_inventory": null,
     "current_native_metadata_disposition": null,
     "current_scheduler_verified_utc": null,
-    "current_queue_watcher": "h200/20261127_resident_preparation/queue_watch_16673999/watch.py",
+    "current_queue_watcher": "h200/20261127_resident_preparation/queue_watch_16698221/watch.py",
     "current_queue_priority": null,
     "current_scheduler_estimated_start": null,
     "current_scheduler_last_attempt_utc": null,
     "current_scheduler_visibility_limitation": null,
-    "current_accounting_state": "COMPLETED",
-    "current_accounting_evidence": {
-      "accounting_utc": "16673999|COMPLETED|0:0|2026-12-06T00:54:22|2026-12-06T01:40:21|2759|atl1-1-02-014-2-0\n16673999.batch|COMPLETED|0:0|2026-12-06T00:54:22|2026-12-06T01:40:21|2759|atl1-1-02-014-2-0\n16673999.extern|COMPLETED|0:0|2026-12-06T00:54:22|2026-12-06T01:40:21|2759|atl1-1-02-014-2-0\n16673999.0|COMPLETED|0:0|2026-12-06T00:54:56|2026-12-06T01:40:21|2725|atl1-1-02-014-2-0\n",
-      "parent_and_all_steps_terminal": true,
-      "no_live_login_campaign_writers": true
-    },
+    "current_accounting_state": null,
+    "current_accounting_evidence": null,
     "current_scheduler_visibility_status": null,
-    "current_state": "COMPLETED",
+    "current_state": "PREEMPTED",
     "current_expected_end_utc": null,
     "current_asset_stage": null,
-    "current_stage": "closed_no_allocated_devices",
+    "current_stage": "queued_no_measurements",
     "current_transport_component_disposition": null,
-    "current_parent_results": "h200/20261205_job16673999_paired_pipeline",
-    "current_scheduler_observed_state": "COMPLETED",
+    "current_parent_results": null,
+    "current_scheduler_observed_state": null,
     "current_window32K_disposition": null,
     "current_active_timing_process": null,
     "current_4096_timing_disposition": null,
     "current_queue_reason_last_observed": null,
     "current_frozen_source_identity": null,
-    "current_uuid_roles": {
-      "competition": "GPU-6300ef52-c2c1-f9ea-1c11-38a886f00572",
-      "prefill_traffic": "GPU-5ab89b6c-e4a6-4d35-9f7c-bd249ef49cb3"
-    },
+    "current_uuid_roles": {},
     "current_case_roots": null,
     "current_source_identity_expected": "14424e93249c66c64d581a01df9a46548ca77123de4b6c2ef957e7ddb6384023",
     "current_allocation_node": null,
     "current_allocation_observer": null,
-    "current_phase": "R35reviewed_closed_source_epoch_sealed",
-    "current_results_root": "h200/20261205_job16673999_paired_pipeline",
-    "current_source_identity": "14424e93249c66c64d581a01df9a46548ca77123de4b6c2ef957e7ddb6384023",
-    "current_source_frozen_verified": true,
+    "current_phase": "R36queued:distinct_arithmetic50and32Kphysical_prefill",
+    "current_results_root": null,
+    "current_source_identity": null,
+    "current_source_frozen_verified": false,
     "current_additional_case": null,
-    "current_terminal_evidence": {
-      "accounting_utc": "16673999|COMPLETED|0:0|2026-12-06T00:54:22|2026-12-06T01:40:21|2759|atl1-1-02-014-2-0\n16673999.batch|COMPLETED|0:0|2026-12-06T00:54:22|2026-12-06T01:40:21|2759|atl1-1-02-014-2-0\n16673999.extern|COMPLETED|0:0|2026-12-06T00:54:22|2026-12-06T01:40:21|2759|atl1-1-02-014-2-0\n16673999.0|COMPLETED|0:0|2026-12-06T00:54:56|2026-12-06T01:40:21|2725|atl1-1-02-014-2-0\n",
-      "parent_and_all_steps_terminal": true,
-      "no_live_login_campaign_writers": true
-    },
-    "current_results_disposition": "Physical whole/chunk256 selected16384-input prefill plus firsttoken totals only; no ordinaryTTFT,cleanlatency,BW,goodput or energy",
-    "current_scheduled_allocation_end": "2026-12-06T02:54:24+00:00",
-    "current_allocation_GPU_UUIDs": [
-      "GPU-6300ef52-c2c1-f9ea-1c11-38a886f00572",
-      "GPU-5ab89b6c-e4a6-4d35-9f7c-bd249ef49cb3"
-    ],
-    "current_UUID_roles": {
-      "competition": "GPU-6300ef52-c2c1-f9ea-1c11-38a886f00572",
-      "prefill_traffic": "GPU-5ab89b6c-e4a6-4d35-9f7c-bd249ef49cb3"
-    },
-    "current_launch_preparation": "h200/20261127_resident_preparation/publication_recovery_16636550/candidate",
-    "current_terminal_review_preparation": "h200/20261127_resident_preparation/pipeline_review_16673999/results/preparation.json",
-    "current_queue_watcher_tmux_window": "h200-watch-16673999",
-    "current_queue_watcher_log": "h200/20261127_resident_preparation/queue_watch_16673999/results/watch.log",
-    "current_queue_watcher_restart": "h200/20261127_resident_preparation/queue_watch_16673999/results/observer_restart.json",
-    "current_queue_follower_command": "/usr/bin/python3 -B -u h200/20261127_resident_preparation/queue_watch_16673999/follow.py",
-    "current_queue_follower_check": "h200/20261127_resident_preparation/queue_watch_16673999/results/follower_CPU_check.json",
-    "current_queue_watcher_status": "terminal_observer_exited"
+    "current_terminal_evidence": null,
+    "current_results_disposition": null,
+    "current_scheduled_allocation_end": null,
+    "current_allocation_GPU_UUIDs": [],
+    "current_UUID_roles": null,
+    "current_launch_preparation": "h200/20261127_resident_preparation/dose50_prefill32k_preparation_16673999/candidate",
+    "current_terminal_review_preparation": "h200/20261127_resident_preparation/pipeline_review_16698221/results/preparation.json",
+    "current_queue_watcher_tmux_window": "h200-watch-16698221",
+    "current_queue_watcher_log": "h200/20261127_resident_preparation/queue_watch_16698221/results/watch.log",
+    "current_queue_watcher_restart": null,
+    "current_queue_follower_command": "/usr/bin/python3 -B -u h200/20261127_resident_preparation/queue_watch_16698221/follow.py",
+    "current_queue_follower_check": null,
+    "current_queue_watcher_status": "terminal_observer_and_follower_stopped"
   },
   "R33_last_closed_alias_snapshot": {
     "latest_closed_job_id": "16616778",
@@ -2178,7 +2240,7 @@
     "scientific_progress_increased": false,
     "archives_verified": 4
   },
-  "current_terminal_review_preparation": "h200/20261127_resident_preparation/pipeline_review_16698221/results/preparation.json",
+  "current_terminal_review_preparation": "h200/20261127_resident_preparation/pipeline_review_16710860/results/preparation.json",
   "retained_NVIDIA_curve_handoff": {
     "report": "h200/20261127_resident_preparation/nvidia_curve_handoff_16673999/analysis/report.md",
     "evidence": "h200/20261127_resident_preparation/nvidia_curve_handoff_16673999/results/curves.json",
@@ -2198,14 +2260,14 @@
     }
   },
   "observer_pending_publication_roots": [
-    "h200/20261127_resident_preparation/queue_watch_16698221",
-    "h200/20261127_resident_preparation/pipeline_review_16698221"
+    "h200/20261127_resident_preparation/queue_watch_16710860",
+    "h200/20261127_resident_preparation/pipeline_review_16710860"
   ],
-  "current_queue_watcher_tmux_window": "h200-watch-16698221",
-  "current_queue_watcher_log": "h200/20261127_resident_preparation/queue_watch_16698221/results/watch.log",
+  "current_queue_watcher_tmux_window": "h200-watch-16710860",
+  "current_queue_watcher_log": "h200/20261127_resident_preparation/queue_watch_16710860/results/watch.log",
   "current_queue_watcher_restart": null,
   "producer_phase_protocol_audit": "h200/20261127_resident_preparation/producer_phase_protocol_audit_16673999/results/audit.json",
-  "current_queue_follower_command": "/usr/bin/python3 -B -u h200/20261127_resident_preparation/queue_watch_16698221/follow.py",
+  "current_queue_follower_command": "/usr/bin/python3 -B -u h200/20261127_resident_preparation/queue_watch_16710860/follow.py",
   "current_queue_follower_check": null,
   "prospective_producer_clock_phase_preparation": "h200/20261127_resident_preparation/producer_compute_phase_preparation_16673999/results/protocol.json",
   "R34_last_closed_alias_snapshot": {
@@ -2423,5 +2485,13 @@
     "all_six_archives_verified": true,
     "source_epoch_sealed": true,
     "review_remote_commit": "f5ba165a35bc6f0f716a0e26592f8a6d0ddbee7b"
-  }
+  },
+  "current_case_observer": "h200/20261127_resident_preparation/pipeline_review_16710860/results/live_case_observation.json",
+  "current_pilot_observer": "h200/20261127_resident_preparation/pipeline_review_16710860/results/three_pilots_observation.json",
+  "current_selected_protocol_GPU_validation": "First actual whole capture passed parent replay/counter gates; full external review pending",
+  "current_first_selected_capture_observer": "h200/20261127_resident_preparation/pipeline_review_16710860/results/first_selected_capture_observation.json",
+  "current_complete_clean_observer": "h200/20261127_resident_preparation/pipeline_review_16710860/results/complete_clean_capture_observation.json",
+  "current_completed_capture_remote_commit": "c496ae75d333f17bf94d98183d7e570b173e8425",
+  "current_remote_verified_utc": "2026-12-06T22:36:18.138932+00:00",
+  "current_complete_prefill_observer": "h200/20261127_resident_preparation/pipeline_review_16710860/results/complete_prefill_capture_observation.json"
 }

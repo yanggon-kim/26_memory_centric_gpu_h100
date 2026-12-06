@@ -1,0 +1,21 @@
+# R37 terminal-only review handoff; run from repository root.
+# 1. Verify the exact parent and all steps are terminal. Do not launch another campaign yet.
+TZ=UTC timeout 25s sacct -n -P -j 16710860 --format=JobIDRaw,State,ExitCode,Start,End,ElapsedRaw,NodeList
+# 2. Verify all parent/child/thermal/checkpoint/archive writers stopped. Finalize metadata before archiving.
+# 3. Verify all archive members against source files and destination hashes; preserve the frozen source epoch.
+# 4. Assign CASE_ROOT to the actual completed nested case path; do not use a wildcard as evidence.
+# 5. Use distinct output filenames for each context and review attempt; the readers refuse overwrite.
+/usr/bin/python3 -B h200/20261127_resident_preparation/pipeline_review_16710860/pilot_prefill_reader.py --kind competition --root "$CASE_ROOT" --output h200/20261127_resident_preparation/pipeline_review_16710860/results/c16384_pilot.json
+/usr/bin/python3 -B h200/20261127_resident_preparation/pipeline_review_16710860/clean_reader.py --root "$CASE_ROOT" --output h200/20261127_resident_preparation/pipeline_review_16710860/results/c16384_clean.json
+# For a complete physical-prefill comparison, select its actual c32704 root:
+/usr/bin/python3 -B h200/20261127_resident_preparation/pipeline_review_16710860/pilot_prefill_reader.py --kind prefill_traffic --root "$CASE_ROOT" --output h200/20261127_resident_preparation/pipeline_review_16710860/results/c32704_prefill.json
+# Partial cases: inspect the exact failure and retained files before choosing a reader.
+# An interrupted outcome requires a versioned independent reader for its actual failure;
+# never relax the complete six-capture or parent/source/archive gates.
+# 6. Charge this allocation once; retain unsuccessful/partial acquisitions without cross-UUID pooling.
+# 7. Publish completed comparisons, limitations, commands and archive receipts. Verify remote SHA.
+# 8. Only at this safe terminal boundary: pull --ff-only preserving local results; verify required ancestors.
+# 9. Choose one sequential successor using actual R37 qualification: unfinished arithmetic50 16K contention,
+#    unfinished32704selected-only physical prefill;reuse qualified8Kand16K, then eligible producer/connector and live-worker comparisons.
+#    Reuse accepted8Kand16Kphysicalprefill and eager SM curves; retain strict full64 dual-HF and clock gates.
+#    Keep decoder step latency separate from end-to-end goodput. Four/eight-GPU rows remain deferred.

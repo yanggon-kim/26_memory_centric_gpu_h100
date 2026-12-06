@@ -1,0 +1,32 @@
+{
+  "observed_utc": "2026-12-06T22:39:44.206872+00:00",
+  "status": "bounded_capture_still_running_warning_preserved",
+  "log": "h200/20261206_job16710860_paired_pipeline_prefill_traffic/c32704/logs/P4a_prefill_c32704_a2_chunk256.log",
+  "log_sha256": "658cff8f9df9bd67f1a1efb4e99c7ba86cfc913e6169f329c6546d5c5176bcd0",
+  "log_tail": " 12-06 17:36:13 [gpu_worker.py:619] CUDA graph pool memory: 0.1 GiB (actual), 0.1 GiB (estimated), difference: 0.0 GiB (4.0%).\nINFO 12-06 17:36:13 [jit_monitor.py:54] Kernel JIT monitor activated \u2014 Triton JIT compilations during inference will be logged as warnings.\nINFO 12-06 17:36:13 [core.py:302] init engine (profile, create kv cache, warmup model) took 23.25 s (compilation: 6.74 s)\nWARNING 12-06 17:36:13 [input_processor.py:274] Passing raw prompts to InputProcessor is deprecated and will be removed in v0.18. You should instead pass the outputs of Renderer.render_cmpl() or Renderer.render_chat().\nWARNING 12-06 17:36:13 [jit_monitor.py:103] Triton kernel JIT compilation during inference: _compute_slot_mapping_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.\nINFO 12-06 17:37:17 [loggers.py:271] Engine 000: Avg prompt throughput: 1031.3 tokens/s, Avg generation throughput: 1.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 15.5%, Prefix cache hit rate: 0.0%\nINFO 12-06 17:37:49 [loggers.py:271] Engine 000: Avg prompt throughput: 1026.1 tokens/s, Avg generation throughput: 2.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 15.5%, Prefix cache hit rate: 0.0%\n==PROF== Profiling \"range\" - 0: Application replay pass 1\n\n==WARNING== Launching the workload is taking more time than expected. If this continues to hang, terminate the profile and ensure the range is marked correctly before re-trying. See https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#replay for more details.\nINFO 12-06 17:39:33 [loggers.py:271] Engine 000: Avg prompt throughput: 314.4 tokens/s, Avg generation throughput: 0.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 15.5%, Prefix cache hit rate: 0.0%\n",
+  "latest_monitor": {
+    "unix_ns": 1796596784158983244,
+    "gpu_uuid": "GPU-d1f16788-6671-91c6-c6de-e02f74511741",
+    "pids": [
+      1056186
+    ],
+    "owned_ancestry": {
+      "1056186": true
+    },
+    "process_identities": {
+      "1056186": {
+        "Name": "python",
+        "Tgid": "1056186",
+        "PPid": "1056182",
+        "Uid": "3449576\t3449576\t3449576\t3449576",
+        "session_id": 1056123,
+        "process_group": 1056123
+      }
+    },
+    "sm_clock_mhz": 1980,
+    "memory_clock_mhz": 3201,
+    "temperature_c": 33,
+    "power_w": 153.954
+  },
+  "scope": "NCU slow-launch warning is not proof of a hang or a failed capture; retain1800second bound and require final output/replay/counter gates; no qualification claimed"
+}
