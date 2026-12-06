@@ -1,0 +1,3 @@
+# Owned contention and physical prefill pipelines
+
+GPU0: eager Qwen32B BF16 B1/full64 actual80/52SM idle/memory100/arithmetic50 nominal50%duty contention, three NSYS pilots then3 independent acquisitions x10 trials per treatment,16K only; qualified4K is reused. GPU1: optimized whole/chunk256 physical-prefill traffic at32704,three independent selected-condition-only app-range acquisitions per arm, resident_prefill_selected_v1; legacy32Kpartials are not pooled. Qualified8K and16K traffic are reused. All case processes are children of these tracked pipelines; parent waits for both before any archive. Physical counters, profiled time, clean step latency, serving goodput and energy remain distinct.
