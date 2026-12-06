@@ -1,0 +1,55 @@
+{
+  "status": "CPU_prepared_not_submitted_GPU_unvalidated",
+  "created_utc": "2026-12-06T23:06:10.146803+00:00",
+  "previous_job": "16710860",
+  "numerical_identity": "c35b614f3736c7083ef622aa2ec24a052d321c72afc89a625abb6b83d2a8e8fe",
+  "protocol": "synthetic_producer_clock_phase_v1",
+  "devices": 2,
+  "board_scope": "Independent UUID-specific native cohorts; labels producer_clock/consumer_clock do not denote running model workers",
+  "request": {
+    "GPUs": 2,
+    "CPUs": 8,
+    "host_memory_GiB": 32,
+    "time_max": "01:00:00",
+    "time_min": "01:00:00",
+    "closeout_reserve_s": 900
+  },
+  "per_board": {
+    "known_byte_control": "512MiB full-device copy,3warmups/10trials,correctness only",
+    "phase_processes": 3,
+    "arms": [
+      "idle",
+      "memory",
+      "gemm"
+    ],
+    "warmups_per_arm": 3,
+    "pilot_observations_per_arm": 3,
+    "actions_total": 54,
+    "process_bound_s": 240,
+    "whole_pilot_bound_s": 1080,
+    "inventory_plus_pilot_admission_s": 1380,
+    "GEMM_shape": [
+      16384,
+      5120,
+      5120
+    ],
+    "precision": "BF16",
+    "stimulus_s": 1,
+    "nominal_host_gap_ms": 25,
+    "sensor_period_ms": 25
+  },
+  "CPU_tests": 33,
+  "GPU_execution": false,
+  "model_loaded": false,
+  "producer_timing_qualified": false,
+  "serving_qualified": false,
+  "primary_energy": null,
+  "next_decision": "Independently review all phase endpoints, power-cap reasons and actual host gaps before proposing a distinct producer/model conditioning pilot. Preserve original5%clock and full64dualHF model gates.",
+  "no_repeat": [
+    "QualifiedR37 16Kcontention and32Kphysicalprefill",
+    "QualifiedR36 4Kcontention",
+    "Qualified8K/16Kphysicalprefill",
+    "QualifiedeagerSMcurves",
+    "Unchanged clock-rejected producer/serving comparisons"
+  ]
+}
