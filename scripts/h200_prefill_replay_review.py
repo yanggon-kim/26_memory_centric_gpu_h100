@@ -18,9 +18,17 @@ def qualify(base,expected_run,condition,gpu_uuid):
             assert output.resolve()==(base/path.stem).resolve()
             manifest_path=output/'prefill_resident.json';manifest=load(manifest_path)
             assert manifest['status']=='complete' and manifest['profile_condition']==condition
-            assert manifest['protocol']=='resident_prefill_v2'
+            selected=publication.get('selected_condition_only',False)
+            assert type(selected) is bool
+            protocol='resident_prefill_selected_v1' if selected else 'resident_prefill_v2'
+            assert manifest['protocol']==protocol and manifest.get('selected_condition_only',False)==selected
+            if selected:
+                assert manifest['condition_order']==[condition] and set(manifest['conditions'])=={condition}
+                arm=manifest['conditions'][condition]
+                assert arm['status']=='complete' and len(arm['warmups'])==len(arm['trials'])==3
             native_path=output/condition/'run.json';native=load(native_path)
             assert native['hardware']['uuid']==gpu_uuid and valid_tokens(native,expected['trials'][0]['output_ids'])
+            if selected:assert native['prefill_protocol']['version']==protocol
             case=native['cases'][0]
             assert case['prompt_ids']==expected['prompt_ids'] and case['prompt_sha256']==expected['prompt_sha256']
             assert (case['batch_size'],case['context_length'],case['generated_tokens'])==(1,expected['context_length'],64)

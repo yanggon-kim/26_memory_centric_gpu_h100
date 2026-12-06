@@ -30,7 +30,7 @@ def main(a):
         from h200_prefill_resident import main as native
         native(a)
         dump(publication,{'status':'complete','pass':index,'output':str(output),
-            'profile_condition':a.profile_condition,'finished_unix_ns':time.time_ns()})
+            'profile_condition':a.profile_condition,'selected_condition_only':getattr(a,'selected_condition_only',False),'finished_unix_ns':time.time_ns()})
     except BaseException as error:
         dump(publication,{'status':'failed','pass':index,'output':str(output),
             'profile_condition':a.profile_condition,'error':str(error),'traceback':traceback.format_exc()})
@@ -43,6 +43,7 @@ if __name__=='__main__':
     p.add_argument('--output',type=Path,required=True);p.add_argument('--acquisition',type=int,required=True)
     p.add_argument('--profile-condition',choices=('whole','chunk256','chunk1024','chunk4096','whole_end'),default='whole')
     p.add_argument('--full-conditions',action='store_true');p.add_argument('--external-profiler',action='store_true',required=True)
+    p.add_argument('--selected-condition-only',action='store_true')
     p.add_argument('--mode',choices=('timing',),default='timing');p.add_argument('--generated-tokens',type=int,default=64)
     p.add_argument('--batch',type=int);p.add_argument('--context',type=int);p.add_argument('--collect-worker-metadata',action='store_true')
     main(p.parse_args())

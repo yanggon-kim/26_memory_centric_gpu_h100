@@ -15,6 +15,16 @@ import time
 import traceback
 
 
+def condition_plan(context, pilot, profile_condition, selected_only, external_profiler):
+    choices=[('whole',context,True),('chunk256',256,False)]
+    if not pilot:choices.extend([('chunk1024',1024,False),('chunk4096',4096,False),('whole_end',context,True)])
+    if selected_only:
+        assert pilot and external_profiler, 'selected-only is a distinct profiled pilot protocol'
+        assert profile_condition in ('whole','chunk256')
+        choices=[row for row in choices if row[0]==profile_condition]
+    return choices
+
+
 @contextmanager
 def submission_clock(engine,hardware_sampler=None):
     original=engine.add_request;record={}
@@ -120,8 +130,11 @@ def main(a):
     assert cfg['batch_sizes']==[1] and len(cfg['context_lengths'])==1, 'prefill producer requires one batch-one workload shape'
     assert cfg['warmup_trials']==3 and cfg['trials'] in (3,10)
     assert not cfg['engine']['enforce_eager'] and not cfg.get('decode_conditioning')
+    selected_only=getattr(a,'selected_condition_only',False)
+    choices=condition_plan(cfg['context_lengths'][0],a.pilot,a.profile_condition,selected_only,a.external_profiler)
+    protocol='resident_prefill_selected_v1' if selected_only else 'resident_prefill_v2'
     records={};initialized=False;expected=None
-    manifest={'status':'running','protocol':'resident_prefill_v2','acquisition':a.acquisition,'conditions':records,
+    manifest={'status':'running','protocol':protocol,'selected_condition_only':selected_only,'acquisition':a.acquisition,'conditions':records,
         'profile_condition':a.profile_condition if a.external_profiler else None,
         'scope':'one resident full BF16 model per acquisition; cold means no prefix/KV reuse, not cold weights or forced cache flushing; instrumented policy/event/observer scopes'}
     def save():dump(a.output/'prefill_resident.json',manifest)
@@ -130,8 +143,6 @@ def main(a):
         nonlocal initialized,expected
         if not initialized:
             initialized=True;assert 'warmup0' in prefix and len(prompts)==1
-            choices=[('whole',len(prompts[0]),True),('chunk256',256,False)]
-            if not a.pilot:choices.extend([('chunk1024',1024,False),('chunk4096',4096,False),('whole_end',len(prompts[0]),True)])
             manifest['condition_order']=[c[0] for c in choices]
             for name,budget,whole in choices:
                 sub=output_dir/name;sub.mkdir(exist_ok=False)
@@ -146,7 +157,7 @@ def main(a):
                         assert result['output_ids']==expected,'chunked/full greedy output disagreement retained'
                 record['status']='complete';save()
         phase,index=('warmups',int(prefix.rsplit('warmup',1)[1])) if 'warmup' in prefix else ('trials',int(prefix.rsplit('measured',1)[1]))
-        return copy.deepcopy(records['whole'][phase][index])
+        return copy.deepcopy(records[manifest['condition_order'][0]][phase][index])
     baseline.run_trial=trial
     try:baseline.main(a)
     finally:baseline.run_trial=original
@@ -156,7 +167,7 @@ def main(a):
         case.update(trials=record['trials'],warmup_output_ids=[t['output_ids'] for t in record['warmups']],
             warmup_output_sha256=[t['output_sha256'] for t in record['warmups']],output_digests_identical=True)
         case['hardware_before_after_scope']='outer snapshots span the whole resident acquisition; use per-trial prefill/decode endpoints and sampled monitor for each condition'
-        data['prefill_protocol']={'version':'resident_prefill_v2','acquisition':a.acquisition,
+        data['prefill_protocol']={'version':protocol,'acquisition':a.acquisition,
             'condition':name,'budget':record['budget'],'whole':record['whole'],'full_model_loads_in_producer':1}
         dump(a.output/name/'run.json',data);baseline.validate(a.output/name)
         data.update(classification='measured-real-GPU-instrumented',baseline_comparison_eligible=False)
@@ -170,6 +181,7 @@ if __name__=='__main__':
     p.add_argument('--config',required=True);p.add_argument('--gpu-uuid',required=True)
     p.add_argument('--output',type=Path,required=True);p.add_argument('--acquisition',type=int,required=True)
     p.add_argument('--pilot',action='store_true');p.add_argument('--external-profiler',action='store_true')
+    p.add_argument('--selected-condition-only',action='store_true',help='Distinct profiler-only history; run only the selected whole/chunk256 condition')
     p.add_argument('--profile-condition',choices=('whole','chunk256','chunk1024','chunk4096','whole_end'),default='whole')
     p.add_argument('--mode',choices=['timing'],default='timing');p.add_argument('--generated-tokens',type=int,default=64)
     p.add_argument('--batch',type=int);p.add_argument('--context',type=int);p.add_argument('--collect-worker-metadata',action='store_true')
