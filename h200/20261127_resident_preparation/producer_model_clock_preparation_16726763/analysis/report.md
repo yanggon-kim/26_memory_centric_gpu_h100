@@ -1,0 +1,5 @@
+# Unactivated full-model prefill conditioning component
+
+Five CPU contract tests pass; no GPU launch or model integration is claimed. The component issues one separate exact16384-token whole-prompt request on the same stock engine and verifies its one greedy token before a future measured target request. It rejects active prior work, prefix reuse, eager/TP/precision changes and connector roles. It preserves failures without retry. Original64-token sampling is copied, not modified. Raw before/after clocks are retained.
+
+A fresh same-device full64 smoke and dynamic/StaticCache reference, target wrapper/controller, exact source freeze, ownership/thermal and deadline admission remain required before GPU activation. This changes cache/thermal history and offered time; no ordinary producer/serving/energy inference. The 5%clock and3x10performance gates remain binding. Use an independent missing physical-prefill case on the spare device after its own qualification. Do not launch the R38 submission command again.

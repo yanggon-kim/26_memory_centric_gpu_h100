@@ -1,0 +1,15 @@
+{
+  "status": "unactivated_request_priming_component_CPU_contracts_passed",
+  "created_utc": "2026-12-07T13:33:23.404551+00:00",
+  "CPU_tests": 5,
+  "GPU_execution": false,
+  "full_model_integration_validated": false,
+  "sources": {
+    "candidate/model_prefill_condition.py": "f41a2fc67bdcfa6999fa1406b8decbc97104b0c532584546e86912bc75eac6e2",
+    "candidate/test_model_prefill_condition.py": "544ae4994b7b091ed695a17502e5d4aaa96c941931ef99b60856d6eba6ddc77d"
+  },
+  "basis": "R38 independently verified native GEMM response did not establish a model clock remedy. Test actual model whole-prefill phase matching; never reinterpret synthetic clocks as model comparability.",
+  "scope": "Stock-only real full16384-token prompt conditioning request, one token, same engine, no prefix/KV reuse; outside target timing; target full64 dual-HF and unchanged5%clock gates remain mandatory. No connector roles admitted.",
+  "next_required": "Implement bounded target wrapper/controller with fresh owned-GPU smoke and dual-HF reference; integrate sampling/process ownership, deadline, source/thermal and pilot budget gates. Select eligible spare-device missing physical-prefill comparison. CPU-validate and publish before one sequential Slurm submission.",
+  "exact_next_command": "/usr/bin/python3 -B -m unittest discover -s h200/20261127_resident_preparation/producer_model_clock_preparation_16726763/candidate -p test_*.py -v"
+}
