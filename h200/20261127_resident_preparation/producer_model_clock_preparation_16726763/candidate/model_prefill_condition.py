@@ -15,7 +15,8 @@ CONFIG = dict(protocol='same_engine_full_prompt_prequeue_v1', seed=20261013,
 
 
 def prime(engine, sampling, prompt_ids, expected_first_token, request_id,
-          synchronize, hardware_sampler, *, effective_settings, role, clock=time.time_ns):
+          synchronize, hardware_sampler, *, effective_settings, role, clock=time.time_ns,
+          observe=None):
     """Drain one separate whole-prompt request before a target's timing window.
 
     All checks fail closed. A failed request stays available to the owned-engine
@@ -44,6 +45,18 @@ def prime(engine, sampling, prompt_ids, expected_first_token, request_id,
     outputs=engine.step()
     synchronize()
     ended=clock(); after=hardware_sampler()
+    raw=dict(request_id=request_id, internal_request_id=internal,
+        expected_first_token=expected_first_token, prompt_tokens=len(prompt_ids),
+        started_unix_ns=started, completed_unix_ns=ended,
+        hardware_before=before,hardware_after=after,
+        unfinished_after=engine.has_unfinished_requests(),
+        outputs=[dict(request_id=o.request_id,finished=o.finished,num_cached_tokens=o.num_cached_tokens,
+            prompt_token_ids=list(o.prompt_token_ids),
+            selected_outputs=[dict(token_ids=list(item.token_ids),finish_reason=item.finish_reason) for item in o.outputs])
+            for o in outputs])
+    # The caller buffers this record in memory and publishes it after the target
+    # or failure. No file I/O is inserted between conditioning and the target.
+    if observe is not None: observe(raw)
     assert not engine.has_unfinished_requests(), 'whole one-token prefill must drain in one step'
     assert len(outputs)==1 and outputs[0].request_id==request_id
     output=outputs[0]

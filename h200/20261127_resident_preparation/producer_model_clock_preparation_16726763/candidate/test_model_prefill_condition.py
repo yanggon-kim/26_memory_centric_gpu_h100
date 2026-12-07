@@ -53,5 +53,11 @@ class Contract(unittest.TestCase):
             self.setUp();setattr(self.s,key,value)
             with self.assertRaises(AssertionError):self.run_prime()
             self.assertEqual(self.e.calls,[])
+    def test_wrong_token_record_is_available_before_rejection(self):
+        self.e.mutate=lambda o:setattr(o.outputs[0],'token_ids',[43])
+        raw=[]
+        with self.assertRaises(AssertionError):self.run_prime(observe=raw.append)
+        self.assertEqual(raw[0]['expected_first_token'],42)
+        self.assertEqual(raw[0]['outputs'][0]['selected_outputs'][0]['token_ids'],[43])
 
 if __name__=='__main__':unittest.main()
