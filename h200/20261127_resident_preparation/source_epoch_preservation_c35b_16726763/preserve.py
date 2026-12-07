@@ -1,0 +1,67 @@
+"""Preserve the declared R38 sources after terminal accounting; no GPU work."""
+import datetime as dt
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+HERE = Path(__file__).resolve().parent
+REPO = next(p for p in HERE.parents if (p / '.git').is_dir())
+PREP = HERE.parent / 'producer_clock_activation_16710860/candidate'
+NUM = 'c35b614f3736c7083ef622aa2ec24a052d321c72afc89a625abb6b83d2a8e8fe'
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def main():
+    raw = subprocess.check_output(['timeout', '25s', 'sacct', '-n', '-P', '-j',
+        '16726763', '-o', 'JobIDRaw,State,ExitCode,Start,End,ElapsedRaw,NodeList'], text=True)
+    rows = [line.split('|') for line in raw.splitlines() if line.strip()]
+    assert len([r for r in rows if r[0] == '16726763']) == 1
+    terminal = {'COMPLETED','FAILED','PREEMPTED','CANCELLED','TIMEOUT','OUT_OF_MEMORY',
+                'NODE_FAIL','BOOT_FAIL','DEADLINE','REVOKED'}
+    assert all((r[0] == '16726763' or r[0].startswith('16726763.')) and
+               r[1].split()[0].rstrip('+') in terminal for r in rows)
+    declaration = json.loads((PREP / 'results/activation.json').read_text())
+    files = declaration['numerical_files']
+    assert declaration['numerical_identity'] == NUM
+    assert hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest() == NUM
+    actual = {str(p.relative_to(REPO)): sha(p) for folder in ('scripts','configs','patches')
+              for p in (REPO/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts
+              and p.suffix in ('.py','.sh','.cu','.json','.txt','.patch')}
+    assert actual == files and len(files) == 325
+    private = declaration['orchestration_files']
+    assert len(private) == 14 and all(sha(PREP/name) == value for name,value in private.items())
+    for folder in ('results','analysis','numerical','private'):
+        (HERE/folder).mkdir(exist_ok=False)
+    records = []
+    for category, source_root, mapping in [('numerical',REPO,files),('private',PREP,private)]:
+        for name, expected in sorted(mapping.items()):
+            source = source_root/name
+            target = HERE/category/name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source,target)
+            assert sha(source) == sha(target) == expected
+            records.append(dict(category=category,original=str(source.relative_to(REPO)),
+                                preserved=str(target.relative_to(HERE)),sha256=expected,
+                                bytes=target.stat().st_size))
+    record = dict(created_utc=dt.datetime.now(dt.timezone.utc).isoformat(),job_id='16726763',
+        numerical_identity=NUM,numerical_files=len(files),private_files=len(private),records=records,
+        accounting=raw,source_declaration=str((PREP/'results/activation.json').relative_to(REPO)),
+        source_declaration_sha256=sha(PREP/'results/activation.json'),
+        preservation_script_sha256=sha(__file__),GPU_execution=False,
+        status='exact_declared_sources_preserved_after_terminal_parent')
+    (HERE/'results/preservation.json').write_text(json.dumps(record,indent=2)+'\n')
+    (HERE/'analysis/report.md').write_text('# R38 source preservation\n\n'
+        'After terminal parent and step accounting, preserved all325 declared numerical files '
+        'and14 private orchestration files. Every original and copy matches its declared SHA256. '
+        'No GPU execution or scientific qualification. Reproduction: `/usr/bin/python3 -B '+
+        str((HERE/'preserve.py').relative_to(REPO))+'` (exclusive outputs).\n')
+    print({k:record[k] for k in ('status','numerical_files','private_files','GPU_execution')})
+
+
+if __name__ == '__main__':
+    main()

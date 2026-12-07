@@ -1,0 +1,10 @@
+# Exact parent/all steps first; preserve any active or queued job.
+TZ=UTC timeout 25s sacct -n -P -j 16726763 --format=JobIDRaw,State,ExitCode,Start,End,ElapsedRaw,NodeList
+# Require all writers stopped and full source/archive checksum checks.
+# Set CASE_ROOT and PARENT_ROOT to exact observed paths, not wildcard expansions.
+# Producer-clock board (native stimulus only):
+/usr/bin/python3 -B h200/20261127_resident_preparation/pipeline_review_16726763/read_phase_provenance.py --job-id 16726763 --parent-kind producer_clock --root "$CASE_ROOT" --parent-root "$PARENT_ROOT" --declaration h200/20261127_resident_preparation/producer_clock_activation_16710860/candidate/results/activation.json --output h200/20261127_resident_preparation/pipeline_review_16726763/results/producer_clock.json
+# Consumer-clock board: set its own exact CASE_ROOT first.
+/usr/bin/python3 -B h200/20261127_resident_preparation/pipeline_review_16726763/read_phase_provenance.py --job-id 16726763 --parent-kind consumer_clock --root "$CASE_ROOT" --parent-root "$PARENT_ROOT" --declaration h200/20261127_resident_preparation/producer_clock_activation_16710860/candidate/results/activation.json --output h200/20261127_resident_preparation/pipeline_review_16726763/results/consumer_clock.json
+# Outputs are exclusive. If partial/failed, retain evidence and add a versioned outcome-specific reader.
+# Independently review native clock response before proposing any distinct full-model conditioning pilot.

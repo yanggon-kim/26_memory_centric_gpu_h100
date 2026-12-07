@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-12-07T00:26:42.295734+00:00",
+  "scope": "observer repository read; no measurement claim",
+  "job_id": 16726763,
+  "evidence": " 407434       1 I    cl_sync_io_wait          cat AGENTS.md\n4103701 1552842 Ss+  poll_schedule_timeout.co /usr/bin/python3 -B -u /storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/queue_watch_16726763/watch.py\n4103709 1598704 Ss   hrtimer_nanosleep        tail -n +2 -F /storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/queue_watch_16726763/results/watch.log\n",
+  "affected_command": "cat AGENTS.md",
+  "attempted_action": "SIGTERM sent to read-only shell and cat; cat remains waiting for filesystem I/O",
+  "limits": "No evidence that numerical execution or scheduler polling is affected; job remains pending in separate watcher.",
+  "resume": "Recheck process termination and filesystem responsiveness before relying on this read; do not restart the queued job.",
+  "resolution": {
+    "observed_at": "2026-12-07T00:44:00.362095+00:00",
+    "process_407434_absent": true,
+    "read_tool_session": 46079,
+    "read_tool_exit_code": 143,
+    "filesystem_responsiveness_not_generalized": true
+  }
+}
