@@ -1,0 +1,11 @@
+# R40 bounded serialized startup repair
+
+R39 job16751742 retained two startup timeouts and an NCU shutdown-log hash discrepancy, published at cafe012b7ed7934acf919fe1adfa61662da8c3af. All seven archives were strictly verified. No R39 clock rejection or physical traffic comparison was qualified.
+
+This distinct source epoch repairs timeout cleanup to stop all live owned process-group members before log hashing. Four real-process CPU regressions exercise delayed shutdown writes, a SIGTERM-resistant orphan, own-group rejection and the actual supervisor log hash. The first draft test relied on a fixed short pre-cleanup write delay; it was revised to test post-cleanup stability under a continuous writer. No GPU evidence follows.
+
+A constructor wrapper records startup stages and60-second Python stack dumps; it forwards model settings unchanged and cancels timer output when initialization returns, before priming/target windows. NCU startup is serialized after a same-job/source marker verifies the model worker numerical groups stopped. Fresh smoke/HF prerequisites may progress on both GPUs concurrently. This tests the concurrency hypothesis; it does not establish it as the cause. All timings remain instrumented and existing correctness/clock/replay gates bind.
+
+41CPU checks passed, including actual batch entry path, exact prior partial-closeout/source/archive prerequisites, private/canonical module equality, frozen dispatch, unchanged clock rejection, replay/prefix/output gates, timer lifecycle and serialized admission. Source333files, private28files, identity 579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770. See candidate/results/CPU_checks.json and results/preparation.json. Submission is separate and exactly once after source publication, empty queue and strict previous-closeout checks.
+
+One two-H200 job,2hmaximum/1hminimum,15-minute reserve. Preserve failures, no unchanged retries or unsupported scope expansion. Campaign qualified coverage remains approximately34%. After actual terminal review publish the comparison, then continue producer/connector breakdown, full-versus-restricted decode-worker and eligible long-context/serving priorities. Four/eightGPU rows deferred.

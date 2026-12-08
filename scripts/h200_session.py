@@ -342,13 +342,16 @@ def run(root, label, command, timeout=900, gpu=False, env=None, actor_completion
                         raise subprocess.TimeoutExpired(row['command'],limit)
             row.update(exit_code=code, status='complete' if code == 0 else 'failed')
         except subprocess.TimeoutExpired:
-            os.killpg(process.pid, signal.SIGTERM)
-            try:
-                process.wait(timeout=15)
-            except subprocess.TimeoutExpired:
-                os.killpg(process.pid, signal.SIGKILL)
-                process.wait()
+            from h200_process_group import stop
+            row['process_group_cleanup'] = stop(process)
             row.update(status='timeout', exit_code=process.returncode)
+        # A launcher can exit while descendants still own its output stream.
+        # Such an attempt cannot pass process provenance, even with exit zero.
+        from h200_process_group import members, stop
+        if members(process.pid):
+            row['process_group_cleanup'] = stop(process)
+            if row['status'] != 'timeout':
+                row.update(status='rejected', reason='launcher exited with live process-group descendants')
         if monitor:
             row['monitor'] = monitor.finish()
             if monitor.failure:

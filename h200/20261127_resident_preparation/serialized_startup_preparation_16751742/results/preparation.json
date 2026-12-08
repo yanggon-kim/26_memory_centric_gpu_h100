@@ -1,0 +1,22 @@
+{
+  "status": "CPU_validated_not_GPU_validated",
+  "created_utc": "2026-12-08T00:19:52.305293+00:00",
+  "preceding_job": "16751742",
+  "preceding_remote": "cafe012b7ed7934acf919fe1adfa61662da8c3af",
+  "numerical_identity": "579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770",
+  "numerical_files": 333,
+  "private_files": 28,
+  "CPU_tests": 41,
+  "GPUs": 2,
+  "time_max_s": 7200,
+  "time_min_s": 3600,
+  "closeout_reserve_s": 900,
+  "model_case": "Fresh16Koptimizedfull64 smoke, strict HF, one stock full-model priming clock pilot under startup diagnostic wrapper; unchanged480s target limit and5%clock gates",
+  "traffic_case": "Fresh8Kwhole/chunk1024full64 smoke and strictHF concurrently; firstNCU waits for model release after every numerical process group stopped.60sstack dumps during LLM initialization;3independentcaptures perarm if gates pass, no unchanged retry",
+  "cleanup": "Whole owned process group must be stopped before log hash; unresolved cleanup fails closed",
+  "instrumentation": "Startup wrapper records stage timestamps and60sPython stacks; timer canceled at LLMinit return before conditioning-target windows. All pilot timings instrumented; no clean timing/serving/energy claim",
+  "hypothesis": "R39 concurrent NCU/optimized startup may have interacted; not established. Serialization and stack evidence distinguish next failure phase.",
+  "no_gpu_evidence": true,
+  "deferred": "Four/eightGPUs and optional TP; no automatic connector or3x10timing expansion",
+  "next_command": "/usr/bin/python3 -B h200/20261127_resident_preparation/serialized_startup_preparation_16751742/candidate/submit.py --check-only"
+}

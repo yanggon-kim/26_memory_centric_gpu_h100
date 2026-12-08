@@ -44,7 +44,7 @@ def run(worker):
     from publication import journal
     from shoreline_campaign import clock_qualification
     assert hashlib.sha256(SOURCE_AT_IMPORT).hexdigest()==sha(worker.script/Path(__file__).name)
-    for name in ('h200_model_prefill_clock.py','model_prefill_condition.py'):
+    for name in ('h200_model_prefill_clock.py','model_prefill_condition.py','h200_startup_diagnostic.py'):
         assert sha(Path(__file__).with_name(name))==sha(worker.script/name),'frozen controller dependencies differ'
     remaining=lambda:worker.hs.verify_allocation()['effective_launch_cutoff_unix_s']-time.time()
     required=admit(remaining(),('inventory','smoke','reference','pilot'))
@@ -72,7 +72,8 @@ def run(worker):
     journal(worker.root,'H200 full-model phase pilot: fresh owned full64 dual-HF prerequisites')
     admit(remaining(),('pilot',))
     label='stock_model_phase_a0';target=worker.root/'runs'/label
-    proc=worker.execute(label,[worker.py,worker.script/'h200_model_prefill_clock.py',
+    proc=worker.execute(label,[worker.py,worker.script/'h200_startup_diagnostic.py',
+        '--entry','h200_model_prefill_clock.py','--',
         '--config',cfg,'--gpu-uuid',worker.uuid,'--output',target,'--acquisition','0',
         '--reference-run',source,'--strict-reference',hf],timeout=LIMITS['pilot'])
     assert proc['status']=='complete'
