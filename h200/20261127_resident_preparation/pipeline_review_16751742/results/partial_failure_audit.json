@@ -1,0 +1,77 @@
+{
+  "status": "terminal_partial_failures_audited",
+  "checked_utc": "2026-12-08T00:06:45.965677+00:00",
+  "job_id": "16751742",
+  "numerical_identity": "7d5601a599ae11339fdbb95b79aa12c317ed4602a2598b1596e785f0a6fcb6a9",
+  "cases": {
+    "model_clock": {
+      "root": "h200/20261207_job16751742_paired_pipeline_model_clock/model_phase",
+      "status": "timeout",
+      "elapsed_s": 480.61977910995483,
+      "timeout_s": 480,
+      "gpu_uuid": "GPU-6e5475ca-a64d-a0ae-703f-11f530975536",
+      "monitor_failure": null,
+      "log_tail": [
+        "INFO 12-07 18:52:03 [backends.py:1089] Using cache directory: /tmp/h200_independent_3449576_16751742_0_model_phase/cache/vllm/torch_compile_cache/b4e3ef1e4b/rank_0_0/backbone for vLLM's torch.compile",
+        "INFO 12-07 18:52:03 [backends.py:1148] Dynamo bytecode transform time: 4.26 s",
+        "INFO 12-07 18:52:05 [backends.py:292] Directly load the compiled graph(s) for compile range (1, 16384) from the cache, took 1.998 s",
+        "INFO 12-07 18:52:05 [decorators.py:311] Directly load AOT compilation from path /tmp/h200_independent_3449576_16751742_0_model_phase/cache/vllm/torch_compile_cache/torch_aot_compile/64e5e995b868e3ee1f9203b3489eeba72be4c17a7a93bf322ab4e76bc7f93515/rank_0_0/model",
+        "INFO 12-07 18:52:05 [monitor.py:53] torch.compile took 6.80 s in total",
+        "INFO 12-07 18:52:07 [monitor.py:81] Initial profiling/warmup run took 2.12 s"
+      ],
+      "process_log_hash_matches": true,
+      "declared_log_sha256": "eaf6a2a24620dbdb291653e2e82e3d4b76e5205bc2e7eca597225be93e34de66",
+      "sealed_log_sha256": "eaf6a2a24620dbdb291653e2e82e3d4b76e5205bc2e7eca597225be93e34de66",
+      "recorded_trials": 0,
+      "conclusion": "No conditioning trial or clock gate was reached; startup timeout, not clock rejection"
+    },
+    "prefill_budget": {
+      "root": "h200/20261207_job16751742_paired_pipeline_prefill_budget/c8192_chunk1024",
+      "status": "timeout",
+      "elapsed_s": 604.4532244205475,
+      "timeout_s": 600,
+      "gpu_uuid": "GPU-d1f16788-6671-91c6-c6de-e02f74511741",
+      "monitor_failure": null,
+      "log_tail": [
+        "INFO 12-07 18:50:56 [monitor.py:81] Initial profiling/warmup run took 2.36 s",
+        "==PROF== Trying to shutdown target application",
+        "==WARNING== No ranges were profiled.",
+        "==WARNING== See https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#application-range-replay for range-based replay mode requirements and limitations.",
+        "==WARNING== Note that specified NVTX include expressions match only push/pop ranges.",
+        "==WARNING== Refer https://docs.nvidia.com/nsight-compute/NsightComputeCli/index.html#nvtx-filtering for NVTX Filtering usage."
+      ],
+      "process_log_hash_matches": false,
+      "declared_log_sha256": "25bee41ab37a8f07f8b310251b408d049b3b85b9190937568ff1b3a76e67d0e4",
+      "sealed_log_sha256": "35fb218134fccc6e6bd115b74f045e96932824af0faf057ecda07b51f5c889f2",
+      "usable_counter_ranges": 0,
+      "completed_acquisition_pairs": 0,
+      "conclusion": "Incomplete first replay and unusable counter report; no physical traffic comparison"
+    }
+  },
+  "evidence_sha256": {
+    "h200/20261127_resident_preparation/allocation_closeout_16751742/results/partial_terminal_check.json": "7f9f8fa9c0138012fb5d0ca40a9bd702bdf573fc65e79b9887a1c5a946148931",
+    "h200/20261127_resident_preparation/source_epoch_preservation_7d56_16751742/results/preservation.json": "47d30eaf34ac48d6d0a235c7100a9c58a2aed0fea1eeebfb581c023eade071f8",
+    "h200/20261207_job16751742_paired_pipeline/environment/admission.json": "771203f9119bdea8f4410378a12348b288a2ada6e209e6184138f371a8a56a98",
+    "h200/20261207_job16751742_paired_pipeline_model_clock/model_phase/results/processes/stock_model_phase_a0.json": "93cebe62952fb35cb76b858d14c6c26684ea36f780d6b7766a2897ec5b569a3e",
+    "h200/20261207_job16751742_paired_pipeline_model_clock/model_phase/logs/stock_model_phase_a0.log": "eaf6a2a24620dbdb291653e2e82e3d4b76e5205bc2e7eca597225be93e34de66",
+    "h200/20261207_job16751742_paired_pipeline_model_clock/model_phase/results/worker_outcome.json": "99d7186e39d10027882909c74133acebdefec20d2762222085e810ffb4a314f4",
+    "h200/20261207_job16751742_paired_pipeline_model_clock/model_phase/runs/stock_model_phase_a0/model_prefill_clock.json": "2f9e79bf06f7f038a58a301b642eed6d5ae1cd18fcc0d78ea3f190822904b407",
+    "h200/20261207_job16751742_paired_pipeline_model_clock/model_phase/runs/stock_model_phase_a0/run.json": "b6b859f04d8fe0acc390ec671421e8ce2d8fddf0b9e95b8936f40f8ebc773524",
+    "h200/20261207_job16751742_paired_pipeline_prefill_budget/c8192_chunk1024/results/processes/P4a_prefill_c8192_a0_whole.json": "5be9a75cfc970e8f55250db41191477f7bcb66bc1c945351f13c79062544e655",
+    "h200/20261207_job16751742_paired_pipeline_prefill_budget/c8192_chunk1024/logs/P4a_prefill_c8192_a0_whole.log": "35fb218134fccc6e6bd115b74f045e96932824af0faf057ecda07b51f5c889f2",
+    "h200/20261207_job16751742_paired_pipeline_prefill_budget/c8192_chunk1024/results/worker_outcome.json": "c47aad879343c30746004ab26ba87a806ce048ba10d4c6677ae3c55e82b5b1af",
+    "h200/20261207_job16751742_paired_pipeline_prefill_budget/c8192_chunk1024/results/P4a_prefill_c8192_a0_whole.json": "eea6d35969d19621567abdfc1fb23e5fdf98d9b55aa2fb6eaa2b81cc328aae34",
+    "h200/20261207_job16751742_paired_pipeline_prefill_budget/c8192_chunk1024/profiles/P4a_prefill_c8192_a0_whole.ncu-rep": "d8562c2624c26d12dacf39ffbf97807ee5a07ce23990572f5d2ff0989153ae75",
+    "h200/20261207_job16751742_paired_pipeline_prefill_budget/c8192_chunk1024/runs/P4a_prefill_c8192_a0_whole/pass000.json": "bc74488e7e83390bf5cd4d5dbb2f8163a021a71ee98498dd6d0b187ca0194b42",
+    "h200/20261207_job16751742_paired_pipeline_prefill_budget/c8192_chunk1024/results/prefill_traffic.json": "e3f99cb79c13ccc1d5112cbb76f33a630df74e2beb40705063a00f047b229159"
+  },
+  "review_source_sha256": "a51fa09843030d4882da3f640db524465cf3db58aaa3630caec26e75e433b3ce",
+  "performance_qualified": false,
+  "serving_qualified": false,
+  "physical_traffic_qualified": false,
+  "smoke_reference_scope": "Controller successes retained; this failure audit does not independently qualify them",
+  "cause": "Unresolved; both stalled around optimized engine initialization during overlapping NCU execution",
+  "inference": "Concurrent-profiler interaction is a hypothesis, not an established cause",
+  "artifact_limitation": "NCU shutdown log bytes differ from supervisor log hash; final bytes retained by strict archive. No passing process-provenance gate claimed.",
+  "next": "Publish partial evidence; bounded serialized startup diagnostic with stage timestamps and stack dumps before any retry"
+}

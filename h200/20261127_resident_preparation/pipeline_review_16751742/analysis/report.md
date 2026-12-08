@@ -1,0 +1,9 @@
+# R39 independent review preparation
+
+17CPUchecks pass. This is observer preparation only: no GPUexecution, actual run/archive review or new scientific qualification. The queued331numerical and22private files remain byte-for-byte unchanged at numericalidentity `7d5601a599ae11339fdbb95b79aa12c317ed4602a2598b1596e785f0a6fcb6a9`. All writes are under the resident-preparation observer root; no Git writes or additional submission.
+
+The model reader independently validates all6rawpriming/target records, full64outputs, fresh dual-HF provenance, owned source/supervisor/log/monitor records, host timestamps and phase-specific5%clock gates. Stable endpoints with no interior sample are incomplete. Clock rejection remains a retained pilot result; one acquisition with3pilot observations never qualifies3x10performance or serving. The complete model wrapper is tested against real strict archive/member-map and process readers using explicitly syntheticCPUfixtures.
+
+The8Kwhole/chunk1024physical reader requires3independent acquisitions per arm, exact unretuned app-range commands, complete replay/prefix/full64proof, report/import hashes, physicalDRAM/L2rawCSV totals and raw clocks. Physical reader contracts are CPUvalidated; actual GPU/NCUvalidation remains pending. These totals do not qualify ordinaryTTFT, cleanBW/goodput, energy or cross-history pooling.
+
+Both readers require the exact terminal parent and all steps, completed publisher cleanup, parent UUID/source/thermal records, and immutable child/parent archive+local member maps before interpretation. No receipt-only success. Model producer clock failure is preserved and cannot trigger an unchanged retry. Use terminal_review_commands.txt at the actual safe boundary, after identifying exact observed roots. Source and test hashes and limits are in results/preparation.json. The full campaign remains unfinished at about34%qualified subcase coverage.

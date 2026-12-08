@@ -1,0 +1,47 @@
+{
+  "observed_utc": "2026-12-07T23:59:59.315677+00:00",
+  "job_id": "16751742",
+  "cases": {
+    "model_clock": {
+      "coordinator_tail": [
+        "START inventory",
+        "END inventory complete 11.8",
+        "START stock_full64_smoke",
+        "END stock_full64_smoke complete 255.66",
+        "START stock_full64_smoke_hf",
+        "END stock_full64_smoke_hf complete 87.77",
+        "START stock_model_phase_a0",
+        "END stock_model_phase_a0 timeout 480.62"
+      ],
+      "current_process.json": {
+        "status": "idle"
+      },
+      "worker_outcome.json": {
+        "status": "failed_or_partial",
+        "error": "AssertionError()"
+      }
+    },
+    "prefill_budget": {
+      "coordinator_tail": [
+        "START inventory",
+        "END inventory complete 12.05",
+        "START P4a_prefill_c8192_smoke",
+        "END P4a_prefill_c8192_smoke complete 191.14",
+        "START P4a_prefill_c8192_smoke_hf",
+        "END P4a_prefill_c8192_smoke_hf complete 63.01",
+        "START P4a_prefill_c8192_a0_whole"
+      ],
+      "current_process.json": {
+        "label": "P4a_prefill_c8192_a0_whole",
+        "pid": 544341,
+        "started_utc": "2026-12-07T23:50:05.846664+00:00"
+      }
+    }
+  },
+  "scope": "Observer diagnostic only; no source changes or process intervention",
+  "process_observation": {
+    "returncode": 0,
+    "stdout": "    PID    PPID STAT     ELAPSED     TIME WCHAN                            COMMAND\n 540783  531763 Ss         15:07 00:00:00 do_wait                          python\n 540790  531763 Ss         15:06 00:00:00 do_wait                          python\n 544341  540792 Ss         09:58 00:00:00 do_wait                          ncu\n 544367  544341 Rl         09:58 00:09:58 -                                ncu\n",
+    "stderr": ""
+  }
+}

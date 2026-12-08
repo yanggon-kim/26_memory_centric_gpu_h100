@@ -1,0 +1,8 @@
+# Terminal parent and every step first. Do not run these readers while the job is active.
+TZ=UTC timeout 25s sacct -n -P -j 16751742 --format=JobIDRaw,State,ExitCode,Start,End,ElapsedRaw,NodeList
+# Confirm stopped writers and sealed child/parent archives. Set exact roots from actual observed children.
+/usr/bin/python3 -B h200/20261127_resident_preparation/pipeline_review_16751742/read_model_phase.py --root "$MODEL_CASE_ROOT" --output h200/20261127_resident_preparation/pipeline_review_16751742/results/model_clock.json
+/usr/bin/python3 -B h200/20261127_resident_preparation/pipeline_review_16751742/read_prefill_budget.py --root "$PREFILL_CASE_ROOT" --output h200/20261127_resident_preparation/pipeline_review_16751742/results/prefill_budget.json
+# Model case suffix: model_phase under *_job16751742_paired_pipeline_model_clock.
+# Physical case suffix: c8192_chunk1024 under *_job16751742_paired_pipeline_prefill_budget.
+# Outputs are exclusive; never overwrite an earlier review. Partial/failed outcomes require preserved evidence and a versioned specific reader.

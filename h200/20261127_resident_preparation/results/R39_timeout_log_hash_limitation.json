@@ -1,0 +1,43 @@
+{
+  "observed_utc": "2026-12-08T00:06:25.134995+00:00",
+  "job_id": "16751742",
+  "log_hash_observations": [
+    {
+      "kind": "model_clock",
+      "process": "h200/20261207_job16751742_paired_pipeline_model_clock/model_phase/results/processes/stock_model_phase_a0.json",
+      "log": "h200/20261207_job16751742_paired_pipeline_model_clock/model_phase/logs/stock_model_phase_a0.log",
+      "declared_sha256": "eaf6a2a24620dbdb291653e2e82e3d4b76e5205bc2e7eca597225be93e34de66",
+      "sealed_log_sha256": "eaf6a2a24620dbdb291653e2e82e3d4b76e5205bc2e7eca597225be93e34de66",
+      "matches": true,
+      "tail": [
+        "INFO 12-07 18:51:58 [default_loader.py:397] Loading weights took 11.49 seconds",
+        "INFO 12-07 18:51:58 [gpu_model_runner.py:5132] Model loading took 61.04 GiB memory and 12.028127 seconds",
+        "INFO 12-07 18:52:03 [backends.py:1089] Using cache directory: /tmp/h200_independent_3449576_16751742_0_model_phase/cache/vllm/torch_compile_cache/b4e3ef1e4b/rank_0_0/backbone for vLLM's torch.compile",
+        "INFO 12-07 18:52:03 [backends.py:1148] Dynamo bytecode transform time: 4.26 s",
+        "INFO 12-07 18:52:05 [backends.py:292] Directly load the compiled graph(s) for compile range (1, 16384) from the cache, took 1.998 s",
+        "INFO 12-07 18:52:05 [decorators.py:311] Directly load AOT compilation from path /tmp/h200_independent_3449576_16751742_0_model_phase/cache/vllm/torch_compile_cache/torch_aot_compile/64e5e995b868e3ee1f9203b3489eeba72be4c17a7a93bf322ab4e76bc7f93515/rank_0_0/model",
+        "INFO 12-07 18:52:05 [monitor.py:53] torch.compile took 6.80 s in total",
+        "INFO 12-07 18:52:07 [monitor.py:81] Initial profiling/warmup run took 2.12 s"
+      ]
+    },
+    {
+      "kind": "prefill_budget",
+      "process": "h200/20261207_job16751742_paired_pipeline_prefill_budget/c8192_chunk1024/results/processes/P4a_prefill_c8192_a0_whole.json",
+      "log": "h200/20261207_job16751742_paired_pipeline_prefill_budget/c8192_chunk1024/logs/P4a_prefill_c8192_a0_whole.log",
+      "declared_sha256": "25bee41ab37a8f07f8b310251b408d049b3b85b9190937568ff1b3a76e67d0e4",
+      "sealed_log_sha256": "35fb218134fccc6e6bd115b74f045e96932824af0faf057ecda07b51f5c889f2",
+      "matches": false,
+      "tail": [
+        "INFO 12-07 18:50:53 [decorators.py:708] saved AOT compiled function to /tmp/h200_independent_3449576_16751742_1_c8192_chunk1024/cache/vllm/torch_compile_cache/torch_aot_compile/3c317932b1ca5857674e4b9e0b9c0c70ec5f277e125b407b139061cdeb41236c/rank_0_0/model",
+        "INFO 12-07 18:50:53 [monitor.py:53] torch.compile took 25.07 s in total",
+        "INFO 12-07 18:50:56 [monitor.py:81] Initial profiling/warmup run took 2.36 s",
+        "==PROF== Trying to shutdown target application",
+        "==WARNING== No ranges were profiled.",
+        "==WARNING== See https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#application-range-replay for range-based replay mode requirements and limitations.",
+        "==WARNING== Note that specified NVTX include expressions match only push/pop ranges.",
+        "==WARNING== Refer https://docs.nvidia.com/nsight-compute/NsightComputeCli/index.html#nvtx-filtering for NVTX Filtering usage."
+      ]
+    }
+  ],
+  "scope": "Failed timeout artifact; strict archives retain final bytes, no process provenance or performance qualification inferred"
+}
