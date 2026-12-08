@@ -1,0 +1,89 @@
+{"startup_diagnostic": "optimized_engine_startup_v1", "stage": "wrapper_started", "unix_ns": 1796736762999065550, "monotonic_ns": 3077802349519383, "classification": "instrumented startup diagnostic, not clean timing", "entry": "h200_model_prefill_clock.py"}
+{"startup_diagnostic": "optimized_engine_startup_v1", "stage": "before_vllm_class_import", "unix_ns": 1796736762999437331, "monotonic_ns": 3077802349890739, "classification": "instrumented startup diagnostic, not clean timing"}
+WARNING 12-08 08:32:46 [config.py:70] Support for Transformers v4 is deprecated. The Transformers v4 codepath will become unmaintained in vLLM v0.22.0 and will be removed in vLLM v0.24.0. Please upgrade to Transformers v5: pip install --upgrade transformers
+{"startup_diagnostic": "optimized_engine_startup_v1", "stage": "vllm_class_import_complete", "unix_ns": 1796736767667478471, "monotonic_ns": 3077807017932390, "classification": "instrumented startup diagnostic, not clean timing"}
+{"startup_diagnostic": "optimized_engine_startup_v1", "stage": "llm_init_enter", "unix_ns": 1796736768180865686, "monotonic_ns": 3077807531319769, "classification": "instrumented startup diagnostic, not clean timing"}
+INFO 12-08 08:32:48 [utils.py:278] non-default args: {'dtype': 'bfloat16', 'seed': 20261013, 'max_model_len': 16448, 'distributed_executor_backend': 'uni', 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.85, 'max_num_batched_tokens': 16384, 'max_num_seqs': 8, 'enable_chunked_prefill': True, 'generation_config': 'vllm', 'async_scheduling': False, 'model': '/tmp/h200_assets_3449576_16775102_c6ggcota/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd'}
+WARNING 12-08 08:32:48 [arg_utils.py:1552] The global random seed is set to 20261013. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+INFO 12-08 08:32:48 [model.py:617] Resolved architecture: Qwen2ForCausalLM
+INFO 12-08 08:32:48 [model.py:1752] Using max model len 16448
+INFO 12-08 08:32:48 [scheduler.py:239] Chunked prefill is enabled with max_num_batched_tokens=16384.
+INFO 12-08 08:32:48 [vllm.py:977] Asynchronous scheduling is disabled.
+INFO 12-08 08:32:48 [kernel.py:270] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 12-08 08:32:50 [core.py:112] Initializing a V1 LLM engine (v0.22.1) with config: model='/tmp/h200_assets_3449576_16775102_c6ggcota/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd', speculative_config=None, tokenizer='/tmp/h200_assets_3449576_16775102_c6ggcota/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=16448, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=20261013, served_model_name=/tmp/h200_assets_3449576_16775102_c6ggcota/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::qwen_gdn_attention_core', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False}, 'max_cudagraph_capture_size': 16, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, moe_backend='auto', linear_backend='auto')
+INFO 12-08 08:32:50 [parallel_state.py:1422] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.27.150.137:43425 backend=nccl
+INFO 12-08 08:32:50 [parallel_state.py:1735] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+INFO 12-08 08:32:51 [topk_topp_sampler.py:45] Using FlashInfer for top-p & top-k sampling.
+INFO 12-08 08:32:51 [gpu_model_runner.py:5037] Starting to load model /tmp/h200_assets_3449576_16775102_c6ggcota/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd...
+INFO 12-08 08:32:52 [cuda.py:378] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+INFO 12-08 08:32:52 [flash_attn.py:636] Using FlashAttention version 3
+INFO 12-08 08:32:52 [weight_utils.py:922] Filesystem type for checkpoints: XFS. Checkpoint size: 61.03 GiB. Available RAM: 1930.46 GiB.
+INFO 12-08 08:32:52 [weight_utils.py:945] Auto-prefetch is disabled because the filesystem (XFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/17 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:   6% Completed | 1/17 [00:00<00:08,  1.92it/s]
+Loading safetensors checkpoint shards:  12% Completed | 2/17 [00:01<00:08,  1.80it/s]
+Loading safetensors checkpoint shards:  18% Completed | 3/17 [00:01<00:07,  1.77it/s]
+Loading safetensors checkpoint shards:  24% Completed | 4/17 [00:02<00:07,  1.76it/s]
+Loading safetensors checkpoint shards:  29% Completed | 5/17 [00:02<00:06,  1.76it/s]
+Loading safetensors checkpoint shards:  35% Completed | 6/17 [00:03<00:06,  1.76it/s]
+Loading safetensors checkpoint shards:  41% Completed | 7/17 [00:03<00:05,  1.76it/s]
+Loading safetensors checkpoint shards:  47% Completed | 8/17 [00:04<00:05,  1.76it/s]
+Loading safetensors checkpoint shards:  53% Completed | 9/17 [00:05<00:04,  1.76it/s]
+Loading safetensors checkpoint shards:  59% Completed | 10/17 [00:05<00:03,  1.76it/s]
+Loading safetensors checkpoint shards:  65% Completed | 11/17 [00:06<00:03,  1.76it/s]
+Loading safetensors checkpoint shards:  71% Completed | 12/17 [00:06<00:02,  1.76it/s]
+Loading safetensors checkpoint shards:  76% Completed | 13/17 [00:07<00:02,  1.76it/s]
+Loading safetensors checkpoint shards:  82% Completed | 14/17 [00:07<00:01,  1.76it/s]
+Loading safetensors checkpoint shards:  88% Completed | 15/17 [00:08<00:01,  1.77it/s]
+Loading safetensors checkpoint shards:  94% Completed | 16/17 [00:09<00:00,  1.78it/s]
+Loading safetensors checkpoint shards: 100% Completed | 17/17 [00:09<00:00,  1.87it/s]
+Loading safetensors checkpoint shards: 100% Completed | 17/17 [00:09<00:00,  1.79it/s]
+
+INFO 12-08 08:33:02 [default_loader.py:397] Loading weights took 9.55 seconds
+INFO 12-08 08:33:02 [gpu_model_runner.py:5132] Model loading took 61.04 GiB memory and 10.096170 seconds
+INFO 12-08 08:33:06 [backends.py:1089] Using cache directory: /tmp/h200_independent_3449576_16775102_0_model_phase/cache/vllm/torch_compile_cache/331b431ad3/rank_0_0/backbone for vLLM's torch.compile
+INFO 12-08 08:33:06 [backends.py:1148] Dynamo bytecode transform time: 4.01 s
+INFO 12-08 08:33:09 [backends.py:292] Directly load the compiled graph(s) for compile range (1, 16384) from the cache, took 1.928 s
+INFO 12-08 08:33:09 [decorators.py:311] Directly load AOT compilation from path /tmp/h200_independent_3449576_16775102_0_model_phase/cache/vllm/torch_compile_cache/torch_aot_compile/836e065e042c1995f1c14720a8964af6294a0ddd734ce53dc85e5a0401c74724/rank_0_0/model
+INFO 12-08 08:33:09 [monitor.py:53] torch.compile took 6.46 s in total
+INFO 12-08 08:33:11 [monitor.py:81] Initial profiling/warmup run took 2.11 s
+INFO 12-08 08:33:11 [gpu_model_runner.py:6279] Profiling CUDA graph memory: PIECEWISE=5 (largest=16), FULL=4 (largest=8)
+INFO 12-08 08:33:12 [gpu_model_runner.py:6365] Estimated CUDA graph memory: 0.10 GiB total
+INFO 12-08 08:33:13 [gpu_worker.py:466] Available KV cache memory: 54.45 GiB
+INFO 12-08 08:33:13 [gpu_worker.py:481] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.8500 is equivalent to --gpu-memory-utilization=0.8493 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.8507. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+INFO 12-08 08:33:13 [kv_cache_utils.py:1733] GPU KV cache size: 223,040 tokens
+INFO 12-08 08:33:13 [kv_cache_utils.py:1734] Maximum concurrency for 16,448 tokens per request: 13.56x
+2026-12-08 08:33:13,308 - INFO - autotuner.py:615 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-08 08:33:13,325 - INFO - autotuner.py:634 - flashinfer.jit: [Autotuner]: Autotuning process ends
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/5 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  40%|████      | 2/5 [00:00<00:00, 19.25it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  80%|████████  | 4/5 [00:00<00:00, 19.56it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 5/5 [00:00<00:00, 18.54it/s]
+Capturing CUDA graphs (decode, FULL):   0%|          | 0/4 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):  75%|███████▌  | 3/4 [00:00<00:00, 23.91it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 4/4 [00:00<00:00, 24.06it/s]
+INFO 12-08 08:33:15 [gpu_model_runner.py:6456] Graph capturing finished in 2 secs, took 0.09 GiB
+INFO 12-08 08:33:15 [gpu_worker.py:619] CUDA graph pool memory: 0.09 GiB (actual), 0.1 GiB (estimated), difference: 0.01 GiB (11.1%).
+INFO 12-08 08:33:15 [jit_monitor.py:54] Kernel JIT monitor activated — Triton JIT compilations during inference will be logged as warnings.
+INFO 12-08 08:33:15 [core.py:302] init engine (profile, create kv cache, warmup model) took 13.18 s (compilation: 6.46 s)
+{"startup_diagnostic": "optimized_engine_startup_v1", "stage": "llm_init_return", "unix_ns": 1796736796004036563, "monotonic_ns": 3077835354490374, "classification": "instrumented startup diagnostic, not clean timing"}
+WARNING 12-08 08:33:16 [input_processor.py:274] Passing raw prompts to InputProcessor is deprecated and will be removed in v0.18. You should instead pass the outputs of Renderer.render_cmpl() or Renderer.render_chat().
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/tmp/h200_independent_3449576_16775102_0/frozen/579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770/scripts/h200_startup_diagnostic.py", line 78, in <module>
+[rank0]:     main(args, rest)
+[rank0]:   File "/tmp/h200_independent_3449576_16775102_0/frozen/579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770/scripts/h200_startup_diagnostic.py", line 61, in main
+[rank0]:     runpy.run_path(str(entry), run_name='__main__')
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/runpy.py", line 289, in run_path
+[rank0]:     return _run_module_code(code, init_globals, run_name,
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/runpy.py", line 96, in _run_module_code
+[rank0]:     _run_code(code, mod_globals, init_globals,
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/runpy.py", line 86, in _run_code
+[rank0]:     exec(code, run_globals)
+[rank0]:   File "/tmp/h200_independent_3449576_16775102_0/frozen/579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770/scripts/h200_model_prefill_clock.py", line 124, in <module>
+[rank0]:     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=False);main(a)
+[rank0]:   File "/tmp/h200_independent_3449576_16775102_0/frozen/579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770/scripts/h200_model_prefill_clock.py", line 102, in main
+[rank0]:     baseline.main(args)
+[rank0]:   File "/tmp/h200_independent_3449576_16775102_0/frozen/579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770/scripts/controlled_vllm_experiments.py", line 343, in main
+[rank0]:     reference=run_trial(engine,prompts,sampling,f'B{batch}C{context}_warmup{trial}',torch,args.output)
+[rank0]:   File "/tmp/h200_independent_3449576_16775102_0/frozen/579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770/scripts/h200_model_prefill_clock.py", line 95, in trial
+[rank0]:     return conditioned_trial(original,engine,prompts,sampling,prefix,torch,output_dir,
+[rank0]:   File "/tmp/h200_independent_3449576_16775102_0/frozen/579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770/scripts/h200_model_prefill_clock.py", line 45, in conditioned_trial
+[rank0]:     receipt=prime_fn(engine,sampling,prompts[0],expected_output[0],prefix+'_phase_prime',
+[rank0]:   File "/tmp/h200_independent_3449576_16775102_0/frozen/579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770/scripts/model_prefill_condition.py", line 44, in prime
+[rank0]:     assert internal == request_id
+[rank0]: AssertionError

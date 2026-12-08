@@ -1,0 +1,29 @@
+{
+  "status": "failed_or_partial",
+  "protocol": "stock_model_prefill_clock_v1",
+  "acquisition": 0,
+  "reference_run": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261208_job16775102_paired_pipeline_model_clock/model_phase/runs/stock_full64_smoke/run.json",
+  "reference_run_sha256": "d728dc411701480dd5fde54d1d03e842cb2623ef54262b92e628e41e44047c61",
+  "strict_reference": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261208_job16775102_paired_pipeline_model_clock/model_phase/results/stock_full64_smoke_hf.json",
+  "strict_reference_sha256": "93065a3330c92edabc86919a977000ca844d32b3eb01ad43d36837e70676d91f",
+  "records": [
+    {
+      "prefix": "B1C16384_warmup0",
+      "status": "failed_or_partial",
+      "raw_conditioning": [],
+      "error": "AssertionError()",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/h200_independent_3449576_16775102_0/frozen/579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770/scripts/h200_model_prefill_clock.py\", line 45, in conditioned_trial\n    receipt=prime_fn(engine,sampling,prompts[0],expected_output[0],prefix+'_phase_prime',\n  File \"/tmp/h200_independent_3449576_16775102_0/frozen/579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770/scripts/model_prefill_condition.py\", line 44, in prime\n    assert internal == request_id\nAssertionError\n"
+    }
+  ],
+  "classification": "instrumented full-model conditioning pilot",
+  "producer_timing_qualified": false,
+  "serving_qualified": false,
+  "primary_J_per_token": null,
+  "source_sha256": {
+    "h200_model_prefill_clock.py": "24a4d09efc8246ab6181d2f3be89b76be14e6d9af4acd10595144284a5268eb5",
+    "model_prefill_condition.py": "8707655923dcfef81ae0cd48fee520ef1d736fc35d1143d0083fcf6a17e105ce"
+  },
+  "scope": "Stock only. One separate whole16384-token/one-token request before each full64 target. Cache/thermal history conditioned; no ordinary producer/HTTP/SLO result. Fresh full64 dynamic/StaticCache reference and unchanged5% clock/isolation gates remain mandatory.",
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/h200_independent_3449576_16775102_0/frozen/579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770/scripts/h200_model_prefill_clock.py\", line 102, in main\n    baseline.main(args)\n  File \"/tmp/h200_independent_3449576_16775102_0/frozen/579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770/scripts/controlled_vllm_experiments.py\", line 343, in main\n    reference=run_trial(engine,prompts,sampling,f'B{batch}C{context}_warmup{trial}',torch,args.output)\n  File \"/tmp/h200_independent_3449576_16775102_0/frozen/579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770/scripts/h200_model_prefill_clock.py\", line 95, in trial\n    return conditioned_trial(original,engine,prompts,sampling,prefix,torch,output_dir,\n  File \"/tmp/h200_independent_3449576_16775102_0/frozen/579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770/scripts/h200_model_prefill_clock.py\", line 45, in conditioned_trial\n    receipt=prime_fn(engine,sampling,prompts[0],expected_output[0],prefix+'_phase_prime',\n  File \"/tmp/h200_independent_3449576_16775102_0/frozen/579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770/scripts/model_prefill_condition.py\", line 44, in prime\n    assert internal == request_id\nAssertionError\n"
+}
