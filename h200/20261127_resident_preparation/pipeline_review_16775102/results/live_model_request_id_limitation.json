@@ -1,0 +1,51 @@
+{
+  "observed_utc": "2026-12-08T13:33:57.602255+00:00",
+  "job_id": "16775102",
+  "status": "live_model_helper_assertion_failure_observed",
+  "evidence": "h200/20261208_job16775102_paired_pipeline_model_clock/model_phase/logs/stock_model_phase_a0.log",
+  "evidence_sha256_at_observation": "21fc2ffed7f1f17315e74f322ac53372522a06e6b1f17d3c5511df09566739cf",
+  "startup_stages": [
+    {
+      "startup_diagnostic": "optimized_engine_startup_v1",
+      "stage": "wrapper_started",
+      "unix_ns": 1796736762999065550,
+      "monotonic_ns": 3077802349519383,
+      "classification": "instrumented startup diagnostic, not clean timing",
+      "entry": "h200_model_prefill_clock.py"
+    },
+    {
+      "startup_diagnostic": "optimized_engine_startup_v1",
+      "stage": "before_vllm_class_import",
+      "unix_ns": 1796736762999437331,
+      "monotonic_ns": 3077802349890739,
+      "classification": "instrumented startup diagnostic, not clean timing"
+    },
+    {
+      "startup_diagnostic": "optimized_engine_startup_v1",
+      "stage": "vllm_class_import_complete",
+      "unix_ns": 1796736767667478471,
+      "monotonic_ns": 3077807017932390,
+      "classification": "instrumented startup diagnostic, not clean timing"
+    },
+    {
+      "startup_diagnostic": "optimized_engine_startup_v1",
+      "stage": "llm_init_enter",
+      "unix_ns": 1796736768180865686,
+      "monotonic_ns": 3077807531319769,
+      "classification": "instrumented startup diagnostic, not clean timing"
+    },
+    {
+      "startup_diagnostic": "optimized_engine_startup_v1",
+      "stage": "llm_init_return",
+      "unix_ns": 1796736796004036563,
+      "monotonic_ns": 3077835354490374,
+      "classification": "instrumented startup diagnostic, not clean timing"
+    }
+  ],
+  "failure": "model_prefill_condition.py prime assertion internal == request_id",
+  "consequence": "No conditioning, clock or model performance conclusion. Engine initialization returned; prior timeout cause remains unresolved. No numerical target completed.",
+  "attempted": "Distinct serialized model-before-profiler startup diagnostic with fresh full64 dual-HF; bounded fail-closed pilot, no retry.",
+  "resume": "After terminal closeout preserve frozen source and inspect pinned vLLM add_request API and output-ID mapping; version a bounded identity-preserving repair before any new pilot. Continue independent eligible physical traffic now.",
+  "qualification": false,
+  "active_parent_files_modified": false
+}

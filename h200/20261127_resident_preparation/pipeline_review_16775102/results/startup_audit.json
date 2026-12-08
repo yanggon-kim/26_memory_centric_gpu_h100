@@ -1,0 +1,539 @@
+{
+  "status": "terminal_startup_protocol_audited",
+  "job_id": "16775102",
+  "numerical_identity": "579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770",
+  "accounting": [
+    [
+      "16775102",
+      "COMPLETED",
+      "0:0"
+    ],
+    [
+      "16775102.batch",
+      "COMPLETED",
+      "0:0"
+    ],
+    [
+      "16775102.extern",
+      "COMPLETED",
+      "0:0"
+    ],
+    [
+      "16775102.0",
+      "COMPLETED",
+      "0:0"
+    ]
+  ],
+  "archives": [
+    {
+      "root": "h200/20261208_job16775102_paired_pipeline",
+      "receipt": "h200/20261208_job16775102_paired_pipeline/results/archive_transfer_988769c2fa41.json",
+      "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/20261208_job16775102_paired_pipeline_988769c2fa41.tar.gz",
+      "archive_sha256": "d2f4d9cc42b93367f5b4e2499ea6800bcc0b656888ae066e996cf3db029df701",
+      "manifest_sha256": "e8445eb33d6979a351110daed4310c5abf1b1388c4120d33867fcf625ecd2d7a",
+      "members_verified": 19
+    },
+    {
+      "root": "h200/20261208_job16775102_paired_pipeline_model_clock",
+      "receipt": "h200/20261208_job16775102_paired_pipeline_model_clock/results/archive_transfer_8418eef33639.json",
+      "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/20261208_job16775102_paired_pipeline_model_clock_8418eef33639.tar.gz",
+      "archive_sha256": "8100689551f54c9827f9d1049fdae422e4725590c33d63e3836fcaffaf04b663",
+      "manifest_sha256": "0c14b83c19a53a78404db468433833040e22438f42fe2fe310a7f7a01b3cf254",
+      "members_verified": 360
+    },
+    {
+      "root": "h200/20261208_job16775102_paired_pipeline_prefill_budget",
+      "receipt": "h200/20261208_job16775102_paired_pipeline_prefill_budget/results/archive_transfer_17d56ae1024a.json",
+      "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/20261208_job16775102_paired_pipeline_prefill_budget_17d56ae1024a.tar.gz",
+      "archive_sha256": "2b422f4759d452ed2650394a3afb6f6a4c284372cdb4dff43aa95bbb2287739b",
+      "manifest_sha256": "ddd6ce511b2ca51f27b4a5f5f453fa54335014edf234dac8760732b6bc772e4a",
+      "members_verified": 486
+    }
+  ],
+  "cases": {
+    "model_clock": [
+      {
+        "label": "inventory",
+        "status": "complete",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cleanup": null
+      },
+      {
+        "label": "stock_full64_smoke",
+        "status": "complete",
+        "log_sha256": "ef99332f6eab91cef654b2b9ac0d9fc98e380fd306d9947f3fca33302458e2cb",
+        "cleanup": null
+      },
+      {
+        "label": "stock_full64_smoke_hf",
+        "status": "complete",
+        "log_sha256": "59d6845eec7983095ed4d07f4f70cb3feaf6f46782298cba360b118c076c3ca2",
+        "cleanup": null
+      },
+      {
+        "label": "stock_model_phase_a0",
+        "status": "failed",
+        "log_sha256": "21fc2ffed7f1f17315e74f322ac53372522a06e6b1f17d3c5511df09566739cf",
+        "cleanup": null,
+        "startup_stages": [
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "wrapper_started",
+            "unix_ns": 1796736762999065550,
+            "monotonic_ns": 3077802349519383,
+            "classification": "instrumented startup diagnostic, not clean timing",
+            "entry": "h200_model_prefill_clock.py"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "before_vllm_class_import",
+            "unix_ns": 1796736762999437331,
+            "monotonic_ns": 3077802349890739,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "vllm_class_import_complete",
+            "unix_ns": 1796736767667478471,
+            "monotonic_ns": 3077807017932390,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "llm_init_enter",
+            "unix_ns": 1796736768180865686,
+            "monotonic_ns": 3077807531319769,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "llm_init_return",
+            "unix_ns": 1796736796004036563,
+            "monotonic_ns": 3077835354490374,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          }
+        ],
+        "startup_evidence_present": true
+      }
+    ],
+    "prefill_budget": [
+      {
+        "label": "P4a_prefill_c8192_a0_chunk1024",
+        "status": "complete",
+        "log_sha256": "aebbdb474fb96bc8093c21801cf5e96340e8d4af86d9a051d6f186d969ad31c2",
+        "cleanup": null,
+        "startup_stages": [
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "wrapper_started",
+            "unix_ns": 1796736987974667362,
+            "monotonic_ns": 3078027325121173,
+            "classification": "instrumented startup diagnostic, not clean timing",
+            "entry": "h200_prefill_budget_replay.py"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "before_vllm_class_import",
+            "unix_ns": 1796736987975259981,
+            "monotonic_ns": 3078027325713544,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "vllm_class_import_complete",
+            "unix_ns": 1796736992767041079,
+            "monotonic_ns": 3078032117495153,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "llm_init_enter",
+            "unix_ns": 1796736996380905546,
+            "monotonic_ns": 3078035731359630,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "llm_init_return",
+            "unix_ns": 1796737029946064579,
+            "monotonic_ns": 3078069296518606,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "entry_complete",
+            "unix_ns": 1796737069640399103,
+            "monotonic_ns": 3078108990853236,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          }
+        ],
+        "startup_evidence_present": true
+      },
+      {
+        "label": "P4a_prefill_c8192_a0_chunk1024_import",
+        "status": "complete",
+        "log_sha256": "e16b611bfa8ec0be49cbe9d203add4c910ba81dcce67723611cb56cff9e40929",
+        "cleanup": null
+      },
+      {
+        "label": "P4a_prefill_c8192_a0_whole",
+        "status": "complete",
+        "log_sha256": "b2f449ab660b45e89b2a044dbf5195184b40b2a9d42294a06861029e31cc3c55",
+        "cleanup": null,
+        "startup_stages": [
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "wrapper_started",
+            "unix_ns": 1796736809467829749,
+            "monotonic_ns": 3077848818283523,
+            "classification": "instrumented startup diagnostic, not clean timing",
+            "entry": "h200_prefill_budget_replay.py"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "before_vllm_class_import",
+            "unix_ns": 1796736809468181121,
+            "monotonic_ns": 3077848818634496,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "vllm_class_import_complete",
+            "unix_ns": 1796736814245665219,
+            "monotonic_ns": 3077853596119172,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "llm_init_enter",
+            "unix_ns": 1796736817886037784,
+            "monotonic_ns": 3077857236491958,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "llm_init_return",
+            "unix_ns": 1796736943086048460,
+            "monotonic_ns": 3077982436502324,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "entry_complete",
+            "unix_ns": 1796736973339739235,
+            "monotonic_ns": 3078012690193331,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          }
+        ],
+        "startup_evidence_present": true
+      },
+      {
+        "label": "P4a_prefill_c8192_a0_whole_import",
+        "status": "complete",
+        "log_sha256": "3466f52cc8ce93abddf9ec81711fa651f2a8a40bb3e25db4c7e22a5298466e13",
+        "cleanup": null
+      },
+      {
+        "label": "P4a_prefill_c8192_a1_chunk1024",
+        "status": "complete",
+        "log_sha256": "450b6d84543a0286cd50090da0e508da5d9b16ddf102c7a681d9f63ea4443be9",
+        "cleanup": null,
+        "startup_stages": [
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "wrapper_started",
+            "unix_ns": 1796737170694724439,
+            "monotonic_ns": 3078210045178335,
+            "classification": "instrumented startup diagnostic, not clean timing",
+            "entry": "h200_prefill_budget_replay.py"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "before_vllm_class_import",
+            "unix_ns": 1796737170695094339,
+            "monotonic_ns": 3078210045547810,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "vllm_class_import_complete",
+            "unix_ns": 1796737175500559907,
+            "monotonic_ns": 3078214851014140,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "llm_init_enter",
+            "unix_ns": 1796737179084802801,
+            "monotonic_ns": 3078218435256737,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "llm_init_return",
+            "unix_ns": 1796737212813055307,
+            "monotonic_ns": 3078252163509072,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "entry_complete",
+            "unix_ns": 1796737252795327841,
+            "monotonic_ns": 3078292145782096,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          }
+        ],
+        "startup_evidence_present": true
+      },
+      {
+        "label": "P4a_prefill_c8192_a1_chunk1024_import",
+        "status": "complete",
+        "log_sha256": "b626eab08b0cd046f85e3955511934ff8e21cbfacd0f8ded30993f6b0e5ed9c1",
+        "cleanup": null
+      },
+      {
+        "label": "P4a_prefill_c8192_a1_whole",
+        "status": "complete",
+        "log_sha256": "b04577e0be0aa9dc600fd5a27b80ec8f7870200b4117d830b75da2582b28ac17",
+        "cleanup": null,
+        "startup_stages": [
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "wrapper_started",
+            "unix_ns": 1796737084175685960,
+            "monotonic_ns": 3078123526139791,
+            "classification": "instrumented startup diagnostic, not clean timing",
+            "entry": "h200_prefill_budget_replay.py"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "before_vllm_class_import",
+            "unix_ns": 1796737084176033445,
+            "monotonic_ns": 3078123526486800,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "vllm_class_import_complete",
+            "unix_ns": 1796737088970754191,
+            "monotonic_ns": 3078128321208216,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "llm_init_enter",
+            "unix_ns": 1796737092580759428,
+            "monotonic_ns": 3078131931213386,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "llm_init_return",
+            "unix_ns": 1796737126204958119,
+            "monotonic_ns": 3078165555411993,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "entry_complete",
+            "unix_ns": 1796737156544385185,
+            "monotonic_ns": 3078195894839098,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          }
+        ],
+        "startup_evidence_present": true
+      },
+      {
+        "label": "P4a_prefill_c8192_a1_whole_import",
+        "status": "complete",
+        "log_sha256": "2055dc7d4a2fda6d55e6d807d949b4131f5269814cc82f828bb3d0425b7f939e",
+        "cleanup": null
+      },
+      {
+        "label": "P4a_prefill_c8192_a2_chunk1024",
+        "status": "complete",
+        "log_sha256": "65d8898b9dc8d57cd6cb1b6954bf0f1f4ca8dbb46664e91f5d6860cfb7097fd7",
+        "cleanup": null,
+        "startup_stages": [
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "wrapper_started",
+            "unix_ns": 1796737353568996792,
+            "monotonic_ns": 3078392919450577,
+            "classification": "instrumented startup diagnostic, not clean timing",
+            "entry": "h200_prefill_budget_replay.py"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "before_vllm_class_import",
+            "unix_ns": 1796737353569342806,
+            "monotonic_ns": 3078392919796191,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "vllm_class_import_complete",
+            "unix_ns": 1796737358354884824,
+            "monotonic_ns": 3078397705338849,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "llm_init_enter",
+            "unix_ns": 1796737361945759093,
+            "monotonic_ns": 3078401296213226,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "llm_init_return",
+            "unix_ns": 1796737395713522742,
+            "monotonic_ns": 3078435063976783,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "entry_complete",
+            "unix_ns": 1796737442007175897,
+            "monotonic_ns": 3078481357630008,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          }
+        ],
+        "startup_evidence_present": true
+      },
+      {
+        "label": "P4a_prefill_c8192_a2_chunk1024_import",
+        "status": "complete",
+        "log_sha256": "dd4e87951b2a03cb730ff56576de70b1dcb6b157a88830c2729ab6560b99ded3",
+        "cleanup": null
+      },
+      {
+        "label": "P4a_prefill_c8192_a2_whole",
+        "status": "complete",
+        "log_sha256": "902ba874c9a3561e3bfaa8e12a95f60508c949dc438479fdde1e9c9a3f850ae2",
+        "cleanup": null,
+        "startup_stages": [
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "wrapper_started",
+            "unix_ns": 1796737267104921207,
+            "monotonic_ns": 3078306455375063,
+            "classification": "instrumented startup diagnostic, not clean timing",
+            "entry": "h200_prefill_budget_replay.py"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "before_vllm_class_import",
+            "unix_ns": 1796737267105265834,
+            "monotonic_ns": 3078306455719210,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "vllm_class_import_complete",
+            "unix_ns": 1796737271888296123,
+            "monotonic_ns": 3078311238750083,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "llm_init_enter",
+            "unix_ns": 1796737275500542327,
+            "monotonic_ns": 3078314850996333,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "llm_init_return",
+            "unix_ns": 1796737308884378294,
+            "monotonic_ns": 3078348234832401,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          },
+          {
+            "startup_diagnostic": "optimized_engine_startup_v1",
+            "stage": "entry_complete",
+            "unix_ns": 1796737339036485328,
+            "monotonic_ns": 3078378386939878,
+            "classification": "instrumented startup diagnostic, not clean timing"
+          }
+        ],
+        "startup_evidence_present": true
+      },
+      {
+        "label": "P4a_prefill_c8192_a2_whole_import",
+        "status": "complete",
+        "log_sha256": "cdefcd64569be698e0b0bd7baaaeb3dafdcce0830c36cf0f1eaa160dd2b2c1ad",
+        "cleanup": null
+      },
+      {
+        "label": "P4a_prefill_c8192_smoke",
+        "status": "complete",
+        "log_sha256": "a98df9953656ea61bcdd15e2b9826ce1695c62775b58d7baa6fb2c3610e8631f",
+        "cleanup": null
+      },
+      {
+        "label": "P4a_prefill_c8192_smoke_hf",
+        "status": "complete",
+        "log_sha256": "d1be70231a1a043aa09314ec68267ab509c6b814a51a04230d758592af6afd00",
+        "cleanup": null
+      },
+      {
+        "label": "inventory",
+        "status": "complete",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "cleanup": null
+      }
+    ]
+  },
+  "serialized_NCU_launch_verified": true,
+  "evidence_sha256": {
+    "h200/20261208_job16775102_paired_pipeline/environment/admission.json": "0ec6d3333529c853fa2a73db085d3a4d7cbfaa6dc8511ef093d64c6f279a815e",
+    "h200/20261208_job16775102_paired_pipeline_model_clock/model_phase/results/processes/inventory.json": "68da0d433a6173010f17841523b7afc3736ed5883777a623895f7a686d823947",
+    "h200/20261208_job16775102_paired_pipeline_model_clock/model_phase/logs/inventory.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "h200/20261208_job16775102_paired_pipeline_model_clock/model_phase/results/processes/stock_full64_smoke.json": "6f8402322c215cfb1cc25ed45e1e2f7e44d2fed47802f6b3688288434d7480a8",
+    "h200/20261208_job16775102_paired_pipeline_model_clock/model_phase/logs/stock_full64_smoke.log": "ef99332f6eab91cef654b2b9ac0d9fc98e380fd306d9947f3fca33302458e2cb",
+    "h200/20261208_job16775102_paired_pipeline_model_clock/model_phase/results/processes/stock_full64_smoke_hf.json": "a2c9abdf8cdf83a4440cdb0611aded3a1b22f6e4f1b67228014e0d0a8d1cd5e1",
+    "h200/20261208_job16775102_paired_pipeline_model_clock/model_phase/logs/stock_full64_smoke_hf.log": "59d6845eec7983095ed4d07f4f70cb3feaf6f46782298cba360b118c076c3ca2",
+    "h200/20261208_job16775102_paired_pipeline_model_clock/model_phase/results/processes/stock_model_phase_a0.json": "e1f39467a04c21b4a9fe7487384f6a41929eab4232da65ae57a2a025fb0d9dd8",
+    "h200/20261208_job16775102_paired_pipeline_model_clock/model_phase/logs/stock_model_phase_a0.log": "21fc2ffed7f1f17315e74f322ac53372522a06e6b1f17d3c5511df09566739cf",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/results/processes/P4a_prefill_c8192_a0_chunk1024.json": "2533304b63e51fddefb0177f5aa198239c5424f0f2c3563a66918d67f66634b5",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/logs/P4a_prefill_c8192_a0_chunk1024.log": "aebbdb474fb96bc8093c21801cf5e96340e8d4af86d9a051d6f186d969ad31c2",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/results/processes/P4a_prefill_c8192_a0_chunk1024_import.json": "84922b257b65fdda8361765f3c772d658909bb795df28f00ce67fca3551280f9",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/logs/P4a_prefill_c8192_a0_chunk1024_import.log": "e16b611bfa8ec0be49cbe9d203add4c910ba81dcce67723611cb56cff9e40929",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/results/processes/P4a_prefill_c8192_a0_whole.json": "691deedaa2ef30064e9e816786dddc7729f0a891fabdbb066b3233f02a6af7c2",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/logs/P4a_prefill_c8192_a0_whole.log": "b2f449ab660b45e89b2a044dbf5195184b40b2a9d42294a06861029e31cc3c55",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/results/processes/P4a_prefill_c8192_a0_whole_import.json": "b7eee14d2d78e44f27216bf77eeda4df80a8265ecf2762f15128662a40e5ee79",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/logs/P4a_prefill_c8192_a0_whole_import.log": "3466f52cc8ce93abddf9ec81711fa651f2a8a40bb3e25db4c7e22a5298466e13",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/results/processes/P4a_prefill_c8192_a1_chunk1024.json": "e497a56ab46886773a4637b16ce28d87161286b28d0827ee76a498a9afbf67ad",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/logs/P4a_prefill_c8192_a1_chunk1024.log": "450b6d84543a0286cd50090da0e508da5d9b16ddf102c7a681d9f63ea4443be9",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/results/processes/P4a_prefill_c8192_a1_chunk1024_import.json": "9aa4c3955170ff01c416aae18ea01d8b1b0b407377a0a7330ceaf93f0c336247",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/logs/P4a_prefill_c8192_a1_chunk1024_import.log": "b626eab08b0cd046f85e3955511934ff8e21cbfacd0f8ded30993f6b0e5ed9c1",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/results/processes/P4a_prefill_c8192_a1_whole.json": "c02b3c367b06d55996381b21d14b4b237f1e8f8476f57bcc6942b320f762df64",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/logs/P4a_prefill_c8192_a1_whole.log": "b04577e0be0aa9dc600fd5a27b80ec8f7870200b4117d830b75da2582b28ac17",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/results/processes/P4a_prefill_c8192_a1_whole_import.json": "5df23a5e5635fd86510d94cbdc46ab548e1b04a7052410b9090e655bfaedb527",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/logs/P4a_prefill_c8192_a1_whole_import.log": "2055dc7d4a2fda6d55e6d807d949b4131f5269814cc82f828bb3d0425b7f939e",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/results/processes/P4a_prefill_c8192_a2_chunk1024.json": "05c7ecdc544069a8b46d31d68f6fd79e7e23afa6c27fd0dc740d28e44855cf31",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/logs/P4a_prefill_c8192_a2_chunk1024.log": "65d8898b9dc8d57cd6cb1b6954bf0f1f4ca8dbb46664e91f5d6860cfb7097fd7",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/results/processes/P4a_prefill_c8192_a2_chunk1024_import.json": "8ac9aba2026ad74e646704deb4458b5e3606c79e75c86a230aa2a31eab6fa118",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/logs/P4a_prefill_c8192_a2_chunk1024_import.log": "dd4e87951b2a03cb730ff56576de70b1dcb6b157a88830c2729ab6560b99ded3",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/results/processes/P4a_prefill_c8192_a2_whole.json": "44efcac41201a8d09f0c2c83579e46e564168a64bac6e13864044e9a323aba39",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/logs/P4a_prefill_c8192_a2_whole.log": "902ba874c9a3561e3bfaa8e12a95f60508c949dc438479fdde1e9c9a3f850ae2",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/results/processes/P4a_prefill_c8192_a2_whole_import.json": "ca5d1a4c23b48e9ce202ff60574bf3f4f7764bf3d22dc23943a008d303605e85",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/logs/P4a_prefill_c8192_a2_whole_import.log": "cdefcd64569be698e0b0bd7baaaeb3dafdcce0830c36cf0f1eaa160dd2b2c1ad",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/results/processes/P4a_prefill_c8192_smoke.json": "0e75660167ec1b90333f8326491129fc588a77d7783efa301b049ec1ead63ebe",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/logs/P4a_prefill_c8192_smoke.log": "a98df9953656ea61bcdd15e2b9826ce1695c62775b58d7baa6fb2c3610e8631f",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/results/processes/P4a_prefill_c8192_smoke_hf.json": "d901842d2204929ca712f3217eb1208e7d52a97156b17360391bc8baee6aaeef",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/logs/P4a_prefill_c8192_smoke_hf.log": "d1be70231a1a043aa09314ec68267ab509c6b814a51a04230d758592af6afd00",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/results/processes/inventory.json": "628d9a3650ad154eb0f773b3684938e723c19f5ebac5460d7a83a5888a6bb983",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/logs/inventory.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/results/profiler_startup_barrier.json": "8f5cab60139b60ecf9de90fcbf6f97309abe8023a50e013696c1b7b54c7d0ffc",
+    "h200/20261208_job16775102_paired_pipeline_model_clock/model_phase/results/model_startup_release.json": "f42b8f68fcde683c4ea209caee78e6df8648581f36870213cb59e4445999defc"
+  },
+  "performance_qualified": false,
+  "serving_qualified": false,
+  "physical_traffic_qualified": false,
+  "primary_J_per_token": null,
+  "scope": "Startup stages, final log hashes and timeout cleanup receipts only. Numerical/HF/NCU/clock gates require separate review.",
+  "reviewer_sha256": "a9a5dfd61380fe6652043235d8f0380ebbe32c0bb361dc59a42fdb781bf1a1fd",
+  "reviewed_utc": "2026-12-08T13:50:31.733056+00:00"
+}

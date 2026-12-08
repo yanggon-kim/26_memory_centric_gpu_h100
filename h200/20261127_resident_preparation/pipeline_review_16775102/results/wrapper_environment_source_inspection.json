@@ -1,0 +1,19 @@
+{
+  "status": "source_inspection_only_GPU_validation_pending",
+  "job_id": "16775102",
+  "observed_utc": "2026-12-08T03:11:43.332660+00:00",
+  "files": {
+    "scripts/h200_startup_diagnostic.py": "9404964b78f39dd62fd13b8a210ce3e15cee38bbb25dec178a5fccab32d53ba8",
+    "scripts/controlled_vllm_experiments.py": "ec950020db0b4e331a3502d95c3306470be4ccde183441132582a9e26b0209ae",
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/envs.py": "620a7a75d056f9d405d8030886c97d843209e6996d1c3fe4cbadd2f9efd43e7e",
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py": "2900f6732a1e507f6ced6f75f05f1fcaf2cc2929df0f5066574e9077ad3fbde1",
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/v1/engine/core.py": "282e53b0f25d1ca05d977643d5b681316779b55ebfc360976ea2e95b464f4ea1",
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/__init__.py": "fd3708e5a13abe98c566afd79a6b1987cef70c0548bb19c1218ff6a7f9d43346",
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/env_override.py": "cb40c4779fa4fccfde869d93b6c308dd43f3d163523e5c7a4743fa085c9f8be7"
+  },
+  "finding": "Wrapper imports vLLM before baseline.main sets environment. In inspected vLLM0.22.1 envs getter is lazy; LLMEngine.from_engine_args reads VLLM_ENABLE_V1_MULTIPROCESSING at construction; EngineCore caches envs after initialization. This addresses the specific multiprocessing import-order concern, not all possible import effects.",
+  "actual_GPU_validated": false,
+  "queued_sources_changed": false,
+  "qualification": false,
+  "resume": "Require actual run engine_client_class, effective settings, exact outputs, pinned runtime identities and normal numerical/profiler gates. Instrumented wrapper never qualifies clean latency."
+}

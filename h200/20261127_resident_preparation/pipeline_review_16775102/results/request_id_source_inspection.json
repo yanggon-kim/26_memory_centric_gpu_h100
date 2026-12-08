@@ -1,0 +1,18 @@
+{
+  "observed_utc": "2026-12-08T13:34:23.105369+00:00",
+  "status": "pinned_source_inspection_explains_identity_assertion",
+  "GPU_execution": false,
+  "source_sha256": {
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py": "2900f6732a1e507f6ced6f75f05f1fcaf2cc2929df0f5066574e9077ad3fbde1",
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/v1/engine/input_processor.py": "f3a1c74f59d767a20c9b3eb8f7d2d854b740924b40656e66636f2c9b4ec4764e",
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/v1/engine/output_processor.py": "464c3cda347512cf1090f8e6471d0d3f0f65e286eb9a7b97be52efbc1ffd572a"
+  },
+  "findings": [
+    "LLMEngine.add_request calls assign_request_id then returns request.request_id (internal).",
+    "InputProcessor.assign_request_id preserves supplied ID as external_req_id then normally appends random UUID suffix to internal request_id.",
+    "Output processor returns RequestOutput.request_id=external_req_id."
+  ],
+  "limits": "Actual internal return value was not emitted before failed assertion; source explains why equality is invalid but no replacement helper has been run or qualified.",
+  "next_repair": "After terminal source preservation, validate nonempty returned internal ID and its exact output_processor mapping to supplied external ID, retain both IDs and unchanged strict output/prompt/token/drain gates. Do not alter active canonical/private source.",
+  "qualification": false
+}

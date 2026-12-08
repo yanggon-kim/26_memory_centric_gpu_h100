@@ -1,0 +1,79 @@
+{
+  "observed_utc": "2026-12-08T13:27:39.395284+00:00",
+  "job_id": "16775102",
+  "scope": "Observer snapshot only; active parent files unchanged; no numerical qualification",
+  "admission": {
+    "uuid_roles": {
+      "model_clock": "GPU-3f9a2800-c6fb-242a-e145-979b7a922277",
+      "prefill_budget": "GPU-5fdf3697-20d4-8564-a920-317ecda4e1a9"
+    },
+    "numerical_source_identity": "579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770",
+    "slurm": "JobId=16775102 JobName=yg-h200-startup UserId=jkim4112(3449576) GroupId=pace-dmahajan7(450745) MCS_label=N/A Priority=21 Nice=0 Account=gts-dmahajan7 QOS=embers JobState=RUNNING Reason=None Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:06:49 TimeLimit=02:00:00 TimeMin=01:00:00 SubmitTime=2026-12-07T19:23:35 EligibleTime=2026-12-07T19:23:35 AccrueTime=2026-12-07T19:23:36 StartTime=2026-12-08T08:18:21 EndTime=2026-12-08T10:18:23 Deadline=N/A PreemptEligibleTime=2026-12-08T09:18:21 PreemptTime=None SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-08T08:18:21 Scheduler=Backfill Partition=gpu-h200 AllocNode:Sid=login-phoenix-gnr-3.pace.gatech.edu:169352 ReqNodeList=(null) ExcNodeList=atl1-1-02-012-23-0,atl1-1-02-014-9-0 NodeList=atl1-1-03-019-14-0 BatchHost=atl1-1-03-019-14-0 NumNodes=1 NumCPUs=16 NumTasks=1 CPUs/Task=16 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=16,mem=392G,node=1,billing=104762,gres/gpu=2,gres/gpu:h200=2 AllocTRES=cpu=16,mem=392G,node=1,billing=104762,gres/gpu=2,gres/gpu:h200=2 Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=16 MinMemoryNode=392G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=NO Exclusive=NO Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/serialized_startup_preparation_16751742/candidate/paired_pipeline.sbatch.sh SubmitLine=sbatch --parsable --export=ALL,H200_LOCAL_ASSET_PLAN=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_locality_launch_preparation/results/node_asset_plan.json /storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/serialized_startup_preparation_16751742/candidate/paired_pipeline.sbatch.sh --preceding-job 16751742 WorkDir=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100 StdErr= StdIn=/dev/null StdOut=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200-pipelines-16775102.out TresPerNode=gres/gpu:h200:2 TresPerTask=cpu=16\n",
+    "cutoff_unix_s": 1796742203.0
+  },
+  "workers": [
+    {
+      "path": "h200/20261208_job16775102_paired_pipeline_model_clock/model_phase/results/current_process.json",
+      "snapshot_sha256": "3f8cc144d2bf8640945600397c3dffa96f29e1b82bb4a8b03286e28c90a187cd",
+      "label": "stock_full64_smoke",
+      "pid": 3337252,
+      "status": null,
+      "started_utc": "2026-12-08T13:26:51.802988+00:00",
+      "timeout_s": 420,
+      "command": [
+        "/tmp/h200_assets_3449576_16775102_c6ggcota/runtime/bin/python",
+        "/tmp/h200_independent_3449576_16775102_0/frozen/579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770/scripts/controlled_vllm_experiments.py",
+        "--config",
+        "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261208_job16775102_paired_pipeline_model_clock/model_phase/configs/qwen32b_graph_b1_c16384_t3.json",
+        "--gpu-uuid",
+        "GPU-3f9a2800-c6fb-242a-e145-979b7a922277",
+        "--output",
+        "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261208_job16775102_paired_pipeline_model_clock/model_phase/runs/stock_full64_smoke",
+        "--mode",
+        "timing",
+        "--generated-tokens",
+        "64"
+      ],
+      "allocation_verification": {
+        "job_id": "16775102",
+        "hostname": "atl1-1-03-019-14-0.pace.gatech.edu",
+        "state": "RUNNING",
+        "scheduler_end_unix_s": 1796743103.0,
+        "effective_launch_cutoff_unix_s": 1796742203.0,
+        "verified_utc": "2026-12-08T13:26:51.802962+00:00",
+        "transient_query_failures": []
+      }
+    },
+    {
+      "path": "h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/results/current_process.json",
+      "snapshot_sha256": "64d8f79fec94315f32fd86bd8354d6bfb7a33d80306ef15e4d3be42e5070208c",
+      "label": "P4a_prefill_c8192_smoke",
+      "pid": 3337254,
+      "status": null,
+      "started_utc": "2026-12-08T13:26:51.882989+00:00",
+      "timeout_s": 420,
+      "command": [
+        "/tmp/h200_assets_3449576_16775102_c6ggcota/runtime/bin/python",
+        "/tmp/h200_independent_3449576_16775102_1/frozen/579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770/scripts/h200_prefill_budget_resident.py",
+        "--config",
+        "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/configs/qwen32b_graph_b1_c8192_t3.json",
+        "--gpu-uuid",
+        "GPU-5fdf3697-20d4-8564-a920-317ecda4e1a9",
+        "--output",
+        "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024/runs/P4a_prefill_c8192_smoke",
+        "--acquisition",
+        "0",
+        "--pilot"
+      ],
+      "allocation_verification": {
+        "job_id": "16775102",
+        "hostname": "atl1-1-03-019-14-0.pace.gatech.edu",
+        "state": "RUNNING",
+        "scheduler_end_unix_s": 1796743103.0,
+        "effective_launch_cutoff_unix_s": 1796742203.0,
+        "verified_utc": "2026-12-08T13:26:51.882962+00:00",
+        "transient_query_failures": []
+      }
+    }
+  ]
+}

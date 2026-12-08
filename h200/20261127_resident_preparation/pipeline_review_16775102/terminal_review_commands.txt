@@ -1,0 +1,8 @@
+# Run ONLY after all four Slurm records are terminal and every publisher/archive writer stopped.
+# Exact R40 mixed outcome; preserve frozen source before any repair.
+/usr/bin/python3 -B h200/20261127_resident_preparation/allocation_closeout_16775102/partial_terminal_check.py --parent-root h200/20261208_job16775102_paired_pipeline
+/usr/bin/python3 -B h200/20261127_resident_preparation/source_epoch_preservation_579b_16775102/preserve.py
+/usr/bin/python3 -B h200/20261127_resident_preparation/pipeline_review_16775102/read_startup.py --parent h200/20261208_job16775102_paired_pipeline
+/usr/bin/python3 -B h200/20261127_resident_preparation/pipeline_review_16775102/audit_model_failure.py
+/usr/bin/python3 -B h200/20261127_resident_preparation/pipeline_review_16775102/read_prefill_budget.py --root h200/20261208_job16775102_paired_pipeline_prefill_budget/c8192_chunk1024 --output h200/20261127_resident_preparation/pipeline_review_16775102/results/physical_review.json
+# Do not run the positive model reader against the failed helper pilot.
