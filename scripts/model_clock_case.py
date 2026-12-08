@@ -19,13 +19,18 @@ def phase_records(data,expected):
     from h200_priority_campaign import valid_tokens
     from h200_review_functional_pilots import prefix_coverage
     assert valid_tokens(data,expected)
-    assert data['model_phase_protocol']=='stock_model_prefill_clock_v1'
+    assert data['model_phase_protocol']=='stock_model_prefill_clock_v2'
     assert data['baseline_comparison_eligible'] is False
     rows=data['cases'][0]['trials'];assert len(rows)==3
     service=[];submitted=[]
     for trial in rows:
-        assert trial['model_phase_protocol']=='stock_model_prefill_clock_v1'
-        prime=trial['model_prequeue_conditioning'];assert prime['protocol']=='same_engine_full_prompt_prequeue_v1'
+        assert trial['model_phase_protocol']=='stock_model_prefill_clock_v2'
+        prime=trial['model_prequeue_conditioning'];assert prime['protocol']=='same_engine_full_prompt_prequeue_v2'
+        identity=prime['request_identity']
+        assert identity['internal_request_id']==prime['internal_request_id']
+        assert identity['external_request_id']==identity['state_external_request_id']==prime['request_id']
+        assert identity['external_to_internal_ids']==[prime['internal_request_id']]
+        assert prime['internal_state_present_after'] is False and prime['external_to_internal_ids_after']==[]
         assert prime['prompt_tokens']==16384 and prime['first_selected_token_ids']==[expected[0][0]]
         assert prime['finished'] is True and prime['cached_tokens']==0 and prime['engine_steps']==1
         prefill=trial['prefill_and_first_token'];assert prefix_coverage(prefill,16384)
@@ -92,7 +97,7 @@ def run(worker):
     sampled=all(n>0 for counts in coverage.values() for n in counts)
     passed=service_clock['passed'] and submit_clock['passed'] and sampled
     outcome=dict(status='stock_model_phase_pilot_clock_passed_pending_external_review' if passed else 'stock_model_phase_pilot_clock_rejected',
-        protocol='stock_model_prefill_clock_v1',source_identity=worker.settings['frozen_source_identity'],
+        protocol='stock_model_prefill_clock_v2',source_identity=worker.settings['frozen_source_identity'],
         gpu_uuid=worker.uuid,independent_acquisitions=1,warmups=3,pilot_observations=3,
         run=str(target/'run.json'),run_sha256=sha(target/'run.json'),
         ledger=str(target/'model_prefill_clock.json'),ledger_sha256=sha(target/'model_prefill_clock.json'),

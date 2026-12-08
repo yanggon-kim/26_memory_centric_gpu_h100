@@ -11,7 +11,7 @@ def qualify(base,expected_run,condition,gpu_uuid):
     published={p.stem for p in publications};proofs=[]
     expected=expected_run['cases'][0]
     assert expected['batch_size']==1 and expected['generated_tokens']==64
-    assert expected['context_length']==8192
+    assert expected['context_length'] in (8192,16384)
     for path in publications:
         proof={'publication':str(path),'publication_sha256':sha(path),'passed':False}
         try:
@@ -28,7 +28,7 @@ def qualify(base,expected_run,condition,gpu_uuid):
                 assert manifest['condition_order']==[condition] and set(manifest['conditions'])=={condition}
                 arm=manifest['conditions'][condition]
                 assert arm['status']=='complete' and len(arm['warmups'])==len(arm['trials'])==3
-                assert arm['budget']==(8192 if condition=='whole' else 1024)
+                assert arm['budget']==(expected['context_length'] if condition=='whole' else 1024)
                 assert arm['whole']==(condition=='whole')
             native_path=output/condition/'run.json';native=load(native_path)
             assert native['hardware']['uuid']==gpu_uuid and valid_tokens(native,expected['trials'][0]['output_ids'])

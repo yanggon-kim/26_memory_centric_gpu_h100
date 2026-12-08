@@ -8,7 +8,7 @@ from pathlib import Path
 import time
 import traceback
 
-PROTOCOL='stock_model_prefill_clock_v1'
+PROTOCOL='stock_model_prefill_clock_v2'
 
 
 def source_reference(reference,certificate,reference_sha,gpu_uuid,config):

@@ -16,7 +16,7 @@ import traceback
 
 
 def condition_plan(context, pilot, profile_condition, selected_only, external_profiler):
-    assert context == 8192 and pilot, 'bounded8K whole/chunk1024 pilot protocol only'
+    assert context in (8192,16384) and pilot, 'bounded8K/16K whole/chunk1024 pilot protocol only'
     choices=[('whole',context,True),('chunk1024',1024,False)]
     assert profile_condition in ('whole','chunk1024')
     if selected_only:

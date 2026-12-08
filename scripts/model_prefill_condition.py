@@ -9,7 +9,7 @@ import hashlib
 import json
 import time
 
-CONFIG = dict(protocol='same_engine_full_prompt_prequeue_v1', seed=20261013,
+CONFIG = dict(protocol='same_engine_full_prompt_prequeue_v2', seed=20261013,
               generated_tokens=1, prefix_caching=False, role='stock',
               context=16384, max_engine_steps=1)
 
@@ -41,22 +41,34 @@ def prime(engine, sampling, prompt_ids, expected_first_token, request_id,
     params.max_tokens=1
     before=hardware_sampler(); started=clock()
     internal=engine.add_request(request_id,{'prompt_token_ids':list(prompt_ids)},params)
-    assert internal == request_id
+    raw=dict(request_id=request_id, internal_request_id=internal,
+        expected_first_token=expected_first_token, prompt_tokens=len(prompt_ids),
+        started_unix_ns=started, hardware_before=before, status='identity_validation')
+    # Buffer identity evidence before any rejection. The caller retains this same
+    # object on failure; no file I/O occurs between conditioning and its target.
+    if observe is not None: observe(raw)
+    assert isinstance(internal,str) and internal, 'missing internal request ID'
+    processor=engine.output_processor
+    state=processor.request_states.get(internal)
+    linked=list(processor.external_req_ids.get(request_id,[]))
+    identity=dict(internal_request_id=internal, external_request_id=request_id,
+        state_external_request_id=getattr(state,'external_req_id',None),
+        external_to_internal_ids=linked)
+    raw['request_identity']=identity
+    assert state is not None and identity['state_external_request_id']==request_id
+    assert linked==[internal], 'external ID must identify exactly this one request'
     outputs=engine.step()
     synchronize()
     ended=clock(); after=hardware_sampler()
-    raw=dict(request_id=request_id, internal_request_id=internal,
-        expected_first_token=expected_first_token, prompt_tokens=len(prompt_ids),
-        started_unix_ns=started, completed_unix_ns=ended,
-        hardware_before=before,hardware_after=after,
+    raw.update(completed_unix_ns=ended,hardware_after=after,
         unfinished_after=engine.has_unfinished_requests(),
+        internal_state_present_after=internal in processor.request_states,
+        external_to_internal_ids_after=list(processor.external_req_ids.get(request_id,[])),
         outputs=[dict(request_id=o.request_id,finished=o.finished,num_cached_tokens=o.num_cached_tokens,
             prompt_token_ids=list(o.prompt_token_ids),
             selected_outputs=[dict(token_ids=list(item.token_ids),finish_reason=item.finish_reason) for item in o.outputs])
             for o in outputs])
-    # The caller buffers this record in memory and publishes it after the target
-    # or failure. No file I/O is inserted between conditioning and the target.
-    if observe is not None: observe(raw)
+    assert raw['internal_state_present_after'] is False and raw['external_to_internal_ids_after']==[]
     assert not engine.has_unfinished_requests(), 'whole one-token prefill must drain in one step'
     assert len(outputs)==1 and outputs[0].request_id==request_id
     output=outputs[0]
@@ -66,7 +78,9 @@ def prime(engine, sampling, prompt_ids, expected_first_token, request_id,
     item=output.outputs[0]
     assert list(item.token_ids)==[expected_first_token] and item.finish_reason=='length'
     assert ended > started
+    raw['status']='complete'
     return dict(protocol=CONFIG['protocol'], request_id=request_id, internal_request_id=internal,
+        request_identity=identity,internal_state_present_after=False,external_to_internal_ids_after=[],
         prompt_tokens=len(prompt_ids), prompt_sha256=hashlib.sha256(json.dumps([prompt_ids]).encode()).hexdigest(),
         first_selected_token_ids=list(item.token_ids), finished=True, cached_tokens=0, engine_steps=1,
         started_unix_ns=started, completed_unix_ns=ended, hardware_before=before, hardware_after=after,
