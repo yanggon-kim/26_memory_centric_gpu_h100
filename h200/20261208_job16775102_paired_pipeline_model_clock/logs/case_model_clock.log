@@ -1,0 +1,22 @@
+START inventory
+END inventory complete 10.26
+START stock_full64_smoke
+END stock_full64_smoke complete 245.73
+START stock_full64_smoke_hf
+END stock_full64_smoke_hf complete 84.35
+START stock_model_phase_a0
+END stock_model_phase_a0 failed 35.7
+
+To https://github.com/yanggon-kim/26_memory_centric_gpu_h100.git
+   8553a20c..ec79bc6e  HEAD -> codex/h200-phase01
+{"commit": "ec79bc6eccd1f87d078c6459977451fae2258ce2", "remote_verified": true, "remote_verification_observations": [{"attempt": 0, "returncode": 0, "remote": "ec79bc6eccd1f87d078c6459977451fae2258ce2"}], "selected_files": 663, "omitted_raw_file_count": 0}
+Traceback (most recent call last):
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/serialized_startup_preparation_16751742/candidate/case.py", line 54, in <module>
+    p.add_argument('--kind',choices=('model_clock','prefill_budget'),required=True);main(p.parse_args())
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/serialized_startup_preparation_16751742/candidate/case.py", line 32, in main
+    if args.kind=='model_clock':outcome=run_model(worker)
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/serialized_startup_preparation_16751742/candidate/case.py", line 22, in run_model
+    try:return module.run(worker)
+  File "/tmp/h200_independent_3449576_16775102_0/frozen/579b11069f7b6fe2b13b932bca11c4abad49d1e8da76b0683dcb7ef14103e770/scripts/model_clock_case.py", line 79, in run
+    assert proc['status']=='complete'
+AssertionError
