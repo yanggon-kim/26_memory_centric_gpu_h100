@@ -1,0 +1,53 @@
+{
+  "status": "pending_campaign_resume_handoff",
+  "created_utc": "2026-12-09T18:31:51.576869+00:00",
+  "job_id": "16868159",
+  "scheduler_observation": {
+    "observed_utc": "2026-12-09T18:29:50.656085+00:00",
+    "job_id": "16868159",
+    "squeue": {
+      "returncode": 0,
+      "stdout": "16868159|PENDING|2:00:00|11|0:00|(Priority)\n",
+      "stderr": ""
+    }
+  },
+  "full_goal": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
+  "full_campaign_complete": false,
+  "qualified_coverage_percent": 34,
+  "closed_jobs": 42,
+  "closed_GPU_hours": 65.5922222222222,
+  "submission": "h200/20261127_resident_preparation/physical_first_preparation_16847329/candidate/results/submission.json",
+  "expected_numerical_identity": "3dde8ba769cd965eed9c29db77668a0805947d593c05694891992ddef0e3d802",
+  "expected_numerical_files": 333,
+  "expected_private_files": 11,
+  "source_declaration": "h200/20261127_resident_preparation/physical_first_preparation_16847329/candidate/results/activation.json",
+  "source_commit_at_submission": "2fb2549fb918ccbe719ce93e83f825a542d4b48b",
+  "expected_parent": "h200/YYYYMMDD_job16868159_physical_first",
+  "expected_cases": [
+    "h200/YYYYMMDD_job16868159_physical_first_prefill16K",
+    "h200/YYYYMMDD_job16868159_physical_first_prefill32K"
+  ],
+  "scope": "Fresh whole/chunk1024 physical selected-range totals, three independent pairs per context on disjoint allocated UUIDs. No cross-device/cohort pooling, clean TTFT, achieved BW, producer penalty, goodput or primary J/token qualification.",
+  "reviewer": "h200/20261127_resident_preparation/physical_review_16868159",
+  "reviewer_CPU_tests": 5,
+  "watcher": {
+    "pid": 185306,
+    "tmux_window": "h200-campaign:h200-watch-16868159",
+    "period_s": 300,
+    "log": "h200/20261127_resident_preparation/queue_watch_16868159/results/visible.log"
+  },
+  "previous_closeout": "h200/20261127_resident_preparation/results/R42_final_handoff.json",
+  "resume_rules": [
+    "Preserve this submitted job; never rerun submit.py or submit an overlapping replacement.",
+    "While parent nonterminal, observe read-only and write progress only under resident_preparation. No active run metadata writes.",
+    "Keep all declared numerical/private source files unchanged while pending/running. Observer Git reads use --no-optional-locks; never remove an index lock.",
+    "At terminal, verify all four Slurm records and stopped publishers/writers before any final metadata or strict archives. Never modify sealed inputs.",
+    "Independent positive review requires all six exact physical arms per context; preempted/failed partials require an explicit terminal partial audit, not the positive reader.",
+    "Preserve and seal the exact333+11source epoch before canonical edits or safe ff-only pull. R42current-source begin() expects its old identity and must not be reused after source changes; its sealed archive and completed reviews remain authoritative.",
+    "Account actual parent elapsed*twoGPUs once. Publish complete comparisons or retained failures, verify remote SHA, then prepare only the next sequential job. Full campaign stays active.",
+    "Next higher-priority method work is bounded producer/compiler attribution. Kernel-name or repeated-graph patterns do not close semantic/tick/calibration gates. Login CPU import timed out; no unchanged retry.",
+    "Chunk4096 candidate is unactivated, fourCPUtests passed. It still needs wrapper/worker/reviewer integration at a safe boundary and an actual GPU pilot. Four/eightGPU/optionalTP rows remain deferred."
+  ],
+  "next_command": "tail -n 7 h200/20261127_resident_preparation/queue_watch_16868159/results/visible.log",
+  "terminal_review_command": "/usr/bin/python3 -B h200/20261127_resident_preparation/physical_review_16868159/read_physical.py --root h200/YYYYMMDD_job16868159_physical_first_prefill16K --output h200/20261127_resident_preparation/physical_review_16868159/results/physical16K_review.json"
+}
