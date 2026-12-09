@@ -1,0 +1,43 @@
+{
+  "created_utc": "2026-12-09T02:08:42.222128+00:00",
+  "previous_job": "16807382",
+  "GPUs": 2,
+  "max_time": "02:00:00",
+  "min_time": "01:50:00",
+  "closeout_reserve_s": 900,
+  "initial_required_after_staging_s": 4500,
+  "context": 32704,
+  "model": "Qwen/Qwen2.5-32B-Instruct",
+  "revision": "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd",
+  "precision": "BF16 weights and KV",
+  "seed": 20261013,
+  "reference": "fresh optimized full64 dynamic+unchangedStaticHF",
+  "monitor_protocol": "node_local_jsonl_v1",
+  "stages": [
+    {
+      "name": "functional",
+      "scope": "current-pair known-data transport, fresh graph full64strictHF, real-model twelve-request metadata/payload controls",
+      "protected_admission_s": 2400
+    },
+    {
+      "name": "connector",
+      "scope": "one selected metadata-request NSYS/module capture per role with full realKVfunctional controls; full exports and independent reader",
+      "protected_admission_s": 1800
+    },
+    {
+      "name": "physical",
+      "scope": "conditional fresh16Kwhole/chunk1024three independent physical app-range pairs on consumer UUID after paired groups/publishers stopped; full64freshHF; no priorarm reuse",
+      "protected_admission_s": 2100
+    }
+  ],
+  "quantitative_producer_timing_qualified": false,
+  "serving_qualified": false,
+  "primary_J_per_token": null,
+  "four_eight_GPU_rows": "deferred",
+  "reuse": "retain qualified4K/16Keager thresholds, prior traffic/native-service cohorts within own scopes; no unchanged conditioning retry",
+  "limitations": "Monitor root cause unresolved. Explicit spool needs actual GPUvalidation. Graph callbacks may miss compiled work; retain unmatched intervals and instrumented-only labels. Clean producer calibration, near-capacity/full-vs-restricted consumer and E2Egoodput remain open.",
+  "numerical_identity": "722b34ce60a2cf199e8228737aefdd074f43058eef97e2d154e7e9d4c58c33c9",
+  "canonical_files": 333,
+  "private_files": 10,
+  "CPU_tests_passed": 71
+}

@@ -30,6 +30,12 @@ def remaining(cutoff):
     return cutoff-time.time()
 
 
+def monitor_options(args):
+    protocol=getattr(args,'monitor_spool_protocol',None)
+    assert protocol in (None,'node_local_jsonl_v1'), 'unknown monitor spool protocol'
+    return {} if protocol is None else {'monitor_spool_protocol':protocol}
+
+
 def initialize_base_process_record(base):
     """Record a fresh coordinator's initial lifecycle, never overwrite a child.
 
@@ -167,6 +173,7 @@ def finish_spare_counter(root,task,cutoff):
 def main(args):
     def interrupted(signum,frame): raise SystemExit(128+signum)
     signal.signal(signal.SIGTERM,interrupted)
+    selected_monitor_options=monitor_options(args)
     assert sys.executable == PYTHON and os.environ.get('SLURM_JOB_ID','').isdigit()
     locality = active_receipt()
     job = os.environ['SLURM_JOB_ID']
@@ -186,6 +193,10 @@ def main(args):
     suffix=('' if context==128 else '_c'+str(context))+('_eagerref' if reference_engine=='eager' else '')
     if finite: suffix += '_finite_distinct'
     root = PACKAGE/'h200'/f'{dt.datetime.now():%Y%m%d}_job{job}_native_functional{suffix}'
+    if getattr(args,'root',None) is not None:
+        requested=args.root.resolve()
+        assert requested.is_relative_to(PACKAGE/'h200') and requested.name==root.name
+        root=requested
     for name in ('environment','results','logs','analysis','configs'):
         (root/name).mkdir(parents=True,exist_ok=False)
     (root/'analysis/report.md').write_text('# Native model KV functional prerequisites\n\nNo deployment timing or serving qualification. Preserve known-data component, metadata-only model controls and intrusive payload proof separately. At initial setup, no GPU measurements had been made.\n')
@@ -244,6 +255,7 @@ def main(args):
                 'workspace':f'/tmp/h200_native_{os.getuid()}_{job}_{index}',
                 'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=PACKAGE,text=True).strip(),
                 'protocol':'native_functional_prerequisites_v1','published_core_gate':gate,'seed':20261013}
+            session.update(selected_monitor_options)
             if locality is not None:
                 session.update(locality_receipt=os.environ['H200_LOCALITY_RECEIPT'],
                     locality_receipt_sha256=os.environ['H200_LOCALITY_RECEIPT_SHA256'],
@@ -350,9 +362,11 @@ def main(args):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--preceding-job',default='16238357')
+    parser.add_argument('--root',type=Path,help='explicit new owned root with the current job/context name')
     parser.add_argument('--context',type=int,choices=(128,16384,32704),default=128)
     parser.add_argument('--reference-engine',choices=('graph','eager'),default='graph')
     parser.add_argument('--spare-native-counter',action='store_true',help='Independent known512MiB DRAM/L2 counter control on GPU1while GPU0runs its required stock/HFreference')
+    parser.add_argument('--monitor-spool-protocol',choices=('node_local_jsonl_v1',),help='explicit node-local sampling followed by stopped-writer checksum publication')
     parser.add_argument('--finite-distinct-first',action='store_true',help='After current-pair component, acquire distinct eager full64references and run one bounded concurrent functional pair')
     args=parser.parse_args()
     main(args)
