@@ -13,3 +13,7 @@ Nonempty compiler maps only establish metadata export. Independently inspect gen
 GPU1 runs a fresh B1/C8192 whole/chunk4096 physical comparison: three independent pairs, selected-condition-only replay history, fresh full64 dynamic/unchanged StaticCache reference, own stopped-startup barrier, closed node-local monitors and thermal checks. This is a distinct resident_prefill_budget4096_selected_v1 cohort. No cross-device, old-source, chunk256/1024, or interrupted-arm pooling. No clean TTFT, achieved BW, producer penalty, serving goodput or primary energy qualification.
 
 Current candidate status: unactivated. Artifact and replay CPU contracts are being checked. Parent orchestration, strict submission guards, exact source activation, independent-reader integration and staged-runtime validation remain required. No new Slurm job has been submitted by this preparation.
+
+## Activation preparation update
+
+13coordinator/artifact/replay CPU tests and7independent-reader rejection tests passed. Source is frozen at eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e (339numerical+20private files). The submitted-job observer will bind once to the actual receipt. Physical readers require all six selected-history arms; compiler readers retain full64dualHF, exact artifact hashes and synchronized request/tick launch coverage while leaving origin-to-semantic associations and intrusion calibration unqualified. Published-source, seven prior archive, terminal accounting and empty-queue guards must pass before submission.

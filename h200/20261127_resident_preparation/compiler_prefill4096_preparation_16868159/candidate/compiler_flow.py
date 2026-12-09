@@ -7,7 +7,7 @@ from h200_priority_campaign import config, load, write, sha, valid_tokens, stric
 def capture(worker):
     root=worker.root
     available=lambda:worker.hs.verify_allocation()['effective_launch_cutoff_unix_s']-time.time()
-    assert available()>=4500, 'complete CPU/native/reference/profile bounds do not fit'
+    assert available()>=4800, 'complete CPU/native/reference/profile bounds do not fit'
     api=root/'results/compiler_config_api.json'
     env=worker.hs.environment();env['CUDA_VISIBLE_DEVICES']=''
     proc=worker.hs.run(root,'compiler_config_api',[worker.py,worker.script/'h200_compiler_config_probe.py',

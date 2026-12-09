@@ -42,6 +42,7 @@ def main(args):
         TORCH_COMPILE_DEBUG_DIR=str(sources['debug']), TORCHINDUCTOR_CACHE_DIR=str(sources['inductor_cache']),
         TRITON_CACHE_DIR=str(sources['triton_cache']))
     ledger = dict(status='starting', protocol=PROTOCOL, GPU_execution=True,
+        actor_pid=os.getpid(),
         requested_compilation=requested, source_identity=session['frozen_source_identity'],
         gpu_uuid=args.gpu_uuid, allocation=proof, ticks=[], actual_compilation=None,
         clean_timing_qualified=False, semantic_associations_verified=False, producer_penalty_qualified=False,
@@ -89,10 +90,12 @@ def main(args):
             result = original_init(self, *pos, **kw)
             actual = self.llm_engine.vllm_config.compilation_config
             observed = dict(debug_dump_path=actual.debug_dump_path, cache_dir=actual.cache_dir,
-                inductor_compile_config=dict(actual.inductor_compile_config))
+                inductor_compile_config=dict(actual.inductor_compile_config),
+                mode=int(actual.mode), cudagraph_mode=str(actual.cudagraph_mode))
             ledger['actual_compilation'] = observed
             save()
             assert actual_settings(observed, requested)
+            assert observed['mode']==3, 'optimized VLLM_COMPILE mode required'
             return result
         cls.__init__ = initialize
         original_trial = baseline.run_trial
@@ -121,6 +124,7 @@ def main(args):
             engine.step = step
             if selected:
                 torch.cuda.profiler.start()
+                torch.cuda.nvtx.range_push('compiler_origin_request/'+prefix)
             try:
                 kw['profile_capture'] = False
                 result = original_trial(engine,prompts,sampling,prefix,torch,output,*pos,**kw)
@@ -129,12 +133,14 @@ def main(args):
                 save()
                 if selected:
                     (args.output/'selected_full64.json').write_text(json.dumps(dict(prefix=prefix,
+                        actor_pid=os.getpid(), request_range='compiler_origin_request/'+prefix,
                         output_ids=result['output_ids'], ticks=ticks, synchronized_after_every_tick=True),indent=2)+'\n')
                 return result
             finally:
                 engine.step = original_step
                 if selected:
                     torch.cuda.synchronize()
+                    torch.cuda.nvtx.range_pop()
                     torch.cuda.profiler.stop()
         baseline.run_trial = trial
         baseline.main(args)
