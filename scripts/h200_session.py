@@ -117,6 +117,17 @@ class ProcessMonitor:
         self.seen_owned = set()
         self.path = Path(root)/'results/monitors'/(label+'.jsonl')
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.spool_protocol = SESSION.get('monitor_spool_protocol')
+        self.sample_path = self.path
+        if self.spool_protocol is not None:
+            assert self.spool_protocol == 'node_local_jsonl_v1', 'unknown monitor spool protocol'
+            assert WORKSPACE.resolve().is_relative_to(Path('/tmp')), 'node-local workspace required'
+            import tempfile
+            spool = WORKSPACE/'monitor_spool'
+            spool.mkdir(parents=True, exist_ok=True)
+            fd, name = tempfile.mkstemp(prefix='samples_', suffix='.jsonl', dir=spool)
+            os.close(fd)
+            self.sample_path = Path(name)
         self.thread = threading.Thread(target=self.sample, daemon=True)
         self.thread.start()
 
@@ -143,7 +154,7 @@ class ProcessMonitor:
 
     def sample(self):
         nv = self.nvml
-        with self.path.open('w') as stream:
+        with self.sample_path.open('w') as stream:
             while not self.stop.is_set():
                 try:
                     pids = [p.pid for p in nv.nvmlDeviceGetComputeRunningProcesses(self.handle)]
@@ -212,13 +223,42 @@ class ProcessMonitor:
         self.stop.set()
         self.thread.join(timeout=5)
         if self.thread.is_alive():self.failure='isolation monitor did not stop within bound'
+        publication = None
+        if getattr(self, 'spool_protocol', None):
+            publication = {'protocol': self.spool_protocol, 'local_source': str(self.sample_path),
+                           'status': 'not_published_live_writer' if self.thread.is_alive() else 'pending'}
+            if not self.thread.is_alive():
+                try:
+                    publication.update(publish_closed_monitor(self.sample_path, self.path))
+                except Exception as error:
+                    publication.update(status='failed', error=repr(error))
+                    if not self.failure:self.failure='closed isolation monitor publication failed: '+repr(error)
         if self.completion and not self.completion_record and not self.failure:
             self.failure='synchronized actor completion boundary missing'
         return {'source': str(self.path), 'failure': self.failure,
                 'coverage': 'sampled process ancestry and hardware state; arbitrarily short interference cannot be excluded',
+                **({'publication':publication} if publication is not None else {}),
                 **({'completion_boundary':self.completion_record,
                     'measurement_window':'startup through explicit synchronized actor completion; process teardown separate'}
                     if self.completion else {})}
+
+
+def publish_closed_monitor(source, destination):
+    """Publish immutable stopped-writer bytes; never snapshot a live monitor."""
+    import shutil
+    source, destination = Path(source), Path(destination)
+    assert source != destination and source.is_file() and source.stat().st_size > 0
+    expected = hashlib.sha256(source.read_bytes()).hexdigest()
+    temporary = destination.with_name(destination.name+'.closed.tmp')
+    assert not destination.exists(), 'monitor publication already exists'
+    with source.open('rb') as original, temporary.open('xb') as target:
+        shutil.copyfileobj(original, target)
+    actual = hashlib.sha256(temporary.read_bytes()).hexdigest()
+    assert expected == actual == hashlib.sha256(source.read_bytes()).hexdigest(), 'monitor bytes changed during publication'
+    temporary.replace(destination)
+    assert hashlib.sha256(destination.read_bytes()).hexdigest() == expected
+    return {'status': 'closed_writer_bytes_verified', 'bytes': destination.stat().st_size,
+            'sha256': expected, 'writer_stopped_before_copy': True}
 
 
 def run(root, label, command, timeout=900, gpu=False, env=None, actor_completion=False, transport_completion=False):

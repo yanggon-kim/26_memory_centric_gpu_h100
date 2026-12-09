@@ -1,0 +1,31 @@
+{
+  "created_utc": "2026-12-09T01:56:27.728691+00:00",
+  "protocol": "node_local_jsonl_v1",
+  "status": "CPU_checked_actual_GPU_validation_pending",
+  "GPU_execution": false,
+  "source_files": {
+    "scripts/h200_session.py": "436d3aab1a37223adec24eb3eb5e169d44bef94a614ecbe992ddda7cd5caef03"
+  },
+  "tests": [
+    {
+      "command": "/usr/bin/python3 -B h200/20261127_resident_preparation/monitor_spool_preparation_16807382/test_monitor_spool.py -v",
+      "tests": 8,
+      "returncode": 0,
+      "log": "h200/20261127_resident_preparation/monitor_spool_preparation_16807382/results/spool_CPU_checks.log",
+      "sha256": "4c5f3b60ea5a0bfcaa4f53b9ed7454593480db7ad77cac151dfd2ad3b6946044"
+    },
+    {
+      "command": "PYTHONPATH=scripts /usr/bin/python3 -B -m unittest test_h200_actor_completion test_h200_transport_completion -v",
+      "tests": 15,
+      "returncode": 0,
+      "log": "h200/20261127_resident_preparation/monitor_spool_preparation_16807382/results/legacy_completion_CPU_checks.log",
+      "sha256": "e45bf123c401f514af7da885b342427207caa1002c0d93b4f5eaf5e1d8bf155c"
+    }
+  ],
+  "prior_rejected_evidence": "h200/20261127_resident_preparation/pipeline_review_16807382/results/physical_failure_audit.json",
+  "prior_rejected_evidence_sha256": "a5b31955a57cfdef1f589660760d7918e056ab00ca0ff8609f81c87280d7059a",
+  "unchanged_stop_bound_s": 5,
+  "activation": "Explicit monitor_spool_protocol=node_local_jsonl_v1 only; legacy default unchanged. New frozen source required.",
+  "limitations": "R41 monitor shutdown cause is not proven. Local sampling removes shared-storage sample flushes, but does not repair a hung NVML call. No retroactive qualification, sampling interpolation or failure removal. Actual GPU qualification required.",
+  "next_priority": "Bounded monitor pilot during fresh functional controls, then producer/connector instrumented breakdown on two owned H200s; no unchanged model priming retry."
+}
