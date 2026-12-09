@@ -8,7 +8,7 @@ import sys
 import time
 
 ENTRIES = ('controlled_vllm_experiments.py', 'h200_model_prefill_clock.py',
-           'h200_prefill_budget_replay.py')
+           'h200_prefill_budget_replay.py', 'h200_prefill_budget4096_replay.py')
 
 
 def emit(stage, **values):
