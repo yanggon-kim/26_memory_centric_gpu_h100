@@ -1,0 +1,108 @@
+"""Unsubmitted paired supervisor for the intrusive finite native pilot.
+
+Uses the existing allocation/isolation supervisors. No Slurm submission,
+reference generation, numerical performance admission or installed edits.
+"""
+import contextlib
+import hashlib
+import json
+import os
+from pathlib import Path
+import socket
+import subprocess
+import time
+import traceback
+
+
+def ready_start(pair, digest, ready, job, hostname, monotonic_ns):
+    assert pair['job_id']==job and pair['hostname']==hostname
+    assert set(ready)=={'producer','consumer'}
+    for role,value in ready.items():
+        assert value['pair_sha256']==digest and value['job_id']==job
+        assert value['gpu_uuid']==pair['roles'][role]['gpu_uuid']
+    return dict(pair_sha256=digest,job_id=job,hostname=hostname,
+                start_monotonic_ns=monotonic_ns+5_000_000_000)
+
+
+def run(root, pair, timeout, cutoff):
+    # Promotion into a source snapshot is mandatory before real execution.
+    from native_finite_actor import pair_frozen_guard
+    from native_actor_inputs import validate
+    from h200_native_functional_campaign import supervised_command
+    from h200_native_transport_pair import stop_owned_role
+    from h200_priority_campaign import load, write, sha
+    root=Path(root)
+    sessions={role:load(root/role/'session.json') for role in ('producer','consumer')}
+    source_admission=pair_frozen_guard(__file__,sessions)
+    write(root/'results/controller_source_admission.json',source_admission)
+    assert sessions['producer']['frozen_source_identity']==sessions['consumer']['frozen_source_identity']
+    assert sessions['producer']['python']==sessions['consumer']['python']
+    assert 0<timeout<=660 and cutoff-time.time()>timeout+60
+    assert 0<pair['trace_timeout_s']<=300 and type(pair['payload_proof']) is bool
+    inputs={role:validate(pair,session,role,session['gpu_uuid'],os.environ['SLURM_JOB_ID'],socket.gethostname())
+            for role,session in sessions.items()}
+    metadata_admission=None
+    if not pair['payload_proof']:
+        from native_metadata_certificate import validate as certificate_gate
+        metadata_admission=certificate_gate(pair,sessions['producer'],inputs['producer'])
+    shared=Path(pair['shared_directory']); shared.mkdir(mode=0o700,parents=True,exist_ok=False)
+    pair=dict(pair,deadline_unix_s=min(cutoff,time.time()+timeout))
+    path=root/'finite_pair.json';assert not path.exists();write(path,pair);digest=sha(path)
+    state=dict(status='starting',pair_sha256=digest,commands={},roles={},
+               performance_qualified=False,actual_GPU_validation=False)
+    def save():write(root/'results/finite_pair_supervision.json',state)
+    processes={}
+    save()
+    with contextlib.ExitStack() as stack:
+        try:
+            for role in ('producer','consumer'):
+                subroot=root/role
+                command,env=supervised_command(subroot,'native_distinct_finite',
+                    'native_finite_actor.py',['--pair-config',path,'--role',role,
+                    '--gpu-uuid',pair['roles'][role]['gpu_uuid'],'--output',subroot/'runs/finite'],timeout)
+                state['commands'][role]=command;save()
+                log=stack.enter_context((root/'logs'/(role+'_finite_supervisor.log')).open('x'))
+                processes[role]=subprocess.Popen(command,cwd=root,env=env,stdout=log,
+                    stderr=subprocess.STDOUT,start_new_session=True)
+            started=False
+            while any(process.poll() is None for process in processes.values()):
+                assert all(process.poll() in (None,0) for process in processes.values()), 'finite native actor failed; stop peer'
+                assert time.time()<pair['deadline_unix_s']+30, 'finite paired supervision deadline'
+                if not started:
+                    ready={role:load(shared/(role+'_model_ready.json')) for role in processes
+                           if (shared/(role+'_model_ready.json')).exists()}
+                    if len(ready)==2:
+                        # Preserve full offered window; do not shorten on cold startup.
+                        assert time.time()+5+pair['trace_timeout_s']<pair['deadline_unix_s']
+                        start=ready_start(pair,digest,ready,os.environ['SLURM_JOB_ID'],socket.gethostname(),time.monotonic_ns())
+                        write(shared/'finite_start.json',start)
+                        state.update(status='offered_trace_started',start=start);save();started=True
+                time.sleep(.2)
+            assert started and all(process.returncode==0 for process in processes.values())
+            runs={}
+            for role in processes:
+                subroot=root/role
+                process_path=subroot/'results/processes/native_distinct_finite.json'
+                process=load(process_path)
+                assert process['status']=='complete' and process['exit_code']==0 and not process['monitor']['failure']
+                assert process['source_freeze_identity']==sessions[role]['frozen_source_identity']
+                run_path=subroot/'runs/finite/run.json'; value=load(run_path)
+                assert value['status']=='functional_capture_complete_pair_review_pending' and value['pair_sha256']==digest
+                assert not value.get('cleanup_errors')
+                runs[role]=value
+                state['roles'][role]=dict(process=str(process_path),process_sha256=sha(process_path),
+                    run=str(run_path),run_sha256=sha(run_path))
+            from native_finite_review import review
+            if pair['payload_proof']:
+                reviewed=review(runs['producer'],runs['consumer'],inputs['producer']['requests'],digest)
+            else:
+                from native_metadata_review import review as review_metadata
+                reviewed=review_metadata(runs['producer'],runs['consumer'],inputs['producer']['requests'],digest,metadata_admission)
+            review_path=root/'results/finite_pair_artifact_review.json';write(review_path,reviewed)
+            state.update(status=reviewed['status'],
+                         artifact_review=str(review_path),artifact_review_sha256=sha(review_path));save()
+            return state
+        except BaseException as error:
+            state.update(status='partial_or_failed',error=repr(error),traceback=traceback.format_exc());save();raise
+        finally:
+            for role,process in processes.items():stop_owned_role(process,root/role)

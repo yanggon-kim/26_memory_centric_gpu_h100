@@ -1,0 +1,40 @@
+{
+  "observed_utc": "2026-12-09T11:20:48.478747+00:00",
+  "job_id": "16847329",
+  "functional_root": "h200/20261209_job16847329_connector32K/20261209_job16847329_native_functional_c32704",
+  "proof": {
+    "environment/topology.json": {
+      "data": {
+        "command": [
+          "nvidia-smi",
+          "topo",
+          "-m"
+        ],
+        "output": "\t\u001b[4mGPU0\tGPU1\tNIC0\tNIC1\tNIC2\tNIC3\tNIC4\tCPU Affinity\tNUMA Affinity\tGPU NUMA ID\u001b[0m\nGPU0\t X \tNV18\tPIX\tNODE\tSYS\tSYS\tSYS\t2,6,10,14,50\t1\t\tN/A\nGPU1\tNV18\t X \tSYS\tSYS\tSYS\tSYS\tPIX\t\t2\t\tN/A\nNIC0\tPIX\tSYS\t X \tNODE\tSYS\tSYS\tSYS\t\t\t\t\nNIC1\tNODE\tSYS\tNODE\t X \tSYS\tSYS\tSYS\t\t\t\t\nNIC2\tSYS\tSYS\tSYS\tSYS\t X \tSYS\tSYS\t\t\t\t\nNIC3\tSYS\tSYS\tSYS\tSYS\tSYS\t X \tSYS\t\t\t\t\nNIC4\tSYS\tPIX\tSYS\tSYS\tSYS\tSYS\t X \t\t\t\t\n\nLegend:\n\n  X    = Self\n  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)\n  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node\n  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)\n  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)\n  PIX  = Connection traversing at most a single PCIe bridge\n  NV#  = Connection traversing a bonded set of # NVLinks\n\nNIC Legend:\n\n  NIC0: mlx5_0\n  NIC1: mlx5_1\n  NIC2: mlx5_2\n  NIC3: mlx5_3\n  NIC4: mlx5_4\n\n"
+      },
+      "sha256": "eac66d5c7c12d37702634708a569f6ebac3a79354ac832a2aa9d812af241e51b"
+    },
+    "environment/profiler_permissions.json": {
+      "data": {
+        "driver_params": "ResmanDebugLevel: 4294967295\nRmLogonRC: 1\nModifyDeviceFiles: 1\nDeviceFileUID: 0\nDeviceFileGID: 0\nDeviceFileMode: 438\nInitializeSystemMemoryAllocations: 1\nEnableMSI: 1\nEnablePCIeGen3: 0\nMemoryPoolSize: 0\nKMallocHeapMaxSize: 0\nVMallocHeapMaxSize: 0\nIgnoreMMIOCheck: 0\nEnableStreamMemOPs: 0\nEnableUserNUMAManagement: 0\nNvLinkDisable: 0\nRmProfilingAdminOnly: 0\nPreserveVideoMemoryAllocations: 1\nUseKernelSuspendNotifiers: 1\nEnableS0ixPowerManagement: 1\nS0ixPowerManagementVideoMemoryThreshold: 256\nDynamicPowerManagement: 3\nDynamicPowerManagementVideoMemoryThreshold: 200\nTegraGpuPgMask: 4294967295\nRegisterPCIDriver: 1\nEnablePCIERelaxedOrderingMode: 0\nEnableResizableBar: 0\nEnableGpuFirmware: 18\nEnableGpuFirmwareLogs: 2\nRmNvlinkBandwidthLinkCount: 0\nEnableDbgBreakpoint: 0\nOpenRmEnableUnsupportedGpus: 1\nDmaRemapPeerMmio: 1\nImexChannelCount: 2048\nCreateImexChannel0: 0\nEnableSystemMemoryPools: 529\nOsEnableCxlSupport: 1\nEnableDebuggerInterface: 0\nGpuInitOnProbe: 2\nCoherentGPUMemoryMode: \"driver\"\nRegistryDwords: \"\"\nRegistryDwordsPerDevice: \"\"\nRegistryBinaryFilePerDevice: \"\"\nRmMsg: \"\"\nGpuBlacklist: \"\"\nTemporaryFilePath: \"/var/tmp\"\nExcludedGpus: \"\"\n",
+        "counter_permission_exercised": false,
+        "scope": "Functional protocol uses no profiler counters; driver setting observed only, no permission or performance-counter claim"
+      },
+      "sha256": "a545c15f01b3e4a0bbb2c1130b31f4e392528262de2a4d856090d6b983b4ac2c"
+    },
+    "STATUS.json": {
+      "data": {
+        "status": "running_component",
+        "job_id": "16847329",
+        "quantitative_qualified": false,
+        "serving_qualified": false,
+        "reference_engine": "graph",
+        "timing_scope": "optimized reference; functional pilot only",
+        "stage": "known-data native transport"
+      },
+      "sha256": "a3b69f375baa967d357928273286ce353d1a4cdb480edbb166e1af602e78dbe8"
+    }
+  },
+  "qualification": false,
+  "active_run_files_modified": false
+}
