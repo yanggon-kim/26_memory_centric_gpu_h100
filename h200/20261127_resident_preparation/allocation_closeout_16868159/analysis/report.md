@@ -14,3 +14,5 @@ The paired DRAM totals characterize these captured whole/chunk1024 executions. T
 Reproduction (exclusive outputs): `/usr/bin/python3 -B h200/20261127_resident_preparation/physical_review_16868159/summarize.py`.
 
 Allocation: 2263s, 1.257222222 allocated GPU-hours, counted once. All parent/step records completed0:0. Source, review and watcher unit archives remain to be sealed.
+
+Six archives strictly verified: parent and both cases, exact source epoch, independent scientific review and terminal watcher. Both16K/32K physical contrasts passed. No cleanTTFT/BW/producer/serving/energy inference. Full campaign remains active. Next: safe ff-only pull, bounded compiler-attribution preparation, and an independent eligible chunk4096 case before another sequential two-H200 reservation.
