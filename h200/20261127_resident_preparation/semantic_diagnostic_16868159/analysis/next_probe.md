@@ -11,3 +11,9 @@ Start with a short batch1 exact64-output diagnostic on one allocated H200. Retai
 Only extend to16K–32K or paired real-KV producer/consumer after that bounded gate passes. Use an independently eligible physical or scheduling case on the spare allocated device. A separate eager diagnostic may establish an eager breakdown, but keeps its own engine label. Any comparison against optimized execution needs matching scopes and independent instrumentation calibration; primary producer penalty, serving goodput and energy remain unresolved until those gates pass.
 
 No compiler flag or source change is applied to the current pending physical-first job16868159. The active allocation must retain its published numerical and private-source identities.
+
+## CPU preflight limitation
+
+The first CPU API probe on the login host hid all GPUs and performed no compilation, but runtime import exceeded its90-second bound (exit124) before a result file appeared. No import traceback was emitted, so the cause is unknown. The exact attempted source and timeout receipt are preserved in results/config_api_probe_attempt1_source.py and results/config_api_probe_attempt1.json. This does not establish configuration acceptance or rejection and does not affect the pending traffic job.
+
+The unexecuted successor uses public configuration attribute reads and30-second import stack diagnostics, with a new exclusive output path. Validate it once in the exact node-local staged runtime before a future compiler-enabled GPU pilot. Do not repeat the unchanged login import or claim a new attribution result.
