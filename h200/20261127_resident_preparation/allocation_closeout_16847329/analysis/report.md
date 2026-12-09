@@ -11,3 +11,5 @@ Instrumented connector structure and actor completion passed. Independent module
 All four Slurm records are terminal. Both thermal guards passed. Strict parent and two child archives are verified. Postterminal SSH was denied by pam_slurm_adopt; no direct remote PID-disappearance claim is made. Parent publication cleanup and local writer audit provide the documented closeout evidence.
 
 Overall qualified scientific coverage remains approximately34%, not a runtime forecast. No eligible whole family is complete. Four/eight-GPU and optional TP cases stay deferred. Full two-H200 campaign remains active.
+
+Six archives strictly verified: three run roots, exact source epoch, independent scientific review and terminal watcher. Review remote: 5f1d8280f9824861037ab83dce19b654fcf227ab. 32Kfunctional and instrumented structure passed; semantic coverage is partial. The16Kphysical comparison has five of six arms after preemption. No cleanTTFT/BW/serving/energy inference. Full campaign remains active. Next: safe ff-only pull, then physical-first16Kthree pairs and independent32Ktraffic. Reuse completed controls; stop unchanged priming and callback retries.
