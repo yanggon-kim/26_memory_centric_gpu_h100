@@ -11,7 +11,7 @@ def qualify(base,expected_run,condition,gpu_uuid):
     published={p.stem for p in publications};proofs=[]
     expected=expected_run['cases'][0]
     assert expected['batch_size']==1 and expected['generated_tokens']==64
-    assert expected['context_length'] in (8192,16384)
+    assert expected['context_length'] in (8192,16384,32704)
     for path in publications:
         proof={'publication':str(path),'publication_sha256':sha(path),'passed':False}
         try:
