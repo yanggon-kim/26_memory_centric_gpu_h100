@@ -32,6 +32,16 @@ def actual_settings(actual, requested):
     return True
 
 
+def observed_compilation_settings(actual):
+    """Preserve engine settings while making declared path fields JSON-safe."""
+    def location(value):
+        return str(value) if isinstance(value, Path) else value
+    return dict(debug_dump_path=location(actual.debug_dump_path),
+        cache_dir=location(actual.cache_dir),
+        inductor_compile_config=dict(actual.inductor_compile_config),
+        mode=int(actual.mode), cudagraph_mode=str(actual.cudagraph_mode))
+
+
 def export_artifacts(sources, destination, max_files=MAX_FILES, max_bytes=MAX_BYTES):
     """Copy bounded text artifacts and retain a manifest for every encountered file."""
     assert max_files > 0 and max_bytes > 0

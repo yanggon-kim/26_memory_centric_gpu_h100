@@ -1,0 +1,3 @@
+# R45 repaired compiler and16K4096 independent readers
+
+Prepared, job-unassigned and unexecuted on run data. Exact predicted source707cc6c7,339numerical/21private source files; context1024 compilerOrigin and16384prefill16K4096, new parent protocol independent_compiler_repair_prefill4096_v1. All four terminal Slurm records precede any run/declaration reads, then strict sealed parent/case archives, closed publishers/source/process/monitor/thermal gates. Actual job binding requires its submitted receipt and occurs once. Nonempty compiler maps and launch/tick metadata do not qualify semantics, clean timing or serving. Physical comparisons require all six fresh paired selected-condition records, full64HF and own-reference stopped-group barrier.

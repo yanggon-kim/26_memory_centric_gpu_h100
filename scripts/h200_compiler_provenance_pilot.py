@@ -10,7 +10,7 @@ import threading
 import time
 import traceback
 
-from h200_compiler_artifacts import PROTOCOL, compilation_settings, actual_settings, export_artifacts
+from h200_compiler_artifacts import PROTOCOL, compilation_settings, actual_settings, observed_compilation_settings, export_artifacts
 
 
 def main(args):
@@ -89,9 +89,7 @@ def main(args):
         def initialize(self, *pos, **kw):
             result = original_init(self, *pos, **kw)
             actual = self.llm_engine.vllm_config.compilation_config
-            observed = dict(debug_dump_path=actual.debug_dump_path, cache_dir=actual.cache_dir,
-                inductor_compile_config=dict(actual.inductor_compile_config),
-                mode=int(actual.mode), cudagraph_mode=str(actual.cudagraph_mode))
+            observed = observed_compilation_settings(actual)
             ledger['actual_compilation'] = observed
             save()
             assert actual_settings(observed, requested)
