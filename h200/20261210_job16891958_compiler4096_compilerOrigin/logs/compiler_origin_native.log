@@ -1,0 +1,363 @@
+WARNING 12-10 05:33:00 [config.py:70] Support for Transformers v4 is deprecated. The Transformers v4 codepath will become unmaintained in vLLM v0.22.0 and will be removed in vLLM v0.24.0. Please upgrade to Transformers v5: pip install --upgrade transformers
+INFO 12-10 05:33:03 [utils.py:278] non-default args: {'dtype': 'bfloat16', 'seed': 20261013, 'max_model_len': 8192, 'distributed_executor_backend': 'uni', 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.85, 'max_num_batched_tokens': 8192, 'max_num_seqs': 8, 'enable_chunked_prefill': True, 'compilation_config': {'mode': None, 'debug_dump_path': PosixPath('/tmp/h200_independent_3449576_16891958_0/compiler_origin_compiler_origin_native/debug'), 'cache_dir': '/tmp/h200_independent_3449576_16891958_0/compiler_origin_compiler_origin_native/vllm_cache', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'trace.enabled': True, 'trace.debug_dir': '/tmp/h200_independent_3449576_16891958_0/compiler_origin_compiler_origin_native/debug', 'trace.provenance_tracking_level': 1, 'trace.save_real_tensors': False, 'trace.fx_graph': True, 'trace.ir_pre_fusion': True, 'trace.ir_post_fusion': True, 'trace.output_code': True, 'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': None, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'generation_config': 'vllm', 'async_scheduling': False, 'model': '/tmp/h200_assets_3449576_16891958_opdei1w2/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd'}
+WARNING 12-10 05:33:03 [arg_utils.py:1552] The global random seed is set to 20261013. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+INFO 12-10 05:33:10 [model.py:617] Resolved architecture: Qwen2ForCausalLM
+INFO 12-10 05:33:10 [model.py:1752] Using max model len 8192
+INFO 12-10 05:33:10 [scheduler.py:239] Chunked prefill is enabled with max_num_batched_tokens=8192.
+INFO 12-10 05:33:10 [vllm.py:977] Asynchronous scheduling is disabled.
+INFO 12-10 05:33:10 [kernel.py:270] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 12-10 05:33:11 [core.py:112] Initializing a V1 LLM engine (v0.22.1) with config: model='/tmp/h200_assets_3449576_16891958_opdei1w2/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd', speculative_config=None, tokenizer='/tmp/h200_assets_3449576_16891958_opdei1w2/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=20261013, served_model_name=/tmp/h200_assets_3449576_16891958_opdei1w2/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': PosixPath('/tmp/h200_independent_3449576_16891958_0/compiler_origin_compiler_origin_native/debug'), 'cache_dir': '/tmp/h200_independent_3449576_16891958_0/compiler_origin_compiler_origin_native/vllm_cache', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::qwen_gdn_attention_core', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'trace.enabled': True, 'trace.debug_dir': '/tmp/h200_independent_3449576_16891958_0/compiler_origin_compiler_origin_native/debug', 'trace.provenance_tracking_level': 1, 'trace.save_real_tensors': False, 'trace.fx_graph': True, 'trace.ir_pre_fusion': True, 'trace.ir_post_fusion': True, 'trace.output_code': True, 'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False}, 'max_cudagraph_capture_size': 16, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, moe_backend='auto', linear_backend='auto')
+INFO 12-10 05:33:12 [parallel_state.py:1422] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.27.150.142:54369 backend=nccl
+INFO 12-10 05:33:12 [parallel_state.py:1735] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+INFO 12-10 05:33:14 [topk_topp_sampler.py:45] Using FlashInfer for top-p & top-k sampling.
+INFO 12-10 05:33:14 [gpu_model_runner.py:5037] Starting to load model /tmp/h200_assets_3449576_16891958_opdei1w2/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd...
+INFO 12-10 05:33:14 [cuda.py:378] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+INFO 12-10 05:33:14 [flash_attn.py:636] Using FlashAttention version 3
+INFO 12-10 05:33:15 [weight_utils.py:922] Filesystem type for checkpoints: XFS. Checkpoint size: 61.03 GiB. Available RAM: 1779.81 GiB.
+INFO 12-10 05:33:15 [weight_utils.py:945] Auto-prefetch is disabled because the filesystem (XFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/17 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:   6% Completed | 1/17 [00:00<00:11,  1.44it/s]
+Loading safetensors checkpoint shards:  12% Completed | 2/17 [00:01<00:10,  1.44it/s]
+Loading safetensors checkpoint shards:  18% Completed | 3/17 [00:02<00:10,  1.40it/s]
+Loading safetensors checkpoint shards:  24% Completed | 4/17 [00:02<00:09,  1.31it/s]
+Loading safetensors checkpoint shards:  29% Completed | 5/17 [00:03<00:09,  1.22it/s]
+Loading safetensors checkpoint shards:  35% Completed | 6/17 [00:04<00:08,  1.26it/s]
+Loading safetensors checkpoint shards:  41% Completed | 7/17 [00:05<00:07,  1.29it/s]
+Loading safetensors checkpoint shards:  47% Completed | 8/17 [00:06<00:06,  1.30it/s]
+Loading safetensors checkpoint shards:  53% Completed | 9/17 [00:06<00:05,  1.37it/s]
+Loading safetensors checkpoint shards:  59% Completed | 10/17 [00:07<00:04,  1.46it/s]
+Loading safetensors checkpoint shards:  65% Completed | 11/17 [00:07<00:03,  1.53it/s]
+Loading safetensors checkpoint shards:  71% Completed | 12/17 [00:08<00:03,  1.53it/s]
+Loading safetensors checkpoint shards:  76% Completed | 13/17 [00:09<00:02,  1.44it/s]
+Loading safetensors checkpoint shards:  82% Completed | 14/17 [00:10<00:02,  1.40it/s]
+Loading safetensors checkpoint shards:  88% Completed | 15/17 [00:10<00:01,  1.34it/s]
+Loading safetensors checkpoint shards:  94% Completed | 16/17 [00:11<00:00,  1.34it/s]
+Loading safetensors checkpoint shards: 100% Completed | 17/17 [00:12<00:00,  1.40it/s]
+Loading safetensors checkpoint shards: 100% Completed | 17/17 [00:12<00:00,  1.38it/s]
+
+INFO 12-10 05:33:27 [default_loader.py:397] Loading weights took 12.39 seconds
+INFO 12-10 05:33:28 [gpu_model_runner.py:5132] Model loading took 61.04 GiB memory and 13.003996 seconds
+:0: UserWarning: /tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/depyf/explain/enable_debugging.py:163: You are trying to debug `torch.compile`. Please make sure the code runs multiple times to cover all the possible branches.
+:0: UserWarning: /tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/depyf/explain/enable_debugging.py:163: You are trying to debug `torch.compile`. Please make sure the code runs multiple times to cover all the possible branches.
+INFO 12-10 05:33:39 [backends.py:1089] Using cache directory: /tmp/h200_independent_3449576_16891958_0/compiler_origin_compiler_origin_native/vllm_cache/rank_0_0/backbone for vLLM's torch.compile
+INFO 12-10 05:33:39 [backends.py:1148] Dynamo bytecode transform time: 10.78 s
+[rank0]:W1210 05:33:45.332000 4171176 torch/_inductor/debug.py:520] model__0_inference_0 debug trace: /tmp/h200_independent_3449576_16891958_0/compiler_origin_compiler_origin_native/debug/torchinductor/model__0_inference_0.0
+INFO 12-10 05:33:45 [backends.py:378] Cache the graph of compile range (1, 8192) for later use
+[rank0]:W1210 05:33:48.730000 4171176 torch/_inductor/debug.py:520] model__1_inference_1 debug trace: /tmp/h200_independent_3449576_16891958_0/compiler_origin_compiler_origin_native/debug/torchinductor/model__1_inference_1.1
+[rank0]:W1210 05:33:53.919000 4171176 torch/_inductor/debug.py:520] model__64_inference_2 debug trace: /tmp/h200_independent_3449576_16891958_0/compiler_origin_compiler_origin_native/debug/torchinductor/model__64_inference_2.2
+INFO 12-10 05:33:53 [backends.py:393] Compiling a graph for compile range (1, 8192) takes 12.14 s
+Timeout (0:01:00)!
+Thread 0x00001551a84ff640 (most recent call first):
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 324 in wait
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 607 in wait
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/tqdm/_monitor.py", line 69 in run
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00001551e04fc640 (most recent call first):
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 324 in wait
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 607 in wait
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/tqdm/_monitor.py", line 69 in run
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x0000155553f08640 (most recent call first):
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 324 in wait
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 607 in wait
+  File "/tmp/h200_independent_3449576_16891958_0/frozen/eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e/scripts/h200_compiler_provenance_pilot.py", line 60 in budget_guard
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 953 in run
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000015555540f740 (most recent call first):
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 887 in save_tuple
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 560 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 887 in save_tuple
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 560 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 692 in save_reduce
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 603 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 998 in _batch_setitems
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 972 in save_dict
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 1266 in save_module_dict
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 560 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 717 in save_reduce
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 603 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 1003 in _batch_setitems
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 972 in save_dict
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 1266 in save_module_dict
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 560 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 717 in save_reduce
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 603 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 887 in save_tuple
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 560 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 692 in save_reduce
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 603 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 887 in save_tuple
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 560 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 998 in _batch_setitems
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 972 in save_dict
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 1266 in save_module_dict
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 560 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 998 in _batch_setitems
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 972 in save_dict
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 1266 in save_module_dict
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 560 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 717 in save_reduce
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 603 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 902 in save_tuple
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 560 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 998 in _batch_setitems
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 972 in save_dict
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 1266 in save_module_dict
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 560 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 717 in save_reduce
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 603 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 998 in _batch_setitems
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 972 in save_dict
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 1266 in save_module_dict
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 560 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 717 in save_reduce
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 603 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 887 in save_tuple
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 560 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 692 in save_reduce
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 603 in save
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 423 in save
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/pickle.py", line 487 in dump
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/dill/_dill.py", line 429 in dump
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/fx/_graph_pickler.py", line 152 in dumps
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/compilation/caching.py", line 242 in serialize_graph_module
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/compilation/caching.py", line 285 in serialize_compile_artifacts
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/_dynamo/aot_compile.py", line 252 in serialize
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/_dynamo/aot_compile.py", line 233 in save_compiled_function
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/compilation/decorators.py", line 705 in save_aot_compiled_function
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/compilation/decorators.py", line 667 in __call__
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/model_executor/models/qwen2.py", line 550 in forward
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790 in _call_impl
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779 in _wrapped_call_impl
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/compilation/cuda_graph.py", line 254 in __call__
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 5824 in _dummy_run
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124 in decorate_context
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 6164 in profile_run
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/worker/gpu_worker.py", line 396 in determine_available_memory
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124 in decorate_context
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/serial_utils.py", line 510 in run_method
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/executor/uniproc_executor.py", line 93 in collective_rpc
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/executor/abstract.py", line 147 in determine_available_memory
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 253 in _initialize_kv_caches
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/tracing/otel.py", line 178 in sync_wrapper
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 131 in __init__
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 286 in __init__
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 104 in make_client
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 104 in __init__
+  ...
+INFO 12-10 05:34:01 [decorators.py:708] saved AOT compiled function to /tmp/h200_independent_3449576_16891958_0/cache/vllm/torch_compile_cache/torch_aot_compile/7a97df5b5209e7e736d7ad6009716953c9450769825552fcc1e5ce62cde2cd7c/rank_0_0/model
+INFO 12-10 05:34:01 [monitor.py:53] torch.compile took 32.87 s in total
+INFO 12-10 05:34:02 [monitor.py:81] Initial profiling/warmup run took 1.24 s
+Timeout (0:01:00)!
+Thread 0x00001551a84ff640 (most recent call first):
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 324 in wait
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 607 in wait
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/tqdm/_monitor.py", line 69 in run
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00001551e04fc640 (most recent call first):
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 324 in wait
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 607 in wait
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/tqdm/_monitor.py", line 69 in run
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x0000155553f08640 (most recent call first):
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 324 in wait
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 607 in wait
+  File "/tmp/h200_independent_3449576_16891958_0/frozen/eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e/scripts/h200_compiler_provenance_pilot.py", line 60 in budget_guard
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 953 in run
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000015555540f740 (most recent call first):
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/filelock/_api.py", line 1442 in _poll_until_acquired
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/filelock/_api.py", line 1196 in acquire
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/filelock/_api.py", line 1076 in __enter__
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/flashinfer/jit/core.py", line 313 in build_and_load
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/flashinfer/sampling.py", line 68 in get_sampling_module
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/flashinfer/sampling.py", line 1820 in top_k_mask_logits
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/flashinfer/api_logging.py", line 1546 in _auto_dump_wrapper
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/flashinfer/sampling.py", line 1414 in top_k_top_p_sampling_from_logits
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/flashinfer/api_logging.py", line 1546 in _auto_dump_wrapper
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 457 in flashinfer_sample
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 157 in forward_cuda
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790 in _call_impl
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779 in _wrapped_call_impl
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 281 in sample
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 97 in forward
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790 in _call_impl
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779 in _wrapped_call_impl
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 5951 in _dummy_sampler_run
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124 in decorate_context
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 6171 in profile_run
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/worker/gpu_worker.py", line 396 in determine_available_memory
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124 in decorate_context
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/serial_utils.py", line 510 in run_method
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/executor/uniproc_executor.py", line 93 in collective_rpc
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/executor/abstract.py", line 147 in determine_available_memory
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 253 in _initialize_kv_caches
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/tracing/otel.py", line 178 in sync_wrapper
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 131 in __init__
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 286 in __init__
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 104 in make_client
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 104 in __init__
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 170 in from_engine_args
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/entrypoints/llm.py", line 349 in __init__
+  File "/tmp/h200_independent_3449576_16891958_0/frozen/eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e/scripts/h200_compiler_provenance_pilot.py", line 90 in initialize
+  File "/tmp/h200_independent_3449576_16891958_0/frozen/eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e/scripts/controlled_vllm_experiments.py", line 271 in main
+  File "/tmp/h200_independent_3449576_16891958_0/frozen/eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e/scripts/h200_compiler_provenance_pilot.py", line 146 in main
+  File "/tmp/h200_independent_3449576_16891958_0/frozen/eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e/scripts/h200_compiler_provenance_pilot.py", line 191 in <module>
+Timeout (0:01:00)!
+Thread 0x00001551a84ff640 (most recent call first):
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 324 in wait
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 607 in wait
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/tqdm/_monitor.py", line 69 in run
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x00001551e04fc640 (most recent call first):
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 324 in wait
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 607 in wait
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/tqdm/_monitor.py", line 69 in run
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x0000155553f08640 (most recent call first):
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 324 in wait
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 607 in wait
+  File "/tmp/h200_independent_3449576_16891958_0/frozen/eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e/scripts/h200_compiler_provenance_pilot.py", line 60 in budget_guard
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 953 in run
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 1016 in _bootstrap_inner
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/threading.py", line 973 in _bootstrap
+
+Thread 0x000015555540f740 (most recent call first):
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 1141 in communicate
+  File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 505 in run
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/flashinfer/jit/cpp_ext.py", line 368 in run_ninja
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/flashinfer/jit/core.py", line 302 in build
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/flashinfer/jit/core.py", line 316 in build_and_load
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/flashinfer/sampling.py", line 68 in get_sampling_module
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/flashinfer/sampling.py", line 1820 in top_k_mask_logits
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/flashinfer/api_logging.py", line 1546 in _auto_dump_wrapper
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/flashinfer/sampling.py", line 1414 in top_k_top_p_sampling_from_logits
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/flashinfer/api_logging.py", line 1546 in _auto_dump_wrapper
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 457 in flashinfer_sample
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 157 in forward_cuda
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790 in _call_impl
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779 in _wrapped_call_impl
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 281 in sample
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 97 in forward
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790 in _call_impl
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779 in _wrapped_call_impl
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 5951 in _dummy_sampler_run
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124 in decorate_context
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 6171 in profile_run
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/worker/gpu_worker.py", line 396 in determine_available_memory
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124 in decorate_context
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/serial_utils.py", line 510 in run_method
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/executor/uniproc_executor.py", line 93 in collective_rpc
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/executor/abstract.py", line 147 in determine_available_memory
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 253 in _initialize_kv_caches
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/tracing/otel.py", line 178 in sync_wrapper
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 131 in __init__
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 286 in __init__
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 104 in make_client
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 104 in __init__
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 170 in from_engine_args
+  File "/tmp/h200_assets_3449576_16891958_opdei1w2/runtime/lib/python3.10/site-packages/vllm/entrypoints/llm.py", line 349 in __init__
+  File "/tmp/h200_independent_3449576_16891958_0/frozen/eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e/scripts/h200_compiler_provenance_pilot.py", line 90 in initialize
+  File "/tmp/h200_independent_3449576_16891958_0/frozen/eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e/scripts/controlled_vllm_experiments.py", line 271 in main
+  File "/tmp/h200_independent_3449576_16891958_0/frozen/eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e/scripts/h200_compiler_provenance_pilot.py", line 146 in main
+  File "/tmp/h200_independent_3449576_16891958_0/frozen/eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e/scripts/h200_compiler_provenance_pilot.py", line 191 in <module>
+INFO 12-10 05:36:31 [gpu_model_runner.py:6279] Profiling CUDA graph memory: PIECEWISE=5 (largest=16), FULL=4 (largest=8)
+INFO 12-10 05:36:33 [gpu_model_runner.py:6365] Estimated CUDA graph memory: 0.10 GiB total
+INFO 12-10 05:36:34 [gpu_worker.py:466] Available KV cache memory: 55.88 GiB
+INFO 12-10 05:36:34 [gpu_worker.py:481] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.8500 is equivalent to --gpu-memory-utilization=0.8493 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.8507. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+INFO 12-10 05:36:34 [kv_cache_utils.py:1733] GPU KV cache size: 228,880 tokens
+INFO 12-10 05:36:34 [kv_cache_utils.py:1734] Maximum concurrency for 8,192 tokens per request: 27.94x
+2026-12-10 05:36:34,200 - INFO - autotuner.py:615 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-10 05:36:34,217 - INFO - autotuner.py:634 - flashinfer.jit: [Autotuner]: Autotuning process ends
+Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/5 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  40%|████      | 2/5 [00:00<00:00, 19.16it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  80%|████████  | 4/5 [00:00<00:00, 19.45it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 5/5 [00:00<00:00, 18.85it/s]
+Capturing CUDA graphs (decode, FULL):   0%|          | 0/4 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):  75%|███████▌  | 3/4 [00:00<00:00, 24.12it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 4/4 [00:00<00:00, 24.16it/s]
+INFO 12-10 05:36:35 [gpu_model_runner.py:6456] Graph capturing finished in 2 secs, took 0.09 GiB
+INFO 12-10 05:36:35 [gpu_worker.py:619] CUDA graph pool memory: 0.09 GiB (actual), 0.1 GiB (estimated), difference: 0.01 GiB (11.1%).
+INFO 12-10 05:36:35 [jit_monitor.py:54] Kernel JIT monitor activated — Triton JIT compilations during inference will be logged as warnings.
+INFO 12-10 05:36:35 [core.py:302] init engine (profile, create kv cache, warmup model) took 187.88 s (compilation: 32.87 s)
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/tmp/h200_independent_3449576_16891958_0/frozen/eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e/scripts/h200_compiler_provenance_pilot.py", line 146, in main
+[rank0]:     baseline.main(args)
+[rank0]:   File "/tmp/h200_independent_3449576_16891958_0/frozen/eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e/scripts/controlled_vllm_experiments.py", line 271, in main
+[rank0]:     llm=vllm.LLM(**settings)
+[rank0]:   File "/tmp/h200_independent_3449576_16891958_0/frozen/eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e/scripts/h200_compiler_provenance_pilot.py", line 96, in initialize
+[rank0]:     save()
+[rank0]:   File "/tmp/h200_independent_3449576_16891958_0/frozen/eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e/scripts/h200_compiler_provenance_pilot.py", line 53, in save
+[rank0]:     (args.output/'compiler_origin.json').write_text(json.dumps(ledger,indent=2)+'\n')
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/json/__init__.py", line 238, in dumps
+[rank0]:     **kw).encode(obj)
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/json/encoder.py", line 201, in encode
+[rank0]:     chunks = list(chunks)
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/json/encoder.py", line 431, in _iterencode
+[rank0]:     yield from _iterencode_dict(o, _current_indent_level)
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/json/encoder.py", line 405, in _iterencode_dict
+[rank0]:     yield from chunks
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/json/encoder.py", line 405, in _iterencode_dict
+[rank0]:     yield from chunks
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/json/encoder.py", line 438, in _iterencode
+[rank0]:     o = _default(o)
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/json/encoder.py", line 179, in default
+[rank0]:     raise TypeError(f'Object of type {o.__class__.__name__} '
+[rank0]: TypeError: Object of type PosixPath is not JSON serializable
+
+[rank0]: During handling of the above exception, another exception occurred:
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/tmp/h200_independent_3449576_16891958_0/frozen/eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e/scripts/h200_compiler_provenance_pilot.py", line 191, in <module>
+[rank0]:     main(parser.parse_args())
+[rank0]:   File "/tmp/h200_independent_3449576_16891958_0/frozen/eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e/scripts/h200_compiler_provenance_pilot.py", line 177, in main
+[rank0]:     save()
+[rank0]:   File "/tmp/h200_independent_3449576_16891958_0/frozen/eba571c5f24509eb989148c5be79250556a2d5100a33560155a6880a6e8abf6e/scripts/h200_compiler_provenance_pilot.py", line 53, in save
+[rank0]:     (args.output/'compiler_origin.json').write_text(json.dumps(ledger,indent=2)+'\n')
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/json/__init__.py", line 238, in dumps
+[rank0]:     **kw).encode(obj)
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/json/encoder.py", line 201, in encode
+[rank0]:     chunks = list(chunks)
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/json/encoder.py", line 431, in _iterencode
+[rank0]:     yield from _iterencode_dict(o, _current_indent_level)
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/json/encoder.py", line 405, in _iterencode_dict
+[rank0]:     yield from chunks
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/json/encoder.py", line 405, in _iterencode_dict
+[rank0]:     yield from chunks
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/json/encoder.py", line 438, in _iterencode
+[rank0]:     o = _default(o)
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/json/encoder.py", line 179, in default
+[rank0]:     raise TypeError(f'Object of type {o.__class__.__name__} '
+[rank0]: TypeError: Object of type PosixPath is not JSON serializable
+[rank0]:[W1210 05:36:40.049029865 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
