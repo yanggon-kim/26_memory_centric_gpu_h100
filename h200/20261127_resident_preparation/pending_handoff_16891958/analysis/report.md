@@ -1,0 +1,9 @@
+# Pending job16891958 resume checkpoint
+
+Continue the full two-H200 campaign and sequential replacements after terminal closeout; four/eight-GPU/optionalTP cases remain deferred. The watcher is already running in tmux and polls Slurm every300seconds. Do not rerun submit.py or create an overlapping reservation. Pending time is not measurement evidence. Use the latest watcher log/snapshot, not this historical observation, for current state.
+
+The parent automatically stages pinned assets and runs a bounded compiler-origin B1/C1024full64 diagnostic on one owned UUID and a fresh8Kwhole/chunk4096three-pair physical cohort on the other. CPU API failure skips dependent GPU compiler work; the independent physical case continues. No clean TTFT/BW/producer penalty/serving/primary-energy qualification is implied. Compiler origin-to-launch/category mapping and intrusion calibration remain separate gates.
+
+While Slurm parent is nonterminal, preserve339numerical+20private source maps and every run file; observer writes stay under resident_preparation. Read actual UUID/deadline/admission and allocated hardware when available. Source and observer bindings are recorded in handoff.json. Dates must come from observed roots, not the UTC calendar alone.
+
+After all parent/batch/extern/step accounting is terminal, verify stopped publishers and strict parent/case archives. Run the terminal-guarded source preserver before any canonical source change. Use read_physical.py for a complete six-arm physical cohort and read_compiler.py only for completed compiler/native/profile/full64reference evidence. Partial/failed/preempted cases need a separate audit; never weaken positive gates or pool old arms. Publish and strictly seal closeout before the next sequential job. R43 already qualified16K/32Kchunk1024physical contrasts; reuse them.
