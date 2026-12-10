@@ -9,3 +9,5 @@ All four Slurm records completed. Parent elapsed: 1542s; allocated GPU-hours: 0.
 Branch: `codex/h200-phase01`. Full campaign remains active; all existing unfinished families are retained, with four/eight-device rows deferred unless explicitly allocated.
 
 Next: `/usr/bin/python3 -B h200/20261127_resident_preparation/allocation_closeout_16891958/publish.py`.
+
+Eight archives strictly verified: parent, both cases, exact source epoch, positive physical review, failed compiler audit, terminal watcher and observer snapshots. The8Kphysical comparison passed; compiler-origin remains failed/unqualified. No cleanTTFT/BW/producer/serving/energy inference. Full campaign remains active. Next: safeff-onlypull, guarded two-file serialization repair activation and final16Kspare preparation before another single sequential two-H200 reservation.
