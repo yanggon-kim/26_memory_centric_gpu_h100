@@ -9,7 +9,7 @@ import sys
 HERE=Path(__file__).resolve().parent
 PREP=HERE.parent
 REPO=next(p for p in HERE.parents if (p/'.git').is_dir())
-JOB='UNASSIGNED'
+JOB='16915213'
 NUM='707cc6c7d6c8269ff656121063e408646cdf1884d93dbd2958a60df569ce9a4e'
 DECLARATION=PREP/'compiler_serialization16K_preparation_16891958/candidate/results/activation.json'
 TERMINAL={'COMPLETED','FAILED','PREEMPTED','CANCELLED','TIMEOUT','OUT_OF_MEMORY','NODE_FAIL','BOOT_FAIL','DEADLINE','REVOKED'}
