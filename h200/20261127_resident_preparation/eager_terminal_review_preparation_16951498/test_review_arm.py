@@ -2,6 +2,7 @@
 import hashlib
 import importlib.util
 import json
+import shutil
 import sqlite3
 from pathlib import Path
 import tempfile
@@ -16,6 +17,39 @@ def put(path,value):path.parent.mkdir(parents=True,exist_ok=True);path.write_tex
 
 
 class Review(unittest.TestCase):
+    def recovered_owner_fixture(self):
+        fixture_module=module.module('cpu_owner_recovery_fixture',module.PREP/'eager_owner_recovery_preparation_16951498/test_recovery.py')
+        f=fixture_module.Recovery.fixture(self)
+        fixture_module.Recovery.recover(self,f)
+        code=f['prep']/'eager_owner_recovery_preparation_16951498/recover_owner.py';code.parent.mkdir()
+        shutil.copyfile(module.PREP/'eager_owner_recovery_preparation_16951498/recover_owner.py',code)
+        return f
+
+    def owner_closure(self,f,seal):
+        original=module.load(f['owner']/'results/outcome.json');admission=module.load(f['owner']/'environment/admission.json')
+        declaration=module.load(f['declaration'])
+        with patch.object(module,'PREP',f['prep']):
+            return module.admit_owner_closure(f['owner'],f['parent'],original,admission,f['declaration'],'123',
+                declaration['numerical_identity'],module.retained.Inputs(),seal,f['output']/'results/closure.json')
+
+    def test_recovered_closure_retains_starting_status_and_requires_archive_callback(self):
+        f=self.recovered_owner_fixture();before=sha(f['owner']/'results/outcome.json');sealed=[]
+        effective,proof=self.owner_closure(f,lambda root:sealed.append(root))
+        self.assertEqual(sealed,[f['output']]);self.assertEqual(effective['status'],'starting')
+        self.assertIsNone(effective['final_publication_root'])
+        self.assertEqual(proof['original_owner_status'],'starting')
+        self.assertEqual(sha(f['owner']/'results/outcome.json'),before)
+
+    def test_recovery_archive_failure_prevents_closure_admission(self):
+        f=self.recovered_owner_fixture()
+        def reject(root):raise AssertionError('fixture recovery archive unverified')
+        with self.assertRaisesRegex(AssertionError,'archive unverified'):self.owner_closure(f,reject)
+
+    def test_recovery_owner_binding_hash_cannot_be_substituted(self):
+        f=self.recovered_owner_fixture();path=f['output']/'results/closure.json';data=module.load(path)
+        data['source_owner_outcome_sha256']='changed';put(path,data)
+        with self.assertRaises(AssertionError):self.owner_closure(f,lambda root:None)
+
     def preflight_fixture(self):
         from software_decode_experiments import digest
         temporary=tempfile.TemporaryDirectory();self.addCleanup(temporary.cleanup)

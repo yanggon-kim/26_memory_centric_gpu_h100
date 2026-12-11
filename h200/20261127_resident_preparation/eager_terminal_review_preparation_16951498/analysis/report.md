@@ -23,3 +23,7 @@ The future CLI requires --parent, --owner, --job, --declaration, --arm stock|gre
 ### Partial parent publication is kept explicit
 
 Per-arm review reports now include the owner's actual status and any stopped parent publisher failures. A successfully reviewed control does not relabel the entire owner/campaign as successful. The existing21CPU tests still pass. Hard-kill closure recovery remains unimplemented; a missing final owner bundle is a rejected admission condition, not evidence that earlier child captures failed or that their published data may be discarded.
+
+### Separately archived owner reconstruction accepted for already closed publishers
+
+The optional --closure-record path now admits the bounded administrative reconstruction described in ../eager_owner_recovery_preparation_16951498. Original starting/partial owner metadata is preserved. Exact owner/source/journal hashes, terminal accounting, recovery implementation hash, publisher path/source membership, copied bundle hashes and a separate strict recovery archive are mandatory. Twenty-four CPU tests pass; the recovery-binding fixture mocks the archive callback rather than proving a real archive or GPU capture. All scientific reference/payload/monitor/kernel gates remain unchanged. Missing/unfinished publisher receipts still reject.

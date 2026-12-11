@@ -119,12 +119,55 @@ def reference_preflight(parent,pair,files,inputs):
         prompt_sha256=[row['prompt_sha256'] for row in preflight['rows']],canonical_input_hashes_verified=True)
 
 
-def review(parent,owner,job,declaration_path,arm):
+def admit_owner_closure(owner,parent,original,admission,declaration_path,job,identity,inputs,seal,closure_path):
+    required=('publication_evidence','closed_publisher_roots','final_publication_root')
+    if all(key in original for key in required):
+        assert closure_path is None, 'do not substitute recovered metadata for a final owner closure'
+        return original,None
+    assert closure_path is not None, 'owner closure incomplete; separately archived terminal reconstruction required'
+    path=Path(closure_path).resolve();root=path.parent.parent
+    assert root.is_relative_to(PREP) and path==root/'results/closure.json'
+    seal(root)
+    closure=inputs.read(path)
+    assert closure['status']=='terminal_owner_closure_reconstructed_from_closed_publishers'
+    assert closure['job_id']==job and closure['numerical_identity']==identity
+    assert closure['original_owner']==str(owner) and closure['original_parent']==str(parent)
+    assert closure['original_owner_status']==original['status']
+    assert closure['source_declaration_sha256']==sha(declaration_path)
+    assert closure['source_owner_outcome_sha256']==sha(owner/'results/outcome.json')
+    assert closure['source_owner_admission_sha256']==sha(owner/'environment/admission.json')
+    assert closure['source_publication_journal_sha256']==sha(owner/'results/publication_journal.json')
+    assert closure['recovery_implementation_sha256']==sha(PREP/'eager_owner_recovery_preparation_16951498/recover_owner.py')
+    contracts.terminal('\n'.join('|'.join(row) for row in closure['terminal_accounting']),job)
+    journal=inputs.read(owner/'results/publication_journal.json')
+    assert journal['records']==closure['closed_publisher_roots']
+    assert closure['scientific_qualified'] is False and closure['actual_decoder_kernel_restriction_qualified'] is False
+    assert closure['final_publication_root'] is None
+    assert Path(closure['publication_evidence']).resolve()==root/'publication_evidence'
+    publisher_roots=[Path(record['root']).resolve() for record in closure['closed_publisher_roots']]
+    assert publisher_roots and len(publisher_roots)==len(set(publisher_roots))
+    assert publisher_roots==[owner.with_name(owner.name+'_publisher_'+str(index).zfill(3)) for index in range(1,len(publisher_roots)+1)]
+    expected_sources={str(Path(declaration_path).resolve()),str(owner/'results/outcome.json'),
+        str(owner/'environment/admission.json'),str(owner/'results/publication_journal.json')}
+    for publisher_root in publisher_roots:
+        expected_sources.update(str(publisher_root/relative) for relative in ('results/publication.json','logs/publication.log'))
+    assert set(closure['source_input_sha256'])==expected_sources
+    for source,digest in closure['source_input_sha256'].items():
+        source=Path(source).resolve()
+        assert source==Path(declaration_path).resolve() or source.is_relative_to(owner) or any(source.is_relative_to(p) for p in publisher_roots)
+        assert sha(source)==digest
+    effective=dict(original,**{key:closure[key] for key in required},publication_evidence_sha256=closure['publication_evidence_sha256'])
+    return effective,dict(root=str(root),closure=str(path),sha256=sha(path),original_owner_status=original['status'],
+        scope='Recovered administrative closure only. Original owner remains unchanged; all measurement gates still apply.')
+
+
+def review(parent,owner,job,declaration_path,arm,closure_path=None):
     assert arm in ('stock','green132','green112')
     reviewers={str(path):sha(path) for path in (Path(__file__),HERE/'contracts.py',
         PREP/'native_finite_review_preparation_16374593/review_capture.py',
         PREP/'allocation_closeout_16473859/review.py',PREP/'pipeline_review_16726763/read_phase_provenance.py',
-        PREP/'eager_kernel_review_preparation_16951498/read_kernels.py')}
+        PREP/'eager_kernel_review_preparation_16951498/read_kernels.py',
+        PREP/'eager_owner_recovery_preparation_16951498/recover_owner.py')}
     def admitted(accounting):
         parent_root,owner_root=Path(parent).resolve(),Path(owner).resolve()
         assert parent_root.parent==owner_root.parent==REPO/'h200'
@@ -159,15 +202,19 @@ def review(parent,owner,job,declaration_path,arm):
         assert fields['UserId'].endswith('(3449576)')
         assert fields['NodeList']==visibility['hostname'].split('.')[0]
         assert 'gres/gpu:h200=2' in fields['AllocTRES'].split(',')
+        owner_outcome,recovered_closure=admit_owner_closure(owner_root,parent_root,owner_outcome,admission,
+            declaration_path_resolved,job,identity,inputs,seal,closure_path)
         bundle=Path(owner_outcome['publication_evidence']).resolve()
-        assert bundle==owner_root.with_name(owner_root.name+'_publication_evidence');seal(bundle)
+        if recovered_closure is None:
+            assert bundle==owner_root.with_name(owner_root.name+'_publication_evidence');seal(bundle)
+        else:assert bundle==Path(recovered_closure['root'])/'publication_evidence'
         evidence=inputs.checked(bundle/'results/evidence.json',owner_outcome['publication_evidence_sha256'])
         assert evidence['records']==owner_outcome['closed_publisher_roots']
         for row in evidence['files']:
             assert sha(bundle/row['copy'])==row['sha256']==sha(row['original'])
         roots=[Path(r['root']).resolve() for r in owner_outcome['closed_publisher_roots']]
-        final=Path(owner_outcome['final_publication_root']).resolve()
-        final_present=final.exists()
+        final=Path(owner_outcome['final_publication_root']).resolve() if owner_outcome['final_publication_root'] else None
+        final_present=final is not None and final.exists()
         if final_present:roots.append(final)
         assert len(roots)==len(set(roots))
         publisher_issues=[]
@@ -264,7 +311,7 @@ def review(parent,owner,job,declaration_path,arm):
         assert all(sha(path)==value for path,value in reviewers.items()), 'reviewer source changed during review'
         return dict(status='terminal_functional_and_structural_kernel_review_complete_semantics_pending',job_id=job,arm=arm,
             numerical_identity=identity,terminal_accounting=accounting,archives=archives,reviewer_sha256=reviewers,
-            owner_status=owner_outcome['status'],parent_publisher_issues=publisher_issues,
+            owner_status=owner_outcome['status'],recovered_owner_closure=recovered_closure,parent_publisher_issues=publisher_issues,
             owner_final_publication_present=final_present,reference_proofs=reference_proofs,preflight_proof=preflight_proof,role_proofs=role_proofs,
             artifact_review=reproduced,profiles=profiles,input_sha256={**sealed,**inputs.hashes},inputs_unchanged=True,
             actual_decoder_kernel_restriction_qualified=False,clean_timing_qualified=False,serving_qualified=False,
@@ -279,9 +326,10 @@ if __name__=='__main__':
     parser.add_argument('--job',required=True);parser.add_argument('--declaration',type=Path,required=True)
     parser.add_argument('--arm',choices=('stock','green132','green112'),required=True)
     parser.add_argument('--output-root',type=Path,required=True)
+    parser.add_argument('--closure-record',type=Path,help='Optional separately archived terminal reconstruction for an incomplete owner')
     args=parser.parse_args()
     output=args.output_root.resolve();assert output.is_relative_to(PREP) and not output.exists()
-    try:result=review(args.parent,args.owner,args.job,args.declaration,args.arm)
+    try:result=review(args.parent,args.owner,args.job,args.declaration,args.arm,args.closure_record)
     except Exception as error:
         result=dict(status='terminal_review_rejected',error=repr(error),traceback=traceback.format_exc(),
             actual_decoder_kernel_restriction_qualified=False,clean_timing_qualified=False,serving_qualified=False)
