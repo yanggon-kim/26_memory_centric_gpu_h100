@@ -1,0 +1,69 @@
+{
+  "observed_utc": "2026-12-11T18:42:03.683669+00:00",
+  "job": "16951498",
+  "status": "compiler_diagnostic_thermally_stopped_not_intrinsic_compiler_failure",
+  "stop": {
+    "pid": 1131121,
+    "case": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261211_job16951498_compiler4096_compilerOrigin",
+    "label": "compiler_origin_native",
+    "signal": "SIGTERM",
+    "reason": {
+      "reason": "thermal_active_during_case",
+      "sample": {
+        "unix_ns": 1797014153187041766,
+        "gpu_uuid": "GPU-6c751aff-a53b-6222-33cd-81a3567beb4f",
+        "clock_event_reasons": 32,
+        "thermal_active": true,
+        "temperature_c": 86
+      },
+      "unix_ns": 1797014153187099620
+    }
+  },
+  "process": {
+    "pid": 1131121,
+    "status": "failed",
+    "exit_code": -15,
+    "elapsed_s": 147.7969892024994,
+    "timeout_s": 1800
+  },
+  "recorded_ticks": 64,
+  "recorded_prefixes": [
+    "B1C1024_warmup0"
+  ],
+  "actual_compilation": {
+    "debug_dump_path": "/tmp/h200_independent_3449576_16951498_0/compiler_origin_compiler_origin_native/debug",
+    "cache_dir": "/tmp/h200_independent_3449576_16951498_0/compiler_origin_compiler_origin_native/vllm_cache",
+    "inductor_compile_config": {
+      "trace.enabled": true,
+      "trace.debug_dir": "/tmp/h200_independent_3449576_16951498_0/compiler_origin_compiler_origin_native/debug",
+      "trace.provenance_tracking_level": 1,
+      "trace.save_real_tensors": false,
+      "trace.fx_graph": true,
+      "trace.ir_pre_fusion": true,
+      "trace.ir_post_fusion": true,
+      "trace.output_code": true,
+      "enable_auto_functionalized_v2": false,
+      "size_asserts": false,
+      "alignment_asserts": false,
+      "scalar_asserts": false,
+      "combo_kernels": true,
+      "benchmark_combo_kernel": true
+    },
+    "mode": 3,
+    "cudagraph_mode": "FULL_AND_PIECEWISE"
+  },
+  "compile_cache_policy": {
+    "VLLM_DISABLE_COMPILE_CACHE": "1",
+    "VLLM_USE_AOT_COMPILE": "1",
+    "scope": "Distinct compiler-origin diagnostic: retain AOT execution and skip serialization cache"
+  },
+  "evidence_sha256": {
+    "h200/20261211_job16951498_compiler4096/environment/thermal_compilerOrigin/stopped_1131121.json": "beb511921d7505151f2045d77cbfff6b043fc4d2baaafa80b1c0084bf4d710fd",
+    "h200/20261211_job16951498_compiler4096/environment/thermal_compilerOrigin/blocked.json": "8595805202fe0fbefeb60bea52af5e27d1e0419466b8723d6bcbff0dd7f947fa",
+    "h200/20261211_job16951498_compiler4096_compilerOrigin/results/processes/compiler_origin_native.json": "06ddb2d732d53d973766888488e5bad708075e83654607f293ac0da93bc3562f",
+    "h200/20261211_job16951498_compiler4096_compilerOrigin/runs/compiler_origin_native/compiler_origin.json": "e3feb2fc773c6991d9a0ab3e32767d5209e60ce7ccec4fd7fdc1553887dc951f"
+  },
+  "qualified_measurement": false,
+  "source_identity": "576bc1e7fc78ba6a93f61abc36f10ccd830ac19e78405cb91f5872030c346af6",
+  "resume": "No unchanged retry on this thermally blocked device; preserve partial compiler artifacts after terminal ownership/archive checks. Any subsequent compiler diagnostic needs explicit outcome-based priority and a thermally admissible allocation; no system changes. Independent GPU1 traffic continues."
+}
