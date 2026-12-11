@@ -1,0 +1,7 @@
+# R46 thermally stopped compiler: bounded partial recovery
+
+After positive absence checks for failed pipeline1130235 and actor1131121, no surviving process group and no compute application on the allocated compiler UUID, recovered343 text artifacts (14,052,727bytes) and3 provenance mapping files into this separate observer root. The unchanged bounded exporter verified source/copy hashes. Recovery completed while the independent GPU1 case remained active; no parent-owned file changed.
+
+The parent thermal guard explicitly stopped the actor on thermal_active=true,86C and clock-event bit32. Cache policy1/1 initialized optimized mode3/FULL_AND_PIECEWISE and retained only64 warmup0 ticks. There are no accepted measured trials, full64dualHF certificate or Nsight launch capture. Nonempty mapping files do not prove semantic attribution or decoder restriction; all scientific timing/serving/energy qualification remains false. No intrinsic compiler failure is inferred from the thermal stop.
+
+Evidence: results/compiler_partial_recovery.json, recover_compiler_partial.py and raw/compiler_partial_artifacts. Reproduction is exclusive and node-bound; do not rerun it over these outputs. Terminal parent/step/source/strict archive validation is still required for the final failure audit. Do not retry unchanged on the blocked device; continue eligible traffic/serving and retain the separately verified eager curve.
