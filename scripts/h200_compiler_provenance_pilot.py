@@ -38,11 +38,15 @@ def main(args):
     config_path = args.output/'compiler_config.json'
     config_path.write_text(json.dumps(cfg, indent=2)+'\n')
     args.config = str(config_path)
-    os.environ.update(TORCH_COMPILE_DEBUG='1', INDUCTOR_PROVENANCE='1',
+    os.environ.update(VLLM_DISABLE_COMPILE_CACHE='1', VLLM_USE_AOT_COMPILE='1',
+        TORCH_COMPILE_DEBUG='1', INDUCTOR_PROVENANCE='1',
         TORCH_COMPILE_DEBUG_DIR=str(sources['debug']), TORCHINDUCTOR_CACHE_DIR=str(sources['inductor_cache']),
         TRITON_CACHE_DIR=str(sources['triton_cache']))
     ledger = dict(status='starting', protocol=PROTOCOL, GPU_execution=True,
         actor_pid=os.getpid(),
+        compile_cache_policy=dict(VLLM_DISABLE_COMPILE_CACHE=os.environ['VLLM_DISABLE_COMPILE_CACHE'],
+            VLLM_USE_AOT_COMPILE=os.environ['VLLM_USE_AOT_COMPILE'],
+            scope='Distinct compiler-origin diagnostic: retain AOT execution and skip serialization cache'),
         requested_compilation=requested, source_identity=session['frozen_source_identity'],
         gpu_uuid=args.gpu_uuid, allocation=proof, ticks=[], actual_compilation=None,
         clean_timing_qualified=False, semantic_associations_verified=False, producer_penalty_qualified=False,
@@ -83,6 +87,9 @@ def main(args):
     try:
         import torch
         import vllm
+        from vllm import envs as vllm_envs
+        assert vllm_envs.VLLM_DISABLE_COMPILE_CACHE is True
+        assert vllm_envs.VLLM_USE_AOT_COMPILE is True
         import controlled_vllm_experiments as baseline
         cls = vllm.LLM
         original_init = cls.__init__
@@ -131,7 +138,10 @@ def main(args):
                 save()
                 if selected:
                     (args.output/'selected_full64.json').write_text(json.dumps(dict(prefix=prefix,
-                        actor_pid=os.getpid(), request_range='compiler_origin_request/'+prefix,
+                        actor_pid=os.getpid(),
+        compile_cache_policy=dict(VLLM_DISABLE_COMPILE_CACHE=os.environ['VLLM_DISABLE_COMPILE_CACHE'],
+            VLLM_USE_AOT_COMPILE=os.environ['VLLM_USE_AOT_COMPILE'],
+            scope='Distinct compiler-origin diagnostic: retain AOT execution and skip serialization cache'), request_range='compiler_origin_request/'+prefix,
                         output_ids=result['output_ids'], ticks=ticks, synchronized_after_every_tick=True),indent=2)+'\n')
                 return result
             finally:
