@@ -1,11 +1,11 @@
 """Inactive intrusive finite-pair capture. Frozen promotion required before GPU use."""
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
 import socket
 import sys
+import time
 
 PROTOCOL = 'native_eager_client_and_drain_capture_v1'
 
@@ -107,6 +107,8 @@ def run_wrapped(args, actor, offered, finishing, cuda, observed, persist):
         offered.capture, finishing.finish = original_capture, original_finish
         receipt = gate.summary()
         receipt['actor_returned_without_exception'] = actor_error is None
+        receipt['hooks_restored'] = True
+        receipt['completed_unix_ns'] = time.time_ns()
         try:
             persist(args.output / 'eager_worker_capture_gate.json', receipt)
         except BaseException:
@@ -130,6 +132,7 @@ def main(args):
     inputs = validate(pair, session, args.role, args.gpu_uuid,
         os.environ['SLURM_JOB_ID'], socket.gethostname())
     scope(pair, inputs)
+    assert pair.get('finite_completion_protocol') == 'native_eager_finite_v1'
     assert h200_session.verify_allocation() is not None
     os.environ.update(CUDA_VISIBLE_DEVICES=args.gpu_uuid, CUDA_DEVICE_ORDER='PCI_BUS_ID')
     # Actual device/UUID verification occurs again in the unchanged actor before
@@ -137,8 +140,11 @@ def main(args):
     import torch
     import native_offered_loop as offered
     import native_role_finish as finishing
-    return run_wrapped(args, actor, offered, finishing, torch.cuda,
+    result = run_wrapped(args, actor, offered, finishing, torch.cuda,
         actor.observed_eager_worker_settings, dump)
+    from h200_actor_completion import finite_complete
+    finite_complete(args.output, torch.cuda.synchronize)
+    return result
 
 
 if __name__ == '__main__':
