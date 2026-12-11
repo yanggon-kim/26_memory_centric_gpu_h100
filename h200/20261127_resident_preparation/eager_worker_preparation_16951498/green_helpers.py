@@ -21,6 +21,17 @@ def eager_decoder_plan(pair, inputs, role):
     return dict(allocation) if role == 'consumer' else None
 
 
+def observed_eager_worker_settings(engine):
+    config = engine.vllm_config
+    model = config.model_config
+    assert model.enforce_eager is True
+    assert config.scheduler_config.max_num_seqs == 1
+    dtype = str(model.dtype)
+    assert dtype in ('torch.bfloat16', 'bfloat16')
+    assert model.quantization is None
+    return dict(enforce_eager=True, max_num_seqs=1, dtype=dtype, quantization=None)
+
+
 class EagerDecoderGreen:
     """Instrumented stream control; endpoints never certify actual kernels."""
     def __init__(self, plan, torch, output, gpu_uuid):
@@ -57,11 +68,10 @@ class EagerDecoderGreen:
         temporary.replace(self.output)
 
     def attach(self, engine):
-        assert engine.vllm_config.model_config.enforce_eager is True
-        assert engine.vllm_config.scheduler_config.max_num_seqs == 1
+        observed = observed_eager_worker_settings(engine)
         self.engine, self.original_step = engine, engine.step
         self.data.update(status='engine_attached_pending_capture', observed_enforce_eager=True,
-            observed_max_num_seqs=1)
+            observed_max_num_seqs=1, observed_engine_settings=observed)
 
         def bound_step(*args, **kwargs):
             self.calls += 1

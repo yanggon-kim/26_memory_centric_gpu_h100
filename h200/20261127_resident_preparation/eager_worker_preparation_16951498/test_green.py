@@ -90,7 +90,8 @@ class Contracts(unittest.TestCase):
         def step():
             if fail: raise RuntimeError('synthetic model failure')
             return [Obj(request_id='fixture', outputs=[Obj(token_ids=[42])])]
-        return Obj(step=step, vllm_config=Obj(model_config=Obj(enforce_eager=eager), scheduler_config=Obj(max_num_seqs=1)))
+        return Obj(step=step, vllm_config=Obj(model_config=Obj(enforce_eager=eager,
+            dtype='torch.bfloat16', quantization=None), scheduler_config=Obj(max_num_seqs=1)))
 
     def test_step_exception_restores_wrapper_and_balances_context(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -128,6 +129,13 @@ class Contracts(unittest.TestCase):
             result = json.loads((Path(tmp) / 'eager_decoder_green.json').read_text())
             self.assertEqual(result['allocation']['actual_sm_count'], 80)
             self.assertFalse(result['actual_kernel_placement_qualified'])
+
+    def test_actual_precision_and_quantization_mismatch_rejected(self):
+        self.assertEqual(candidate.observed_eager_worker_settings(self.engine())['dtype'], 'torch.bfloat16')
+        for change in (dict(dtype='torch.float16'), dict(quantization='fp8')):
+            engine = self.engine()
+            for key, value in change.items(): setattr(engine.vllm_config.model_config, key, value)
+            with self.assertRaises(AssertionError): candidate.observed_eager_worker_settings(engine)
 
 
 if __name__ == '__main__':

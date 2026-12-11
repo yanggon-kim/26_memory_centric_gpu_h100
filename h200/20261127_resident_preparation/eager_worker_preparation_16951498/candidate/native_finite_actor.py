@@ -67,6 +67,17 @@ def eager_decoder_plan(pair, inputs, role):
     return dict(allocation) if role == 'consumer' else None
 
 
+def observed_eager_worker_settings(engine):
+    config = engine.vllm_config
+    model = config.model_config
+    assert model.enforce_eager is True
+    assert config.scheduler_config.max_num_seqs == 1
+    dtype = str(model.dtype)
+    assert dtype in ('torch.bfloat16', 'bfloat16')
+    assert model.quantization is None
+    return dict(enforce_eager=True, max_num_seqs=1, dtype=dtype, quantization=None)
+
+
 class EagerDecoderGreen:
     """Instrumented stream control; endpoints never certify actual kernels."""
     def __init__(self, plan, torch, output, gpu_uuid):
@@ -103,11 +114,10 @@ class EagerDecoderGreen:
         temporary.replace(self.output)
 
     def attach(self, engine):
-        assert engine.vllm_config.model_config.enforce_eager is True
-        assert engine.vllm_config.scheduler_config.max_num_seqs == 1
+        observed = observed_eager_worker_settings(engine)
         self.engine, self.original_step = engine, engine.step
         self.data.update(status='engine_attached_pending_capture', observed_enforce_eager=True,
-            observed_max_num_seqs=1)
+            observed_max_num_seqs=1, observed_engine_settings=observed)
 
         def bound_step(*args, **kwargs):
             self.calls += 1
@@ -240,6 +250,8 @@ def main(args):
             kv_port=pair['roles'][args.role]['port'])
         llm=vllm.LLM(**dict(inputs['engine_settings'], kv_transfer_config=config))
         engine=llm.llm_engine; assert type(engine.engine_core).__name__=='InprocClient'
+        if pair.get('eager_decoder_allocation') is not None:
+            state['eager_worker_observed_settings']=observed_eager_worker_settings(engine)
         if decoder_green is not None:decoder_green.attach(engine)
         connector=get_kv_transfer_group(); native=connector.p2p_nccl_engine
         assert type(connector).__name__=='P2pNcclConnector'
