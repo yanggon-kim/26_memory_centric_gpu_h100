@@ -1,0 +1,115 @@
+{
+  "status": "terminal_thermal_stop_and_partial_recovery_verified_not_qualified",
+  "job_id": "16951498",
+  "source_identity": "576bc1e7fc78ba6a93f61abc36f10ccd830ac19e78405cb91f5872030c346af6",
+  "accounting": [
+    [
+      "16951498",
+      "COMPLETED",
+      "0:0"
+    ],
+    [
+      "16951498.batch",
+      "COMPLETED",
+      "0:0"
+    ],
+    [
+      "16951498.extern",
+      "COMPLETED",
+      "0:0"
+    ],
+    [
+      "16951498.0",
+      "COMPLETED",
+      "0:0"
+    ]
+  ],
+  "archives": {
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261211_job16951498_compiler4096": {
+      "root": "h200/20261211_job16951498_compiler4096",
+      "receipt": "h200/20261211_job16951498_compiler4096/results/archive_transfer_2c03b19dbcc0.json",
+      "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/20261211_job16951498_compiler4096_2c03b19dbcc0.tar.gz",
+      "archive_sha256": "23ac53168153c3dba5efddab8313c65add5198652fd5d5f443421b59deebf47b",
+      "manifest_sha256": "7e25c9abf390139350ff4c5e99ccffc6b1916d448afe7268815d32ad045eb975",
+      "members_verified": 21
+    },
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261211_job16951498_compiler4096_compilerOrigin": {
+      "root": "h200/20261211_job16951498_compiler4096_compilerOrigin",
+      "receipt": "h200/20261211_job16951498_compiler4096_compilerOrigin/results/archive_transfer_dad8399cc329.json",
+      "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/20261211_job16951498_compiler4096_compilerOrigin_dad8399cc329.tar.gz",
+      "archive_sha256": "4b6d760550378cd4af1aca09fefd47fc075992516552a1ace58fb5d8ab2d9ae8",
+      "manifest_sha256": "2a14785f130b92d1db99f5385a29ef9bc55d7d38f051a7d2048750b5fed52312",
+      "members_verified": 345
+    },
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/compiler_thermal_recovery_16951498": {
+      "root": "h200/20261127_resident_preparation/compiler_thermal_recovery_16951498",
+      "receipt": "h200/20261127_resident_preparation/compiler_thermal_recovery_16951498/results/archive_transfer_4dc905c48428.json",
+      "archive": "/storage/project/r-dmahajan7-0/jkim4112/h200_priority_archives/compiler_thermal_recovery_16951498_4dc905c48428.tar.gz",
+      "archive_sha256": "1f98c7b7a967721e124b691e486c3debf42ee39d32dae9d198ca696711fb1623",
+      "manifest_sha256": "88ed0db1ce672e502cd528c7563c2dd34ca41cd2867a2ef75882f6e83a978a8d",
+      "members_verified": 348
+    }
+  },
+  "thermal_stop": {
+    "pid": 1131121,
+    "case": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261211_job16951498_compiler4096_compilerOrigin",
+    "label": "compiler_origin_native",
+    "signal": "SIGTERM",
+    "reason": {
+      "reason": "thermal_active_during_case",
+      "sample": {
+        "unix_ns": 1797014153187041766,
+        "gpu_uuid": "GPU-6c751aff-a53b-6222-33cd-81a3567beb4f",
+        "clock_event_reasons": 32,
+        "thermal_active": true,
+        "temperature_c": 86
+      },
+      "unix_ns": 1797014153187099620
+    }
+  },
+  "monitor_proof": {
+    "scope": "Closed monitor bytes/owned ancestry only; intentional exit-15 remains failed.",
+    "publication": {
+      "protocol": "node_local_jsonl_v1",
+      "local_source": "/tmp/h200_independent_3449576_16951498_0/monitor_spool/samples_s2_m07xn.jsonl",
+      "status": "closed_writer_bytes_verified",
+      "bytes": 1150836,
+      "sha256": "03c15e83a04097feda1dc260bbb893af6dc1033b0529db0080dbf2808c0290ec",
+      "writer_stopped_before_copy": true
+    },
+    "samples": 2859,
+    "process_status": "failed",
+    "exit_code": -15
+  },
+  "recorded_warmup_ticks": 64,
+  "accepted_measured_trials": 0,
+  "actual_compilation": {
+    "debug_dump_path": "/tmp/h200_independent_3449576_16951498_0/compiler_origin_compiler_origin_native/debug",
+    "cache_dir": "/tmp/h200_independent_3449576_16951498_0/compiler_origin_compiler_origin_native/vllm_cache",
+    "inductor_compile_config": {
+      "trace.enabled": true,
+      "trace.debug_dir": "/tmp/h200_independent_3449576_16951498_0/compiler_origin_compiler_origin_native/debug",
+      "trace.provenance_tracking_level": 1,
+      "trace.save_real_tensors": false,
+      "trace.fx_graph": true,
+      "trace.ir_pre_fusion": true,
+      "trace.ir_post_fusion": true,
+      "trace.output_code": true,
+      "enable_auto_functionalized_v2": false,
+      "size_asserts": false,
+      "alignment_asserts": false,
+      "scalar_asserts": false,
+      "combo_kernels": true,
+      "benchmark_combo_kernel": true
+    },
+    "mode": 3,
+    "cudagraph_mode": "FULL_AND_PIECEWISE"
+  },
+  "recovered_copied_bytes": 14052727,
+  "semantic_associations_verified": false,
+  "clean_timing_qualified": false,
+  "serving_qualified": false,
+  "primary_J_per_token": null,
+  "scope": "Verified parent thermal safety stop, not intrinsic compiler failure. No restriction/semantic/latency qualification.",
+  "observed_utc": "2026-12-11T18:58:40.536165+00:00"
+}

@@ -51,7 +51,19 @@ def review():
     for name,digest in scripts.items():assert c.sha(root/'environment/source_snapshots'/(digest+'.py'))==digest
     assert c.sha(root/proc['log'])==proc['log_sha256']
     assert proc['monitor']['failure'] is None
-    spool=c.spool(proc,session,root)
+    # This is a failure audit: retain exit-15 instead of invoking the success-only spool gate.
+    monitor=proc['monitor'];publication=monitor['publication']
+    path=Path(monitor['source'])
+    assert path==root/'results/monitors/compiler_origin_native.jsonl'
+    assert publication['protocol']=='node_local_jsonl_v1'
+    assert publication['status']=='closed_writer_bytes_verified'
+    assert publication['writer_stopped_before_copy'] is True
+    assert Path(publication['local_source']).is_relative_to(Path(session['workspace'])/'monitor_spool')
+    assert path.stat().st_size==publication['bytes']>0 and c.sha(path)==publication['sha256']
+    samples=[json.loads(line) for line in path.read_text().splitlines()]
+    assert samples and any(proc['pid'] in row['pids'] for row in samples)
+    assert all(row['gpu_uuid']==session['gpu_uuid'] and not row.get('rejection') and all(v is True for v in row['owned_ancestry'].values()) for row in samples)
+    spool=dict(scope='Closed monitor bytes/owned ancestry only; intentional exit-15 remains failed.',publication=publication,samples=len(samples),process_status=proc['status'],exit_code=proc['exit_code'])
     stop_path=parent/'environment/thermal_compilerOrigin/stopped_1131121.json'
     stop=c.load(stop_path);blocked=c.load(stop_path.with_name('blocked.json'))
     assert stop['pid']==proc['pid'] and stop['signal']=='SIGTERM'
@@ -62,7 +74,10 @@ def review():
     assert proc['timeout_s']==1800 and 0<proc['elapsed_s']<1800
     ledger=c.load(root/'runs/compiler_origin_native/compiler_origin.json')
     native=c.load(root/'runs/compiler_origin_native/run.json')
-    assert native['status']=='running' and native['cases']==[]
+    assert native['status']=='running' and len(native['cases'])==1
+    case=native['cases'][0]
+    assert (case['batch_size'],case['context_length'],case['generated_tokens'])==(1,1024,64)
+    assert case['trials']==[]
     assert ledger['source_identity']==c.NUM and ledger['actor_pid']==proc['pid']
     assert ledger['gpu_uuid']==session['gpu_uuid'] and ledger['status']=='starting'
     assert ledger['compile_cache_policy']['VLLM_DISABLE_COMPILE_CACHE']=='1'
@@ -89,7 +104,8 @@ def review():
 
 if __name__=='__main__':
     result=review()
-    for folder in ('results','analysis'):(HERE/folder).mkdir(exist_ok=False)
-    (HERE/'results/review.json').write_text(json.dumps(result,indent=2)+'\n')
-    (HERE/'analysis/report.md').write_text('# R46 thermal failure audit\n\n'+result['scope']+' Evidence: results/review.json.\n')
+    assert not (HERE/'results/review.json').exists() and not (HERE/'analysis/report.md').exists()
+    for folder in ('results','analysis'):(HERE/folder).mkdir(exist_ok=True)
+    with (HERE/'results/review.json').open('x') as stream:stream.write(json.dumps(result,indent=2)+'\n')
+    with (HERE/'analysis/report.md').open('x') as stream:stream.write('# R46 thermal failure audit\n\n'+result['scope']+' Evidence: results/review.json.\n')
     print(result['status'])
