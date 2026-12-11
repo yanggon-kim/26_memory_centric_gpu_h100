@@ -1,0 +1,26 @@
+{
+  "status": "CPU_source_investigation_only_future_diagnostic_not_activated",
+  "observed_utc": "2026-12-11T00:23:25.034536+00:00",
+  "runtime_source_sha256": {
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/compilation/decorators.py": "dd7167637a478aeaea3f2410a727ddefc702bda1d9bf632831c2a8b4811ebb1e",
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/envs.py": "620a7a75d056f9d405d8030886c97d843209e6996d1c3fe4cbadd2f9efd43e7e"
+  },
+  "findings": [
+    "vLLM save_aot_compiled_function returns immediately when VLLM_DISABLE_COMPILE_CACHE is true",
+    "AOT compilation and first invocation remain a separate code path controlled by VLLM_USE_AOT_COMPILE",
+    "Observed warning is caught by vLLM; native SIGSEGV cause remains unproven"
+  ],
+  "candidate": "One distinct bounded compiler-origin diagnostic with VLLM_DISABLE_COMPILE_CACHE=1, leaving AOT compilation enabled; explicitly record and verify effective environment and actual compiler settings",
+  "requirements": [
+    "Finish current independent physical comparison",
+    "Verify all four Slurm states terminal and strict archive checksums",
+    "Preserve current 339 canonical and21 private source files before activating changes",
+    "Version source/config/environment and keep current failed artifacts immutable",
+    "Do not weaken full64 dynamic/StaticCache or actual compilation-config gates",
+    "Bound native pilot; stop this route on further failure and advance other eligible campaign rows"
+  ],
+  "current_job_modified": false,
+  "current_GPU_retrial_launched": false,
+  "qualification": false,
+  "first_recovery_attempt": "Failed before any copy because observer raw parent directory was absent; corrected mkdir parent, second attempt recovered bounded artifacts"
+}

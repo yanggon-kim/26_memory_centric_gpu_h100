@@ -1,0 +1,5 @@
+# R45 compiler failure audit
+
+All four Slurm records are terminal. Strict parent/case archive checksums, source339+21, process exit -11, raw log and closed monitor were independently reproduced. The native process completed zero trials; full64 HF and Nsight stages were never reached. AOT serialization emitted a warning before the crash, but causation remains unresolved.1184partial text artifacts and three mapping files were recovered into the observer root after verifying failed PIDs absent; every recovered file hash was checked. These are failed-run artifacts, with no validated origin/launch associations, semantic timing, clean latency, producer penalty, serving or energy conclusion.
+
+Evidence: results/compiler_failure_review.json; ../live_observations_16915213/results/compiler_partial_recovery.json. Resume: preserve and seal this source epoch, then version one bounded diagnostic that skips AOT cache serialization via the supported environment flag while retaining AOT execution and strict full64/reference/config gates. Further failure should stop this route and advance eligible full-GPU measurements.
