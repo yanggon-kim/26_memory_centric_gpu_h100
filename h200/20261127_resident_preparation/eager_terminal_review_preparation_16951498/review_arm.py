@@ -170,11 +170,14 @@ def review(parent,owner,job,declaration_path,arm):
         final_present=final.exists()
         if final_present:roots.append(final)
         assert len(roots)==len(set(roots))
+        publisher_issues=[]
         for root in roots:
             assert root.parent==owner_root.parent and root.name.startswith(owner_root.name+'_publisher_')
             seal(root);receipt=inputs.read(root/'results/publication.json')
             assert receipt['cleanup']['cleanup_complete'] is True and not receipt['cleanup']['remaining_live_pids']
             assert sha(root/'logs/publication.log')==receipt['log_sha256']
+            if receipt['status']!='remote_verified_after_closed_publisher':
+                publisher_issues.append(dict(root=str(root),status=receipt['status'],error=receipt.get('error')))
         case=parent_root/('eager_worker_'+arm);pair_path=case/'pair/finite_pair.json'
         pair=inputs.read(pair_path);digest=sha(pair_path)
         outcome=inputs.read(case/'results/outcome.json');supervision=inputs.read(case/'pair/results/finite_pair_supervision.json')
@@ -261,6 +264,7 @@ def review(parent,owner,job,declaration_path,arm):
         assert all(sha(path)==value for path,value in reviewers.items()), 'reviewer source changed during review'
         return dict(status='terminal_functional_and_structural_kernel_review_complete_semantics_pending',job_id=job,arm=arm,
             numerical_identity=identity,terminal_accounting=accounting,archives=archives,reviewer_sha256=reviewers,
+            owner_status=owner_outcome['status'],parent_publisher_issues=publisher_issues,
             owner_final_publication_present=final_present,reference_proofs=reference_proofs,preflight_proof=preflight_proof,role_proofs=role_proofs,
             artifact_review=reproduced,profiles=profiles,input_sha256={**sealed,**inputs.hashes},inputs_unchanged=True,
             actual_decoder_kernel_restriction_qualified=False,clean_timing_qualified=False,serving_qualified=False,
@@ -283,7 +287,8 @@ if __name__=='__main__':
             actual_decoder_kernel_restriction_qualified=False,clean_timing_qualified=False,serving_qualified=False)
     for folder in ('results','analysis'):(output/folder).mkdir(parents=True,exist_ok=False)
     (output/'results/review.json').write_text(json.dumps(result,indent=2)+'\n')
-    (output/'analysis/report.md').write_text('# Terminal eager worker admission\n\n'+result['status']+'\n\n'+result.get('scope',result.get('error',''))+'\n')
+    (output/'analysis/report.md').write_text('# Terminal eager worker admission\n\n'+result['status']+'\n\n'+result.get('scope',result.get('error',''))+'\n\n'+
+        'Owner status: '+str(result.get('owner_status','unadmitted'))+'. Parent publisher issues: '+str(len(result.get('parent_publisher_issues',[])))+'.\n')
     from h200_priority_campaign import limitation
     limitation(output,'eager_terminal_review',result.get('error','Actual decoder semantic/trace completeness and quantitative timing/serving admission remain pending; inspect all context and unmatched-launch fields'),
         'results/review.json and analysis/report.md',

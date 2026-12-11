@@ -39,6 +39,12 @@ class Publications:
             receipt_root=str(receipt_root),scientific_qualified=False)
         self.records.append(dict(root=str(receipt_root),receipt=str(receipt),checkpoint_root=str(root)))
         write(receipt,state)
+        # Intent is durable before a publisher can start, including when the
+        # owner itself is the checkpoint input. Never update it mid-checkpoint.
+        write(self.coordinator/'results/publication_journal.json',dict(
+            status='publisher_intents_checkpointed_receipts_require_independent_review',
+            records=list(self.records),scientific_qualified=False,
+            scope='Intent registry only; inspect each actual closed receipt after terminal accounting. A hard kill can leave an incomplete final receipt.'))
         process=None;handlers={}
         try:
             def interrupted(number,frame):raise SystemExit(128+number)

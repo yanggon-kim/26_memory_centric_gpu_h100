@@ -69,7 +69,9 @@ def main(args):
     coordinator=REPO/'h200'/f'{dt.datetime.now():%Y%m%d}_job{job}_eager_owner'
     for folder in ('results','analysis','environment'):(coordinator/folder).mkdir(parents=True,exist_ok=False)
     sys.path.insert(0,str(REPO/'scripts'))
-    from publication import Publications,write
+    import publication as publication_support
+    assert Path(publication_support.__file__).resolve()==HERE/'publication.py'
+    Publications,write=publication_support.Publications,publication_support.write
     manager=Publications(REPO,coordinator)
     import h200_priority_campaign as priority
     previous_publish=priority.publish;priority.publish=manager.publish
@@ -77,6 +79,7 @@ def main(args):
         actual_end_unix_s=end,clean_timing_qualified=False,serving_qualified=False,primary_J_per_token=None)
     write(coordinator/'environment/admission.json',dict(slurm=state,source_declaration_sha256=sha(HERE/'results/activation.json'),visibility=visibility))
     (coordinator/'analysis/report.md').write_text('# Eager worker owner\n\nFunctional/intrusive controls only. Exact terminal/source/reference/payload/monitor/archive and kernel gates remain external.\n')
+    write(coordinator/'results/outcome.json',outcome)
     failure=None
     try:
         import h200_native_functional_campaign as functional

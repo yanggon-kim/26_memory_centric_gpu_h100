@@ -19,3 +19,7 @@ Twenty-one CPU tests pass (8previous contracts plus13review/reference/export/pre
 The future CLI requires --parent, --owner, --job, --declaration, --arm stock|green132|green112, and an exclusive --output-root under resident_preparation. It writes comparison reports and limitations only there, leaving sealed source roots untouched. A rejected gate or unresolved semantic/quantitative scope is also recorded in the global limitations register when the CLI is actually invoked. This code has not been run on any actual capture. The old eight-test preparation and its log remain preserved.
 
 **Remaining limitation:** readiness is still unproved on actual Slurm/runtime/captures. Final activation/submission tooling must bind the actual current job closeout and sealed sources/results after a safe ff-only pull and outcome-based priority selection. The current queued339canonical/21private files are unchanged and no source activation, new job or GPU measurement occurred.
+
+### Partial parent publication is kept explicit
+
+Per-arm review reports now include the owner's actual status and any stopped parent publisher failures. A successfully reviewed control does not relabel the entire owner/campaign as successful. The existing21CPU tests still pass. Hard-kill closure recovery remains unimplemented; a missing final owner bundle is a rejected admission condition, not evidence that earlier child captures failed or that their published data may be discarded.

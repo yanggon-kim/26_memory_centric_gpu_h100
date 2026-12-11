@@ -1,7 +1,10 @@
 """CPU guards and mocked publication; no Slurm/GPU/publisher execution."""
 import hashlib
+import contextlib
+import io
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -21,6 +24,80 @@ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
 class Launch(unittest.TestCase):
+    def owner_flow(self,mode):
+        job='123';identity='fixture_source';end=time.strftime('%Y-%m-%dT%H:%M:%S',time.localtime(time.time()+6000))
+        state='JobId=123 JobState=RUNNING UserId=owner(3449576) NodeList=node AllocTRES=cpu=16,gres/gpu=2,gres/gpu:h200=2 EndTime='+end
+        activation=self.private/'results/activation.json';activation.parent.mkdir()
+        activation.write_text(json.dumps(dict(preceding_job='16951498')))
+        progress=self.repo/'h200/20261127_resident_preparation/results/campaign_progress.json';progress.parent.mkdir(parents=True)
+        progress.write_text(json.dumps(dict(closed_job_ids=['16951498'],current_job_id=job,current_source_identity_expected=identity)))
+        visibility=self.repo/'visibility.json';visibility.write_text(json.dumps(dict(slurm_job_id=job,hostname='node.local',
+            gpu_uuids=['GPU-a','GPU-b'],selected_cuda_visible_devices='GPU-a,GPU-b')))
+        assets=self.repo/'assets.json';assets.write_text('{}')
+        old_publish=lambda *args:None
+        priority=NS(publish=old_publish)
+        calls=[];processes=[]
+        def fake_parent(args):
+            self.assertEqual(args.context,4096);self.assertEqual(args.reference_engine,'eager')
+            self.assertTrue(args.finite_eager_workers);self.assertFalse(args.finite_distinct_first)
+            owner_roots=list((self.repo/'h200').glob('*_job123_eager_owner'))
+            self.assertEqual(len(owner_roots),1)
+            initial=json.loads((owner_roots[0]/'results/outcome.json').read_text())
+            self.assertEqual(initial['status'],'starting')
+            self.assertEqual(initial['numerical_identity'],identity)
+            parent=self.repo/'h200/parent_fixture';parent.mkdir()
+            priority.publish(parent,'fixture parent comparison')
+            if mode=='failure':raise RuntimeError('fixture parent failure')
+            if mode=='interrupt':raise SystemExit(143)
+            return parent
+        functional=NS(PYTHON=sys.executable,main=fake_parent)
+        def start(command,**kwargs):
+            calls.append(command)
+            kwargs['stdout'].write(json.dumps(dict(remote_verified=True,commit='a'*40))+'\n');kwargs['stdout'].flush()
+            process=NS(pid=50000+len(processes),returncode=None)
+            def wait(timeout):process.returncode=0;return 0
+            process.wait=wait;processes.append(process);return process
+        def stopped(process,**kwargs):return dict(cleanup_complete=True,remaining_live_pids=[])
+        support=NS(__file__=str(self.private/'publication.py'),Publications=publisher.Publications,write=publisher.write)
+        group=NS(members=lambda pid:[],stop=stopped)
+        original_sha=entry.sha
+        def fixture_sha(path):
+            return '8a4e0f95d39a288a4d4a4d15ddfcdd83e77138dd809c6565cba1ae6fade0e380' if Path(path)==assets else original_sha(path)
+        modules={'publication':support,'h200_priority_campaign':priority,'h200_native_functional_campaign':functional,'h200_process_group':group}
+        environment=dict(SLURM_JOB_ID=job,H200_LOCAL_ASSET_PLAN=str(assets),H200_VISIBILITY_MANIFEST=str(visibility),CUDA_VISIBLE_DEVICES='GPU-a,GPU-b')
+        before=list(sys.path);output=io.StringIO();caught=None
+        try:
+            with patch.dict(sys.modules,modules),patch.dict(os.environ,environment),patch.object(entry,'HERE',self.private),patch.object(entry,'REPO',self.repo),patch.object(entry,'source_gate',return_value=identity),patch.object(entry,'sha',fixture_sha),patch.object(entry.subprocess,'check_output',return_value=state),patch.object(entry.subprocess,'Popen',start),patch.object(entry.os,'getuid',return_value=3449576),patch.object(entry.socket,'gethostname',return_value='node.local'),contextlib.redirect_stdout(output):
+                try:entry.main(NS(verify_source_only=False,preceding_job='16951498'))
+                except BaseException as error:caught=error
+        finally:sys.path[:]=before
+        self.assertIs(priority.publish,old_publish)
+        roots=list((self.repo/'h200').glob('*_job123_eager_owner'));self.assertEqual(len(roots),1)
+        owner=roots[0];outcome=json.loads((owner/'results/outcome.json').read_text())
+        return owner,outcome,calls,caught
+
+    def test_owner_success_uses_installed_publisher_and_closed_bundle(self):
+        owner,outcome,calls,error=self.owner_flow('success')
+        self.assertIsNone(error);self.assertEqual(len(calls),2)
+        self.assertEqual(outcome['status'],'parent_returned_external_measurement_review_pending')
+        self.assertTrue((Path(outcome['final_publication_root'])/'results/publication.json').exists())
+        self.assertEqual(len(outcome['closed_publisher_roots']),1)
+        self.assertTrue(outcome['terminal_sealing_required'])
+
+    def test_owner_failure_keeps_evidence_and_restores_publisher(self):
+        owner,outcome,calls,error=self.owner_flow('failure')
+        self.assertIsInstance(error,RuntimeError);self.assertEqual(len(calls),2)
+        self.assertEqual(outcome['status'],'partial_or_failed')
+        self.assertIn('fixture parent failure',outcome['error'])
+        self.assertTrue((Path(outcome['publication_evidence'])/'results/evidence.json').exists())
+
+    def test_owner_interruption_retains_local_evidence_without_closeout_publish(self):
+        owner,outcome,calls,error=self.owner_flow('interrupt')
+        self.assertIsInstance(error,SystemExit);self.assertEqual(error.code,143)
+        self.assertEqual(len(calls),1)
+        self.assertEqual(outcome['status'],'partial_or_failed')
+        self.assertFalse(Path(outcome['final_publication_root']).exists())
+
     def setUp(self):
         directory=tempfile.TemporaryDirectory();self.addCleanup(directory.cleanup)
         self.repo=Path(directory.name);self.private=self.repo/'private';self.private.mkdir()
@@ -69,6 +146,9 @@ class Launch(unittest.TestCase):
         def start(command,**kwargs):
             self.assertTrue(kwargs['start_new_session'])
             self.assertFalse(Path(kwargs['stdout'].name).is_relative_to(self.input))
+            journal=json.loads((self.coordinator/'results/publication_journal.json').read_text())
+            self.assertEqual(journal['records'],manager.records)
+            self.assertFalse(journal['scientific_qualified'])
             kwargs['stdout'].write(json.dumps(dict(remote_verified=True,commit='a'*40))+'\n');kwargs['stdout'].flush()
             events.append('start');return process
         def wait(timeout):
