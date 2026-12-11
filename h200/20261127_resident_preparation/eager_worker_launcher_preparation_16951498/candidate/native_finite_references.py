@@ -42,7 +42,7 @@ def eager_control_configs(template, contexts, generated_tokens, workload_files):
         raw = path.read_bytes()
         value = json.loads(raw)
         assert set(value) == {'version', 'texts'}
-        assert value['version'] == 'native_eager_two_C4096_documents_v1'
+        assert value['version'] == 'representative_text_v1'
         assert isinstance(value['texts'], list) and len(value['texts']) == 1
         assert isinstance(value['texts'][0], str) and value['texts'][0]
         digest = hashlib.sha256(raw).hexdigest()

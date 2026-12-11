@@ -35,8 +35,8 @@ def eager_workload_paths(script):
     import hashlib
     root = Path(script).resolve().parents[1]
     paths = [root/'configs/workloads'/('h200_eager_document'+str(i)+'.json') for i in (0,1)]
-    expected = ['4389f2d3221ac2d39ba2a0bcafc8241f73ae4723f88b8a54878e71e0c7e137b6',
-                'fb798e516a28bc26a60785e080a93573d636241e5abc471b8c70589f2719a553']
+    expected = ['d4d233fd6dcc5f35391b1efb0d23e350bf13596dff43ee45f66dfb374a2da56f',
+                '17a84c9fe56b0d702e33e23584f81ef655dc898fae374c0104ec7e6aaea2d139']
     assert all(hashlib.sha256(path.read_bytes()).hexdigest()==digest for path,digest in zip(paths,expected))
     return paths
 

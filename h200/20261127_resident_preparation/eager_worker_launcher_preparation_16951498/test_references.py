@@ -1,5 +1,6 @@
 """CPU exact-input contracts; tokenizer fixtures do not validate model outputs."""
 import copy
+import ast
 import importlib.util
 import json
 from pathlib import Path
@@ -19,6 +20,23 @@ from native_actor_inputs import MODEL, REVISION, CONFIG
 
 
 class References(unittest.TestCase):
+    def test_fixed_documents_pass_actual_stock_workload_parser(self):
+        tree=ast.parse((REPO/'scripts/controlled_vllm_experiments.py').read_text())
+        guards=[node for node in ast.walk(tree) if isinstance(node,ast.If) and ast.unparse(node.test)=="config.get('workload_file')"]
+        self.assertEqual(len(guards),1)
+        statements=guards[0].body[:4]
+        self.assertIsInstance(statements[-1],ast.Assert)
+        fragment=ast.fix_missing_locations(ast.Module(body=statements,type_ignores=[]))
+        for i in (0,1):
+            path=HERE/'inputs'/f'request{i}.json'
+            namespace=dict(Path=Path,json=json,__file__=str(REPO/'scripts/controlled_vllm_experiments.py'),
+                config=dict(workload_file=str(path)),pairs=[(1,4096)])
+            exec(compile(fragment,'actual_stock_workload_parser','exec'),namespace)
+            historical=HERE/'historical_inputs/version_before_stock_parser_repair'/f'request{i}.json'
+            namespace['config']['workload_file']=str(historical)
+            with self.assertRaises(AssertionError):exec(compile(fragment,'actual_stock_workload_parser','exec'),namespace)
+            self.assertEqual(json.loads(path.read_text())['texts'],json.loads(historical.read_text())['texts'])
+
     def fixture(self, root):
         template = dict(model_id=MODEL, model_revision=REVISION, config_sha256=CONFIG,
             precision='BF16', seed=20261013, model_path='/CPU-fixture/' + REVISION,
@@ -26,7 +44,7 @@ class References(unittest.TestCase):
         paths = []
         for i, text in enumerate(('alpha ' * 4096, 'bravo ' * 4096)):
             path = root / f'input{i}.json'
-            path.write_text(json.dumps(dict(version='native_eager_two_C4096_documents_v1', texts=[text])))
+            path.write_text(json.dumps(dict(version='representative_text_v1', texts=[text])))
             paths.append(path)
         return template, paths
 
@@ -83,10 +101,10 @@ class References(unittest.TestCase):
     def test_short_or_identical_tokenized_prefixes_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); template, paths = self.fixture(root)
-            paths[0].write_text(json.dumps(dict(version='native_eager_two_C4096_documents_v1', texts=['short'])))
+            paths[0].write_text(json.dumps(dict(version='representative_text_v1', texts=['short'])))
             with self.assertRaises(AssertionError): candidate.preflight_eager_workloads(self.configs(template, paths), self.tokenizer())
             for i, path in enumerate(paths):
-                path.write_text(json.dumps(dict(version='native_eager_two_C4096_documents_v1', texts=['same ' * 4096 + str(i)])))
+                path.write_text(json.dumps(dict(version='representative_text_v1', texts=['same ' * 4096 + str(i)])))
             with self.assertRaises(AssertionError): candidate.preflight_eager_workloads(self.configs(template, paths), self.tokenizer())
 
     def test_changed_workload_rejected_after_config_binding(self):
