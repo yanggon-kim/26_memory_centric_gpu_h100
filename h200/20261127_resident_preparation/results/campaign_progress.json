@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-11T00:38:36.383739+00:00",
+  "updated_utc": "2026-12-11T00:52:20.902138+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "closed_job_ids": [
@@ -369,9 +369,9 @@
       },
       "active_attempt": {
         "job_id": null,
-        "status": "await_current_P2b_P4a_controls",
-        "current_campaign_job": "16636550",
-        "scope": "This queued job contains contention and physical-prefill pipelines, not a producer/serving acquisition."
+        "status": "await_bounded_compiler_attribution_prerequisite_and_current_physical_control",
+        "current_campaign_job": "16951498",
+        "scope": "Pending GPU0 compiler diagnostic is a prerequisite attempt, not a loaded producer/worker comparison. Further failure ends this compiler route; eligible fullGPU traffic/serving remains in scope."
       },
       "next": "Preserve owner priority after current SM/traffic controls: versioned producer compute/packing/copy/synchronization/blocking timing and full-versus-restricted live worker. Reuse realKV functional proofs. Retain original5%clock gates and observed power limiting; no unchanged memory-conditioning retry or system clock/power change. Four/eight-device rows remain deferred.",
       "R42_32K_prerequisites": {
@@ -385,7 +385,7 @@
     {
       "id": "P4a",
       "status": "partial",
-      "reason": "8K_R33/16K_R35/32704_R37 whole/chunk256 and8K_R40 whole/chunk1024 physical cohorts qualified separately. CleanTTFT/BW/energy, other shapes/budgets and attribution remain unfinished; no crosscohort pooling.",
+      "reason": "Eight independently reviewed physical contrasts: whole/chunk256 at8192/16384/32704, whole/chunk1024 at8192/16384/32704, and whole/chunk4096 at8192/16384. Each is a separate three-pair device/source/history cohort. C32704/chunk4096 is pending job16951498. CleanTTFT, semantic attribution,1K/other missing cases and matched history controls remain unfinished; no crosscohort pooling.",
       "evidence": "h200/20261127_job16238357_priority/gpu1/results/prefill_CPU_review.json",
       "next": "Reuse physical cohorts; producer/connector priority then remaining1024/4096chunk budgets, cleanTTFT and attribution; no crosscohort pooling.",
       "R33_physical_prefill": {
@@ -555,6 +555,68 @@
         "repair_CPU_tests": null,
         "repair_activated": false,
         "next_preparation": "h200/20261127_resident_preparation/live_observations_16915213"
+      },
+      "retained_physical_overview": {
+        "path": "h200/20261127_resident_preparation/physical_traffic_overview_16951498/results/overview.json",
+        "sha256": "300874783a51cf639730124a8957cdcd5d941508c66dbc76fc13e22a099eb016",
+        "separate_contrasts": 8,
+        "cohorts": [
+          {
+            "cohort": "R33",
+            "context": 8192,
+            "chunk_budget": 256,
+            "job_id": "16616778"
+          },
+          {
+            "cohort": "R35",
+            "context": 16384,
+            "chunk_budget": 256,
+            "job_id": "16673999"
+          },
+          {
+            "cohort": "R37",
+            "context": 32704,
+            "chunk_budget": 256,
+            "job_id": "16710860"
+          },
+          {
+            "cohort": "R40",
+            "context": 8192,
+            "chunk_budget": 1024,
+            "job_id": "16775102"
+          },
+          {
+            "cohort": "R43",
+            "context": 16384,
+            "chunk_budget": 1024,
+            "job_id": "16868159"
+          },
+          {
+            "cohort": "R43",
+            "context": 32704,
+            "chunk_budget": 1024,
+            "job_id": "16868159"
+          },
+          {
+            "cohort": "R44",
+            "context": 8192,
+            "chunk_budget": 4096,
+            "job_id": "16891958"
+          },
+          {
+            "cohort": "R45",
+            "context": 16384,
+            "chunk_budget": 4096,
+            "job_id": "16915213"
+          }
+        ],
+        "new_measurements": false
+      },
+      "active_pending_physical_case": {
+        "job_id": "16951498",
+        "context": 32704,
+        "chunk_budget": 4096,
+        "status": "pending_no_measurements"
       }
     },
     {
@@ -3523,5 +3585,6 @@
     "GPU_execution": false
   },
   "latest_closed_remote_commit": "df621401a41a41f9f4bb7a47e12b491d5bf52da5",
-  "current_submission_handoff": "h200/20261127_resident_preparation/pending_handoff_16951498/results/handoff.json"
+  "current_submission_handoff": "h200/20261127_resident_preparation/pending_handoff_16951498/results/handoff.json",
+  "retained_physical_traffic_overview": "h200/20261127_resident_preparation/physical_traffic_overview_16951498/results/overview.json"
 }

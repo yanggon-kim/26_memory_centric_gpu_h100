@@ -7,3 +7,5 @@ One bounded compiler-cache diagnostic runs independently from C32704whole/chunk4
 R45 sealed with9strict archives:16Kwhole/chunk4096physical traffic independently qualified; paired DRAM+10.14–10.95%, no cleanTTFT/BW/goodput/energy claim. CompilerSIGSEGV before trials independently audited.45closed allocations,68.572777778allocatedGPUh; rough scientific coverage34%,0eligiblewholefamiliescomplete. Full scope retained;4/8GPU rows deferred.
 
 Watcher in h200-campaign:h200-watch-16951498 every300seconds. Exact next command: `timeout 25s squeue -h -j 16951498 -o '%i|%T|%l|%Q|%M|%R'`.
+
+Canonical P4a/P3b family labels refreshed from eight verified retained physical contrasts; old labels retained in results/scope_refresh.json. Pending compiler prerequisite is not counted as a producer/worker measurement. The retained overview is ../physical_traffic_overview_16951498/analysis/physical_traffic_overview.pdf. No new measurements, source changes, queue changes or coverage increment.
