@@ -25,22 +25,140 @@ def reference_config(template, context, generated_tokens=64):
     return value
 
 
-def acquire(root, bases, template, contexts, generated_tokens, cutoff):
+"""Candidate exact-context eager reference input contracts; inline at promotion."""
+
+
+def eager_control_configs(template, contexts, generated_tokens, workload_files):
+    import hashlib
+    import json
+    assert list(contexts) == [4096, 4096] and generated_tokens == 64
+    assert template.get('diagnostic_logprobs') is None
+    assert template.get('diagnostic_selected_token_logits') is None
+    assert workload_files is not None and len(workload_files) == 2
+    paths = [Path(p).resolve() for p in workload_files]
+    assert len(set(paths)) == 2
+    configs, hashes = [], []
+    for path in paths:
+        raw = path.read_bytes()
+        value = json.loads(raw)
+        assert set(value) == {'version', 'texts'}
+        assert value['version'] == 'representative_text_v1'
+        assert isinstance(value['texts'], list) and len(value['texts']) == 1
+        assert isinstance(value['texts'][0], str) and value['texts'][0]
+        digest = hashlib.sha256(raw).hexdigest()
+        hashes.append(digest)
+        config = reference_config(template, 4096, 64)
+        config['engine']['max_num_seqs'] = 1
+        config['workload_file'] = str(path)
+        config['eager_worker_input'] = dict(workload_sha256=digest,
+            protocol=value['version'], scope='predeclared synthetic-text functional control')
+        configs.append(config)
+    assert len(set(hashes)) == 2, 'distinct published input documents required'
+    return configs
+
+
+def preflight_eager_workloads(configs, tokenizer):
+    import hashlib
+    import json
+    from software_decode_experiments import digest
+    assert len(configs) == 2
+    rows = []
+    for config in configs:
+        assert config['context_lengths'] == [4096] and config['generated_tokens'] == 64
+        path = Path(config['workload_file'])
+        raw = path.read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == config['eager_worker_input']['workload_sha256']
+        workload = json.loads(raw)
+        ids = tokenizer.encode(workload['texts'][0], add_special_tokens=False)
+        assert len(ids) >= 4096, 'complete declared input must fit before model startup'
+        prefix = [list(ids[:4096])]
+        rows.append(dict(workload_file=str(path), workload_sha256=hashlib.sha256(raw).hexdigest(),
+            encoded_tokens=len(ids), prompt_ids=prefix, prompt_sha256=digest(prefix)))
+    assert rows[0]['prompt_ids'] != rows[1]['prompt_ids'], 'tokenized prefixes must be distinct'
+    return rows
+
+
+def eager_preflight_cli(config_path, output):
+    import hashlib
+    import json
+    import os
+    assert os.environ.get('CUDA_VISIBLE_DEVICES') == ''
+    from native_finite_actor import frozen_guard
+    session = json.loads(Path(os.environ['H200_SESSION_CONFIG']).read_text())
+    frozen_guard(__file__, session)
+    raw = Path(config_path).read_bytes()
+    configs = json.loads(raw)
+    from native_actor_inputs import REVISION
+    assert all(Path(c['model_path']).name == REVISION for c in configs)
+    import torch
+    assert not torch.cuda.is_initialized()
+    from transformers import AutoTokenizer
+    tokenizer = AutoTokenizer.from_pretrained(configs[0]['model_path'], local_files_only=True)
+    rows = preflight_eager_workloads(configs, tokenizer)
+    assert not torch.cuda.is_initialized()
+    result = dict(status='CPU_tokenized_distinct_complete_inputs', GPU_execution=False,
+        CUDA_initialized=False, tokenizer_revision=REVISION,
+        config_sha256=hashlib.sha256(raw).hexdigest(), rows=rows)
+    with Path(output).open('x') as stream:
+        json.dump(result, stream, indent=2)
+        stream.write('\n')
+
+
+def run_eager_preflight(root, configs, python):
+    import hashlib
+    import json
+    import os
+    import subprocess
+    import time
+    from h200_priority_campaign import write, load, sha
+    config_path = root / 'eager_preflight_configs.json'
+    output = root / 'eager_workload_preflight.json'
+    write(config_path, configs)
+    command = [python, '-B', str(Path(__file__).resolve()),
+        '--eager-preflight-configs', str(config_path), '--output', str(output)]
+    log = root / 'eager_preflight.log'
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES='')
+    started = time.time()
+    record = dict(command=command, CUDA_VISIBLE_DEVICES='', GPU_execution=False)
+    try:
+        with log.open('x') as stream:
+            result = subprocess.run(command, env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=90)
+        record['returncode'] = result.returncode
+        assert result.returncode == 0
+        value = load(output)
+        assert value['status'] == 'CPU_tokenized_distinct_complete_inputs'
+        assert value['CUDA_initialized'] is False and value['GPU_execution'] is False
+        assert value['config_sha256'] == sha(config_path)
+        return value['rows']
+    except BaseException as error:
+        record['error'] = repr(error)
+        raise
+    finally:
+        record.update(elapsed_s=time.time()-started, log_sha256=sha(log) if log.exists() else None)
+        write(root / 'eager_preflight_process.json', record)
+
+
+def acquire(root, bases, template, contexts, generated_tokens, cutoff, *, eager_worker_control=False, workload_files=None):
     from native_finite_actor import pair_frozen_guard
     from h200_native_functional_campaign import copy_role, run_one
     from h200_priority_campaign import load, write, sha, valid_tokens, strict_reference_record
     import time
     root=Path(root);roles=('producer','consumer')
-    assert set(bases)==set(roles) and len(contexts)==2 and len(set(contexts))==2
-    assert cutoff-time.time()>1020, 'complete parallel stock/HF reference budget does not fit'
+    assert set(bases)==set(roles) and len(contexts)==2
+    assert type(eager_worker_control) is bool
+    if not eager_worker_control:
+        assert len(set(contexts))==2 and workload_files is None
+    assert cutoff-time.time()>(1110 if eager_worker_control else 1020), 'complete parallel stock/HF reference budget does not fit'
     sessions={role:load(Path(bases[role])/'session.json') for role in roles}
     assert len({value['gpu_uuid'] for value in sessions.values()})==2
     assert len({value['frozen_source_identity'] for value in sessions.values()})==1
     source_admission=pair_frozen_guard(__file__,sessions)
-    configs=[reference_config(template,context,generated_tokens) for context in contexts]
+    configs=(eager_control_configs(template,contexts,generated_tokens,workload_files) if eager_worker_control
+        else [reference_config(template,context,generated_tokens) for context in contexts])
     assert configs[0]['engine']==configs[1]['engine']
     root.mkdir(parents=True,exist_ok=False)
     write(root/'source_admission.json',source_admission)
+    preflight=(run_eager_preflight(root,configs,sessions['producer']['python']) if eager_worker_control else None)
     def one(role,config):
         subroot=root/role;copy_role(Path(bases[role]),subroot)
         (subroot/'configs').mkdir()
@@ -52,6 +170,11 @@ def acquire(root, bases, template, contexts, generated_tokens, cutoff):
         reference=load(source);assert valid_tokens(reference)
         assert len(reference['cases'][0]['prompt_ids'][0])==config['context_lengths'][0]
         assert reference['cases'][0]['generated_tokens']==generated_tokens
+        if preflight is not None:
+            expected=preflight[roles.index(role)]
+            assert reference['cases'][0]['prompt_ids']==expected['prompt_ids']
+            assert reference['cases'][0]['prompt_sha256']==expected['prompt_sha256']
+            assert reference['workload']['file_sha256']==expected['workload_sha256']
         run_one(subroot,'finite_HF_reference','hf_full_reference.py',[
             '--source-run',source,'--gpu-uuid',sessions[role]['gpu_uuid'],'--output',hf],360,cutoff)
         assert strict_reference_record(load(hf),sha(source))
@@ -75,3 +198,12 @@ def acquire(root, bases, template, contexts, generated_tokens, cutoff):
     assert references[0]['engine_settings']==references[1]['engine_settings']
     assert references[0]['cases'][0]['prompt_ids']!=references[1]['cases'][0]['prompt_ids']
     return [outcomes[role] for role in roles]
+
+
+if __name__ == '__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description='Owned frozen CPU input preflight only')
+    parser.add_argument('--eager-preflight-configs',type=Path,required=True)
+    parser.add_argument('--output',type=Path,required=True)
+    args=parser.parse_args()
+    eager_preflight_cli(args.eager_preflight_configs,args.output)

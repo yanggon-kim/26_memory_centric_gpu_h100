@@ -183,15 +183,16 @@ def main(args):
     assert fields['NodeList'] == socket.gethostname().split('.')[0] and 'gres/gpu:h200=2' in fields['AllocTRES'].split(',')
     end = dt.datetime.fromisoformat(fields['EndTime']).astimezone()
     start = dt.datetime.fromisoformat(fields['StartTime']).astimezone()
-    cutoff = (end-dt.timedelta(seconds=900)).timestamp()
+    cutoff = (end-dt.timedelta(seconds=1200 if getattr(args,'finite_eager_workers',False) else 900)).timestamp()
     context=getattr(args,'context',128)
-    assert context in (128,16384,32704) and context+64<=32768
+    assert context in (128,4096,16384,32704) and context+64<=32768
+    if context==4096:assert getattr(args,'finite_eager_workers',False)
     reference_engine=getattr(args,'reference_engine','graph')
     assert reference_engine in ('graph','eager')
     from h200_finite_dispatch import scope, admission
     finite = scope(args)
     suffix=('' if context==128 else '_c'+str(context))+('_eagerref' if reference_engine=='eager' else '')
-    if finite: suffix += '_finite_distinct'
+    if finite:suffix += '_finite_eager_workers' if getattr(args,'finite_eager_workers',False) else '_finite_distinct'
     root = PACKAGE/'h200'/f'{dt.datetime.now():%Y%m%d}_job{job}_native_functional{suffix}'
     if getattr(args,'root',None) is not None:
         requested=args.root.resolve()
@@ -214,7 +215,7 @@ def main(args):
             'scope':'Prior allocation closeout is necessary; the submitting agent must also review the current scientific comparison disposition before selecting this prerequisite job'})
         write(root/'environment/slurm.json',{'state':state,'cutoff_unix_s':cutoff,
             'first_preemption_eligible_unix_s':start.timestamp()+3600,
-            'scope':'Actual EndTime minus15minute closeout. First-hour preemption eligibility is a risk, not an allocation deadline; preserve each completed case and partial acquisitions. No guaranteed lease.'})
+            'scope':('Actual EndTime minus20minute closeout.' if getattr(args,'finite_eager_workers',False) else 'Actual EndTime minus15minute closeout.')+' First-hour preemption eligibility is a risk, not an allocation deadline; preserve each completed case and partial acquisitions. No guaranteed lease.'})
         visibility = load(os.environ['H200_VISIBILITY_MANIFEST'])
         assert visibility['slurm_job_id'] == job and visibility['hostname'] == socket.gethostname()
         assert visibility['selected_cuda_visible_devices'] == os.environ['CUDA_VISIBLE_DEVICES']
@@ -236,7 +237,8 @@ def main(args):
         required = admission(args)
         assert remaining(cutoff)>=required, 'complete functional pipeline budget no longer fits after staging'
         write(root/'results/admission.json',{'available_s':remaining(cutoff),'required_s':required,
-            'basis':('Component540s, concurrent distinct-reference/controller1860s, preparation/publication240s.' if finite else
+            'basis':('Component540s plus first eager worker arm2700s and preparation/publication540s; later arms need1590s each;20minute closeout reserve.' if getattr(args,'finite_eager_workers',False) else
+            'Component540s, concurrent distinct-reference/controller1860s, preparation/publication240s.' if finite else
             'Bounded component540s, stock600s, reference240s, model720s plus preparation/publication/cleanup margin. The earlier300second cold stock bound timed out during initialization on job16238357; no numerical gate is changed.')})
         write(root/'environment/topology.json',{'command':['nvidia-smi','topo','-m'],
             'output':subprocess.check_output(['nvidia-smi','topo','-m'],text=True,timeout=25)})
@@ -251,7 +253,7 @@ def main(args):
             session = {'schema_version':1,'slurm_job_id':job,'expected_hostname':socket.gethostname(),
                 'python':PYTHON,'cuda_home':CUDA,'gpu_uuid':uuid,'allocation_end':end.isoformat(),
                 'launch_cutoff':dt.datetime.fromtimestamp(cutoff).astimezone().isoformat(),
-                'closeout_buffer_s':900,'idle_required_s':10,'monitor_period_s':.05,
+                'closeout_buffer_s':1200 if getattr(args,'finite_eager_workers',False) else 900,'idle_required_s':10,'monitor_period_s':.05,
                 'workspace':f'/tmp/h200_native_{os.getuid()}_{job}_{index}',
                 'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=PACKAGE,text=True).strip(),
                 'protocol':'native_functional_prerequisites_v1','published_core_gate':gate,'seed':20261013}
@@ -288,7 +290,10 @@ def main(args):
             from h200_finite_dispatch import run as run_finite
             active_root = root
             write(root/'STATUS.json',dict(outcome,status='running_finite_distinct_functional'))
-            outcome.update(run_finite(root,bases,component,cutoff))
+            if getattr(args,'finite_eager_workers',False):
+                from h200_finite_dispatch import run_eager
+                outcome.update(run_eager(root,bases,component,cutoff))
+            else:outcome.update(run_finite(root,bases,component,cutoff))
             # This explicit branch replaces the old serialized model pilot.
             # Every distinct request receives its own full-length HF oracle.
             return root
@@ -356,22 +361,25 @@ def main(args):
         publish(root,'H200 native prerequisites: publish completed and unresolved functional stages')
         from h200_sealed_handoff import archive_and_handoff
         # No publisher or failure handler may rewrite a successfully sealed root.
-        archive_and_handoff(root,PYTHON)
+        if getattr(args,'finite_eager_workers',False):
+            archive_and_handoff(root,PYTHON,max_source_bytes=3*1024**3,timeout_s=900)
+        else:archive_and_handoff(root,PYTHON)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--preceding-job',default='16238357')
     parser.add_argument('--root',type=Path,help='explicit new owned root with the current job/context name')
-    parser.add_argument('--context',type=int,choices=(128,16384,32704),default=128)
+    parser.add_argument('--context',type=int,choices=(128,4096,16384,32704),default=128)
     parser.add_argument('--reference-engine',choices=('graph','eager'),default='graph')
     parser.add_argument('--spare-native-counter',action='store_true',help='Independent known512MiB DRAM/L2 counter control on GPU1while GPU0runs its required stock/HFreference')
     parser.add_argument('--monitor-spool-protocol',choices=('node_local_jsonl_v1',),help='explicit node-local sampling followed by stopped-writer checksum publication')
     parser.add_argument('--finite-distinct-first',action='store_true',help='After current-pair component, acquire distinct eager full64references and run one bounded concurrent functional pair')
+    parser.add_argument('--finite-eager-workers',action='store_true',help='Owned all-eager C4096 stock/Green132/Green112 functional controls; no clean timing or serving admission')
     args=parser.parse_args()
     main(args)
     # The original case is fully published and archived before considering
     # a separately planned, job-specific continuation on the same allocation.
-    if not args.finite_distinct_first:
+    if not args.finite_distinct_first and not args.finite_eager_workers:
         from h200_planned_producer_followup import run_if_planned
         run_if_planned(args.context)

@@ -24,7 +24,78 @@ def ready_start(pair, digest, ready, job, hostname, monotonic_ns):
                 start_monotonic_ns=monotonic_ns+5_000_000_000)
 
 
-def run(root, pair, timeout, cutoff):
+"""Prospective finite-pair profiling helpers; inline before frozen promotion."""
+
+
+def eager_profile_command(command, session, root):
+    command = list(map(str, command))
+    assert command.count('--') == 1
+    split = command.index('--')
+    child = command[split+1:]
+    scripts = Path(session['frozen_source_root'])/'scripts'
+    assert child[:2] == [str(session['python']), str(scripts/'native_finite_actor.py')]
+    assert '--gpu' in command[:split] and '--finite-completion' not in command[:split]
+    child[1] = str(scripts/'h200_eager_native_capture.py')
+    profile = [str(Path(session['cuda_home'])/'bin/nsys'), 'profile',
+        '--sample=none', '--cpuctxsw=none', '--trace=cuda,nvtx', '--cuda-graph-trace=node',
+        '--capture-range=cudaProfilerApi', '--capture-range-end=stop',
+        '--output='+str(Path(root)/'profiles/eager_worker')]
+    return command[:split]+['--finite-completion','--']+profile+child
+
+
+def export_eager_trace(root, session, cutoff):
+    import sqlite3
+    from h200_priority_campaign import write, sha
+    from h200_process_group import members, stop
+    assert cutoff-time.time()>210, 'complete CPU export/cleanup bound does not fit'
+    root = Path(root)
+    report = root/'profiles/eager_worker.nsys-rep'
+    database = root/'profiles/eager_worker.sqlite'
+    assert report.is_file() and report.stat().st_size>0 and not database.exists()
+    log = root/'logs/eager_worker_export.log'
+    receipt = root/'results/eager_worker_export.json'
+    assert not receipt.exists()
+    report_sha = sha(report)
+    command = [str(Path(session['cuda_home'])/'bin/nsys'),'export','--type=sqlite',
+        '--output='+str(database),str(report)]
+    state = dict(status='starting',command=command,timeout_s=180,
+        report=str(report),report_sha256=report_sha,actual_kernel_placement_qualified=False,
+        clean_timing_qualified=False,serving_qualified=False)
+    write(receipt,state)
+    process = None
+    try:
+        with log.open('x') as stream:
+            try:
+                process = subprocess.Popen(command,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
+                state['pid'] = process.pid
+                write(receipt,state)
+                assert process.wait(timeout=180)==0, 'Nsight CPU export failed'
+                assert not members(process.pid), 'export launcher exited with live descendants'
+            finally:
+                if process is not None:
+                    state['cleanup'] = stop(process,grace_s=5,kill_grace_s=5)
+        assert sha(report)==report_sha, 'closed Nsight report changed during export'
+        assert database.is_file() and database.stat().st_size>0
+        connection = sqlite3.connect(database.resolve().as_uri()+'?mode=ro',uri=True)
+        try:
+            counts = {table:connection.execute('SELECT COUNT(*) FROM '+table).fetchone()[0]
+                for table in ('CUPTI_ACTIVITY_KIND_KERNEL','NVTX_EVENTS')}
+        finally:
+            connection.close()
+        assert all(value>0 for value in counts.values()), 'empty CUDA/NVTX capture'
+        state.update(status='nonempty_export_external_kernel_review_pending',
+            database=str(database),database_sha256=sha(database),table_counts=counts)
+        return state
+    except BaseException as error:
+        state.update(status='partial_or_failed',error=repr(error))
+        raise
+    finally:
+        if log.exists():state['log_sha256']=sha(log)
+        if process is not None:state['returncode']=process.returncode
+        write(receipt,state)
+
+
+def run(root, pair, timeout, cutoff, *, profile_eager=False):
     # Promotion into a source snapshot is mandatory before real execution.
     from native_finite_actor import pair_frozen_guard
     from native_actor_inputs import validate
@@ -37,10 +108,16 @@ def run(root, pair, timeout, cutoff):
     write(root/'results/controller_source_admission.json',source_admission)
     assert sessions['producer']['frozen_source_identity']==sessions['consumer']['frozen_source_identity']
     assert sessions['producer']['python']==sessions['consumer']['python']
-    assert 0<timeout<=660 and cutoff-time.time()>timeout+60
+    assert type(profile_eager) is bool
+    assert 0<timeout<=660 and cutoff-time.time()>timeout+(480 if profile_eager else 60)
     assert 0<pair['trace_timeout_s']<=300 and type(pair['payload_proof']) is bool
     inputs={role:validate(pair,session,role,session['gpu_uuid'],os.environ['SLURM_JOB_ID'],socket.gethostname())
             for role,session in sessions.items()}
+    if profile_eager:
+        from h200_eager_native_capture import scope, PROTOCOL
+        assert pair.get('eager_worker_profile')==PROTOCOL
+        assert pair.get('finite_completion_protocol')=='native_eager_finite_v1'
+        for role in sessions:scope(pair,inputs[role])
     metadata_admission=None
     if not pair['payload_proof']:
         from native_metadata_certificate import validate as certificate_gate
@@ -60,6 +137,9 @@ def run(root, pair, timeout, cutoff):
                 command,env=supervised_command(subroot,'native_distinct_finite',
                     'native_finite_actor.py',['--pair-config',path,'--role',role,
                     '--gpu-uuid',pair['roles'][role]['gpu_uuid'],'--output',subroot/'runs/finite'],timeout)
+                if profile_eager:
+                    (subroot/'profiles').mkdir(exist_ok=False)
+                    command=eager_profile_command(command,sessions[role],subroot)
                 state['commands'][role]=command;save()
                 log=stack.enter_context((root/'logs'/(role+'_finite_supervisor.log')).open('x'))
                 processes[role]=subprocess.Popen(command,cwd=root,env=env,stdout=log,
@@ -86,6 +166,10 @@ def run(root, pair, timeout, cutoff):
                 process=load(process_path)
                 assert process['status']=='complete' and process['exit_code']==0 and not process['monitor']['failure']
                 assert process['source_freeze_identity']==sessions[role]['frozen_source_identity']
+                if profile_eager:
+                    from h200_actor_completion import verify as verify_completion
+                    samples=[json.loads(line) for line in Path(process['monitor']['source']).read_text().splitlines() if line.strip()]
+                    verify_completion(process,samples,sessions[role])
                 run_path=subroot/'runs/finite/run.json'; value=load(run_path)
                 assert value['status']=='functional_capture_complete_pair_review_pending' and value['pair_sha256']==digest
                 assert not value.get('cleanup_errors')
@@ -99,6 +183,8 @@ def run(root, pair, timeout, cutoff):
                 from native_metadata_review import review as review_metadata
                 reviewed=review_metadata(runs['producer'],runs['consumer'],inputs['producer']['requests'],digest,metadata_admission)
             review_path=root/'results/finite_pair_artifact_review.json';write(review_path,reviewed)
+            if profile_eager:
+                state['profiles']={role:export_eager_trace(root/role,sessions[role],cutoff) for role in sessions}
             state.update(status=reviewed['status'],
                          artifact_review=str(review_path),artifact_review_sha256=sha(review_path));save()
             return state

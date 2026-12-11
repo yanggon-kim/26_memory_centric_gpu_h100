@@ -261,7 +261,7 @@ def publish_closed_monitor(source, destination):
             'sha256': expected, 'writer_stopped_before_copy': True}
 
 
-def run(root, label, command, timeout=900, gpu=False, env=None, actor_completion=False, transport_completion=False):
+def run(root, label, command, timeout=900, gpu=False, env=None, actor_completion=False, transport_completion=False, finite_completion=False):
     allocation_proof=verify_allocation()
     cutoff=allocation_proof['effective_launch_cutoff_unix_s'] if allocation_proof else LAUNCH_CUTOFF
     root = Path(root)
@@ -344,17 +344,19 @@ def run(root, label, command, timeout=900, gpu=False, env=None, actor_completion
     row['timeout_s']=limit
     completion=None
     child_env=env or environment()
-    if actor_completion or transport_completion:
-        assert not (actor_completion and transport_completion)
-        entry='h200_native_transport_probe.py' if transport_completion else 'h200_native_connector_capture.py'
+    if actor_completion or transport_completion or finite_completion:
+        assert sum(map(bool,(actor_completion,transport_completion,finite_completion)))==1
+        entry=('h200_eager_native_capture.py' if finite_completion else
+            'h200_native_transport_probe.py' if transport_completion else 'h200_native_connector_capture.py')
         assert gpu and SESSION and any(Path(str(c)).name==entry for c in command)
         from h200_actor_completion import create,VARIABLE
         output=Path(command[command.index('--output')+1])
-        kind='known_data_transport' if transport_completion else 'connector'
+        kind=('native_eager_finite_v1' if finite_completion else
+            'known_data_transport' if transport_completion else 'connector')
         completion=create(root,label,SESSION,output,started+limit,kind=kind)
         child_env=dict(child_env,**{VARIABLE:str(completion[0])})
         row.update(actor_completion_required=True,actor_completion_spec=str(completion[0]))
-        if transport_completion:row['actor_completion_kind']=kind
+        if transport_completion or finite_completion:row['actor_completion_kind']=kind
     print('START', label, flush=True)
     with log.open('w') as stream:
         process = subprocess.Popen(row['command'], cwd=PACKAGE, env=child_env,
@@ -418,11 +420,13 @@ if __name__ == '__main__':
     parser.add_argument('--gpu', action='store_true')
     parser.add_argument('--actor-completion', action='store_true')
     parser.add_argument('--transport-completion', action='store_true')
+    parser.add_argument('--finite-completion', action='store_true')
     parser.add_argument('--timeout', type=int, default=900)
     parser.add_argument('command', nargs=argparse.REMAINDER)
     args = parser.parse_args()
     command = args.command[1:] if args.command[:1] == ['--'] else args.command
     assert command
     outcome = run(args.root, args.label, command, args.timeout, args.gpu,
-                  actor_completion=args.actor_completion,transport_completion=args.transport_completion)
+                  actor_completion=args.actor_completion,transport_completion=args.transport_completion,
+                  finite_completion=args.finite_completion)
     sys.exit(0 if outcome['status'] == 'complete' else 1)
