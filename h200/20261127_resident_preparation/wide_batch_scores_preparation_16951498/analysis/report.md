@@ -1,0 +1,9 @@
+# Selected raw-logit diagnostic preparation
+
+Reused the sealed wide_batch_reference_audit_16495807 finding: HF and vLLM source both call PyTorch argmax, and corresponding vLLM scores are missing at the retained mismatch. Installed library source hashes still match that audit. A tie-breaking repair is therefore unsupported at present.
+
+Prepared one unactivated controlled-runner candidate. An explicit bounded token list enables the installed raw_logits/selected-token API, records the requested and actual engine mode, stores request-ordered raw scores with score semantics and finite-value flags, retains warmup scores, and marks the run ineligible for ordinary timing before engine construction. Ordinary argmax, BF16 weights/KV, prompts, seed and strict correctness checks remain unchanged.
+
+Four CPU tests passed: explicit score-request bounds and conflicting-mode rejection; request ordering and exact raw values; missing score/output history and duplicate request rejection; nonfinite score retention with a failed finite-value flag. These are CPU fixture checks, not allocated-GPU API or numerical qualification. Canonical339andqueued21private source hashes remain unchanged.
+
+Future pilot requirements: current job16951498 must close and be archived with source preserved; choose priorities and freeze a new controller/source declaration. Replay the complete original B8/B32 inputs, fixed64outputs and unchanged references. Targets are predeclared from retained first differences: B8tokens14621/27352, B32tokens8903/101129. Verify the diagnostic does not perturb any output against an uninstrumented same-device control, and attribute scores only when the full preceding prefix and request/step alignment match. Preserve different outcomes and all failed gates. Raw scores for two tokens cannot prove full-vector equality or explain every later divergence. No sampler repair, ordinary latency, threshold, goodput or energy claim follows from this preparation.
