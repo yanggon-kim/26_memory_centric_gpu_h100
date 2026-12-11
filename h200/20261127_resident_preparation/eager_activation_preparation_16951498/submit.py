@@ -51,7 +51,7 @@ def main():
         data=subprocess.check_output(['git','--no-optional-locks','cat-file','--batch'],input=''.join('HEAD:'+p+'\n' for p in paths).encode())
         offset=0
         for path in paths:
-            end=data.index(b'\n',offset);header=data[offset:end].split();assert len(header)==3 and header[1]==b'blob'
+            end=data.index(b'\n',offset);header=data[offset:end].split();assert len(header)==3 and header[1]==b'blob', 'Unpublished/nonblob source: '+path
             size=int(header[2]);start=end+1;blob=data[start:start+size];assert data[start+size:start+size+1]==b'\n'
             assert hashlib.sha256(blob).hexdigest()==sha(REPO/path),'Source differs from published commit: '+path
             offset=start+size+1

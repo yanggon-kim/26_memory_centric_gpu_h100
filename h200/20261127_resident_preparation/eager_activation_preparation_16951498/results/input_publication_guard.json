@@ -1,0 +1,14 @@
+{
+  "observed_utc": "2026-12-11T19:09:01.018852+00:00",
+  "status": "pre_submission_guard_rejected_missing_published_inputs",
+  "source_commit": "653e62b52af5b4ed2032c5cb8ce1b8a53e6a74d9",
+  "missing_paths": [
+    "configs/workloads/h200_eager_document0.json",
+    "configs/workloads/h200_eager_document1.json"
+  ],
+  "cause": "checkpoint_h200 automatically stages scripts and explicit H200 roots, not configs/workloads.",
+  "remedy": "Explicitly stage both declared JSON inputs under checkpoint lock and republish; repeat all no-submit guards before one submission.",
+  "submission_attempted": false,
+  "GPU_execution": false,
+  "numerical_identity_changed": false
+}
