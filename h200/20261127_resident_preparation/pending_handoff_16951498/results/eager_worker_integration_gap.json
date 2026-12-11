@@ -1,0 +1,32 @@
+{
+  "status": "CPU_eager_worker_integration_gap_identified_no_GPU_attempt",
+  "observed_utc": "2026-12-11T01:37:13.401120+00:00",
+  "source_sha256": {
+    "scripts/native_finite_actor.py": "47d920591a53594662c3764574066a78f93d3fb55f58a63057729487fbea4f03",
+    "scripts/native_actor_inputs.py": "08aab42fbd2311d97736fe7710a398c5c972b8681a2d0f2338081989061ee80c",
+    "scripts/shoreline_restricted_decode.py": "f4ddb8724dc47d1267d10b69a5198e9361d0b5f3e3c936abfa52cb5fc0c013b6"
+  },
+  "findings": [
+    "native_finite_actor creates its engine from the supplied reference engine_settings and has no Green Context or SM-count CLI path",
+    "native_actor_inputs requires all request references to use identical settings; explicit role-specific reference/config contracts are needed for an optimized producer and eager consumer",
+    "shoreline_restricted_decode restricts controlled decode through its own trial/step wrapper; it does not wrap native_offered_loop capture"
+  ],
+  "required_versioned_adapter": [
+    "Keep original functional protocol intact and declare a separate eager-consumer protocol",
+    "Acquire exact-output full64 dynamic/unchanged StaticCache reference/config evidence for both role paths on their actual owned GPUs",
+    "Keep producer full and optimized; compare consumer eager stock/full-Green/restricted controls on its same UUID",
+    "Prove actual decoder kernel SM grants under live KV transport, capture and replay; separately retain transport/helper kernel placement",
+    "Prove KV payload identity, receive/consume synchronization and full request drain, not merely metadata transfer",
+    "Track clean decoder steps separately from instrumented end-to-end goodput and retain all clock/intrusion failures",
+    "Use fresh acquisition pairing and original clock/source/isolation gates; no new system clock/power/MIG changes"
+  ],
+  "candidate_short_context_SM_counts": [
+    132,
+    112
+  ],
+  "threshold_basis": "Retained NVIDIA eager B1/C4096 curve only;112 is not an optimized-path or long-context threshold",
+  "implementation_not_started": true,
+  "GPU_execution": false,
+  "queued_source_modified": false,
+  "full_campaign_complete": false
+}

@@ -9,3 +9,5 @@ R45 sealed with9strict archives:16Kwhole/chunk4096physical traffic independently
 Watcher in h200-campaign:h200-watch-16951498 every300seconds. Exact next command: `timeout 25s squeue -h -j 16951498 -o '%i|%T|%l|%Q|%M|%R'`.
 
 Canonical P4a/P3b family labels refreshed from eight verified retained physical contrasts; old labels retained in results/scope_refresh.json. Pending compiler prerequisite is not counted as a producer/worker measurement. The retained overview is ../physical_traffic_overview_16951498/analysis/physical_traffic_overview.pdf. No new measurements, source changes, queue changes or coverage increment.
+
+Eager worker integration source review: existing native actor lacks Green Context restriction and derives identical engine settings from references. It cannot be used unchanged for an optimized producer/eager restricted consumer. See results/eager_worker_integration_gap.json for source hashes and required role-reference/KV/placement/intrusion contracts. The old eager112SM5%result is a C4096proposal only, not an optimized or long-context deployment threshold. No GPU attempt or source change.
