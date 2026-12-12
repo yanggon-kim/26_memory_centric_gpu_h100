@@ -1,0 +1,65 @@
+Failed to preserve eager capture receipt after actor failure
+EFailed to preserve eager capture receipt after actor failure
+EF.
+======================================================================
+ERROR: test_actor_failure_retains_capture_receipt (__main__.EntryPoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/eager_output_repair_17002482/test_entrypoint.py", line 76, in test_actor_failure_retains_capture_receipt
+    def test_actor_failure_retains_capture_receipt(self): self.scenario('actor_failure')
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/eager_output_repair_17002482/test_entrypoint.py", line 64, in scenario
+    with self.assertRaisesRegex(RuntimeError,'fixture actor failed'): capture.main(args)
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_eager_native_capture.py", line 143, in main
+    result = run_wrapped(args, actor, offered, finishing, torch.cuda,
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_eager_native_capture.py", line 99, in run_wrapped
+    return_value = actor.main(args)
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/eager_output_repair_17002482/test_entrypoint.py", line 40, in actor_main
+    persist(arguments.output/'run.json', {'status':'fixture'})
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/eager_output_repair_17002482/test_entrypoint.py", line 31, in persist
+    path.write_text(json.dumps(data))
+  File "/usr/lib64/python3.9/pathlib.py", line 1213, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp1x6a3u4j/runs/finite/run.json'
+
+======================================================================
+ERROR: test_direct_entrypoint_creates_directory_before_actor_write (__main__.EntryPoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/eager_output_repair_17002482/test_entrypoint.py", line 73, in test_direct_entrypoint_creates_directory_before_actor_write
+    def test_direct_entrypoint_creates_directory_before_actor_write(self): self.scenario('success')
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/eager_output_repair_17002482/test_entrypoint.py", line 69, in scenario
+    self.assertEqual(capture.main(args),7)
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_eager_native_capture.py", line 143, in main
+    result = run_wrapped(args, actor, offered, finishing, torch.cuda,
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_eager_native_capture.py", line 99, in run_wrapped
+    return_value = actor.main(args)
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/eager_output_repair_17002482/test_entrypoint.py", line 40, in actor_main
+    persist(arguments.output/'run.json', {'status':'fixture'})
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/eager_output_repair_17002482/test_entrypoint.py", line 31, in persist
+    path.write_text(json.dumps(data))
+  File "/usr/lib64/python3.9/pathlib.py", line 1213, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors) as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmph81wb4sz/runs/finite/run.json'
+
+======================================================================
+FAIL: test_existing_output_rejects_before_actor (__main__.EntryPoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/eager_output_repair_17002482/test_entrypoint.py", line 75, in test_existing_output_rejects_before_actor
+    def test_existing_output_rejects_before_actor(self): self.scenario('existing')
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/eager_output_repair_17002482/test_entrypoint.py", line 61, in scenario
+    with self.assertRaises(FileExistsError): capture.main(args)
+AssertionError: FileExistsError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.009s
+
+FAILED (failures=1, errors=2)
