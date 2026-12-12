@@ -13,3 +13,7 @@ After all four Slurm rows are terminal, writers are stopped and parent/owner/phy
 ```
 
 Resolve YYYYMMDD from actual owned roots. No clean performance/serving/primary energy conclusion is admitted by this command.
+
+## Optional strictly archived owner closure
+
+The positive physical reader now accepts --closure-record and forwards it explicitly to terminal stock-arm admission. This supports a physically complete child with administratively incomplete owner metadata after interruption; it does not reconstruct missing child returncode/process/monitor/publisher evidence. The matching R49recovery implementation is source-bound by the terminal reader. Normal complete owner closure needs no option. All nine CPUchecks passed after this change; the live-parent test also verifies explicit forwarding before rejection. Prior reader source is retained in historical_before_owner_closure_option.py. See results/owner_recovery_compatibility.json for exact tested source hashes. No GPU run/recovery or scientific coverage credit.

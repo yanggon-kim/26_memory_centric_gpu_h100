@@ -50,12 +50,12 @@ def private_import(receipt,command,log,driver_digest):
  assert sha(log)==receipt['log_sha256']
  return dict(command=receipt['command'],log_sha256=receipt['log_sha256'],cleanup=receipt['cleanup'])
 
-def review(parent,owner,declaration):
+def review(parent,owner,declaration,*,closure_record=None):
  reader_digest=hashlib.sha256(SOURCE_AT_IMPORT).hexdigest()
  reviewer=module('R49_owned_parent_review',PREP/'eager_semantic_review_preparation_17041196/review_arm.py')
  # Terminal admission and all strict parent/owner/source/reference/closed-monitor
  # checks execute before any new case read, via the independently reviewed stock arm.
- upstream=reviewer.review(parent,owner,JOB,declaration,'stock')
+ upstream=reviewer.review(parent,owner,JOB,declaration,'stock',closure_path=closure_record)
  parent=Path(parent).resolve();owner=Path(owner).resolve();root=parent.with_name(parent.name+'_prefill1K256')
  assert parent.parent==owner.parent==root.parent==REPO/'h200'
  contracts=reviewer.contracts;inputs=reviewer.retained.Inputs()
@@ -187,7 +187,8 @@ def review(parent,owner,declaration):
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__)
  for name in ('parent','owner','declaration','output-root'):p.add_argument('--'+name,type=Path,required=True)
- a=p.parse_args();result=review(a.parent,a.owner,a.declaration)
+ p.add_argument('--closure-record',type=Path,help='Strictly archived terminal owner reconstruction, only if normal owner metadata is incomplete')
+ a=p.parse_args();result=review(a.parent,a.owner,a.declaration,closure_record=a.closure_record)
  root=a.output_root.resolve();assert root.is_relative_to(PREP.resolve())
  for folder in ('results','analysis'):(root/folder).mkdir(parents=True,exist_ok=False)
  (root/'results/review.json').write_text(json.dumps(result,indent=2)+'\n')

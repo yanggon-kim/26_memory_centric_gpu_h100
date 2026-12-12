@@ -46,6 +46,7 @@ class Physical(unittest.TestCase):
   with patch.object(m,'module') as module:
    reviewer=module.return_value;reviewer.review.side_effect=AssertionError('parent is live')
    with patch.object(m,'load') as load,patch.object(m,'sha') as sha:
-    with self.assertRaisesRegex(AssertionError,'parent is live'):m.review(Path('/missing'),Path('/missing'),Path('/missing'))
+    with self.assertRaisesRegex(AssertionError,'parent is live'):m.review(Path('/missing'),Path('/missing'),Path('/missing'),closure_record=Path('/closure'))
+    reviewer.review.assert_called_once_with(Path('/missing'),Path('/missing'),m.JOB,Path('/missing'),'stock',closure_path=Path('/closure'))
     load.assert_not_called();sha.assert_not_called()
 if __name__=='__main__':unittest.main()
