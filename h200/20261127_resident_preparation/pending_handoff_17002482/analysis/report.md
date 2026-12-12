@@ -7,3 +7,5 @@ R46 completed C32704 whole/chunk4096 physical comparison, independently reviewed
 The visible watcher runs every300s in tmux;25s bounds each query. Preserve this job/source and parent-owned run roots. Full campaign remains active at approximately34% qualified subcase coverage,46closed allocations/69.654444444allocatedGPUh.4/8GPU/TP deferred.
 
 Next: `timeout 25s squeue -h -j 17002482 -o '%i|%T|%l|%Q|%M|%R'`. Terminal-only source preservation: `/usr/bin/python3 -B h200/20261127_resident_preparation/source_epoch_preservation_be6e_17002482/preserve.py`.
+
+2026-12-12 03:42 UTC: scheduled squeue read returned1 with slurm_load_jobs Socket timed out on send/recv operation. Immediate retry of the same17002482 handle returned PENDING/Priority15. This briefly limited live observation only; no terminal state, GPU result or failure was inferred. Existing job/source retained, no restart/submission, watcher still runs300s. Evidence: h200/20261127_resident_preparation/pending_handoff_17002482/results/scheduler_read_timeout_20261212T0342.json. Resolved; repeat same-handle observation if recurrence occurs.
