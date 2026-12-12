@@ -827,3 +827,6 @@ R48 live update: Green112 also emits the257-versus256 connector-block warning (1
 
 
 R48 terminal review: all3arms independently pass functional/source/strict archive/process/completion/monitor and structural Nsight gates. Green132/112 actual grants match requests and107356launch-correlated kernels across126engine calls use the expected Green context;128outside-call kernels remain semantically unresolved. Artifact transfer-drain qualification remains false. Preserve connector warnings and do not promote instrumented times to clean decoder latency, producer penalty, goodput, capacity, physical bytes or energy. See allocation_closeout_17041196/analysis/report.md and the3eager_terminal_review_17041196_* results. Resume with retained-capture semantic/trace review and versioned matched clean timing controls, not an unchanged functional rerun.
+
+
+R48 final closeout verifier caller: archive transfer/member/destination checksum succeeded; a subsequent strict seal call supplied a relative root and failed absolute manifest.relative_to(relative root). Retry resolves only the caller root to absolute and verifies the same17tharchive; no source mutation, rearchive or weakened verification. Original rejection retained in pending_handoff_17041196/results/closeout_verifier_path_rejection.json; resolution in final_handoff_17041196. No GPU conclusion affected.
