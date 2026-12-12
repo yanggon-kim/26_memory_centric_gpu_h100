@@ -6,3 +6,6 @@ R48 live observer, 2026-12-12 17:33 UTC: a read-only SSH query to allocated node
 
 
 2026-12-12T17:39:19.502398+00:00: Stock finite real-KV artifacts published at f522200845bdad5ef467deae0241fef8d0e9e4f4; Green132 running; Green112 pending. Both stock actor supervisors exit0 and Nsight/SQLite files nonempty. External qualification remains pending; no percentage increment. Evidence: results/running_green132.json.
+
+
+Terminal resolution 2026-12-12T17:53:31.742773+00:00: all3arms pass independent terminal functional/structural review; semantics, trace completeness, transfer-drain, clean timing, serving and energy remain unqualified. See allocation_closeout_17041196/results/comparison_review.json. These source directories are now closed for strict archival.

@@ -1,0 +1,12 @@
+# R48 stock/Green132 connector warning
+
+Both consumer logs contain128 warnings reporting257 block IDs versus256 transferred blocks. Actor captures report completion, but full output/transfer/drain and kernel review remain pending. This warning limits interpreting successful exit as successful model transfer. Original logs and first/last warning lines are preserved in results/connector_block_warning.json. Inspect exact connector code and unchanged output oracle before classification; continue the parent-owned bounded controls. Active parent reports are untouched. Global limitations entry follows the already-running observer checkpoint to avoid changing its inputs.
+
+
+2026-12-12 R48 stock/Green132 live capture warning: each consumer log contains128 P2pNcclConnector warnings reporting257 destination block IDs versus256 received KV blocks. The pinned connector has an explicit mismatch path that assigns the received blocks to block_ids[:num_block] and logs this warning; the cause and output/transfer correctness are not established by this code inspection. Both actor captures report completion and parent artifact checks passed, but successful exit/capture alone cannot qualify real model KV transfer, drain, clean timing or placement. Evidence: h200/20261127_resident_preparation/eager_live_warning_17041196/results/connector_block_warning.json, connector_code_observation.json and adjacent analysis/report.md; original stock/Green132 logs retained under the parent. Preserve the warning and use unchanged full64 output, process/monitor/drain and Nsight gates in terminal review. No active parent metadata changed. Global-register append was held until running checkpoint inputs were closed.
+
+
+R48 live update: Green112 also emits the257-versus256 connector-block warning (128 lines at observation time); the same stock/Green132 interpretation limit and unchanged terminal output/drain/placement gates apply. Evidence: eager_live_warning_17041196/results/green112_warning.json and the original active consumer log. This is an observation count, not a closed-log or successful-transfer claim.
+
+
+Terminal resolution 2026-12-12T17:53:31.742773+00:00: all3arms pass independent terminal functional/structural review; semantics, trace completeness, transfer-drain, clean timing, serving and energy remain unqualified. See allocation_closeout_17041196/results/comparison_review.json. These source directories are now closed for strict archival.
