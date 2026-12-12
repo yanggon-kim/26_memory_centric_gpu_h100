@@ -21,14 +21,20 @@ import traceback
 
 def eager_arm(args):
     arm = getattr(args, 'eager_control_arm', None)
+    semantic = getattr(args, 'finite_semantic_protocol', None)
+    assert semantic in (None, 'native_finite_eager_module_NVTX_v1')
     reuse = getattr(args, 'reuse_eager_reference_root', None)
     if arm is None:
-        assert reuse is None
+        assert reuse is None and semantic is None
         return None
     assert arm in ('stock', 'green132', 'green112')
     assert list(args.contexts) == [4096, 4096] and args.generated_tokens == 64
-    return dict(arm=arm, requested_consumer_sm_count={'stock':None,'green132':132,'green112':112}[arm],
+    plan = dict(arm=arm, requested_consumer_sm_count={'stock':None,'green132':132,'green112':112}[arm],
         scope='Intrusive all-eager B1/C4096 two-distinct-document/full64 real-KV functional control; stock full producer and one-seat consumer. No optimized, clean timing, loaded capacity, goodput or energy admission.')
+
+    if semantic is not None:
+        plan['finite_semantic_protocol'] = semantic
+    return plan
 
 
 def eager_workload_paths(script):
@@ -88,6 +94,8 @@ def apply_eager_arm(pair, plan):
     pair = dict(pair)
     pair.update(eager_worker_profile='native_eager_client_and_drain_capture_v1',
         finite_completion_protocol='native_eager_finite_v1')
+    if plan.get('finite_semantic_protocol') is not None:
+        pair['finite_semantic_protocol'] = plan['finite_semantic_protocol']
     if plan['requested_consumer_sm_count'] is not None:
         pair['eager_decoder_allocation']=dict(protocol='native_eager_B1C4096_green_v1',
             requested_sm_count=plan['requested_consumer_sm_count'])
@@ -216,6 +224,8 @@ def main(args):
         supervision=run(paired,pair,660,cutoff,profile_eager=True) if plan else run(paired,pair,660,cutoff)
         outcome.update(status=supervision['status'],supervision=str(paired/'results/finite_pair_supervision.json'),
             supervision_sha256=sha(paired/'results/finite_pair_supervision.json'))
+        if supervision.get('semantic_diagnostics') is not None:
+            outcome['semantic_diagnostics'] = supervision['semantic_diagnostics']
         if plan is not None:
             outcome['publication_receipts']=str(root.parent/(root.name+'_publication_receipts'))
             report.write_text(report.read_text()+'\nCompleted intrusive functional arm '+plan['arm']+'. Actual decoder/helper kernel grants require independent review; clean timing, loaded goodput and energy remain unqualified.\n')

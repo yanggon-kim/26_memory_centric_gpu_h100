@@ -174,6 +174,12 @@ def main(args):
     def interrupted(signum,frame): raise SystemExit(128+signum)
     signal.signal(signal.SIGTERM,interrupted)
     selected_monitor_options=monitor_options(args)
+    from h200_nsight_toolchain import requested_plan
+    profiler_request = requested_plan(args)
+    if profiler_request is not None:
+        assert getattr(args, 'finite_eager_workers', False)
+    if getattr(args, 'finite_eager_module_semantics', False):
+        assert getattr(args, 'finite_eager_workers', False) and profiler_request is not None
     assert sys.executable == PYTHON and os.environ.get('SLURM_JOB_ID','').isdigit()
     locality = active_receipt()
     job = os.environ['SLURM_JOB_ID']
@@ -245,6 +251,13 @@ def main(args):
         params = Path('/proc/driver/nvidia/params')
         write(root/'environment/profiler_permissions.json',{'driver_params':params.read_text() if params.exists() else None,
             'counter_permission_exercised':False,'scope':'Functional protocol uses no profiler counters; driver setting observed only, no permission or performance-counter claim'})
+        profiler_admission = None
+        profiler_plan = profiler_request[0] if profiler_request is not None else None
+        if profiler_plan is not None:
+            assert getattr(args, 'finite_eager_workers', False)
+            from h200_nsight_toolchain import admit as admit_profiler
+            profiler_admission = admit_profiler(profiler_plan, profiler_request[1], job, socket.gethostname())
+            write(root/'environment/nsight_toolchain.json', profiler_admission)
         bases = []
         for index,uuid in enumerate(uuids):
             base = root/f'gpu{index}'
@@ -258,6 +271,8 @@ def main(args):
                 'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=PACKAGE,text=True).strip(),
                 'protocol':'native_functional_prerequisites_v1','published_core_gate':gate,'seed':20261013}
             session.update(selected_monitor_options)
+            if profiler_admission is not None:
+                session['nsight_toolchain'] = profiler_admission
             if locality is not None:
                 session.update(locality_receipt=os.environ['H200_LOCALITY_RECEIPT'],
                     locality_receipt_sha256=os.environ['H200_LOCALITY_RECEIPT_SHA256'],
@@ -292,7 +307,8 @@ def main(args):
             write(root/'STATUS.json',dict(outcome,status='running_finite_distinct_functional'))
             if getattr(args,'finite_eager_workers',False):
                 from h200_finite_dispatch import run_eager
-                outcome.update(run_eager(root,bases,component,cutoff))
+                semantic = 'native_finite_eager_module_NVTX_v1' if getattr(args, 'finite_eager_module_semantics', False) else None
+                outcome.update(run_eager(root,bases,component,cutoff,semantic_protocol=semantic))
             else:outcome.update(run_finite(root,bases,component,cutoff))
             # This explicit branch replaces the old serialized model pilot.
             # Every distinct request receives its own full-length HF oracle.
@@ -376,6 +392,9 @@ if __name__ == '__main__':
     parser.add_argument('--monitor-spool-protocol',choices=('node_local_jsonl_v1',),help='explicit node-local sampling followed by stopped-writer checksum publication')
     parser.add_argument('--finite-distinct-first',action='store_true',help='After current-pair component, acquire distinct eager full64references and run one bounded concurrent functional pair')
     parser.add_argument('--finite-eager-workers',action='store_true',help='Owned all-eager C4096 stock/Green132/Green112 functional controls; no clean timing or serving admission')
+    parser.add_argument('--nsight-toolchain-plan',type=Path,help='Explicit hash-bound user-owned profiler plan for eager worker capture')
+    parser.add_argument('--nsight-toolchain-sha256',help='Exact source-declared profiler-plan SHA256')
+    parser.add_argument('--finite-eager-module-semantics',action='store_true',help='Explicit full eager module callback capture with hash-bound profiler; no clean timing claim')
     args=parser.parse_args()
     main(args)
     # The original case is fully published and archived before considering

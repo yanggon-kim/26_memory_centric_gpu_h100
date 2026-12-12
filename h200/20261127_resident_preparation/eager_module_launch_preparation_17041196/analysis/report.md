@@ -1,0 +1,9 @@
+# R49 private owner and useful continuation
+
+Prepared five exact private files for the combined345-file numerical proposal. The owner explicitly selects Nsight2026.6.1 and finite module semantics, then can run a fresh C1024 whole/chunk256 physical traffic cohort on the consumer UUID after the paired parent closes. Fresh interpreter avoids cached session state; both allocated UUIDs must be idle. Three independent acquisitions per physical arm retain all app-replay passes, strict full64dynamic/unchanged StaticCache reference, original supervision and thermal checks. Twenty-minute closeout is protected. Publication and numerical process groups close before final receipt snapshots.
+
+Six actual source-admission checks and six continuation CPU guards passed, including a real owned-process interruption cleanup. Historical initial preview/declaration remain preserved because cleanup changed private bytes. No GPU execution, activation or submission is claimed by this preparation.
+
+If a fresh complete reference and first physical arm cannot fit, the continuation is explicitly deferred; completed partial arms remain separate. Physical totals do not qualify clean TTFT, bandwidth, serving or primary energy. Missing optimized restriction, producer timing, sustained full-versus-restricted goodput and transfer-drain admission remain open.
+
+Activation completed after current Slurm accounting, an empty user queue, safe ff-only pull, required ancestry and revalidation of all17R48strict seals. Exactly eight proposed numerical files were promoted,345total. Actual canonical no-GPU source-only admission passes with five private files. Numerical identity:0cc870847ff14b2fc332422382c35847f8aa1710529a83d8b75b34fcccede996. Remote source publication and final no-submit guard remain pending; no GPU result is claimed.

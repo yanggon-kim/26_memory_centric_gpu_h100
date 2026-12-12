@@ -1,0 +1,48 @@
+{
+  "status": "six_actual_no_GPU_source_admission_cases_passed",
+  "numerical_identity": "0cc870847ff14b2fc332422382c35847f8aa1710529a83d8b75b34fcccede996",
+  "numerical_files": 345,
+  "private_files": 5,
+  "cases": [
+    {
+      "case": "exact345_numerical_plus5private",
+      "returncode": 0,
+      "expected_admitted": true,
+      "output": "{\"status\": \"activated_source_verified_no_GPU_work\", \"numerical_identity\": \"0cc870847ff14b2fc332422382c35847f8aa1710529a83d8b75b34fcccede996\"}\n"
+    },
+    {
+      "case": "reject_altered_numerical_source_before_GPU_work",
+      "returncode": 1,
+      "expected_admitted": false,
+      "output": "Traceback (most recent call last):\n  File \"/tmp/h200_R49_source_preview_rf1nzvh8/capsule/allocation_entrypoint.py\", line 129, in <module>\n    main(parser.parse_args())\n  File \"/tmp/h200_R49_source_preview_rf1nzvh8/capsule/allocation_entrypoint.py\", line 50, in main\n    identity=source_gate(REPO,HERE,declaration)\n  File \"/tmp/h200_R49_source_preview_rf1nzvh8/capsule/allocation_entrypoint.py\", line 28, in source_gate\n    assert len(actual)==345 and actual==declaration['numerical_files']\nAssertionError\n"
+    },
+    {
+      "case": "reject_altered_private_continuation_before_GPU_work",
+      "returncode": 1,
+      "expected_admitted": false,
+      "output": "Traceback (most recent call last):\n  File \"/tmp/h200_R49_source_preview_rf1nzvh8/capsule/allocation_entrypoint.py\", line 129, in <module>\n    main(parser.parse_args())\n  File \"/tmp/h200_R49_source_preview_rf1nzvh8/capsule/allocation_entrypoint.py\", line 50, in main\n    identity=source_gate(REPO,HERE,declaration)\n  File \"/tmp/h200_R49_source_preview_rf1nzvh8/capsule/allocation_entrypoint.py\", line 33, in source_gate\n    assert private==declaration['orchestration_files'] and len(private)==5\nAssertionError\n"
+    },
+    {
+      "case": "reject_stale_allocation_lineage",
+      "returncode": 1,
+      "expected_admitted": false,
+      "output": "Traceback (most recent call last):\n  File \"/tmp/h200_R49_source_preview_rf1nzvh8/capsule/allocation_entrypoint.py\", line 129, in <module>\n    main(parser.parse_args())\n  File \"/tmp/h200_R49_source_preview_rf1nzvh8/capsule/allocation_entrypoint.py\", line 50, in main\n    identity=source_gate(REPO,HERE,declaration)\n  File \"/tmp/h200_R49_source_preview_rf1nzvh8/capsule/allocation_entrypoint.py\", line 24, in source_gate\n    assert declaration['preceding_job']=='17041196'\nAssertionError\n"
+    },
+    {
+      "case": "reject_undeclared_private_driver",
+      "returncode": 1,
+      "expected_admitted": false,
+      "output": "Traceback (most recent call last):\n  File \"/tmp/h200_R49_source_preview_rf1nzvh8/capsule/allocation_entrypoint.py\", line 129, in <module>\n    main(parser.parse_args())\n  File \"/tmp/h200_R49_source_preview_rf1nzvh8/capsule/allocation_entrypoint.py\", line 50, in main\n    identity=source_gate(REPO,HERE,declaration)\n  File \"/tmp/h200_R49_source_preview_rf1nzvh8/capsule/allocation_entrypoint.py\", line 33, in source_gate\n    assert private==declaration['orchestration_files'] and len(private)==5\nAssertionError\n"
+    },
+    {
+      "case": "reject_missing_asset_plan_before_GPU_work",
+      "returncode": 1,
+      "expected_admitted": false,
+      "output": "Traceback (most recent call last):\n  File \"/tmp/h200_R49_source_preview_rf1nzvh8/capsule/allocation_entrypoint.py\", line 129, in <module>\n    main(parser.parse_args())\n  File \"/tmp/h200_R49_source_preview_rf1nzvh8/capsule/allocation_entrypoint.py\", line 52, in main\n    assert sha(assets)=='8a4e0f95d39a288a4d4a4d15ddfcdd83e77138dd809c6565cba1ae6fade0e380'\n  File \"/tmp/h200_R49_source_preview_rf1nzvh8/capsule/allocation_entrypoint.py\", line 18, in sha\n    def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()\n  File \"/usr/lib64/python3.9/pathlib.py\", line 1187, in read_bytes\n    with self.open(mode='rb') as f:\n  File \"/usr/lib64/python3.9/pathlib.py\", line 1180, in open\n    return io.open(self, mode, buffering, encoding, errors, newline,\n  File \"/usr/lib64/python3.9/pathlib.py\", line 1038, in _opener\n    return self._accessor.open(self, flags, mode)\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/h200_R49_source_preview_rf1nzvh8/missing_assets.json'\n"
+    }
+  ],
+  "elapsed_s": 0.7405388271436095,
+  "entrypoint_sha256": "4e27b013932e98ddc9365d34330f00afec5b2c0cc8c0fe2e65ac79cb2454be8e",
+  "GPU_execution": false,
+  "temporary_preview_removed": true
+}

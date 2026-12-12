@@ -1,5 +1,6 @@
 """Inactive intrusive finite-pair capture. Frozen promotion required before GPU use."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -21,6 +22,8 @@ def scope(pair, inputs):
     assert len(rows) == 2
     assert all(len(r['prompt_token_ids']) == 4096 and len(r['expected_output_ids']) == 64 for r in rows)
     assert len({tuple(r['prompt_token_ids']) for r in rows}) == 2
+    if pair.get('finite_semantic_protocol') is not None:
+        assert pair['finite_semantic_protocol'] == 'native_finite_eager_module_NVTX_v1'
 
 
 class Capture:
@@ -74,25 +77,68 @@ class Capture:
             scope='Intrusive real-KV client and drain capture. Includes hashing, transport and host observers. Actual decoder and helper grants require independent kernel review. No clean latency or goodput admission.')
 
 
-def run_wrapped(args, actor, offered, finishing, cuda, observed, persist):
+def run_wrapped(args, actor, offered, finishing, cuda, observed, persist, semantic_factory=None):
     original_capture, original_finish = offered.capture, finishing.finish
     gate = Capture(cuda, args.role)
     actor_error = None
+    modules = None
+    module_close_attempted = False
+    module_close_error = None
+
+    def close_modules():
+        nonlocal module_close_attempted, module_close_error
+        if modules is None:
+            return None
+        if module_close_attempted:
+            return module_close_error
+        module_close_attempted = True
+        try:
+            modules.close()
+        except BaseException as error:
+            gate.errors.append(dict(operation='semantic_close', error=repr(error)))
+            module_close_error = error
+            return error
+        return None
 
     def capture(role, engine, requests, *rest, **kwargs):
+        nonlocal modules
         assert role == args.role
         assert len(requests) == 2
-        gate.start(observed(engine))
-        return original_capture(role, engine, requests, *rest, **kwargs)
+        if semantic_factory is not None:
+            modules = semantic_factory(engine)
+        capture_error = None
+        try:
+            gate.start(observed(engine))
+            if modules is not None:
+                modules.start()
+            return original_capture(role, engine, requests, *rest, **kwargs)
+        except BaseException as error:
+            capture_error = error
+            raise
+        finally:
+            # Model forwards occur in the client. The post-client finisher has
+            # no engine and performs native ownership/drain checks only. Flush
+            # callbacks now, including on an exception before finish is called;
+            # keep the surrounding CUDA capture open through owned drain.
+            semantic_error = close_modules()
+            if semantic_error is not None and capture_error is None:
+                raise semantic_error
 
     def finish(*positional, **kwargs):
         assert gate.started and gate.count == 1
+        finish_error = None
         try:
             value = original_finish(*positional, **kwargs)
             gate.finish_completed = True
             return value
+        except BaseException as error:
+            finish_error = error
+            raise
         finally:
+            semantic_error = close_modules()
             gate.close()
+            if semantic_error is not None and finish_error is None:
+                raise semantic_error
 
     offered.capture, finishing.finish = capture, finish
     try:
@@ -109,6 +155,17 @@ def run_wrapped(args, actor, offered, finishing, cuda, observed, persist):
         receipt['actor_returned_without_exception'] = actor_error is None
         receipt['hooks_restored'] = True
         receipt['completed_unix_ns'] = time.time_ns()
+        if semantic_factory is not None:
+            receipt['finite_semantic_protocol'] = 'native_finite_eager_module_NVTX_v1'
+            receipt['semantic_callback_scope'] = 'model client; surrounding Nsight capture includes owned post-client drain'
+            receipt['semantic_collector_closed'] = modules is not None and modules.finished
+            path = args.output / 'finite_semantic_modules.json'
+            try:
+                receipt['semantic_receipt_sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
+            except BaseException as error:
+                receipt['semantic_receipt_sha256'] = None
+                receipt['semantic_receipt_hash_error'] = repr(error)
+                gate.errors.append(dict(operation='semantic_receipt_hash', error=repr(error)))
         try:
             persist(args.output / 'eager_worker_capture_gate.json', receipt)
         except BaseException:
@@ -116,6 +173,8 @@ def run_wrapped(args, actor, offered, finishing, cuda, observed, persist):
                 raise
             sys.stderr.write('Failed to preserve eager capture receipt after actor failure\n')
     assert not gate.errors and gate.count == 1 and gate.finish_completed
+    if semantic_factory is not None:
+        assert modules is not None and modules.finished
     return return_value
 
 
@@ -143,8 +202,12 @@ def main(args):
     import torch
     import native_offered_loop as offered
     import native_role_finish as finishing
+    semantic_factory = None
+    if pair.get('finite_semantic_protocol') is not None:
+        from h200_finite_eager_semantics import CaptureModules
+        semantic_factory = lambda engine: CaptureModules(engine, args.output, args.role, inputs['requests'])
     result = run_wrapped(args, actor, offered, finishing, torch.cuda,
-        actor.observed_eager_worker_settings, dump)
+        actor.observed_eager_worker_settings, dump, semantic_factory=semantic_factory)
     from h200_actor_completion import finite_complete
     finite_complete(args.output, torch.cuda.synchronize)
     return result

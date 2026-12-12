@@ -12,6 +12,7 @@ import socket
 import subprocess
 import time
 import traceback
+from h200_nsight_toolchain import resolve as nsight_binary
 
 
 def ready_start(pair, digest, ready, job, hostname, monotonic_ns):
@@ -36,7 +37,7 @@ def eager_profile_command(command, session, root):
     assert child[:2] == [str(session['python']), str(scripts/'native_finite_actor.py')]
     assert '--gpu' in command[:split] and '--finite-completion' not in command[:split]
     child[1] = str(scripts/'h200_eager_native_capture.py')
-    profile = [str(Path(session['cuda_home'])/'bin/nsys'), 'profile',
+    profile = [nsight_binary(session), 'profile',
         '--sample=none', '--cpuctxsw=none', '--trace=cuda,nvtx', '--cuda-graph-trace=node',
         '--capture-range=cudaProfilerApi', '--capture-range-end=stop',
         '--output='+str(Path(root)/'profiles/eager_worker')]
@@ -56,7 +57,7 @@ def export_eager_trace(root, session, cutoff):
     receipt = root/'results/eager_worker_export.json'
     assert not receipt.exists()
     report_sha = sha(report)
-    command = [str(Path(session['cuda_home'])/'bin/nsys'),'export','--type=sqlite',
+    command = [nsight_binary(session),'export','--type=sqlite',
         '--output='+str(database),str(report)]
     state = dict(status='starting',command=command,timeout_s=180,
         report=str(report),report_sha256=report_sha,actual_kernel_placement_qualified=False,
@@ -185,6 +186,34 @@ def run(root, pair, timeout, cutoff, *, profile_eager=False):
             review_path=root/'results/finite_pair_artifact_review.json';write(review_path,reviewed)
             if profile_eager:
                 state['profiles']={role:export_eager_trace(root/role,sessions[role],cutoff) for role in sessions}
+                if pair.get('finite_semantic_protocol') is not None:
+                    from h200_finite_eager_semantics import profile_diagnostics
+                    from h200_priority_campaign import limitation
+                    quality = {}
+                    for role in sessions:
+                        base = root/role
+                        gate = load(base/'runs/finite/eager_worker_capture_gate.json')
+                        semantic_path = base/'runs/finite/finite_semantic_modules.json'
+                        semantic = load(semantic_path)
+                        assert pair['finite_semantic_protocol'] == semantic['protocol'] == gate['finite_semantic_protocol']
+                        assert gate['semantic_collector_closed'] is True and gate['semantic_receipt_sha256'] == sha(semantic_path)
+                        assert semantic['actor_pid'] == gate['actor_pid']
+                        assert semantic['collector']['hooks_removed'] is True and semantic['collector']['open_range_count'] == 0
+                        diagnostic = profile_diagnostics(state['profiles'][role]['database'], gate['actor_pid'])
+                        diagnostic_path = base/'results/eager_trace_diagnostics.json'
+                        write(diagnostic_path, diagnostic)
+                        callbacks = semantic['coverage']['all_expected_callbacks_observed']
+                        quality[role] = dict(diagnostics=str(diagnostic_path), diagnostics_sha256=sha(diagnostic_path),
+                            semantic_receipt=str(semantic_path), semantic_receipt_sha256=sha(semantic_path),
+                            blocking_diagnostics=len(diagnostic['blocking_diagnostics']), callbacks_complete=callbacks,
+                            actual_decoder_kernel_restriction_qualified=False, trace_completeness_qualified=False)
+                        if diagnostic['blocking_diagnostics'] or not callbacks:
+                            limitation(root, 'finite_eager_semantic_' + role,
+                                'Actor/global profiler diagnostics or incomplete module callbacks prevent semantic/trace admission',
+                                str(diagnostic_path) + ' and ' + str(semantic_path),
+                                'Explicit2026profiler and complete eager module map; retain functional outputs and all diagnostics',
+                                'Inspect process-attributed diagnostics/module counts; no unchanged capture retry or clean timing claim')
+                    state['semantic_diagnostics'] = quality
             state.update(status=reviewed['status'],
                          artifact_review=str(review_path),artifact_review_sha256=sha(review_path));save()
             return state

@@ -28,7 +28,7 @@ def frozen_eager_entry(repository,bases,component):
         assert len(sessions)==2 and len({s['gpu_uuid'] for s in sessions})==2
         assert len({s['frozen_source_identity'] for s in sessions})==1
         assert [json.loads((component/role/'session.json').read_text()) for role in ('producer','consumer')]==sessions
-        names=('native_finite_actor','native_finite_references','native_finite_pair','native_finite_campaign')
+        names=('h200_nsight_toolchain','h200_native_semantic_ranges','h200_finite_eager_semantics','native_finite_actor','native_finite_references','native_finite_pair','native_finite_campaign')
         scripts=Path(sessions[0]['frozen_source_root'])/'scripts'
         for name in names:
             source=(repository/'scripts'/(name+'.py')).read_bytes()
@@ -51,7 +51,8 @@ def frozen_eager_entry(repository,bases,component):
     return loaded()
 
 
-def execute_eager(root,bases,component,cutoff,entry,*,now=None):
+def execute_eager(root,bases,component,cutoff,entry,*,now=None,semantic_protocol=None):
+    assert semantic_protocol in (None, 'native_finite_eager_module_NVTX_v1')
     import time
     from types import SimpleNamespace
     from h200_priority_campaign import PACKAGE,load,write,sha,limitation
@@ -84,6 +85,8 @@ def execute_eager(root,bases,component,cutoff,entry,*,now=None):
                 reference_template=PACKAGE/'h200/20261125_priority_preparation/qwen32b_smoke.json',
                 contexts=[4096,4096],generated_tokens=64,eager_control_arm=row['arm'],
                 reuse_eager_reference_root=None if index==0 else root/'eager_worker_stock/references')
+            if semantic_protocol is not None:
+                args.finite_semantic_protocol = semantic_protocol
             # No extra launcher to kill: the frozen entrypoint owns its bounded
             # reference threads, paired supervisors, exports and publisher.
             entry(args)
@@ -111,10 +114,10 @@ def execute_eager(root,bases,component,cutoff,entry,*,now=None):
     finally:save()
 
 
-def run_eager(root,bases,component,cutoff):
+def run_eager(root,bases,component,cutoff,semantic_protocol=None):
     from h200_priority_campaign import PACKAGE
     with frozen_eager_entry(PACKAGE,bases,component) as entry:
-        return execute_eager(root,bases,component,cutoff,entry)
+        return execute_eager(root,bases,component,cutoff,entry,semantic_protocol=semantic_protocol)
 
 
 def scope(args):
