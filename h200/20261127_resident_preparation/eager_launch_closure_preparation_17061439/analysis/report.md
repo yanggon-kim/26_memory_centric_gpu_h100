@@ -22,3 +22,5 @@ Resume after job17061439 and all steps are terminal and its parent/owner/publish
 ```
 
 Resolve YYYYMMDD from actual owned roots; preserve stock/green132/green112 independently. Joint observations remain subject to comparison admission. No new scientific coverage credit.
+
+- Limitation R48_exported_bijection_does_not_resolve_trace_warning: Six retained captures have exported API/kernel bijection, but each retains3actor diagnostics; simultaneous lost API+kernel records remain unobservable, so trace completeness and clean/serving conclusions remain unresolved. Evidence: results/retained_closure.json; logs/retained_review.log. Tried: Read-only bidirectional correlation on6sealed captures, unchanged archive/source checks and17CPUcounterexamples. The initial relative-root reporting attempt is retained; central row completed with absolute root after publisher closure. Queued R49 uses the explicit new profiler/module protocol. Resume: Review fresh R49actor diagnostics plus source-bound full64-layer callback/NVTX/launch/context coverage after terminal accounting and strict seals; no warning suppression or unchanged old-capture retry.
