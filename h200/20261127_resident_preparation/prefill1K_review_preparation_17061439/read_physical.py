@@ -3,6 +3,7 @@ import argparse,datetime as dt,hashlib,importlib.util,json,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;PREP=HERE.parent
 REPO=next(p for p in HERE.parents if (p/'.git').is_dir())
+SOURCE_AT_IMPORT=Path(__file__).read_bytes()
 JOB='17061439';PROTOCOL='resident_prefill_selected_v1';CONDITIONS=('whole','chunk256')
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -50,7 +51,7 @@ def private_import(receipt,command,log,driver_digest):
  return dict(command=receipt['command'],log_sha256=receipt['log_sha256'],cleanup=receipt['cleanup'])
 
 def review(parent,owner,declaration):
- reader_digest=sha(__file__)
+ reader_digest=hashlib.sha256(SOURCE_AT_IMPORT).hexdigest()
  reviewer=module('R49_owned_parent_review',PREP/'eager_semantic_review_preparation_17041196/review_arm.py')
  # Terminal admission and all strict parent/owner/source/reference/closed-monitor
  # checks execute before any new case read, via the independently reviewed stock arm.
