@@ -1,0 +1,3 @@
+# R48 retained outside-call kernel inspection
+
+BothGreen132 andGreen112 have128outside-engine-call consumer kernels, all named ncclDevKernel_SendRecv, all in the expectedGreen context2. Read-only SQLite queries use the exact row IDs from independent terminal reviews; database hashes match before/after. SQL, parameters and group results are retained. This is symbol/context evidence; names alone do not assign decoder semantics. Trace completeness, semantic decoder admission, transfer-drain and clean timing/serving/energy remain separate. Do not infer communication wall time from summed instrumented kernel durations.
