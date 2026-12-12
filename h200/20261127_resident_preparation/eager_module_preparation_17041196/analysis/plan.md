@@ -1,0 +1,23 @@
+# Finite eager module-coverage adapter plan
+
+R48 has closed functional/structural evidence for stock/Green132/Green112, but its actual actors report possible incomplete CUDA/NVTX capture and an unsupported13.4driver. New2026.6.1CLI package, explicit hash-bound selection and24CPUguards are prepared separately and remain unactivated.
+
+Implement a versioned finite eager adapter around the existing h200_native_semantic_ranges.ModuleRanges. Keep the old metadata-only selected-request protocol unchanged. The new protocol must explicitly describe the two distinct C4096/full64 payload-proof requests and their role; do not label them metadata-only or per-request clean timing.
+
+Install hooks through the in-process engine worker using its collective_rpc API after model initialization and before capture. Verify actual eager/BF16/no-quantization/one-seat settings and the complete64-layer/six-category module map. Preserve inspected module class/source hashes and copies. The existing collector already has exact model/layer/linear/attention/logits bindings; its old activation validator is limited to metadata_control/trial3 and must not be silently bypassed or weakened.
+
+Activate only inside the client-and-owned-drain capture. Finish/remove hooks and preserve their records while the worker still exists. A client exception must flush partial semantic evidence before actor cleanup; never call worker RPC only after actor.main has already destroyed the engine. Preserve the original exception and all incomplete/open-range failures. Restore every wrapper and keep the existing positive completion/monitor/drain supervision unchanged.
+
+CPU regressions must exercise real CPU module hooks without CUDA initialization, complete layer coverage, balanced nesting, missing-module rejection, hook/source preservation and client/finish failure cleanup. Existing actor wrapper/lifecycle/export/source guards remain required. CPU fixtures do not qualify GPU semantics.
+
+The eventual terminal reader must join actual module labels to same-thread CUDA launch API containment. For consumer calls, bind the existing scheduler record of two requests x63one-token steps with positions4096..4158, full64outputs and actual132/112grants. Require full layer execution and retain every unmatched or ambiguous launch. The128outside-call kernels in eachR48Green consumer are NCCL SendRecv by retained inspection, but their names alone do not certify semantic coverage or transfer drain.
+
+A fresh bounded pilot must inspect actual actor-attributed Nsight diagnostics. Actor incompatibility/possible-incompleteness warnings prevent trace-completeness promotion; child-only no-events warnings need explicit process attribution. Retain a failed pilot and continue eligible full-GPU clean timing/traffic work rather than unchanged retries. No clean decoder latency, producer penalty, goodput, capacity or energy follows from this instrumented capture.
+
+Assemble the profiler and semantic candidates, compute the complete new source identity, pin the private owner/launch declaration, run actual no-GPU admission, publish, verify no active/queued job and submit one sequential two-H200job. Fresh references/UUIDs/deadline and checkpoint/strict archive gates remain mandatory. Four/eightGPU and TP work stays deferred.
+
+
+2026-12-12 R49 semantic CPUfixture recheck: pinned-runtime subprocess exceeded180s and its child is confirmed no longer live. The current log contains0bytes/no completed-test summary. Earlier8CPUhook fixtures passed and the earlier process was observed in shared-filesystem I/O wait; the new timeout alone does not prove the same cause. No GPU allocation/time, correctness gate or source run was changed. Preserve logs/CPU_torch_suite_v2.log and results/CPU_torch_suite_v2_timeout.json. Resume with a bounded600sCPUharness and60speriodic Python stack dumps; do not count the timed-out attempt as passed.
+
+
+Next allocation efficiency requirement: add a bounded post-pilot1Kwhole/chunk256physical-prefill comparison using the unchanged generic h200_prefill_resident/replay/replay_review scripts. Reuse a same-job frozen GPU1session only in a fresh child Python process, since h200_session binds its SESSION at import. Require positive primary cleanup and both allocated devices idle before isolated counters; never mutate the sealed paired root. Use actual remaining cutoff, full64dualHF,3independent counter acquisitions, complete-arm/adaptive bounds and per-arm checkpoints. This is physical traffic only; no clean timing/BW/Jclaim. A private continuation driver must be source-declared/snapshotted, and all source/private count guards recomputed. Do not submit until it is concrete and CPUguarded.
