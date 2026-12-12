@@ -134,6 +134,9 @@ def main(args):
     scope(pair, inputs)
     assert pair.get('finite_completion_protocol') == 'native_eager_finite_v1'
     assert h200_session.verify_allocation() is not None
+    # Direct actor.main invocation bypasses the actor CLI directory admission.
+    # Preserve exclusive output ownership after all source/input/allocation gates.
+    args.output.mkdir(parents=True, exist_ok=False)
     os.environ.update(CUDA_VISIBLE_DEVICES=args.gpu_uuid, CUDA_DEVICE_ORDER='PCI_BUS_ID')
     # Actual device/UUID verification occurs again in the unchanged actor before
     # model construction. Importing torch here performs no explicit CUDA call.
