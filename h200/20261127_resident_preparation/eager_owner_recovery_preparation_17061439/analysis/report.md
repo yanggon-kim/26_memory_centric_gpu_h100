@@ -1,0 +1,17 @@
+# R49 terminal owner-recovery preparation
+
+The retained R48recovery contract rejects the current345numerical/5private declaration. This is a source-protocol mismatch, not a GPU failure; current job17061439 remains preserved. Prepare the matching reader and require all four Slurm rows terminal plus positively closed publisher receipts before copying evidence.
+
+- Limitation R49_prior_terminal_recovery_source_protocol: Prior owner-recovery contract requires342numerical/3private files and earlier lineage; it correctly rejects current345/5source, so it cannot reconstruct incomplete R49owner metadata after interruption. Evidence: results/prior_guard_rejection.json; retained eager_owner_recovery_preparation_17041196/recover_owner.py and terminal contracts. Tried: Reproduced prior guard rejection using only the published source declaration; preparing a versioned matching345/5terminal reader with unchanged closure/missing-receipt/source mutation gates. Resume: Use the matching reader only after all R49Slurm rows are terminal and every copied publisher receipt has positive cleanup. Archive the observer recovery separately and keep original owner metadata immutable; this does not qualify measurements.
+
+The recovery reader now uses the345/5source contract with preceding job17041196. Six synthetic recovery fixtures passed; dependent semantic/terminal33, bidirectional17and physical9CPUchecks also passed. The terminal arm reader binds this new recovery implementation hash and the updated synthetic fixture. Original reader sources are preserved under historical_reader_sources. No actual job recovery is attempted while the job is queued/running.
+
+After all four Slurm states are terminal, use this only if owner closure fields are incomplete and every publisher receipt is positively closed:
+
+```bash
+/usr/bin/python3 -B h200/20261127_resident_preparation/eager_owner_recovery_preparation_17061439/recover_owner.py --job 17061439 --parent h200/YYYYMMDD_job17061439_native_functional_c4096_eagerref_finite_eager_workers --owner h200/YYYYMMDD_job17061439_eager_owner --declaration h200/20261127_resident_preparation/eager_module_launch_preparation_17041196/candidate/results/activation.json --output-root h200/20261127_resident_preparation/eager_owner_recovery_17061439
+```
+
+Resolve dates from actual owned roots. Strictly archive the separate recovery observer, then supply its results/closure.json as --closure-record to the terminal arm reader. Normal complete owner closure needs no reconstruction. The optional physical child and its publishers require their own closeout; parent recovery does not qualify or silently recover the child.
+
+- Limitation R49_terminal_recovery_source_preparation_resolved: Source-protocol mismatch addressed in versioned345/5terminal recovery and arm-reader binding; actual post-preemption recovery remains unexercised. Evidence: results/preparation.json; recover_owner.py; test_recovery.py; historical_reader_sources. Tried: Six recovery fixtures plus33semantic/terminal,17bidirectional and9physical checks passed. No production gate weakened; preserve starting/partial owner status and stopped failed publisher status. Numerical/private launch source unchanged. Resume: At actual terminal boundary invoke only for incomplete closure, require every closed receipt, keep original owner untouched and strictly archive the observer before downstream review; missing publisher evidence still rejects.
