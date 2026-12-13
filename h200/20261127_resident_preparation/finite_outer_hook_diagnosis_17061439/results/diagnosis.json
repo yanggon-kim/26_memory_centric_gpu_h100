@@ -1,0 +1,74 @@
+{
+  "status": "outer_wrapper_hook_gap_with_complete_registered_layer_callback_counts",
+  "observed_utc": "2026-12-13T00:57:52.241248+00:00",
+  "job_id": "17061439",
+  "arm": "stock",
+  "rows": [
+    {
+      "role": "producer",
+      "input": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261212_job17061439_native_functional_c4096_eagerref_finite_eager_workers/eager_worker_stock/pair/producer/runs/finite/finite_semantic_modules.json",
+      "input_sha256": "0bc7887571781b0efe54a94a198b9c58fed9525dd6e2ae309468fb373e0ce3ec",
+      "expected_forward_calls": 2,
+      "layer_bindings_observed_at_expected_count": 384,
+      "count_mismatches": [
+        {
+          "module": "model",
+          "observed": 0,
+          "expected": 2
+        }
+      ],
+      "category_event_counts": {
+        "token_embedding": 2,
+        "layer_other": 128,
+        "qkv_linear": 128,
+        "attention_backend_including_KV": 128,
+        "attention_output_linear": 128,
+        "mlp_input_linear": 128,
+        "mlp_output_linear": 128,
+        "logits_processor": 2
+      },
+      "hooks_removed": true,
+      "open_ranges": 0,
+      "blocking_profiler_diagnostics": 0,
+      "diagnostic": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261212_job17061439_native_functional_c4096_eagerref_finite_eager_workers/eager_worker_stock/pair/producer/results/eager_trace_diagnostics.json",
+      "diagnostic_sha256": "ab363d5a1b58b4ca43c1265a12574831e96ba779b61c1d76cfa4a245564874d5"
+    },
+    {
+      "role": "consumer",
+      "input": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261212_job17061439_native_functional_c4096_eagerref_finite_eager_workers/eager_worker_stock/pair/consumer/runs/finite/finite_semantic_modules.json",
+      "input_sha256": "ed82a7396c1382525aaf32f0821aaf8ab737499d0983f9601dfc87c4d0b21756",
+      "expected_forward_calls": 126,
+      "layer_bindings_observed_at_expected_count": 384,
+      "count_mismatches": [
+        {
+          "module": "model",
+          "observed": 0,
+          "expected": 126
+        }
+      ],
+      "category_event_counts": {
+        "token_embedding": 126,
+        "layer_other": 8064,
+        "qkv_linear": 8064,
+        "attention_backend_including_KV": 8064,
+        "attention_output_linear": 8064,
+        "mlp_input_linear": 8064,
+        "mlp_output_linear": 8064,
+        "logits_processor": 126
+      },
+      "hooks_removed": true,
+      "open_ranges": 0,
+      "blocking_profiler_diagnostics": 0,
+      "diagnostic": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261212_job17061439_native_functional_c4096_eagerref_finite_eager_workers/eager_worker_stock/pair/consumer/results/eager_trace_diagnostics.json",
+      "diagnostic_sha256": "81b638a1c0e2c07127a2296a396b261205010e0ca7636ef37f399a39ad3a5694"
+    }
+  ],
+  "node_decorator_sha256": "dd7167637a478aeaea3f2410a727ddefc702bda1d9bf632831c2a8b4811ebb1e",
+  "node_decorator_path": "/tmp/h200_assets_3449576_17061439_1x0kblvf/runtime/lib/python3.10/site-packages/vllm/compilation/decorators.py",
+  "source_explanation": "Qwen2Model has support_torch_compile. The installed decorator replaces cls.__call__; its do_not_compile branch invokes self.forward directly. This is source-supported and consistent with outer nn.Module hooks being bypassed while ordinary layer hooks fire. Runtime do_not_compile value was not separately captured, so the branch diagnosis remains an inference.",
+  "canonical_or_private_source_changed": false,
+  "GPU_repair_attempted": false,
+  "full_semantic_or_trace_admission": false,
+  "clean_timing_qualified": false,
+  "resume": "Preserve original strict coverage rejection. After terminal/source/archive checks, inspect captured per-layer NVTX/kernel/context observations under an explicit partial label. Prepare a bounded source-versioned outer-call instrumentation repair and CPU reproduction before any new GPU validation; do not silently remove model_outer from the existing gate."
+}
