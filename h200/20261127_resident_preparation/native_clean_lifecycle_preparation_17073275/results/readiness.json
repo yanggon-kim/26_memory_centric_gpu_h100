@@ -1,0 +1,58 @@
+{
+  "status": "inactive_native_lifecycle_and_deadline_repair_45_CPU_checks_passed",
+  "observed_utc": "2026-12-13T03:08:48.474416+00:00",
+  "activated": false,
+  "launch_ready": false,
+  "GPU_execution": false,
+  "scientific_progress_increase": 0,
+  "queued_job": "17073275",
+  "queued_source_identity": "5e0e895e1063548dcf6ee74bc8cf829e322712d31cb91b0f6c2646bc4cdb6d0a",
+  "queued_numerical_files_verified": 345,
+  "queued_private_files_verified": 5,
+  "queued_source_unchanged": true,
+  "source_and_test_sha256": {
+    "candidate/closed_finite_proof.py": "f8d3a012333c96af732ee0453247b4bcd2ed5f7caa896f056ea1e9ae00c08365",
+    "candidate/h200_eager_worker_host_role.py": "69a09d3b19d856e5e6e31b2d076566897a5741943b7b69ebd800bc87001b4633",
+    "candidate/h200_actor_completion.py": "7fe5635290b6f6c279cc92a6afef876e1995ddb99ea839470407b68aaaced8e3",
+    "candidate/h200_session.py": "4132d9ee62c4106b50a1ce8b0ef72fe3a001b5a3fc62393da5281dafcd897e8a",
+    "candidate/worker_host_clock.py": "bd3e31b00bdca0bf4c7cc9f385f67dbcab49f5c3ad26bd3a40adb8a8a18f70d6",
+    "test_actor.py": "f83f5bc758a21a9b9960f6086e5df05b785b98bf5aa60c86c191c9ace280b89c",
+    "test_stock_lifecycle.py": "d48ba32a5fed2a237cf85544a34dc3779e3f889361b6fe860bae39b356f7570c",
+    "CPU_role.py": "d42a83a98580aa09886c42a8b82359c4ea52bfcde4418510dc1120f1b01e6e41",
+    "test_native.py": "802e3b0504e78e2064c2163ab4ee4c0271da76442b9dcdc9d9235826152b9e5c",
+    "test_legacy_connector.py": "b051de2263f4cf1d5c2a4ec31968fd0ce05624b9640d003077e891158a6023f0",
+    "test_completion.py": "266e59cdc1e64254c302cc54ec81f0e5c947d070ac985c0b6d89774cd5a33bd0",
+    "test_legacy_transport.py": "928cc3bac4951b4d236e0a73e1f5085a4165353e9bca91d419540f300c4f7dbd",
+    "test_legacy_finite.py": "5205b42dbb6602c0d11dfaa695a6569f26f3116dad30ae7a88f9a812abba9565",
+    "historical/test_native_initial.py": "669799b7b66c0a13904d4319643e929d3dd9c35fa552caf9a5a8f6577e95292c",
+    "results/CPU_native_tests_initial.log": "b0a4631f911caee940073f4977b65cb24ad40c4c5027c56f48af75cdffcb559d",
+    "results/CPU_complete_regression.log": "0a8206bebff847115120588ffddbd208136c67d212a37e0f15646df27f6330a7",
+    "results/CPU_native_tests_final.log": "33a99790c560ad20aa68e2ee2f286f320187a9e4405fc0403c78cdb874038a7c",
+    "results/CPU_native_tests.log": "b0a4631f911caee940073f4977b65cb24ad40c4c5027c56f48af75cdffcb559d"
+  },
+  "CPU_tests": 45,
+  "CPU_native_positive": {
+    "documents": 2,
+    "pilot_requests_per_role": 12,
+    "warmup_requests_per_role": 6,
+    "timed_requests_per_role": 6,
+    "producer_engine_calls": 12,
+    "consumer_engine_calls": 756,
+    "consumer_post_prompt_calls_per_request": 62,
+    "real_process_file_IPC": true,
+    "ready_ack_verified": true
+  },
+  "CPU_negative": "Wrong consumer token retained; no ready boundary; producer peer-file timeout or watchdog deadline leads to nonzero exit, then both processes reaped. Watchdog writes deadline.json without mutating run.json.",
+  "mocked_components": [
+    "Torch/CUDA/NVML",
+    "vLLM model and native transport buffers",
+    "source admission and allocation query; separate existing guard tests cover rejection"
+  ],
+  "remaining": [
+    "Owned controller and source/session registration",
+    "Fresh same-allocation functional proof and bounded GPU pilot",
+    "Actual native transport/Green placement and clock/isolation review",
+    "Three independent acquisitions with ten timed trials per document/control",
+    "Loaded serving traces, SLOs and separate end-to-end goodput/energy"
+  ]
+}
