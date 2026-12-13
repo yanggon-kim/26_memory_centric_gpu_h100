@@ -1,0 +1,14 @@
+{
+  "source": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/config/vllm.py",
+  "source_sha256": "23ed05ff149f36dba4701076fed1ebb882e2c3693dfc0aa83ed17f05250c4af7",
+  "lines_1032_to_1038": [
+    "        if self.model_config is not None and self.model_config.enforce_eager:",
+    "            logger.warning(",
+    "                \"Enforce eager set, disabling torch.compile and CUDAGraphs. \"",
+    "                \"This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none\"",
+    "            )",
+    "            self.compilation_config.mode = CompilationMode.NONE",
+    "            self.compilation_config.cudagraph_mode = CUDAGraphMode.NONE"
+  ],
+  "observation": "Pinned source explicitly disables torch.compile and CUDA graphs when enforce_eager is true. This does not prove the actual loaded Qwen2Model do_not_compile value; queued capture must verify it on device."
+}
