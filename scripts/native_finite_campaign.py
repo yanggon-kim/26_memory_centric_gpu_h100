@@ -22,7 +22,7 @@ import traceback
 def eager_arm(args):
     arm = getattr(args, 'eager_control_arm', None)
     semantic = getattr(args, 'finite_semantic_protocol', None)
-    assert semantic in (None, 'native_finite_eager_module_NVTX_v1')
+    assert semantic in (None, 'native_finite_eager_module_NVTX_v2_outer_forward')
     reuse = getattr(args, 'reuse_eager_reference_root', None)
     if arm is None:
         assert reuse is None and semantic is None

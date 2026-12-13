@@ -7,7 +7,7 @@ from pathlib import Path
 
 from h200_native_semantic_ranges import ModuleRanges, preserve_class_sources
 
-PROTOCOL = 'native_finite_eager_module_NVTX_v1'
+PROTOCOL = 'native_finite_eager_module_NVTX_v2_outer_forward'
 SOURCE_AT_IMPORT = Path(__file__).read_bytes()
 
 
@@ -23,6 +23,59 @@ def descriptor(role, requests):
 
 class FiniteRanges(ModuleRanges):
     """Reuse unchanged hook implementation under an explicit finite protocol."""
+    def __init__(self, model, push, pop, layers=64):
+        super().__init__(model, push, pop, layers=layers)
+        self.outer_forward_state = None
+        try:
+            positions = [i for i, row in enumerate(self.bindings) if row['category'] == 'model_outer']
+            assert len(positions) == 1, 'exactly one outer model required'
+            index = positions[0]
+            module = dict(model.named_modules())[self.bindings[index]['module']]
+            assert getattr(module, 'do_not_compile', None) is True, 'eager direct-forward branch required'
+            pre_handle, post_handle = self.handles[2*index:2*index+2]
+            before = module._forward_pre_hooks[pre_handle.id]
+            after = module._forward_hooks[post_handle.id]
+            original = module.forward
+            state = dict(module=module, original=original,
+                         had_instance_forward='forward' in module.__dict__,
+                         instance_forward=module.__dict__.get('forward'))
+            def forward(*args, **kwargs):
+                before(module, args)
+                result = None
+                try:
+                    result = original(*args, **kwargs)
+                    return result
+                finally:
+                    after(module, args, result)
+            state['wrapper'] = forward
+            # Remove only this collector's two outer hooks. Other hooks remain.
+            pre_handle.remove()
+            post_handle.remove()
+            del self.handles[2*index:2*index+2]
+            module.forward = forward
+            self.outer_forward_state = state
+            self.outer_dispatch = dict(mode='instance_forward_wrapper',
+                do_not_compile=module.do_not_compile,
+                class_call=type(module).__call__.__qualname__,
+                original_had_instance_forward=state['had_instance_forward'])
+        except BaseException:
+            for handle in reversed(self.handles):
+                handle.remove()
+            self.handles.clear()
+            raise
+
+    def restore_outer_forward(self):
+        state = self.outer_forward_state
+        if state is None:
+            return
+        module = state['module']
+        assert module.__dict__.get('forward') is state['wrapper'], 'outer wrapper replaced during capture'
+        if state['had_instance_forward']:
+            module.forward = state['instance_forward']
+        else:
+            delattr(module, 'forward')
+        self.outer_forward_state = None
+
     def activate_capture(self, value):
         assert set(value) == {'role', 'request_ids', 'prompt_tokens', 'generated_tokens', 'mode', 'protocol'}
         assert value['protocol'] == PROTOCOL and value['mode'] == 'finite_eager_payload_proof'
@@ -42,6 +95,9 @@ class FiniteRanges(ModuleRanges):
             if not any(self.stacks.values()):
                 self.active = None
             result = super().finish()
+            if result['hooks_removed']:
+                self.restore_outer_forward()
+            result.update(outer_dispatch=self.outer_dispatch, outer_forward_restored=self.outer_forward_state is None)
             result.update(finite_protocol=PROTOCOL,
                 finite_adaptor_sha256=hashlib.sha256(SOURCE_AT_IMPORT).hexdigest(),
                 capture_descriptor=getattr(self, 'capture_descriptor', None))

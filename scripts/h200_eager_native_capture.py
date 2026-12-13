@@ -23,7 +23,7 @@ def scope(pair, inputs):
     assert all(len(r['prompt_token_ids']) == 4096 and len(r['expected_output_ids']) == 64 for r in rows)
     assert len({tuple(r['prompt_token_ids']) for r in rows}) == 2
     if pair.get('finite_semantic_protocol') is not None:
-        assert pair['finite_semantic_protocol'] == 'native_finite_eager_module_NVTX_v1'
+        assert pair['finite_semantic_protocol'] == 'native_finite_eager_module_NVTX_v2_outer_forward'
 
 
 class Capture:
@@ -156,7 +156,7 @@ def run_wrapped(args, actor, offered, finishing, cuda, observed, persist, semant
         receipt['hooks_restored'] = True
         receipt['completed_unix_ns'] = time.time_ns()
         if semantic_factory is not None:
-            receipt['finite_semantic_protocol'] = 'native_finite_eager_module_NVTX_v1'
+            receipt['finite_semantic_protocol'] = 'native_finite_eager_module_NVTX_v2_outer_forward'
             receipt['semantic_callback_scope'] = 'model client; surrounding Nsight capture includes owned post-client drain'
             receipt['semantic_collector_closed'] = modules is not None and modules.finished
             path = args.output / 'finite_semantic_modules.json'

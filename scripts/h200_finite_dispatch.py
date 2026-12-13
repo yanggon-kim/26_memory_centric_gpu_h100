@@ -52,7 +52,7 @@ def frozen_eager_entry(repository,bases,component):
 
 
 def execute_eager(root,bases,component,cutoff,entry,*,now=None,semantic_protocol=None):
-    assert semantic_protocol in (None, 'native_finite_eager_module_NVTX_v1')
+    assert semantic_protocol in (None, 'native_finite_eager_module_NVTX_v2_outer_forward')
     import time
     from types import SimpleNamespace
     from h200_priority_campaign import PACKAGE,load,write,sha,limitation

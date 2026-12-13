@@ -307,7 +307,7 @@ def main(args):
             write(root/'STATUS.json',dict(outcome,status='running_finite_distinct_functional'))
             if getattr(args,'finite_eager_workers',False):
                 from h200_finite_dispatch import run_eager
-                semantic = 'native_finite_eager_module_NVTX_v1' if getattr(args, 'finite_eager_module_semantics', False) else None
+                semantic = 'native_finite_eager_module_NVTX_v2_outer_forward' if getattr(args, 'finite_eager_module_semantics', False) else None
                 outcome.update(run_eager(root,bases,component,cutoff,semantic_protocol=semantic))
             else:outcome.update(run_finite(root,bases,component,cutoff))
             # This explicit branch replaces the old serialized model pilot.

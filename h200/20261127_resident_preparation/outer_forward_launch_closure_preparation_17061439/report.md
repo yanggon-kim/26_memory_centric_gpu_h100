@@ -1,0 +1,1 @@
+Prospective source-bound protocol-v2 bidirectional CUDA launch closure.17CPUguards pass; no GPU execution or semantic/performance qualification. The paired terminal reader, source/reference/isolation/archive and full callback gates remain mandatory.
