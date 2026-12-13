@@ -1,0 +1,42 @@
+{
+  "observed_utc": "2026-12-13T13:05:53.239834+00:00",
+  "job_id": "17073275",
+  "arm": "stock",
+  "status": "closed_actor_warning_evidence_final_pair_and_semantic_review_pending",
+  "rows": [
+    {
+      "role": "producer",
+      "closed_actor_log": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261213_job17073275_native_functional_c4096_eagerref_finite_eager_workers/eager_worker_stock/pair/producer/logs/native_distinct_finite.log",
+      "log_sha256": "520686ee89879d86f279977716267bb5a4cccdcf71112761d8472ed0a1ce11c9",
+      "actor_exit_code": 0,
+      "JIT_warning_count": 1,
+      "JIT_examples": [
+        "WARNING 12-13 08:04:09 [jit_monitor.py:103] Triton kernel JIT compilation during inference: _compute_slot_mapping_kernel. This causes a latency spike; consider extending warmup to cover this shape/config."
+      ],
+      "KV_block_warning_count": 0,
+      "KV_block_examples": [],
+      "interpretation": "Warnings retained as observations; neither a clean timing result nor proof of failed KV handoff."
+    },
+    {
+      "role": "consumer",
+      "closed_actor_log": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261213_job17073275_native_functional_c4096_eagerref_finite_eager_workers/eager_worker_stock/pair/consumer/logs/native_distinct_finite.log",
+      "log_sha256": "3e691697350ac9850fa16458bef5a7df835bcdd94b8f566af6dd54589552d55b",
+      "actor_exit_code": 0,
+      "JIT_warning_count": 1,
+      "JIT_examples": [
+        "WARNING 12-13 08:04:11 [jit_monitor.py:103] Triton kernel JIT compilation during inference: _compute_slot_mapping_kernel. This causes a latency spike; consider extending warmup to cover this shape/config."
+      ],
+      "KV_block_warning_count": 128,
+      "KV_block_examples": [
+        "WARNING 12-13 08:04:12 [p2p_nccl_connector.py:187] \ud83d\udea7kv_cache does not match, block_ids:257, num_block:256, request_id:h200_distinct_17073275_1797166827146548618_0___prefill_addr_127.0.0.1:44093___decode_addr_127.0.0.1:41299",
+        "WARNING 12-13 08:04:12 [p2p_nccl_connector.py:187] \ud83d\udea7kv_cache does not match, block_ids:257, num_block:256, request_id:h200_distinct_17073275_1797166827146548618_0___prefill_addr_127.0.0.1:44093___decode_addr_127.0.0.1:41299",
+        "WARNING 12-13 08:04:12 [p2p_nccl_connector.py:187] \ud83d\udea7kv_cache does not match, block_ids:257, num_block:256, request_id:h200_distinct_17073275_1797166827146548618_0___prefill_addr_127.0.0.1:44093___decode_addr_127.0.0.1:41299",
+        "WARNING 12-13 08:04:12 [p2p_nccl_connector.py:187] \ud83d\udea7kv_cache does not match, block_ids:257, num_block:256, request_id:h200_distinct_17073275_1797166827146548618_0___prefill_addr_127.0.0.1:44093___decode_addr_127.0.0.1:41299"
+      ],
+      "interpretation": "Warnings retained as observations; neither a clean timing result nor proof of failed KV handoff."
+    }
+  ],
+  "clean_timing_qualified": false,
+  "serving_qualified": false,
+  "scope": "Observer warning inventory from source-checked closed actor logs. Parent remains nonterminal; original run untouched."
+}

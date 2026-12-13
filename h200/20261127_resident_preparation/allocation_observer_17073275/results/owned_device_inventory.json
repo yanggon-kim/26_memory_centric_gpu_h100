@@ -1,0 +1,26 @@
+{
+  "observed_utc": "2026-12-13T12:52:26.332933+00:00",
+  "job_id": "17073275",
+  "command": [
+    "timeout",
+    "25s",
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "atl1-1-02-012-9-0",
+    "nvidia-smi",
+    "--id=GPU-49116497-5f1d-d130-c01b-e2e19509e8d6,GPU-a84242f4-d510-9ef0-e0ed-68009f99d212",
+    "--query-gpu=uuid,name,memory.total,memory.free,driver_version,temperature.gpu,power.limit",
+    "--format=csv,noheader,nounits"
+  ],
+  "returncode": 0,
+  "stdout": "GPU-49116497-5f1d-d130-c01b-e2e19509e8d6, NVIDIA H200, 143771, 143201, 615.71.09, 31, 560.00\nGPU-a84242f4-d510-9ef0-e0ed-68009f99d212, NVIDIA H200, 143771, 143201, 615.71.09, 38, 560.00\n",
+  "stderr": "",
+  "allocated_UUIDs": [
+    "GPU-49116497-5f1d-d130-c01b-e2e19509e8d6",
+    "GPU-a84242f4-d510-9ef0-e0ed-68009f99d212"
+  ],
+  "scope": "Read-only owned-device inventory; not idle/isolation, thermal-window, counter-access or scientific admission. No clocks/power/driver changes."
+}
