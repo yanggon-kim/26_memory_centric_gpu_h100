@@ -18,7 +18,8 @@ FILES=('run.json','profiler_capture_gate.json','connector_host_spans.json','clea
 
 def completion_files(spec):
     kind=spec.get('kind','connector')
-    assert kind in ('connector','known_data_transport','native_eager_finite_v1'), 'unknown completion kind'
+    assert kind in ('connector','known_data_transport','native_eager_finite_v1','native_eager_host_timing_v1'), 'unknown completion kind'
+    if kind=='native_eager_host_timing_v1':return ('run.json','cleanup.json')
     if kind=='native_eager_finite_v1':return ('run.json','eager_worker_capture_gate.json','cleanup.json')
     return ('run.json',) if kind=='known_data_transport' else FILES
 
@@ -206,7 +207,7 @@ def inspect_ready(spec,sample,owned,seen_owned):
     pid=ready['actor_pid'];assert type(pid) is int and pid>1
     assert owned(pid) is True, 'completion actor not verified alive and owned'
     assert live_identity(pid)['start_ticks']==ready['actor_start_ticks'], 'completion process identity changed'
-    if spec.get('kind') in ('known_data_transport','native_eager_finite_v1') and pid not in seen_owned:
+    if spec.get('kind') in ('known_data_transport','native_eager_finite_v1','native_eager_host_timing_v1') and pid not in seen_owned:
         # Keep the CUDA actor alive until NVML supplies positive ownership
         # evidence. The bounded actor wait fails if that evidence never arrives.
         return None
@@ -255,6 +256,9 @@ def verify(process,samples,session):
     if spec.get('kind')=='known_data_transport':
         assert process['actor_completion_kind']=='known_data_transport'
         assert transport_outputs(spec)<=ready['synchronize_started_unix_ns']
+    elif spec.get('kind')=='native_eager_host_timing_v1':
+        assert process['actor_completion_kind']=='native_eager_host_timing_v1'
+        assert host_timing_outputs(spec,ready['actor_pid'])<=ready['synchronize_started_unix_ns']
     elif spec.get('kind')=='native_eager_finite_v1':
         assert process['actor_completion_kind']=='native_eager_finite_v1'
         assert finite_outputs(spec,ready['actor_pid'])<=ready['synchronize_started_unix_ns']
@@ -278,3 +282,95 @@ def verify(process,samples,session):
         for s in samples for p,v in s['owned_ancestry'].items())
     assert all(not s.get('rejection') and all(v is True for v in s['owned_ancestry'].values()) for s in samples)
     return proof
+
+
+def host_timing_admission(output,session):
+    """Require supervisor-issued identity before any model/GPU import."""
+    spec=load(checked_path(os.environ[VARIABLE]))
+    assert spec['protocol']==PROTOCOL and spec['kind']=='native_eager_host_timing_v1'
+    assert spec['job_id']==session['slurm_job_id']
+    assert spec['gpu_uuid']==session['gpu_uuid'] and spec['source_identity']==session['frozen_source_identity']
+    assert spec['output']==str(Path(output).resolve())
+    assert time.time()<spec['deadline_unix_s']
+    assert 0<spec['wait_s']<=15
+    assert not checked_path(spec['ready']).exists() and not checked_path(spec['ack']).exists()
+    return spec
+
+
+def host_timing_outputs(spec,actor_pid=None):
+    """Lifecycle completeness only; timing/placement/serving stay externally gated."""
+    assert spec['kind']=='native_eager_host_timing_v1'
+    output=Path(spec['output']);run=load(output/'run.json');cleanup=load(output/'cleanup.json')
+    assert run['protocol']=='matched_eager_worker_host_timing_v1'
+    assert run['status']=='complete_pending_independent_review'
+    assert run['job_id']==spec['job_id'] and run['gpu_uuid']==spec['gpu_uuid']
+    assert run['source_identity']==spec['source_identity']
+    assert type(run['actor_pid']) is int and run['actor_pid']>1
+    if actor_pid is not None:assert run['actor_pid']==actor_pid
+    assert not any(run.get(k) for k in ('error','engine_cleanup_error','green_cleanup_error'))
+    assert run['current_trial'] is None
+    assert run['clean_timing_qualified'] is False and run['serving_qualified'] is False
+    assert run['transfer_drain_qualified'] is False
+    assert all(run[k] is None for k in ('decoder_GPU_event_ms','end_to_end_goodput','primary_J_per_token'))
+    assert run['mode'] in ('pilot','comparison')
+    timed=3 if run['mode']=='pilot' else 10
+    assert type(run['warmup_trials']) is int and run['warmup_trials']==3
+    assert type(run['timed_trials']) is int and run['timed_trials']==timed
+    role=run['role'];assert role in ('stock','producer','consumer')
+    assert run['consumer_control'] in ('stock','green132','green112')
+    rows=run['trials'];assert len(rows)==2*(3+timed)
+    count=63 if role=='consumer' else 1
+    for index,row in enumerate(rows):
+        trial=index//2;warm=trial<3
+        assert row['trial']==trial and row['document_index']==index%2 and row['warmup'] is warm
+        assert row['status']=='exact_output_and_query_checks_passed'
+        value=row['calibration']
+        assert value['protocol']=='native_eager_B1C4096_host_step_calibration_v1'
+        assert value['status']=='exact_outputs_and_logical_queries_passed_external_gates_pending'
+        assert value['role']==role and value['request_id']==row['request_id'] and value['warmup'] is warm
+        assert value['prompt_tokens']==4096 and value['canonical_generated_tokens']==64
+        assert value['expected_role_outputs']==count and len(value['output_ids'])==count
+        assert value['active_call'] is None and value['engine_request_preemptions']==0
+        assert value['observer_present'] is warm
+        if warm:assert value['warmup_observer_closed'] is True and row['warmup_scheduler_rows']
+        else:assert 'warmup_scheduler_rows' not in row and 'warmup_observer_closed' not in value
+        assert value['clean_timing_qualified'] is False and value['serving_qualified'] is False
+        assert all(value[k] is None for k in ('decoder_GPU_event_ms','end_to_end_goodput','primary_J_per_token'))
+        steps=value['steps'];assert len(steps)==count
+        phases=['handoff_first_query']+['post_prompt_decode']*62 if role=='consumer' else ['prefill_and_first_token']
+        assert [s['phase'] for s in steps]==phases
+        for step in steps:
+            assert type(step['host_elapsed_ns']) is int and step['host_elapsed_ns']>0
+            assert type(step['start_unix_ns']) is int and type(step['end_unix_ns']) is int
+            assert step['start_unix_ns']<=step['end_unix_ns']<=row['completed_unix_ns']
+            assert step['logical_input_queries']==(1 if role=='consumer' else 4096)
+        assert len(value['post_prompt_decode_call_host_ms'])==(62 if role=='consumer' else 0)
+        assert value['post_prompt_decode_call_host_ms']==[s['host_elapsed_ns']/1e6 for s in steps if s['phase']=='post_prompt_decode']
+        if role=='consumer':
+            assert value['first_handoff_call_host_ms']==steps[0]['host_elapsed_ns']/1e6
+            assert value['producer_first_observation']['request_id']==row['request_id']
+        else:assert value['first_handoff_call_host_ms'] is None and value['producer_first_observation'] is None
+    assert len({r['request_id'] for r in rows})==len(rows)
+    if role!='stock':
+        assert run['native_buffers']['receive_store_entries']==0
+        assert run['native_buffers']['allocated_host_tensor_blocks']==0
+    assert cleanup['status']=='complete' and cleanup['distributed_initialized_after'] is False
+    assert not cleanup['errors']
+    stamp=run['cleanup_completed_unix_ns'];assert type(stamp) is int and stamp>0
+    assert all(row['completed_unix_ns']<=stamp for row in rows)
+    return stamp
+
+
+def host_timing_complete(output,synchronize):
+    spec=load(checked_path(os.environ[VARIABLE]))
+    assert spec['protocol']==PROTOCOL and spec['kind']=='native_eager_host_timing_v1'
+    assert str(Path(output).resolve())==spec['output']
+    completed=host_timing_outputs(spec,os.getpid())
+    started=time.time_ns();assert completed<=started
+    synchronize();ended=time.time_ns()
+    ready=dict(bindings(spec),actor_pid=os.getpid(),
+        actor_start_ticks=live_identity(os.getpid())['start_ticks'],
+        synchronize_started_unix_ns=started,synchronize_returned_unix_ns=ended,
+        files={name:sha(Path(output)/name) for name in completion_files(spec)})
+    atomic_new(checked_path(spec['ready']),ready)
+    await_ack(spec,ready)
