@@ -1,0 +1,39 @@
+test_bad_placement_prevents_GPU_pilot (test_owner.Owner) ... ok
+test_bounded_CPU_command_closes_external_log_and_receipt (test_owner.Owner) ... ok
+test_clock_rejected_pilot_prevents_unchanged_quantitative_retry (test_owner.Owner) ... ok
+test_closed_placement_then_pilot_then_full_cohort_keeps_admission_pending (test_owner.Owner) ... ok
+test_draft_batch_keeps_two_GPUs_and_never_submits (test_owner.Owner) ... ok
+test_driver_failure_is_retained_and_not_restarted (test_owner.Owner) ... ok
+test_early_driver_exit_with_live_writer_is_cleanup_failure (test_owner.Owner) ... ok
+test_no_GPU_library_imported (test_owner.Owner) ... ok
+test_nonzero_CPU_command_preserves_failure_without_restart (test_owner.Owner) ... ok
+test_owned_role_cleanup_uses_exact_job_session_source_and_command (test_owner.Owner) ... ERROR
+test_short_budget_runs_no_GPU_driver (test_owner.Owner) ... ok
+test_stale_metadata_does_not_kill_unrelated_live_process (test_owner.Owner) ... ok
+test_startup_failure_uses_new_root_and_records_limitation (test_owner.Owner) ... ok
+test_thermal_guard_recognizes_registered_clean_actor (test_owner.Owner) ... ok
+
+======================================================================
+ERROR: test_owned_role_cleanup_uses_exact_job_session_source_and_command (test_owner.Owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/owner_integration_preparation_17073275/test_owner.py", line 36, in test_owned_role_cleanup_uses_exact_job_session_source_and_command
+    result=m.stop_case_roles(base.parent,'CPU_job','CPU_source');self.assertTrue(result['cleanup_complete']);self.assertTrue(result['signalled']);self.assertEqual(result['remaining'],[])
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/owner_integration_preparation_17073275/private/clean_followup.py", line 110, in stop_case_roles
+    while alive() and time.monotonic()<until:time.sleep(.05)
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/owner_integration_preparation_17073275/private/clean_followup.py", line 99, in alive
+    actual=owned_candidate(pid,session,base,job,identity)
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/owner_integration_preparation_17073275/private/clean_followup.py", line 57, in owned_candidate
+    env=dict(p.decode(errors='replace').split('=',1) for p in (proc/'environ').read_bytes().split(b'\0') if b'=' in p)
+  File "/usr/lib64/python3.9/pathlib.py", line 1187, in read_bytes
+    with self.open(mode='rb') as f:
+  File "/usr/lib64/python3.9/pathlib.py", line 1180, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/usr/lib64/python3.9/pathlib.py", line 1038, in _opener
+    return self._accessor.open(self, flags, mode)
+PermissionError: [Errno 13] Permission denied: '/proc/3662594/environ'
+
+----------------------------------------------------------------------
+Ran 14 tests in 5.791s
+
+FAILED (errors=1)
