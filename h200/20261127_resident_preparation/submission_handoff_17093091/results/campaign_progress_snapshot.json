@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-13T13:54:16.919884+00:00",
+  "updated_utc": "2026-12-13T13:56:08.705532+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "closed_job_ids": [
@@ -60,7 +60,19 @@
       "id": "P0",
       "status": "partial",
       "reason": "Current resident stock/full/40SM pilot, all7decoder placement proofs and full64 dynamic/unchanged StaticCache exact reference passed; optimized Green graphs remain separately blocked",
-      "evidence": "h200/20261127_job16228671_priority/gpu0/results/resident_pilot_hf.json"
+      "evidence": "h200/20261127_job16228671_priority/gpu0/results/resident_pilot_hf.json",
+      "R50_eager_context_observations": {
+        "job_id": "17073275",
+        "all_three_terminal_reviews_passed": true,
+        "outer_callback_symptom_resolved": true,
+        "optimized_restriction_qualified": false,
+        "clean_timing_qualified": false,
+        "unattributed_launches_per_capture": {
+          "producer": 156,
+          "consumer": 2148
+        },
+        "report": "h200/20261127_resident_preparation/allocation_closeout_17073275/analysis/report.md"
+      }
     },
     {
       "id": "P1a",
@@ -373,10 +385,12 @@
         "clock_gate_relaxed": false
       },
       "active_attempt": {
-        "job_id": null,
-        "status": "await_bounded_compiler_attribution_prerequisite_and_current_physical_control",
-        "current_campaign_job": "16951498",
-        "scope": "Pending GPU0 compiler diagnostic is a prerequisite attempt, not a loaded producer/worker comparison. Further failure ends this compiler route; eligible fullGPU traffic/serving remains in scope."
+        "job_id": "17093091",
+        "status": "submitted_pending_clean_eager_worker_pilot",
+        "source_identity": "aa7f4c9c2f42f61357251acf6355829077d640f6331720e169cb62dcde148491",
+        "GPU_execution": false,
+        "clean_timing_qualified": false,
+        "serving_qualified": false
       },
       "next": "Preserve owner priority after current SM/traffic controls: versioned producer compute/packing/copy/synchronization/blocking timing and full-versus-restricted live worker. Reuse realKV functional proofs. Retain original5%clock gates and observed power limiting; no unchanged memory-conditioning retry or system clock/power change. Four/eight-device rows remain deferred.",
       "R42_32K_prerequisites": {
@@ -390,14 +404,30 @@
         "evidence": "h200/20261127_resident_preparation/allocation_closeout_17041196/results/comparison_review.json",
         "status": "terminal_functional_structural_reviewed_semantics_pending",
         "clean_timing_or_serving_qualified": false
+      },
+      "R50_intrusive_placement_prerequisite": {
+        "job_id": "17073275",
+        "status": "terminal_functional_module_and_exported_launch_context_observations_reviewed",
+        "arms": [
+          "stock",
+          "green132",
+          "green112"
+        ],
+        "requested_granted_consumer_SMs": [
+          132,
+          112
+        ],
+        "report": "h200/20261127_resident_preparation/allocation_closeout_17073275/analysis/report.md",
+        "clean_timing_qualified": false,
+        "serving_qualified": false
       }
     },
     {
       "id": "P4a",
       "status": "partial",
-      "reason": "Eight independently reviewed physical contrasts: whole/chunk256 at8192/16384/32704, whole/chunk1024 at8192/16384/32704, and whole/chunk4096 at8192/16384. Each is a separate three-pair device/source/history cohort. C32704/chunk4096 is pending job16951498. CleanTTFT, semantic attribution,1K/other missing cases and matched history controls remain unfinished; no crosscohort pooling.",
+      "reason": "Ten independently reviewed physical contrasts: C8192/C16384/C32704 x whole versus chunk256/1024/4096 (nine distinct cohorts), plus R50C1024whole/chunk256 (three paired acquisitions). These are separate device/source/history cohorts; no crosscohort pooling. CleanTTFT, semantic attribution, independent context/prefix/width sweeps, remaining short-context controls and matched clean histories remain unfinished.",
       "evidence": "h200/20261127_job16238357_priority/gpu1/results/prefill_CPU_review.json",
-      "next": "Reuse physical cohorts; producer/connector priority then remaining1024/4096chunk budgets, cleanTTFT and attribution; no crosscohort pooling.",
+      "next": "Reuse all ten qualified physical contrasts within original scopes. Current two-H200 priority is bounded clean full/restricted decoder pilot and producer/connector breakdown; remaining cleanTTFT, attribution, serving and short-context controls require their own gates. No repeat of accepted longer-context physical cohorts by default.",
       "R33_physical_prefill": {
         "job_id": "16616778",
         "context": 8192,
@@ -644,6 +674,20 @@
         "warmup_ticks": 64,
         "stop": "Parent thermal safety SIGTERM at86C, thermal_active true,reason32; intrinsic compiler failure not proven",
         "audit": "h200/20261127_resident_preparation/compiler_thermal_review_16951498/results/review.json"
+      },
+      "R50_complete1K_chunk256": {
+        "job_id": "17073275",
+        "context": 1024,
+        "conditions": [
+          "whole",
+          "chunk256"
+        ],
+        "independent_acquisitions_per_arm": 3,
+        "captures": 6,
+        "qualified_physical_totals": true,
+        "ordinary_TTFT_qualified": false,
+        "achieved_HBM_GB_s": null,
+        "review": "h200/20261127_resident_preparation/allocation_closeout_17073275/evidence/prefill1K_terminal_review_17073275/results/review.json"
       }
     },
     {
@@ -4402,5 +4446,6 @@
     "job_id": "17093091",
     "submitted": true,
     "GPU_execution": false
-  }
+  },
+  "latest_family_metadata_reconciliation": "R50accepted1KphysicalandR51pendingcleanworker; no new GPUevidence from metadata update"
 }
