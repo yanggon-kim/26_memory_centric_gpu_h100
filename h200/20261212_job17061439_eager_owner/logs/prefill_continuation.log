@@ -1,0 +1,18 @@
+START inventory
+END inventory complete 3.53
+START P4a_prefill_c1024_smoke
+END P4a_prefill_c1024_smoke complete 77.68
+START P4a_prefill_c1024_smoke_hf
+END P4a_prefill_c1024_smoke_hf complete 43.78
+START P4a_prefill_c1024_a0_whole
+END P4a_prefill_c1024_a0_whole complete 86.71
+Traceback (most recent call last):
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/eager_module_launch_preparation_17041196/candidate/prefill1k.py", line 270, in <module>
+    main(parser.parse_args().root)
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/eager_module_launch_preparation_17041196/candidate/prefill1k.py", line 170, in main
+    outcome.update(capture(worker,1024))
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/eager_module_launch_preparation_17041196/candidate/prefill1k.py", line 247, in capture
+    imported=cpu_import(worker,label+'_import',[worker.cuda/'bin/ncu','--import',actual_report,'--page','raw','--print-units','base','--csv'],timeout=180)
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/eager_module_launch_preparation_17041196/candidate/prefill1k.py", line 35, in cpu_import
+    private_driver_sha256=hashlib.sha256(SOURCE_AT_IMPORT).hexdigest())
+NameError: name 'hashlib' is not defined
