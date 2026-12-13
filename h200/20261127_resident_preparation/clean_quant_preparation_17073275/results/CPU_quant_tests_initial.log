@@ -1,0 +1,27 @@
+test_clock_rejected_incomplete_or_pilot_sample_reuse_is_rejected (test_quant.Quant) ... ok
+test_complete_fixed_cohort_three_process_acquisitions_checkpointed (test_quant.Quant) ... ok
+test_full_controls_bracket_cut_in_every_fresh_acquisition (test_quant.Quant) ... ok
+test_mutated_pilot_input_and_oversized_bounds_rejected (test_quant.Quant) ... ok
+test_no_GPU_library_imported (test_quant.Quant) ... ok
+test_pilot_actor_source_engine_or_transport_change_rejected (test_quant.Quant) ... FAIL
+test_preemption_like_failure_keeps_complete_acquisition_and_partial_arm (test_quant.Quant) ... ok
+test_producer_controls_have_same_fixed_counts_and_no_green_cut (test_quant.Quant) ... ok
+test_runtime_admission_counts_26_requests_and_all_three_acquisitions (test_quant.Quant) ... ok
+test_short_allocation_does_not_start_a_partial_comparison (test_quant.Quant) ... ok
+
+======================================================================
+FAIL: test_pilot_actor_source_engine_or_transport_change_rejected (test_quant.Quant)
+----------------------------------------------------------------------
+AssertionError: pilot numerical actor/reader changed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/clean_quant_preparation_17073275/test_quant.py", line 57, in test_pilot_actor_source_engine_or_transport_change_rejected
+    with self.assertRaisesRegex(AssertionError,'source'):m.runtime_admission(reviewed,'decoder_full_vs_restricted',changed,target)
+AssertionError: "source" does not match "pilot numerical actor/reader changed"
+
+----------------------------------------------------------------------
+Ran 10 tests in 3.937s
+
+FAILED (failures=1)
