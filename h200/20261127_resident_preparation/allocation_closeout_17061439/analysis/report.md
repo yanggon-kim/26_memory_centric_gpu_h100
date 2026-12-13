@@ -7,3 +7,5 @@ FreshC1024 whole/chunk256 physical continuation passed smoke/full64dynamic+uncha
 All23initial evidence-unit archives strictly verified. Original345numerical/5private source bytes were preserved and sealed. An inactive explicit-protocol outer-forward repair passes9actualTorchCPU checks; the missing-import/exception-recording repair passes3realCPUprocess checks. Reader-only source/descriptor path repairs pass33CPUguards, and all failed reader attempts are retained. Final review/archive proof publication is in progress.
 
 Next: preserve all original failure labels; pull at safe boundary, source-version and validate the repaired launch and protocol-v2 reader, then submit the next sequential2H200job. Continue fresh1Kphysical pairs and full eligible campaign. Exact next repository command after closeout publication: `git pull --ff-only`.
+
+Final closeout:36underlying evidence units strictly sealed, including all9terminal review attempts and exact reader repair source. No full semantic or complete1Kphysical comparison admitted. The closeout itself will be sealed only after this final publication closes.
