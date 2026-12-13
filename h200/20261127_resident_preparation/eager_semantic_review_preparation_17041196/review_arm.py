@@ -305,7 +305,8 @@ def review(parent,owner,job,declaration_path,arm,closure_path=None):
             process=inputs.read(base/'results/processes/native_distinct_finite.json')
             assert gate['actor_pid']==process['monitor']['completion_boundary']['actor_pid']
             timeline=read_timeline(Path(export['database']),gate['actor_pid'],'eager_worker_client_and_drain:'+role)
-            semantic=semantic_reader.read(base,session,pair,role,actual,inputs,timeline)
+            semantic=semantic_reader.read(base,sessions[role],pair,role,actual,inputs,timeline,
+                normalized_requests=descriptors[role]['requests'])
             contexts=sorted({r.get('greenContextId') or 0 for r in timeline['selected_kernels']})
             profiles[role]=dict(semantic_launch_review=semantic,export=export,actor_pid=gate['actor_pid'],captured_green_context_ids=contexts,
                 correlated_kernel_count=timeline['selected_launch_correlated_kernel_records'],

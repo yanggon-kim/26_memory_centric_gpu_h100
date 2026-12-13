@@ -49,9 +49,9 @@ def correlate(events,ranges,kernels):
         scope='Module callback/launch observations only; outside-model sampler/transport work stays unmatched. No callback GPU-time containment inference.')
 
 
-def read(base,session,pair,role,files,inputs,timeline):
-    helper_path=Path(session['frozen_source_root'])/'scripts/h200_finite_eager_semantics.py'
-    assert hashlib.sha256(helper_path.read_bytes()).hexdigest()==files['scripts/h200_finite_eager_semantics.py']
+def read(base,session,pair,role,files,inputs,timeline,*,normalized_requests):
+    helper_path=base/'environment/source_snapshots'/(files['scripts/h200_finite_eager_semantics.py']+'.py')
+    assert hashlib.sha256(inputs.data(helper_path)).hexdigest()==files['scripts/h200_finite_eager_semantics.py']
     helper=module(helper_path)
     gate=inputs.read(base/'runs/finite/eager_worker_capture_gate.json')
     path=base/'runs/finite/finite_semantic_modules.json';data=inputs.read(path)
@@ -60,7 +60,8 @@ def read(base,session,pair,role,files,inputs,timeline):
     assert data['protocol']==pair['finite_semantic_protocol']==helper.PROTOCOL
     assert data['actor_pid']==timeline['actor_pid']==gate['actor_pid']
     assert data['role']==role and data['status']=='closed_callbacks_external_trace_review_pending'
-    assert data['capture_descriptor']==helper.descriptor(role,pair['requests'])
+    assert [r['id'] for r in normalized_requests]==[r['id'] for r in pair['requests']]
+    assert data['capture_descriptor']==helper.descriptor(role,normalized_requests)
     collector=data['collector'];installation=data['installation']
     assert installation['actor_pid']==data['actor_pid'] and installation['bindings']==collector['bindings']
     assert collector['finite_protocol']==helper.PROTOCOL and collector['hooks_removed'] is True
