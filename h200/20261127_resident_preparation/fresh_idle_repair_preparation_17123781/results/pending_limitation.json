@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-14T12:15:01.714211+00:00",
+  "case": "17123781_fresh_case_idle_initialization",
+  "evidence": [
+    "h200/20261214_job17123781_prefill1K_controls_budget1024/results/worker_outcome.json",
+    "h200/20261214_job17123781_prefill1K_controls_budget4096/results/worker_outcome.json"
+  ],
+  "limitation": "Both fresh private controllers call own_idle before any supervised child creates results/current_process.json. Worker.__init__ creates no lifecycle record. Both fail before inventory/smoke/reference/profile; no physical measurement captured.",
+  "consequence": "Both 1K whole/chunk1024 and whole/chunk4096 comparisons remain unfinished; no GPU performance, physical traffic or serving conclusion.",
+  "attempted_remedy": "Preserved submitted source and failed roots. In a distinct unactivated private candidate, move the same strict own_idle check after supervised inventory has produced an actual closed process/monitor and ten-second idle record. No synthetic idle receipt, no missing-record acceptance, no canonical numerical changes.",
+  "resume_condition": "Fresh-directory entry regression and rejection tests, then safe source handoff after current parent/publishers terminal and strict archive verification. Fresh source-bound cohort on explicitly allocated GPUs only.",
+  "files": {
+    "prefill1024.py": {
+      "original_sha256": "a0b583163767d92f291893079a153e0e000d3b6294bdbcb31a8c9958f2bcd1e1",
+      "candidate_sha256": "e3c0fbcd0d06bba30e2b27d14e87c31127055a8319b67b28ae10016ab96dbd7d"
+    },
+    "prefill4096.py": {
+      "original_sha256": "999dc4ce96f13b1cf34097673e6c330345844a767e3bb6b99404c1138e1a5e39",
+      "candidate_sha256": "8139fb5ba5c186352933450d5e470c2d1dbcccdf1e75d3835ba97c8ff7e2affd"
+    }
+  },
+  "status": "proposal_not_activated_no_GPU"
+}

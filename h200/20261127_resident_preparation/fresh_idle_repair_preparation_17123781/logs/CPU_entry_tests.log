@@ -1,0 +1,41 @@
+test_fresh_1024_main_establishes_lifecycle_through_inventory (__main__.FreshEntry) ... ok
+test_fresh_4096_main_establishes_lifecycle_through_inventory (__main__.FreshEntry) ... ok
+test_inventory_failure_prevents_capture_both_drivers (__main__.FreshEntry) ... ok
+test_live_prior_group_and_device_process_are_still_rejected (__main__.FreshEntry) ... ERROR
+test_missing_record_is_still_rejected (__main__.FreshEntry) ... ERROR
+test_nonidle_inventory_record_prevents_capture_both_drivers (__main__.FreshEntry) ... ERROR
+
+======================================================================
+ERROR: test_live_prior_group_and_device_process_are_still_rejected (__main__.FreshEntry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/fresh_idle_repair_preparation_17123781/test_fresh_entry.py", line 147, in test_live_prior_group_and_device_process_are_still_rejected
+    module.own_idle(SimpleNamespace(root=root, uuid='GPU-owned'))
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/fresh_idle_repair_preparation_17123781/candidate/prefill1024.py", line 97, in own_idle
+    import pynvml as nv
+ModuleNotFoundError: No module named 'pynvml'
+
+======================================================================
+ERROR: test_missing_record_is_still_rejected (__main__.FreshEntry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/fresh_idle_repair_preparation_17123781/test_fresh_entry.py", line 134, in test_missing_record_is_still_rejected
+    module.own_idle(SimpleNamespace(root=Path(temporary), uuid='GPU-owned'))
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/fresh_idle_repair_preparation_17123781/candidate/prefill1024.py", line 97, in own_idle
+    import pynvml as nv
+ModuleNotFoundError: No module named 'pynvml'
+
+======================================================================
+ERROR: test_nonidle_inventory_record_prevents_capture_both_drivers (__main__.FreshEntry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/fresh_idle_repair_preparation_17123781/test_fresh_entry.py", line 127, in test_nonidle_inventory_record_prevents_capture_both_drivers
+    module.own_idle(SimpleNamespace(root=root, uuid='GPU-owned'))
+  File "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/fresh_idle_repair_preparation_17123781/candidate/prefill1024.py", line 97, in own_idle
+    import pynvml as nv
+ModuleNotFoundError: No module named 'pynvml'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.670s
+
+FAILED (errors=3)
