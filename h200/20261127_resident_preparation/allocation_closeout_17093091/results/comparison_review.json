@@ -1,0 +1,194 @@
+{
+  "job_id": "17093091",
+  "allocation": {
+    "observed_utc": "2026-12-14T03:17:22.203560+00:00",
+    "command": [
+      "timeout",
+      "25s",
+      "sacct",
+      "-n",
+      "-P",
+      "-j",
+      "17093091",
+      "--format=JobIDRaw,State,ExitCode,Start,End,ElapsedRaw,AllocTRES"
+    ],
+    "returncode": 0,
+    "stdout": "17093091|COMPLETED|0:0|2026-12-14T02:36:21|2026-12-14T03:14:38|2297|billing=104762,cpu=16,gres/gpu:h200=2,gres/gpu=2,mem=392G,node=1\n17093091.batch|COMPLETED|0:0|2026-12-14T02:36:21|2026-12-14T03:14:38|2297|cpu=16,gres/gpu:h200=2,gres/gpu=2,mem=392G,node=1\n17093091.extern|COMPLETED|0:0|2026-12-14T02:36:21|2026-12-14T03:14:38|2297|billing=104762,cpu=16,gres/gpu:h200=2,gres/gpu=2,mem=392G,node=1\n17093091.0|COMPLETED|0:0|2026-12-14T02:37:25|2026-12-14T03:14:38|2233|cpu=16,gres/gpu:h200=2,gres/gpu=2,mem=392G,node=1\n",
+    "stderr": "",
+    "all_four_rows_terminal": true,
+    "job_id": "17093091",
+    "elapsed_s": 2297,
+    "allocated_GPU_hours": 1.2761111111111112,
+    "preempted": false,
+    "scope": "Scheduler terminal accounting only, not scientific admission."
+  },
+  "source_identity": "aa7f4c9c2f42f61357251acf6355829077d640f6331720e169cb62dcde148491",
+  "source_files": 353,
+  "private_files": 5,
+  "submitted_commit": "dc0a8f678f32a50f4449acfd61320c3349d264e2",
+  "actual_freeze_commit": "7587369a214c0c2a37b45625f7bb39084e63bcb1",
+  "terminal_functional_reviews": [
+    {
+      "arm": "stock",
+      "review": "h200/20261127_resident_preparation/eager_terminal_review_17093091_stock/results/review.json",
+      "sha256": "cb5821492686d42dd457664fdb1ad9af878cb7b87fe3dcb1b298e51b06ec7363",
+      "status": "terminal_353_source_functional_module_and_launch_observations_reviewed"
+    },
+    {
+      "arm": "green132",
+      "review": "h200/20261127_resident_preparation/eager_terminal_review_17093091_green132/results/review.json",
+      "sha256": "25f9c7fe24f9d239be326c228ee5513b841e383b72f8c97c019bdbbefed2f79e",
+      "status": "terminal_353_source_functional_module_and_launch_observations_reviewed"
+    },
+    {
+      "arm": "green112",
+      "review": "h200/20261127_resident_preparation/eager_terminal_review_17093091_green112/results/review.json",
+      "sha256": "3dabbec316e96da3b02059e1f3bb53502f73ecb0781431bbecf44b1a86d01554",
+      "status": "terminal_353_source_functional_module_and_launch_observations_reviewed"
+    }
+  ],
+  "pilot_capture_complete_correct_after_explicit_reader_correction": true,
+  "pilot_clock_gate": false,
+  "pilot_runtime_gate": true,
+  "pilot_rows": [
+    {
+      "arm": "green132",
+      "role": "producer",
+      "clock": {
+        "passed": false,
+        "clocks": {
+          "sm_clock_mhz": {
+            "minimum": 1320,
+            "maximum": 1980,
+            "max_min_ratio": 1.5,
+            "samples": 68
+          },
+          "memory_clock_mhz": {
+            "minimum": 3201,
+            "maximum": 3201,
+            "max_min_ratio": 1.0,
+            "samples": 68
+          }
+        },
+        "reason": "predeclared <=5% clock envelope; all trials retained"
+      },
+      "runtime_budget": {
+        "timeout_s": 252,
+        "within_actor900second_watchdog": true,
+        "observed_process_s": 150.06667757034302,
+        "observed_initialization_warmup_other_s": 139.00343280734302,
+        "slowest_timed_request_s": 1.923808327,
+        "future_timed_requests": 20,
+        "future_warmup_requests": 6,
+        "pilot_samples_in_performance_estimator": 0,
+        "scope": "Lifecycle budget only for26requests across2documents; no latency/goodput prediction or qualification."
+      }
+    },
+    {
+      "arm": "green132",
+      "role": "consumer",
+      "clock": {
+        "passed": true,
+        "clocks": {
+          "sm_clock_mhz": {
+            "minimum": 1980,
+            "maximum": 1980,
+            "max_min_ratio": 1.0,
+            "samples": 168
+          },
+          "memory_clock_mhz": {
+            "minimum": 3201,
+            "maximum": 3201,
+            "max_min_ratio": 1.0,
+            "samples": 168
+          }
+        },
+        "reason": "predeclared <=5% clock envelope; all trials retained"
+      },
+      "runtime_budget": {
+        "timeout_s": 254,
+        "within_actor900second_watchdog": true,
+        "observed_process_s": 152.29454851150513,
+        "observed_initialization_warmup_other_s": 141.38152654050512,
+        "slowest_timed_request_s": 1.881760501,
+        "future_timed_requests": 20,
+        "future_warmup_requests": 6,
+        "pilot_samples_in_performance_estimator": 0,
+        "scope": "Lifecycle budget only for26requests across2documents; no latency/goodput prediction or qualification."
+      }
+    },
+    {
+      "arm": "green112",
+      "role": "producer",
+      "clock": {
+        "passed": false,
+        "clocks": {
+          "sm_clock_mhz": {
+            "minimum": 1320,
+            "maximum": 1980,
+            "max_min_ratio": 1.5,
+            "samples": 66
+          },
+          "memory_clock_mhz": {
+            "minimum": 3201,
+            "maximum": 3201,
+            "max_min_ratio": 1.0,
+            "samples": 66
+          }
+        },
+        "reason": "predeclared <=5% clock envelope; all trials retained"
+      },
+      "runtime_budget": {
+        "timeout_s": 344,
+        "within_actor900second_watchdog": true,
+        "observed_process_s": 222.97134041786194,
+        "observed_initialization_warmup_other_s": 211.60561118486194,
+        "slowest_timed_request_s": 1.957216697,
+        "future_timed_requests": 20,
+        "future_warmup_requests": 6,
+        "pilot_samples_in_performance_estimator": 0,
+        "scope": "Lifecycle budget only for26requests across2documents; no latency/goodput prediction or qualification."
+      }
+    },
+    {
+      "arm": "green112",
+      "role": "consumer",
+      "clock": {
+        "passed": true,
+        "clocks": {
+          "sm_clock_mhz": {
+            "minimum": 1980,
+            "maximum": 1980,
+            "max_min_ratio": 1.0,
+            "samples": 172
+          },
+          "memory_clock_mhz": {
+            "minimum": 3201,
+            "maximum": 3201,
+            "max_min_ratio": 1.0,
+            "samples": 172
+          }
+        },
+        "reason": "predeclared <=5% clock envelope; all trials retained"
+      },
+      "runtime_budget": {
+        "timeout_s": 346,
+        "within_actor900second_watchdog": true,
+        "observed_process_s": 225.16949343681335,
+        "observed_initialization_warmup_other_s": 214.02164498581334,
+        "slowest_timed_request_s": 1.916544014,
+        "future_timed_requests": 20,
+        "future_warmup_requests": 6,
+        "pilot_samples_in_performance_estimator": 0,
+        "scope": "Lifecycle budget only for26requests across2documents; no latency/goodput prediction or qualification."
+      }
+    }
+  ],
+  "fixed_cohort_launched": false,
+  "clean_timing_qualified": false,
+  "serving_qualified": false,
+  "primary_J_per_token": null,
+  "qualified_scientific_coverage_estimate_percent": 35,
+  "scope": "Terminal functional-placement observations plus clock-rejected clean-host pilot, no optimized restriction, latency-ratio, producer penalty or loaded serving qualification.",
+  "next_required": "Seal and publish all new terminal/review/source/observer evidence before ff-onlypull or source promotion. Do not repeat rejected pilot unchanged. Prepare a distinct timing-scope repair with unchanged5%clock criterion or eligible full-GPU traffic/scheduling comparison."
+}
