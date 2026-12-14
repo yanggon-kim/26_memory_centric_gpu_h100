@@ -1,0 +1,61 @@
+{
+  "observed_utc": "2026-12-14T02:57:47.876070+00:00",
+  "job_id": "17093091",
+  "arm": "stock",
+  "rows": [
+    {
+      "role": "producer",
+      "log": "h200/20261213_job17093091_native_functional_c4096_eagerref_finite_eager_workers/eager_worker_stock/pair/producer/logs/native_distinct_finite.log",
+      "sha256": "90c126a09c03e16bc93572412f82022051e302bf48fbc12edfe348a3996b04ff",
+      "warnings": {
+        "threshold_pool": {
+          "count": 0,
+          "first_snippet": null
+        },
+        "block_count": {
+          "count": 0,
+          "first_snippet": null
+        },
+        "JIT": {
+          "count": 1,
+          "first_snippet": "WARNING 12-13 21:53:53 [jit_monitor.py:103] Triton kernel JIT compilation during inference: _compute_slot_mapping_kernel. This causes a latency spike; consider extending warmup to cover this shape/config."
+        }
+      }
+    },
+    {
+      "role": "consumer",
+      "log": "h200/20261213_job17093091_native_functional_c4096_eagerref_finite_eager_workers/eager_worker_stock/pair/consumer/logs/native_distinct_finite.log",
+      "sha256": "2a6d27e68511752f85928e437b5ac240aa75c637c297023b72485899d1943f4e",
+      "warnings": {
+        "threshold_pool": {
+          "count": 33,
+          "first_snippet": "WARNING 12-13 21:53:54 [p2p_nccl_engine.py:410] \ud83d\udd34[PUT]Recv Tensor, Out Of Threshold, 127.0.0.1:46329\ud83d\udc48127.0.0.1:38933, data:{'cmd': 'PUT', 'tensor_id': 'h200_distinct_17093091_1797216684252717230_0___prefill_addr_127.0.0.1:38933___decode_addr_127.0.0.1:46329#model.layers.59.self_attn.attn', 'shape': [2, 256, 16, 8, 128], 'dtype': 'bfloat16'}, addr:23323283030016"
+        },
+        "block_count": {
+          "count": 128,
+          "first_snippet": "WARNING 12-13 21:53:56 [p2p_nccl_connector.py:187] \ud83d\udea7kv_cache does not match, block_ids:257, num_block:256, request_id:h200_distinct_17093091_1797216684252717230_0___prefill_addr_127.0.0.1:38933___decode_addr_127.0.0.1:46329"
+        },
+        "JIT": {
+          "count": 1,
+          "first_snippet": "WARNING 12-13 21:53:56 [jit_monitor.py:103] Triton kernel JIT compilation during inference: _compute_slot_mapping_kernel. This causes a latency spike; consider extending warmup to cover this shape/config."
+        }
+      }
+    }
+  ],
+  "installed_package_source": {
+    "p2p_nccl_engine.py": {
+      "path": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/p2p/p2p_nccl_engine.py",
+      "sha256": "bcbb73c586bc82d51c84e89e6b0dca9dc2354fa7a48856c1ae3a9f7dc45fd17a"
+    },
+    "p2p_nccl_connector.py": {
+      "path": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/p2p/p2p_nccl_connector.py",
+      "sha256": "13e2e1b5baa8cd503c68a0729fe50124ee36d41320b63c94335bd7d0e04266a9"
+    },
+    "tensor_memory_pool.py": {
+      "path": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/vllm/distributed/kv_transfer/kv_connector/v1/p2p/tensor_memory_pool.py",
+      "sha256": "03698c4c5289d73058128d203e17b5ebafa6b354bf80068be19b3db542cc6d37"
+    }
+  },
+  "source_interpretation": "Matching installed package code routes threshold warnings through TensorMemoryPool.store_tensor, which copies CUDA tensors to pinned host memory, and load_tensor copies them back. This is a code-based interpretation; exact physical host/link bytes/timing remain unmeasured. Actor recorded PUT_ASYNC,1e9-byte GPU staging threshold,32GiB host pool and8configured NCCL channels. No settings changed.",
+  "scope": "Warnings preserved; parent functional artifact check passed, independent full functional/terminal/archive review pending. No harmless-warning assumption or clean timing/serving admission."
+}
