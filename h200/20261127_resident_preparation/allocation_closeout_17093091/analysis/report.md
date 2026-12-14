@@ -29,3 +29,7 @@ python3 -B h200/20261127_resident_preparation/reader_repair_17093091/review.py
 Those one-shot commands preserve output roots and therefore require fresh output destinations for a later reproduction; do not overwrite retained reviews. The registered functional reader CLI supports explicit --output-root for each arm.
 
 Qualified scientific coverage remains approximately35%, with no entire priority family complete. Next: finish strict source/review/observer seals and publication, then safe ff-onlypull. Preserve the clock-rejected pilot and choose a distinct bounded timing-scope repair or the highest eligible full-GPU traffic/scheduling contrast; no unchanged pilot retry. Four/eight-GPU and optionalTP rows remain deferred. All expanded producer/connector long-context and loaded serving cases remain in scope.
+
+## Strict archive handback
+
+All23underlying owner, functional, pilot, source, reviewer, observer and stopped-publisher units passed destination SHA, every-member and exact live-tree equality. See results/underlying_archives.json. The closeout itself remains open until this final metadata is published and sealed. Comparison publication verified remote commit1f72c68acfaaca63c523db4377b47c0bbb9e1f7f.
