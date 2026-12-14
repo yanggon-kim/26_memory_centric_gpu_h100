@@ -1,5 +1,5 @@
 {
-  "status": "preparing",
+  "status": "partial_cases_terminal_review_pending",
   "job_id": "17123781",
   "numerical_identity": "7f25c1bd412a3797312db9b7035281a1c1963086cb05e0fbbede160c25969750",
   "plan": [
@@ -26,5 +26,55 @@
   ],
   "performance_qualified": false,
   "serving_qualified": false,
-  "primary_J_per_token": null
+  "primary_J_per_token": null,
+  "children": [
+    {
+      "root": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261214_job17123781_prefill1K_controls_budget1024",
+      "budget": 1024,
+      "exit_code": 1
+    },
+    {
+      "root": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261214_job17123781_prefill1K_controls_budget4096",
+      "budget": 4096,
+      "exit_code": 1
+    }
+  ],
+  "children_cleanup": [
+    {
+      "root": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261214_job17123781_prefill1K_controls_budget1024",
+      "exit_code": 1,
+      "cleanup": {
+        "pgid": 3056359,
+        "initial_live_pids": [],
+        "signals": [],
+        "remaining_live_pids": [],
+        "cleanup_complete": true,
+        "launcher_returncode": 1,
+        "scope": "Live owned process group stopped before log hashing; not GPU qualification"
+      }
+    },
+    {
+      "root": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261214_job17123781_prefill1K_controls_budget4096",
+      "exit_code": 1,
+      "cleanup": {
+        "pgid": 3056363,
+        "initial_live_pids": [],
+        "signals": [],
+        "remaining_live_pids": [],
+        "cleanup_complete": true,
+        "launcher_returncode": 1,
+        "scope": "Live owned process group stopped before log hashing; not GPU qualification"
+      }
+    }
+  ],
+  "publication_evidence": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261214_job17123781_prefill1K_controls_publication_evidence",
+  "publication_evidence_sha256": "b7557dce43109ba6397c2ef7d7bae7a551cbcd846283e55533bd7dc3ee6ca716",
+  "closed_publisher_roots": [
+    {
+      "root": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261214_job17123781_prefill1K_controls_publisher_001",
+      "receipt": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261214_job17123781_prefill1K_controls_publisher_001/results/publication.json",
+      "checkpoint_root": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261214_job17123781_prefill1K_controls"
+    }
+  ],
+  "next_required": "Terminal/source/process/monitor/reference/replay/counter and strict archive review. Retain every partial arm; no exit-status performance admission."
 }
