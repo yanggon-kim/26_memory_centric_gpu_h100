@@ -988,3 +988,15 @@ Timestamp-only reanalysis of all12timed producer windows finds9–10NVML samples
 Original clock rejection and all raw samples are unchanged. This diagnosis supplies no replacement clock qualification, latency ratio, normalization, energy or serving conclusion; sampling can miss transients. Dropping after-endpoints would not repair the observed in-call variation. No unchanged producer/worker pilot is eligible for quantitative retry. Any future conditioning or timing-scope change needs a distinct predeclared source/configuration and bounded on-device pilot under the original applicable clock gates. The pending job17123781continues the eligible full-GPU physical controls; its source and queue are untouched.
 | 2026-12-14T12:12:35.968950+00:00 h200/20261214_job17123781_prefill1K_controls_budget1024 prefill1K1024_continuation | FileNotFoundError(2, 'No such file or directory'); evidence: results/worker_outcome.json; logs; runs | No claim beyond the recorded qualified scope. | Fresh child/session, exact UUIDs/source, strict full64reference, closed process monitors, thermal guard and protected budget | open; resume: Review actual failed stage before a distinct repair; retain completed arms without crossUUID pooling |
 | 2026-12-14T12:12:36.103550+00:00 h200/20261214_job17123781_prefill1K_controls_budget4096 prefill1K4096_continuation | FileNotFoundError(2, 'No such file or directory'); evidence: results/worker_outcome.json; logs; runs | No claim beyond the recorded qualified scope. | Fresh child/session, exact UUIDs/source, strict full64reference, closed process monitors, thermal guard and protected budget | open; resume: Review actual failed stage before a distinct repair; retain completed arms without crossUUID pooling |
+
+## Job17123781 fresh-case idle admission failure
+
+Both fresh private controllers call own_idle before any supervised child creates results/current_process.json. Worker.__init__ creates no lifecycle record. Both fail before inventory/smoke/reference/profile; no physical measurement captured.
+
+Evidence: h200/20261214_job17123781_prefill1K_controls_budget1024/results/worker_outcome.json, h200/20261214_job17123781_prefill1K_controls_budget4096/results/worker_outcome.json.
+
+Consequence: Both 1K whole/chunk1024 and whole/chunk4096 comparisons remain unfinished; no GPU performance, physical traffic or serving conclusion.
+
+Tried: Preserved submitted source and failed roots. In a distinct unactivated private candidate, move the same strict own_idle check after supervised inventory has produced an actual closed process/monitor and ten-second idle record. No synthetic idle receipt, no missing-record acceptance, no canonical numerical changes.
+
+Resume: Fresh-directory entry regression and rejection tests, then safe source handoff after current parent/publishers terminal and strict archive verification. Fresh source-bound cohort on explicitly allocated GPUs only.
