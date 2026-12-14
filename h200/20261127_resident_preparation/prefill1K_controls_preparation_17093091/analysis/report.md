@@ -1,0 +1,15 @@
+# Next1Kphysical-control preparation
+
+Two independent1Kwhole/chunk1024and whole/chunk4096cohorts,3acquisitions per arm, one allocatedUUIDper contrast. Budgets equal/exceed1Kso both can be single-step null controls. No cleanTTFT/BW/serving/energy or cross-device pooling. Max2hours/min1hour30minutes,20minute closeout reserve; each case retains fresh full64dualHF, original outputs, warmups, app-replay/prefix/source/monitor/isolation/thermal checks.
+
+The private owner uses closed external publisher roots and guarded process cleanup. Four allowlist extensions are separately retained under numerical/; current canonical sources remain unchanged at this proposal step.11CPU checks pass; no GPUorSlurm execution has occurred. The old353source epoch and all terminal reviews are preserved and sealed. After promotion, old terminal reviews require their archived source epoch rather than the new live map.
+
+## Next1K1024/4096controls after job17093091: explicit adapter and source-boundary prerequisites
+
+The canonical source353still excludes1Kfrom the1024/4096native/replay allowlists. Four previously versioned one-line context extensions are copied into h200/20261127_resident_preparation/prefill1K_controls_preparation_17093091/numerical;11CPU owner/resource/source/counter/replay rejection checks pass. They remain a new source proposal until explicit promotion/activation. Fresh on-device smoke/full64dualHF, executed one-step/query proof and all3physical acquisition pairs remain mandatory; CPU fixtures are not GPU evidence. The initial git pull --ff-only refused the existing unstaged work because local pull.rebase was enabled; no results were stashed, reset or removed. Bounded recovery git --no-optional-locks -c pull.rebase=false pull --ff-only passed and reported already up to date. Both command receipts are retained in the same preparation. Resume after exact source/declaration publication, live scheduler and allocatedGPU/deadline gates. No new GPUjob has been submitted by this preparation.
+
+##1Kcontrols adapter prerequisite resolved at source boundary
+
+After all four prior Slurm rows were terminal and31closed evidence units passed strict archive verification, the four context1024allowlist extensions were activated under numerical identity7f25c1bd412a3797312db9b7035281a1c1963086cb05e0fbbede160c25969750. Source353file count remains unchanged; six separately pinned private orchestration files govern the next job. All11CPU owner/resource/source/counter/replay rejection checks and the actual source-only entrypoint guard pass. No GPUwork or new Slurm submission has occurred. Fresh allocatedUUID/runtime/deadline, full64dualHF, actual one-step/prefix/replay and3physical acquisition pairs remain required; this resolves the missing adapter source prerequisite only. Evidence: h200/20261127_resident_preparation/prefill1K_controls_preparation_17093091/results/activation_attempt.json.
+
+Next protected sequence: publish the exact canonical353/six-private map, run submit.py --check-only, then one submit.py invocation. Pending jobs are not measurements. Old terminal353reviews remain bound to their archivedaa7source epoch.
