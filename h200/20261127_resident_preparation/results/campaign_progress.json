@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-15T03:30:08.395743+00:00",
+  "updated_utc": "2026-12-15T03:35:48.800365+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "closed_job_ids": [
@@ -349,7 +349,7 @@
     {
       "id": "P3b",
       "status": "partial",
-      "reason": "RealKV two-request/full64 and metadata-only functional proofs are retained. R31 stock/native/stock producer pilot had correct outputs but original clock-envelope rejection; sealed parent samples independently show software power-cap flags in all18 windows. Clean producer penalty, layer/connector timing attribution, full/restricted live-worker, capacity and loaded goodput remain unresolved.",
+      "reason": "RealKV two-request/full64 and metadata-only functional proofs are retained. R31 stock/native/stock producer pilot had correct outputs but original clock-envelope rejection; sealed parent samples independently show software power-cap flags in all18 windows. Clean producer penalty, layer/connector timing attribution, full/restricted live-worker, capacity and loaded goodput remain unresolved. R51 also closed: functional realKV/placement prerequisites retained, but producer samples vary inside measured calls and reject the unchanged5%clock gate. No clean worker timing or serving result is admitted.",
       "evidence": "h200/20261127_resident_preparation/results/functional_and_quant_admission_verification_16295410.json",
       "current_native_functional_evidence": {
         "status": "external_functional_review_passed",
@@ -388,12 +388,10 @@
         "clock_gate_relaxed": false
       },
       "active_attempt": {
-        "job_id": "17093091",
-        "status": "submitted_pending_clean_eager_worker_pilot",
-        "source_identity": "aa7f4c9c2f42f61357251acf6355829077d640f6331720e169cb62dcde148491",
-        "GPU_execution": false,
-        "clean_timing_qualified": false,
-        "serving_qualified": false
+        "job_id": null,
+        "status": "await_current_physical_control_then_distinct_bounded_repair",
+        "current_campaign_job": "17172525",
+        "scope": "Current allocation request is for one-device physical traffic, not a producer/consumer timing or serving acquisition."
       },
       "next": "Preserve owner priority after current SM/traffic controls: versioned producer compute/packing/copy/synchronization/blocking timing and full-versus-restricted live worker. Reuse realKV functional proofs. Retain original5%clock gates and observed power limiting; no unchanged memory-conditioning retry or system clock/power change. Four/eight-device rows remain deferred.",
       "R42_32K_prerequisites": {
@@ -423,14 +421,31 @@
         "report": "h200/20261127_resident_preparation/allocation_closeout_17073275/analysis/report.md",
         "clean_timing_qualified": false,
         "serving_qualified": false
+      },
+      "historical_active_attempt_before_R54_reconciliation": {
+        "job_id": "17093091",
+        "status": "submitted_pending_clean_eager_worker_pilot",
+        "source_identity": "aa7f4c9c2f42f61357251acf6355829077d640f6331720e169cb62dcde148491",
+        "GPU_execution": false,
+        "clean_timing_qualified": false,
+        "serving_qualified": false
+      },
+      "R51_closed_worker_attempt": {
+        "job_id": "17093091",
+        "status": "terminal_functional_prerequisites_retained_clean_clock_gate_rejected",
+        "diagnosis": "h200/20261127_resident_preparation/producer_clock_diagnosis_17123781/results/diagnosis.json",
+        "diagnosis_sha256": "3091715bb2000009740bae84d718a71630c39ca0a996ddcd69325b4ebd771e8c",
+        "clean_timing_qualified": false,
+        "serving_qualified": false,
+        "original_rejection_changed": false
       }
     },
     {
       "id": "P4a",
       "status": "partial",
-      "reason": "Ten independently reviewed physical contrasts: C8192/C16384/C32704 x whole versus chunk256/1024/4096 (nine distinct cohorts), plus R50C1024whole/chunk256 (three paired acquisitions). These are separate device/source/history cohorts; no crosscohort pooling. CleanTTFT, semantic attribution, independent context/prefix/width sweeps, remaining short-context controls and matched clean histories remain unfinished.",
+      "reason": "Eleven independently reviewed physical contrasts: C8192/C16384/C32704 x whole versus chunk256/1024/4096 (nine distinct cohorts), plus C1024whole/chunk256 and C1024whole/chunk1024 (three pairs each). No cross-device/source/history pooling. C1024whole/chunk4096 remains incomplete after a third-pair compiler failure; job17172525 is its separate recovery. CleanTTFT, semantic attribution and independent context/prefix/width sweeps remain unfinished.",
       "evidence": "h200/20261127_job16238357_priority/gpu1/results/prefill_CPU_review.json",
-      "next": "Reuse all ten qualified physical contrasts within original scopes. Current two-H200 priority is bounded clean full/restricted decoder pilot and producer/connector breakdown; remaining cleanTTFT, attribution, serving and short-context controls require their own gates. No repeat of accepted longer-context physical cohorts by default.",
+      "next": "Finish the current C1024whole/chunk4096 recovery under its own source/UUID and gates, then prioritize two-device producer/connector timing and full/restricted workers. Reuse all eleven accepted physical contrasts; do not recapture them by default. Remaining cleanTTFT, attribution and serving require separate qualification.",
       "R33_physical_prefill": {
         "job_id": "16616778",
         "context": 8192,
@@ -656,10 +671,11 @@
         "new_measurements": false
       },
       "active_pending_physical_case": {
-        "job_id": "16951498",
-        "context": 32704,
+        "job_id": "17172525",
+        "context": 1024,
         "chunk_budget": 4096,
-        "status": "pending_no_measurements"
+        "status": "submitted_separate_recovery_no_admission",
+        "accepted": false
       },
       "R46_complete_chunk4096": {
         "contexts": [
@@ -691,6 +707,28 @@
         "ordinary_TTFT_qualified": false,
         "achieved_HBM_GB_s": null,
         "review": "h200/20261127_resident_preparation/allocation_closeout_17073275/evidence/prefill1K_terminal_review_17073275/results/review.json"
+      },
+      "R53_complete1K_chunk1024": {
+        "job_id": "17141110",
+        "context": 1024,
+        "conditions": [
+          "whole",
+          "chunk1024"
+        ],
+        "independent_acquisitions_per_arm": 3,
+        "captures": 6,
+        "qualified_physical_totals": true,
+        "review": "h200/20261127_resident_preparation/physical_review_17141110_budget1024/results/review.json",
+        "review_sha256": "a76376b74d77daa68a870f9836f4bfdea835cb271e36f0ffee426967dd7d5728",
+        "ordinary_TTFT_qualified": false,
+        "achieved_HBM_GB_s": null,
+        "serving_qualified": false
+      },
+      "historical_pending_physical_case": {
+        "job_id": "16951498",
+        "context": 32704,
+        "chunk_budget": 4096,
+        "status": "pending_no_measurements"
       }
     },
     {
@@ -847,7 +885,7 @@
     {
       "id": "P5a",
       "status": "partial",
-      "reason": "RealKV two-request/full64 and metadata-only functional proofs are retained. R31 stock/native/stock producer pilot had correct outputs but original clock-envelope rejection; sealed parent samples independently show software power-cap flags in all18 windows. Clean producer penalty, layer/connector timing attribution, full/restricted live-worker, capacity and loaded goodput remain unresolved.",
+      "reason": "RealKV two-request/full64 and metadata-only functional proofs are retained. R31 stock/native/stock producer pilot had correct outputs but original clock-envelope rejection; sealed parent samples independently show software power-cap flags in all18 windows. Clean producer penalty, layer/connector timing attribution, full/restricted live-worker, capacity and loaded goodput remain unresolved. R51 also closed: functional realKV/placement prerequisites retained, but producer samples vary inside measured calls and reject the unchanged5%clock gate. No clean worker timing or serving result is admitted.",
       "evidence": "h200/20261127_resident_preparation/results/functional_and_quant_admission_verification_16295410.json",
       "current_metadata_control": {
         "status": "external_metadata_functional_review_passed",
@@ -877,15 +915,30 @@
       },
       "active_attempt": {
         "job_id": null,
-        "status": "await_current_P2b_P4a_controls",
-        "current_campaign_job": "16636550",
-        "scope": "This queued job contains contention and physical-prefill pipelines, not a producer/serving acquisition."
+        "status": "await_current_physical_control_then_distinct_bounded_repair",
+        "current_campaign_job": "17172525",
+        "scope": "Current allocation request is for one-device physical traffic, not a producer/consumer timing or serving acquisition."
       },
       "next": "Preserve owner priority after current SM/traffic controls: versioned producer compute/packing/copy/synchronization/blocking timing and full-versus-restricted live worker. Reuse realKV functional proofs. Retain original5%clock gates and observed power limiting; no unchanged memory-conditioning retry or system clock/power change. Four/eight-device rows remain deferred.",
       "R48_eager_functional_prerequisite": {
         "evidence": "h200/20261127_resident_preparation/allocation_closeout_17041196/results/comparison_review.json",
         "status": "terminal_functional_structural_reviewed_semantics_pending",
         "clean_timing_or_serving_qualified": false
+      },
+      "historical_active_attempt_before_R54_reconciliation": {
+        "job_id": null,
+        "status": "await_current_P2b_P4a_controls",
+        "current_campaign_job": "16636550",
+        "scope": "This queued job contains contention and physical-prefill pipelines, not a producer/serving acquisition."
+      },
+      "R51_closed_worker_attempt": {
+        "job_id": "17093091",
+        "status": "terminal_functional_prerequisites_retained_clean_clock_gate_rejected",
+        "diagnosis": "h200/20261127_resident_preparation/producer_clock_diagnosis_17123781/results/diagnosis.json",
+        "diagnosis_sha256": "3091715bb2000009740bae84d718a71630c39ca0a996ddcd69325b4ebd771e8c",
+        "clean_timing_qualified": false,
+        "serving_qualified": false,
+        "original_rejection_changed": false
       }
     },
     {
@@ -1084,9 +1137,9 @@
     "scope": "all currently eligible two-H200 experiment families including expanded follow-up",
     "counting": "Qualified scientific comparisons count; partial captures, blocked cases and CPU preparation are reported separately",
     "owner_request": "Include overall percentage in each meaningful future progress update; distinguish qualified comparisons from capture progress.",
-    "updated_utc": "2026-12-13T13:41:55.472406+00:00",
-    "latest_basis": "R50 adds one independently reproduced3paired1Kwhole/chunk256physical DRAM/L2comparison; repaired intrusive callback/context observations add no clean timing/goodput coverage. Approximate planning estimate, no family completion.",
-    "basis": "R50 adds one independently reproduced3paired1Kwhole/chunk256physical DRAM/L2comparison; repaired intrusive callback/context observations add no clean timing/goodput coverage. Approximate planning estimate, no family completion."
+    "updated_utc": "2026-12-15T03:35:48.800365+00:00",
+    "latest_basis": "Eleven independently accepted physical-prefill contrasts, plus previously qualified eager curves and contention/baseline evidence, retained within original scopes. Current4096 recovery is pending; R51 producer-clock rejection remains. No complete priority family or new GPU result is claimed by metadata reconciliation.",
+    "basis": "Eleven independently accepted physical-prefill contrasts, plus previously qualified eager curves and contention/baseline evidence, retained within original scopes. Current4096 recovery is pending; R51 producer-clock rejection remains. No complete priority family or new GPU result is claimed by metadata reconciliation."
   },
   "rental_strategy": {
     "maximum_request": "02:00:00",
@@ -1957,7 +2010,7 @@
     ],
     "measurement_progress_changed": false
   },
-  "progress_percentage_interpretation": "R50 adds one independently reproduced3paired1Kwhole/chunk256physical DRAM/L2comparison; repaired intrusive callback/context observations add no clean timing/goodput coverage. Approximate planning estimate, no family completion.",
+  "progress_percentage_interpretation": "Eleven independently accepted physical-prefill contrasts, plus previously qualified eager curves and contention/baseline evidence, retained within original scopes. Current4096 recovery is pending; R51 producer-clock rejection remains. No complete priority family or new GPU result is claimed by metadata reconciliation.",
   "current_start_utc": null,
   "current_preemption_eligible": null,
   "current_gpu_uuids": [],
@@ -4464,7 +4517,15 @@
     "submitted": true,
     "GPU_execution": false
   },
-  "latest_family_metadata_reconciliation": "R50accepted1KphysicalandR51pendingcleanworker; no new GPUevidence from metadata update",
+  "latest_family_metadata_reconciliation": {
+    "root": "h200/20261127_resident_preparation/family_metadata_reconciliation_17172525",
+    "updated_utc": "2026-12-15T03:35:48.800365+00:00",
+    "accepted_physical_contrasts": 11,
+    "rough_qualified_coverage_percent": 35,
+    "GPU_execution": false,
+    "current_job_preserved": true,
+    "numerical_source_changed": false
+  },
   "R51_closed_evidence": {
     "job_id": "17093091",
     "accounting": "h200/20261127_resident_preparation/allocation_closeout_17093091/results/terminal_accounting.json",
