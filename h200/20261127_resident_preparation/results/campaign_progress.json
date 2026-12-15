@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-15T03:10:32.954874+00:00",
+  "updated_utc": "2026-12-15T03:25:14.429660+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "closed_job_ids": [
@@ -929,7 +929,7 @@
     "no cross-UUID/protocol timing pooling",
     "qualify source,outputs,placement,isolation and pooledclocks; never relax gates",
     "after bounded adapter failure recordblocked evidence and advance eligible work",
-    "request only2H200s; no overlapping replacement allocation",
+    "request at most2H200s sequentially; one device for eligible independent recovery, two for paired work; no overlapping replacement allocation",
     "visible squeue checks approximately300s apart"
   ],
   "expanded_followup": {
@@ -1687,7 +1687,7 @@
   "next_job_id": "17141110",
   "next_job_state": "PENDING",
   "next_scope": "Independently review all phase endpoints, power-cap reasons and actual host gaps before proposing a distinct producer/model conditioning pilot. Preserve original5%clock and full64dualHF model gates.",
-  "next_command": "timeout 25s squeue -h -j 17141110 -o '%i|%T|%l|%Q|%M|%R'",
+  "next_command": "python3 -B h200/20261127_resident_preparation/isolated_cache_recovery_17141110/submit.py",
   "next_prepared_command": "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B h200/20261127_resident_preparation/independent_cases_preparation_16530714/submit.py",
   "next_command_scope": "After current source-publication writer closes; exact source/remote/queue guards only, no GPU launch. Follow with one actual submission if all pass.",
   "next_scheduler_poll_due_utc": "2026-12-12T11:30:59.605351+00:00",
@@ -1703,7 +1703,7 @@
     "sha256": "3859810e8c2a7f31749b6957760e365776a08ea848f62758529c659e607f7b3e",
     "scope": "Live fields only; numerical evidence/family dispositions and scientific coverage unchanged"
   },
-  "next_required_action": "Version per-worker node-local FLASHINFER_WORKSPACE_BASE and an allocated-runtime CPU extension compile preflight; require bounded on-device smoke/full64/replay/counter qualification before accepting any recovery. No accepted measurement or sealed input changes.",
+  "next_required_action": "Publish and verify recovery source, submit single-H200 C1024whole/chunk4096 once; private FlashInfer namespace and bounded CPU sampling-extension compilation before models. Reuse accepted1024; three fresh4096pairs required. Continue full P0-P5 scope and two-GPU producer/consumer work afterward.",
   "last_scheduler_terminal_observation": {
     "job_id": "16567079",
     "state": "COMPLETED",
@@ -2146,7 +2146,7 @@
   },
   "current_32K_physical_disposition": null,
   "current_4096_reference_disposition": null,
-  "next_exact_command": "timeout 25s squeue -h -j 17141110 -o '%i|%T|%l|%Q|%M|%R'",
+  "next_exact_command": "python3 -B h200/20261127_resident_preparation/isolated_cache_recovery_17141110/submit.py",
   "next_command_context": "R37 all terminal, both comparisons independently qualified, six evidence archives plus closeout sealed, ff-only pull succeeded; scheduler empty",
   "current_requested_GPU_count": 2,
   "next_numerical_source_identity": "7f25c1bd412a3797312db9b7035281a1c1963086cb05e0fbbede160c25969750",
@@ -4591,5 +4591,18 @@
     "GPU_repair_qualified": false,
     "evidence": "results/summary.json",
     "prior_accepted_control_preserved": true
+  },
+  "R54_recovery_preparation": {
+    "root": "h200/20261127_resident_preparation/isolated_cache_recovery_17141110",
+    "status": "activated_exact_source_verified_no_GPU_not_submitted",
+    "requested_GPUs": 1,
+    "CPU_tests": 20,
+    "strict_archives_verified": 28,
+    "numerical_source_changed": false,
+    "GPU_execution": false,
+    "GPU_repair_qualified": false,
+    "accepted_budget1024_reused": true,
+    "campaign_scope_unchanged": true,
+    "paired_work_requested_GPUs": 2
   }
 }
