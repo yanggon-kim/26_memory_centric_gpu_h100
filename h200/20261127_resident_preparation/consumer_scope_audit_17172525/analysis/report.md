@@ -1,0 +1,5 @@
+# Retained consumer post-prompt scope audit
+
+All12 timed requests recorded producer send completion before the first consumer step returned and before the next62 post-prompt decode calls. The gap to the second call ranges 33.325571–42.20064ms. The exact pinned native transport source synchronizes its send stream before adding send-completion metadata. Original consumer clock checks passed; original producer checks failed.
+
+This timestamp/source diagnosis leaves the original rejected joint pilot unchanged. It is not a clean decoder timing, performance ratio, timed-kernel restriction proof, producer penalty or deployment result; the pilot has only one acquisition and3timed repetitions per document. It motivates prospectively testing consumer post-prompt host-call latency separately, while preserving producer clocks and leaving joint TTFT/goodput unqualified. A future bounded pilot must prove the same post-transfer isolation and original applicable clock/correctness/source/placement gates before a separate3acquisition/10trial comparison. Exact inputs and timestamps: results/audit.json. No current job or numerical source changed.
