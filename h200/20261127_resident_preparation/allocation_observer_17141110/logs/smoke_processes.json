@@ -1,0 +1,17 @@
+{
+  "observed_utc": "2026-12-15T02:28:30.363401+00:00",
+  "command": [
+    "timeout",
+    "25s",
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=10",
+    "atl1-1-03-019-14-0",
+    "ps -p 981576,1128026,1128166,1145305,1145248 -o pid,ppid,etime,stat,pcpu,wchan:22,args"
+  ],
+  "returncode": 0,
+  "stdout": "    PID    PPID     ELAPSED STAT %CPU WCHAN                  COMMAND\n 981576  981524       12:12 S     0.0 poll_schedule_timeout. /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/bin/python -u h200/20261127_resident_preparation/fresh_idle_repair_preparation_17123781/candidate/allocation_entrypoint.py --preceding-job 17123781\n1128026  981576       03:58 Ssl   5.2 poll_schedule_timeout. /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/bin/python -u /storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/fresh_idle_repair_preparation_17123781/candidate/prefill1024.py --root /storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261214_job17141110_prefill1K_controls_budget1024\n1128166  981576       03:58 Ssl   5.6 poll_schedule_timeout. /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/bin/python -u /storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/fresh_idle_repair_preparation_17123781/candidate/prefill4096.py --root /storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261214_job17141110_prefill1K_controls_budget4096\n1145248 1128166       03:13 Ssl  32.1 pipe_read              /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/bin/python /tmp/h200_prefill_controls_3449576_17141110_1/frozen/7f25c1bd412a3797312db9b7035281a1c1963086cb05e0fbbede160c25969750/scripts/h200_prefill_budget4096_resident.py --config /storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261214_job17141110_prefill1K_controls_budget4096/configs/qwen32b_graph_b1_c1024_t3.json --gpu-uuid GPU-5fdf3697-20d4-8564-a920-317ecda4e1a9 --output /storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261214_job17141110_prefill1K_controls_budget4096/runs/P4a_prefill_c1024_smoke --acquisition 0 --pilot\n",
+  "stderr": ""
+}
