@@ -26,6 +26,70 @@ PYTHON = os.environ.get('H200_LOCAL_RUNTIME_PYTHON', DEFAULT_PYTHON)
 CUDA = '/usr/local/pace-apps/spack/packages/linux-rhel9-x86_64_v3/none-none/cuda-13.0.1-ne4hey4ce57lmd34nixeikyfribdqln3'
 
 
+CACHE_PROTOCOL='per_worker_node_local_flashinfer_v2'
+PREFLIGHT_CODE="import os,sys,json,hashlib\nfrom pathlib import Path\nos.environ['CUDA_VISIBLE_DEVICES']=''\nos.environ['FLASHINFER_CUDA_ARCH_LIST']='9.0a'\nos.environ['MAX_JOBS']='2'\nfrom h200_session import environment\nchild=environment(); child.update(CUDA_VISIBLE_DEVICES='',FLASHINFER_CUDA_ARCH_LIST='9.0a',MAX_JOBS='2')\nos.environ.update(child)\nfrom flashinfer.jit import env as e\nfrom flashinfer.jit.sampling import gen_sampling_module\nbase=Path(os.environ['FLASHINFER_WORKSPACE_BASE']).resolve()\nassert e.FLASHINFER_JIT_DIR.resolve().is_relative_to(base)\nspec=gen_sampling_module()\nassert not spec.is_aot, 'Explicit fresh sampling-extension compilation required'\nspec.build(verbose=True)\nlibrary=spec.jit_library_path\nassert library.is_file() and library.stat().st_size>0\nassert os.environ['CC'] in spec.ninja_path.read_text()\nrecord=dict(status='isolated_sampling_extension_CPU_compile_passed',base=str(base),\n  JIT_directory=str(e.FLASHINFER_JIT_DIR),library=str(library),library_bytes=library.stat().st_size,\n  library_sha256=hashlib.sha256(library.read_bytes()).hexdigest(),\n  ninja=str(spec.ninja_path),ninja_sha256=hashlib.sha256(spec.ninja_path.read_bytes()).hexdigest(),\n  host_compiler=os.environ['CC'],CUDA_visible_devices=os.environ['CUDA_VISIBLE_DEVICES'],\n  compiler_arch_list=os.environ['FLASHINFER_CUDA_ARCH_LIST'],GPU_execution=False,\n  scope='Allocated staged-runtime CPU extension compile only; no GPU/model/replay qualification')\nPath(sys.argv[1]).write_text(json.dumps(record,indent=2)+'\\n')\nprint(json.dumps(record))\n"
+
+
+def cache_options(args):
+    protocol=getattr(args,'flashinfer_cache_protocol',None)
+    assert protocol in (None,CACHE_PROTOCOL),'unknown worker cache protocol'
+    if protocol is not None:
+        assert getattr(args,'finite_eager_workers',False), 'cache recovery requires explicit eager-worker scope'
+    return {} if protocol is None else dict(flashinfer_cache_protocol=protocol)
+
+
+def cache_compile_preflight(base,cutoff):
+    """Bound the actual sampling compile on the allocated node, with CUDA hidden.
+
+    No model is launched. A namespace marker is not a closure proof; this owns
+    the actual compiler process group and closes it before any cache is copied.
+    """
+    from h200_process_group import stop,members
+    base=Path(base);session,scripts,env=role_environment(base)
+    assert session['flashinfer_cache_protocol']==CACHE_PROTOCOL
+    assert 'flashinfer_workspace_base' not in session
+    assert load(base/'results/current_process.json')['status']=='idle'
+    assert remaining(cutoff)>=330,'complete bounded CPU preflight does not fit'
+    target=base/'results/flashinfer_compile_preflight.json'
+    assert not target.exists()
+    code="import sys;sys.path.insert(0,"+repr(str(scripts))+");\n"+PREFLIGHT_CODE
+    env.update(CUDA_VISIBLE_DEVICES='',FLASHINFER_CUDA_ARCH_LIST='9.0a',MAX_JOBS='2')
+    command=[session['python'],'-c',code,str(target)]
+    log=base/'logs/flashinfer_compile_preflight.log'
+    receipt=base/'results/processes/flashinfer_compile_preflight.json'
+    receipt.parent.mkdir(parents=True,exist_ok=True)
+    state=dict(status='starting',command=command,timeout_s=300,GPU_execution=False,
+        numerical_identity=session['frozen_source_identity'],gpu_uuid=session['gpu_uuid'])
+    write(receipt,state);process=None
+    try:
+        with log.open('x') as stream:
+            process=subprocess.Popen(command,cwd=PACKAGE,env=env,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
+            state['pid']=process.pid;write(receipt,state)
+            assert process.wait(timeout=300)==0,'isolated sampling extension compiler failed'
+            assert not members(process.pid),'compiler launcher returned with live descendants'
+        result=load(target);namespace=Path(session['workspace'])/'cache/flashinfer_base'
+        assert result['status']=='isolated_sampling_extension_CPU_compile_passed'
+        assert result['base']==str(namespace.resolve()) and result['CUDA_visible_devices']==''
+        assert result['GPU_execution'] is False and result['compiler_arch_list']=='9.0a'
+        assert Path(result['JIT_directory']).resolve().is_relative_to(namespace.resolve())
+        for name in ('library','ninja'):
+            path=Path(result[name]);assert path.resolve().is_relative_to(namespace.resolve())
+            assert path.is_file() and sha(path)==result[name+'_sha256']
+        assert Path(result['library']).stat().st_size==result['library_bytes']>0
+        assert result['host_compiler']==env['CC'] and env['CC'] in Path(result['ninja']).read_text()
+        write(base/'environment/flashinfer_cache_namespace.json',result)
+        state.update(status='complete',returncode=0)
+        return result
+    except BaseException as error:
+        state.update(status='partial_or_failed',error=repr(error));raise
+    finally:
+        if process is not None:
+            state['cleanup']=stop(process,grace_s=5,kill_grace_s=5)
+            state['returncode']=process.returncode
+        if log.exists():state['log_sha256']=sha(log)
+        write(receipt,state)
+
+
 def remaining(cutoff):
     return cutoff-time.time()
 
@@ -173,7 +237,7 @@ def finish_spare_counter(root,task,cutoff):
 def main(args):
     def interrupted(signum,frame): raise SystemExit(128+signum)
     signal.signal(signal.SIGTERM,interrupted)
-    selected_monitor_options=monitor_options(args)
+    selected_monitor_options={**monitor_options(args),**cache_options(args)}
     from h200_nsight_toolchain import requested_plan
     profiler_request = requested_plan(args)
     if profiler_request is not None:
@@ -282,6 +346,8 @@ def main(args):
             initialize_base_process_record(base)
             subprocess.run([PYTHON,PACKAGE/'scripts/freeze_shoreline.py','--session',base/'session.json','--activate'],check=True,timeout=120)
             bases.append(base)
+        if cache_options(args):
+            for base in bases:cache_compile_preflight(base,cutoff)
         publish(root,'H200 native prerequisites: publish allocated pair and frozen source before producers')
         component = root/'transport'
         for name in ('results','analysis','shared','logs'):

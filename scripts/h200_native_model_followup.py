@@ -25,6 +25,20 @@ from h200_native_functional_campaign import run_one,run_pair,copy_role
 def copy_runtime_cache(source, target):
     """Copy only compilation/registry caches, with byte checks, before a GPU run."""
     names=('vllm','torchinductor','triton','cuda')
+    namespace=None
+    marker=source/'cache/flashinfer_namespace.json'
+    if marker.exists() or marker.is_symlink():
+        assert not marker.is_symlink() and marker.stat().st_uid==os.getuid()
+        mapping=load(marker)
+        assert mapping['protocol']=='per_worker_node_local_flashinfer_v2'
+        assert mapping['uid']==os.getuid() and mapping['workspace']==str(source.resolve())
+        assert mapping['base']==str((source/'cache/flashinfer_base').resolve())
+        assert (source/'cache/flashinfer_base').resolve().is_relative_to(source.resolve())
+        assert (source/'cache/flashinfer_base').is_dir()
+        namespace=dict(protocol=mapping['protocol'],source_marker_sha256=sha(marker),
+            source_base=mapping['base'],destination_base=str((target/'cache/flashinfer_base').resolve()),
+            scope='Copies compilation artifacts only. Caller must independently close all source writers; mapping is not closure proof. Destination session derives and records its own namespace before launch.')
+        names+=('flashinfer_base',)
     assert all(not (source/'cache'/name).is_symlink() for name in names)
     entries=[p for name in names for p in (source/'cache'/name).rglob('*')]
     assert all(not p.is_symlink() and p.stat().st_uid==os.getuid() for p in entries)
@@ -39,8 +53,12 @@ def copy_runtime_cache(source, target):
         relative=path.relative_to(source/'cache');copied=target/'cache'/relative
         digest=sha(path);assert sha(copied)==digest
         rows.append({'path':str(relative),'bytes':path.stat().st_size,'sha256':digest})
-    return {'source_workspace':str(source),'destination_workspace':str(target),'bytes':size,'files':rows,
+    result={'source_workspace':str(source),'destination_workspace':str(target),'bytes':size,'files':rows,
         'scope':'Only owned closed compilation/registry caches; no HF credentials, weights, outputs or correctness qualification copied. Fresh independent reference/output gates remain mandatory.'}
+    if namespace is not None:
+        assert sha(marker)==namespace['source_marker_sha256'],'Source namespace changed during copy'
+        result['flashinfer_namespace']=namespace
+    return result
 
 
 def main(args):

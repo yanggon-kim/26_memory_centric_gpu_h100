@@ -39,6 +39,40 @@ def dump(path, value):
     temporary.replace(path)
 
 
+def flashinfer_workspace(session, workspace):
+    """Opt-in per-workspace cache mapping, not allocation or writer-closure proof."""
+    protocol=session.get('flashinfer_cache_protocol')
+    if protocol is None:return None
+    assert protocol=='per_worker_node_local_flashinfer_v2','Unknown session cache protocol'
+    assert 'flashinfer_workspace_base' not in session,'v2 derives the base from the current workspace'
+    workspace=Path(workspace)
+    assert workspace.is_absolute() and workspace.parent.resolve()==Path('/tmp').resolve()
+    assert workspace.name.startswith('h200_') and workspace.is_dir() and workspace.stat().st_uid==os.getuid()
+    assert Path(session['workspace'])==workspace
+    assert session['slurm_job_id'].isdigit() and session['gpu_uuid'].startswith('GPU-')
+    base=workspace/'cache/flashinfer_base'
+    assert base.resolve().is_relative_to(workspace.resolve()),'Cache mapping escapes its owned workspace'
+    base.mkdir(parents=True,exist_ok=True,mode=0o700)
+    assert base.stat().st_uid==os.getuid() and base.resolve().is_relative_to(workspace.resolve())
+    record=dict(protocol=protocol,workspace=str(workspace.resolve()),base=str(base.resolve()),
+        uid=os.getuid(),slurm_job_id=session['slurm_job_id'],gpu_uuid=session['gpu_uuid'],
+        supervisor_sha256=hashlib.sha256(SOURCE_AT_IMPORT).hexdigest(),
+        scope='Namespace mapping only. This record does not prove allocation, closed writers, GPU correctness or performance.')
+    marker=workspace/'cache/flashinfer_namespace.json'
+    assert not marker.is_symlink(),'Namespace receipt must be an owned regular file'
+    assert not marker.exists() or (marker.is_file() and marker.stat().st_uid==os.getuid())
+    if not marker.exists() or json.loads(marker.read_text())!=record:
+        import tempfile
+        fd,name=tempfile.mkstemp(prefix='flashinfer_namespace_',suffix='.tmp',dir=marker.parent)
+        temporary=Path(name)
+        try:
+            with os.fdopen(fd,'w') as stream:stream.write(json.dumps(record,indent=2)+'\n')
+            temporary.replace(marker)
+        finally:
+            if temporary.exists():temporary.unlink()
+    return base.resolve()
+
+
 def environment():
     env = os.environ.copy()
     # Reuse the user's existing HF authentication without moving or logging it.
@@ -52,6 +86,10 @@ def environment():
                TRITON_CACHE_DIR=str(WORKSPACE/'cache/triton'), CUDA_CACHE_PATH=str(WORKSPACE/'cache/cuda'),
                MAX_JOBS='4', TORCHINDUCTOR_COMPILE_THREADS='4', OMP_NUM_THREADS='4',
                DO_NOT_TRACK='1', VLLM_NO_USAGE_STATS='1', TOKENIZERS_PARALLELISM='false')
+    flashinfer_base=flashinfer_workspace(SESSION,WORKSPACE)
+    if flashinfer_base is not None:
+        assert SESSION['gpu_uuid']==UUID
+        env['FLASHINFER_WORKSPACE_BASE']=str(flashinfer_base)
     path_prefix = [str(PYTHON.parent), str(CUDA/'bin')]
     if SESSION.get('locality_receipt'):
         from h200_locality_bootstrap import active_receipt
