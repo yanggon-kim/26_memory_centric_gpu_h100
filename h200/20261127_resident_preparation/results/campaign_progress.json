@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-15T11:44:02.303419+00:00",
+  "updated_utc": "2026-12-15T11:48:37.629309+00:00",
   "objective": "Finish all eligible two-H200 families one by one with sequential replacement Slurm jobs, including the expanded H200 follow-up; after the current SM/traffic comparison prioritize producer/connector timing and full-versus-restricted live decode-worker measurements, keeping decoder latency separate from end-to-end goodput.",
   "active_goal": "owner explicitly requested ongoing completion on2026-11-27",
   "closed_job_ids": [
@@ -390,8 +390,8 @@
       },
       "active_attempt": {
         "job_id": null,
-        "status": "await_current_physical_control_then_distinct_bounded_repair",
-        "current_campaign_job": "17172525",
+        "status": "current_physical_controls_closed_await_distinct_two_H200_pilot",
+        "current_campaign_job": null,
         "scope": "Current allocation request is for one-device physical traffic, not a producer/consumer timing or serving acquisition."
       },
       "next": "Preserve owner priority after current SM/traffic controls: versioned producer compute/packing/copy/synchronization/blocking timing and full-versus-restricted live worker. Reuse realKV functional proofs. Retain original5%clock gates and observed power limiting; no unchanged memory-conditioning retry or system clock/power change. Four/eight-device rows remain deferred.",
@@ -444,9 +444,9 @@
     {
       "id": "P4a",
       "status": "partial",
-      "reason": "Eleven independently reviewed physical contrasts: C8192/C16384/C32704 x whole versus chunk256/1024/4096 (nine distinct cohorts), plus C1024whole/chunk256 and C1024whole/chunk1024 (three pairs each). No cross-device/source/history pooling. C1024whole/chunk4096 remains incomplete after a third-pair compiler failure; job17172525 is its separate recovery. CleanTTFT, semantic attribution and independent context/prefix/width sweeps remain unfinished.",
+      "reason": "Twelve independently reviewed physical contrasts: C1024/C8192/C16384/C32704 x whole versus chunk256/1024/4096. Each comparison retains its own3paired acquisitions/source/UUID/history; no pooling. Physical-prefill submatrix complete; cleanTTFT, semantic attribution and independent decoder context/prefix/width sweeps remain unfinished.",
       "evidence": "h200/20261127_job16238357_priority/gpu1/results/prefill_CPU_review.json",
-      "next": "Finish the current C1024whole/chunk4096 recovery under its own source/UUID and gates, then prioritize two-device producer/connector timing and full/restricted workers. Reuse all eleven accepted physical contrasts; do not recapture them by default. Remaining cleanTTFT, attribution and serving require separate qualification.",
+      "next": "Reuse all12 physical controls. Prioritize two-H200 producer/connector timing and full/restricted workers; remaining cleanTTFT, attribution and serving require separate qualification.",
       "R33_physical_prefill": {
         "job_id": "16616778",
         "context": 8192,
@@ -730,6 +730,14 @@
         "context": 32704,
         "chunk_budget": 4096,
         "status": "pending_no_measurements"
+      },
+      "R54_physical_control": {
+        "job_id": "17172525",
+        "budget": 4096,
+        "context": 1024,
+        "review": "h200/20261127_resident_preparation/physical_review_17172525_budget4096/results/review.json",
+        "qualified_physical_totals": true,
+        "ordinary_TTFT_qualified": false
       }
     },
     {
@@ -916,8 +924,8 @@
       },
       "active_attempt": {
         "job_id": null,
-        "status": "await_current_physical_control_then_distinct_bounded_repair",
-        "current_campaign_job": "17172525",
+        "status": "current_physical_controls_closed_await_distinct_two_H200_pilot",
+        "current_campaign_job": null,
         "scope": "Current allocation request is for one-device physical traffic, not a producer/consumer timing or serving acquisition."
       },
       "next": "Preserve owner priority after current SM/traffic controls: versioned producer compute/packing/copy/synchronization/blocking timing and full-versus-restricted live worker. Reuse realKV functional proofs. Retain original5%clock gates and observed power limiting; no unchanged memory-conditioning retry or system clock/power change. Four/eight-device rows remain deferred.",
@@ -1138,9 +1146,9 @@
     "scope": "all currently eligible two-H200 experiment families including expanded follow-up",
     "counting": "Qualified scientific comparisons count; partial captures, blocked cases and CPU preparation are reported separately",
     "owner_request": "Include overall percentage in each meaningful future progress update; distinguish qualified comparisons from capture progress.",
-    "updated_utc": "2026-12-15T03:35:48.800365+00:00",
-    "latest_basis": "Eleven independently accepted physical-prefill contrasts, plus previously qualified eager curves and contention/baseline evidence, retained within original scopes. Current4096 recovery is pending; R51 producer-clock rejection remains. No complete priority family or new GPU result is claimed by metadata reconciliation.",
-    "basis": "Eleven independently accepted physical-prefill contrasts, plus previously qualified eager curves and contention/baseline evidence, retained within original scopes. Current4096 recovery is pending; R51 producer-clock rejection remains. No complete priority family or new GPU result is claimed by metadata reconciliation."
+    "updated_utc": "2026-12-15T11:48:37.629309+00:00",
+    "latest_basis": "All12 physical-prefill contrasts independently accepted; earlier eager curves, contention and baseline evidence reused within original scopes. CleanTTFT/attribution, producer timing, optimized restriction and loaded serving remain incomplete. No complete priority family.",
+    "basis": "All12 physical-prefill contrasts independently accepted; earlier eager curves, contention and baseline evidence reused within original scopes. CleanTTFT/attribution, producer timing, optimized restriction and loaded serving remain incomplete. No complete priority family."
   },
   "rental_strategy": {
     "maximum_request": "02:00:00",
@@ -1558,8 +1566,8 @@
   },
   "overall_progress_estimate": {
     "percent": 35,
-    "basis": "R50 adds one independently reproduced3paired1Kwhole/chunk256physical DRAM/L2comparison; repaired intrusive callback/context observations add no clean timing/goodput coverage. Approximate planning estimate, no family completion.",
-    "updated_utc": "2026-12-13T13:41:55.472406+00:00"
+    "basis": "All12 physical-prefill contrasts independently accepted; earlier eager curves, contention and baseline evidence reused within original scopes. CleanTTFT/attribution, producer timing, optimized restriction and loaded serving remain incomplete. No complete priority family.",
+    "updated_utc": "2026-12-15T11:48:37.629309+00:00"
   },
   "R18_verified_archives": "h200/20261127_resident_preparation/results/allocation_archive_receipts_16330883.json",
   "latest_closed_job_id": "17172525",
@@ -1757,7 +1765,7 @@
     "sha256": "3859810e8c2a7f31749b6957760e365776a08ea848f62758529c659e607f7b3e",
     "scope": "Live fields only; numerical evidence/family dispositions and scientific coverage unchanged"
   },
-  "next_required_action": "Strictly seal finalized terminal run/publisher/observer roots, independently review all six budget4096 arms. Then resume eligible two-H200 producer/consumer work at a safe source boundary; all cleanTTFT/BW/serving/energy claims remain unresolved.",
+  "next_required_action": "All12 physical-prefill controls accepted. Reuse them; at the safe source boundary pull --ff-only and verify required ancestors, then integrate a versioned two-H200 owner/cache/preflight/thermal/deadline protocol and run the prospective consumer pilot. Preserve producer timing, full/restricted worker and loaded-serving priorities; no unchanged joint-clock-failing retry. Never checkpoint the18 sealed inputs.",
   "last_scheduler_terminal_observation": {
     "job_id": "16567079",
     "state": "COMPLETED",
@@ -4727,7 +4735,25 @@
     "allocated_gpu_hours": 0.40305555555555556,
     "complete_capture_budget4096": true,
     "compiler_preflight_passed": true,
-    "independent_review_complete": false,
-    "terminal_archive_complete": false
+    "independent_review_complete": true,
+    "terminal_archive_complete": true,
+    "accepted_budget4096": true
+  },
+  "R54_physical_review": {
+    "root": "h200/20261127_resident_preparation/physical_review_17172525_budget4096",
+    "review": "h200/20261127_resident_preparation/physical_review_17172525_budget4096/results/review.json",
+    "independent_pairs": 3,
+    "status": "independent1K_physical_prefill_totals_reproduced",
+    "scope": "Independent C1024whole/chunk4096selected app-range DRAM/L2totals;3fresh pairs, every replay and full64dualHF. Equal/larger budgets are one-step scheduling controls. One allocated H200 and a private FlashInfer cache; CPU compile is provenance, not GPU repair proof. No clean timing, achievedBW, goodput, energy, multi-chunk speedup or crossUUID/source/history pooling.",
+    "accepted_matrix_contrasts": 12,
+    "remaining_matrix_contrast": null,
+    "clean_TTFT_qualified": false,
+    "physical_HBM_bandwidth_GB_s": null,
+    "serving_qualified": false
+  },
+  "R54_terminal_seals": {
+    "count": 18,
+    "evidence": "h200/20261127_resident_preparation/terminal_archive_preparation_17172525/results/archives.json",
+    "strict_destination_member_and_live_tree": true
   }
 }
