@@ -1,0 +1,7 @@
+# Two-H200 pending submission handoff
+
+Job17187495 is submitted for2H200s,4hour max/3hour minimum. Source commit 6d6fceea96c7104ec343c26a66a63cfbe2a4f952; numerical identity 786d7071fb72b75652a8ba7a660fe5936f82df7f37a6b7f4199a9c8e465b8f77. No GPU work is claimed while pending. All56CPU checks and source-only verification passed before source publication. Previous job17172525 accepted all3physical pairs; no accepted controls are rerun.
+
+New source is frozen while queued/running. Preserve the pending job; do not pull/promote canonical code. Watcher448803 in h200-campaign:watch17187495 runs visible squeue every300seconds. Exact command: `timeout 25s squeue -h -j 17187495 -o '%i|%T|%l|%Q|%M|%R'`. Inspect runtime/model staging, both UUIDs, topology, actualEndTime, compiler preflight and fresh full64dualHF/realKV/placement before component pilot/fixed3x10. Owner root is dated *_job17187495_eager_owner; functional and consumer cases are sibling roots. Observe read-only; all snapshots stay under resident_preparation.
+
+The consumer post-prompt host-call component retains the original producer/joint-clock rejection. It cannot admit GPU-event step latency, producer penalty, physicalBW, cleanTTFT, end-to-end goodput or energy. Full scope remains. Each comparison checkpoints, partial/preempted cases are preserved, and terminal owner/worker/publisher closure and strict archives precede independent admission and any replacement job.
