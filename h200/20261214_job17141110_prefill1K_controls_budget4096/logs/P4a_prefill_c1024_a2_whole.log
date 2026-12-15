@@ -1,0 +1,148 @@
+==WARNING== Note: Running with uncontrolled GPU caches. Profiling results may be inconsistent.
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 1328020 (/storage/pace-apps/manual/packages/anaconda3/2023.03/bin/python3.10)
+WARNING 12-14 21:43:37 [config.py:70] Support for Transformers v4 is deprecated. The Transformers v4 codepath will become unmaintained in vLLM v0.22.0 and will be removed in vLLM v0.24.0. Please upgrade to Transformers v5: pip install --upgrade transformers
+INFO 12-14 21:43:39 [utils.py:278] non-default args: {'dtype': 'bfloat16', 'seed': 20261013, 'max_model_len': 8192, 'distributed_executor_backend': 'uni', 'enable_prefix_caching': False, 'gpu_memory_utilization': 0.85, 'max_num_batched_tokens': 8192, 'max_num_seqs': 8, 'enable_chunked_prefill': True, 'generation_config': 'vllm', 'async_scheduling': False, 'model': '/tmp/h200_assets_3449576_17141110_idcvub2x/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd'}
+WARNING 12-14 21:43:39 [arg_utils.py:1552] The global random seed is set to 20261013. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+INFO 12-14 21:43:39 [model.py:617] Resolved architecture: Qwen2ForCausalLM
+INFO 12-14 21:43:39 [model.py:1752] Using max model len 8192
+INFO 12-14 21:43:39 [scheduler.py:239] Chunked prefill is enabled with max_num_batched_tokens=8192.
+INFO 12-14 21:43:39 [vllm.py:977] Asynchronous scheduling is disabled.
+INFO 12-14 21:43:39 [kernel.py:270] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+INFO 12-14 21:43:41 [core.py:112] Initializing a V1 LLM engine (v0.22.1) with config: model='/tmp/h200_assets_3449576_17141110_idcvub2x/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd', speculative_config=None, tokenizer='/tmp/h200_assets_3449576_17141110_idcvub2x/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False), seed=20261013, served_model_name=/tmp/h200_assets_3449576_17141110_idcvub2x/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd, enable_prefix_caching=False, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::qwen_gdn_attention_core', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False}, 'max_cudagraph_capture_size': 16, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, moe_backend='auto', linear_backend='auto')
+INFO 12-14 21:43:41 [parallel_state.py:1422] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://172.27.150.137:57383 backend=nccl
+INFO 12-14 21:43:41 [parallel_state.py:1735] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+INFO 12-14 21:43:42 [topk_topp_sampler.py:45] Using FlashInfer for top-p & top-k sampling.
+INFO 12-14 21:43:42 [gpu_model_runner.py:5037] Starting to load model /tmp/h200_assets_3449576_17141110_idcvub2x/models/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd...
+INFO 12-14 21:43:43 [cuda.py:378] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+INFO 12-14 21:43:43 [flash_attn.py:636] Using FlashAttention version 3
+INFO 12-14 21:43:44 [weight_utils.py:922] Filesystem type for checkpoints: XFS. Checkpoint size: 61.03 GiB. Available RAM: 1859.93 GiB.
+INFO 12-14 21:43:44 [weight_utils.py:945] Auto-prefetch is disabled because the filesystem (XFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/17 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:   6% Completed | 1/17 [00:00<00:10,  1.50it/s]
+Loading safetensors checkpoint shards:  12% Completed | 2/17 [00:01<00:10,  1.37it/s]
+Loading safetensors checkpoint shards:  18% Completed | 3/17 [00:02<00:10,  1.35it/s]
+Loading safetensors checkpoint shards:  24% Completed | 4/17 [00:02<00:09,  1.34it/s]
+Loading safetensors checkpoint shards:  29% Completed | 5/17 [00:03<00:08,  1.35it/s]
+Loading safetensors checkpoint shards:  35% Completed | 6/17 [00:04<00:08,  1.34it/s]
+Loading safetensors checkpoint shards:  41% Completed | 7/17 [00:05<00:07,  1.35it/s]
+Loading safetensors checkpoint shards:  47% Completed | 8/17 [00:05<00:06,  1.36it/s]
+Loading safetensors checkpoint shards:  53% Completed | 9/17 [00:06<00:05,  1.38it/s]
+Loading safetensors checkpoint shards:  59% Completed | 10/17 [00:07<00:04,  1.42it/s]
+Loading safetensors checkpoint shards:  65% Completed | 11/17 [00:07<00:04,  1.47it/s]
+Loading safetensors checkpoint shards:  71% Completed | 12/17 [00:08<00:03,  1.51it/s]
+Loading safetensors checkpoint shards:  76% Completed | 13/17 [00:09<00:02,  1.55it/s]
+Loading safetensors checkpoint shards:  82% Completed | 14/17 [00:09<00:01,  1.58it/s]
+Loading safetensors checkpoint shards:  88% Completed | 15/17 [00:10<00:01,  1.60it/s]
+Loading safetensors checkpoint shards:  94% Completed | 16/17 [00:10<00:00,  1.62it/s]
+Loading safetensors checkpoint shards: 100% Completed | 17/17 [00:11<00:00,  1.73it/s]
+Loading safetensors checkpoint shards: 100% Completed | 17/17 [00:11<00:00,  1.49it/s]
+
+INFO 12-14 21:43:55 [default_loader.py:397] Loading weights took 11.46 seconds
+INFO 12-14 21:43:56 [gpu_model_runner.py:5132] Model loading took 61.04 GiB memory and 12.612539 seconds
+INFO 12-14 21:44:00 [backends.py:1089] Using cache directory: /tmp/h200_prefill_controls_3449576_17141110_1/cache/vllm/torch_compile_cache/ca59de69ca/rank_0_0/backbone for vLLM's torch.compile
+INFO 12-14 21:44:00 [backends.py:1148] Dynamo bytecode transform time: 4.08 s
+INFO 12-14 21:44:03 [backends.py:292] Directly load the compiled graph(s) for compile range (1, 8192) from the cache, took 2.178 s
+INFO 12-14 21:44:03 [decorators.py:311] Directly load AOT compilation from path /tmp/h200_prefill_controls_3449576_17141110_1/cache/vllm/torch_compile_cache/torch_aot_compile/f3c516d6330e541356c464fda5e4a3a94a6768b82d92f112d9d1af2bbabed642/rank_0_0/model
+INFO 12-14 21:44:03 [monitor.py:53] torch.compile took 6.79 s in total
+INFO 12-14 21:44:05 [monitor.py:81] Initial profiling/warmup run took 2.11 s
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/jit/cpp_ext.py", line 368, in run_ninja
+[rank0]:     subprocess.run(
+[rank0]:   File "/usr/local/pace-apps/manual/packages/anaconda3/2023.03/lib/python3.10/subprocess.py", line 526, in run
+[rank0]:     raise CalledProcessError(retcode, process.args,
+[rank0]: subprocess.CalledProcessError: Command '['ninja', '-v', '-C', '/storage/project/r-dmahajan7-0/jkim4112/utils/cache/flashinfer/0.6.11.post2/90a/cached_ops/sampling', '-f', '/storage/project/r-dmahajan7-0/jkim4112/utils/cache/flashinfer/0.6.11.post2/90a/cached_ops/sampling/build.ninja', '-j', '4']' returned non-zero exit status 1.
+
+[rank0]: The above exception was the direct cause of the following exception:
+
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/tmp/h200_prefill_controls_3449576_17141110_1/frozen/7f25c1bd412a3797312db9b7035281a1c1963086cb05e0fbbede160c25969750/scripts/h200_prefill_budget4096_replay.py", line 49, in <module>
+[rank0]:     main(p.parse_args())
+[rank0]:   File "/tmp/h200_prefill_controls_3449576_17141110_1/frozen/7f25c1bd412a3797312db9b7035281a1c1963086cb05e0fbbede160c25969750/scripts/h200_prefill_budget4096_replay.py", line 31, in main
+[rank0]:     native(a)
+[rank0]:   File "/tmp/h200_prefill_controls_3449576_17141110_1/frozen/7f25c1bd412a3797312db9b7035281a1c1963086cb05e0fbbede160c25969750/scripts/h200_prefill_budget4096_resident.py", line 162, in main
+[rank0]:     try:baseline.main(a)
+[rank0]:   File "/tmp/h200_prefill_controls_3449576_17141110_1/frozen/7f25c1bd412a3797312db9b7035281a1c1963086cb05e0fbbede160c25969750/scripts/controlled_vllm_experiments.py", line 271, in main
+[rank0]:     llm=vllm.LLM(**settings)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/entrypoints/llm.py", line 349, in __init__
+[rank0]:     self.llm_engine = LLMEngine.from_engine_args(
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 170, in from_engine_args
+[rank0]:     return cls(
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/v1/engine/llm_engine.py", line 104, in __init__
+[rank0]:     self.engine_core = EngineCoreClient.make_client(
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 104, in make_client
+[rank0]:     return InprocClient(vllm_config, executor_class, log_stats)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/v1/engine/core_client.py", line 286, in __init__
+[rank0]:     self.engine_core = EngineCore(*args, **kwargs)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 131, in __init__
+[rank0]:     kv_cache_config = self._initialize_kv_caches(vllm_config)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+[rank0]:     return func(*args, **kwargs)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/v1/engine/core.py", line 253, in _initialize_kv_caches
+[rank0]:     available_gpu_memory = self.model_executor.determine_available_memory()
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/v1/executor/abstract.py", line 147, in determine_available_memory
+[rank0]:     return self.collective_rpc("determine_available_memory")
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/v1/executor/uniproc_executor.py", line 93, in collective_rpc
+[rank0]:     result = run_method(self.driver_worker, method, args, kwargs)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/v1/serial_utils.py", line 510, in run_method
+[rank0]:     return func(*args, **kwargs)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+[rank0]:     return func(*args, **kwargs)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/v1/worker/gpu_worker.py", line 396, in determine_available_memory
+[rank0]:     self.model_runner.profile_run()
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 6171, in profile_run
+[rank0]:     output = self._dummy_sampler_run(last_hidden_states)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+[rank0]:     return func(*args, **kwargs)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 5983, in _dummy_sampler_run
+[rank0]:     raise e
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/v1/worker/gpu_model_runner.py", line 5951, in _dummy_sampler_run
+[rank0]:     sampler_output = self.sampler(
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 97, in forward
+[rank0]:     sampled, processed_logprobs = self.sample(logits, sampling_metadata)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/v1/sample/sampler.py", line 281, in sample
+[rank0]:     random_sampled, processed_logprobs = self.topk_topp_sampler(
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 157, in forward_cuda
+[rank0]:     return flashinfer_sample(logits.contiguous(), k, p, generators), None
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 457, in flashinfer_sample
+[rank0]:     next_token_ids = flashinfer.sampling.top_k_top_p_sampling_from_logits(
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/api_logging.py", line 1546, in _auto_dump_wrapper
+[rank0]:     return _inner(*args, **kwargs)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/sampling.py", line 1414, in top_k_top_p_sampling_from_logits
+[rank0]:     masked_logits = top_k_mask_logits(logits, top_k)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/api_logging.py", line 1546, in _auto_dump_wrapper
+[rank0]:     return _inner(*args, **kwargs)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/sampling.py", line 1820, in top_k_mask_logits
+[rank0]:     return get_sampling_module().top_k_mask_logits(
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/sampling.py", line 68, in get_sampling_module
+[rank0]:     module = gen_sampling_module().build_and_load()
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/jit/core.py", line 316, in build_and_load
+[rank0]:     self.build(verbose, need_lock=False)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/jit/core.py", line 302, in build
+[rank0]:     run_ninja(self.build_dir, self.ninja_path, verbose)
+[rank0]:   File "/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/jit/cpp_ext.py", line 380, in run_ninja
+[rank0]:     raise RuntimeError(msg) from e
+[rank0]: RuntimeError: Ninja build failed. Ninja output:
+[rank0]: ninja: Entering directory `/storage/project/r-dmahajan7-0/jkim4112/utils/cache/flashinfer/0.6.11.post2/90a/cached_ops/sampling'
+[rank0]: [1/4]  /usr/local/pace-apps/spack/packages/linux-rhel9-x86_64_v3/none-none/cuda-13.0.1-ne4hey4ce57lmd34nixeikyfribdqln3/bin/nvcc --generate-dependencies-with-compile -MF /storage/project/r-dmahajan7-0/jkim4112/utils/cache/flashinfer/0.6.11.post2/90a/cached_ops/sampling/csrc_flashinfer_sampling_binding.cuda.o.d -ccbin /tmp/h200_prefill_controls_3449576_17141110_1/frozen/7f25c1bd412a3797312db9b7035281a1c1963086cb05e0fbbede160c25969750/scripts/h200_host_cc.sh -DPy_LIMITED_API=0x03090000 -D_GLIBCXX_USE_CXX11_ABI=1 -I/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cccl/cub -I/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cccl/libcudacxx/include -I/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cccl/thrust -isystem /usr/local/pace-apps/manual/packages/anaconda3/2023.03/include/python3.10 -isystem /usr/local/pace-apps/spack/packages/linux-rhel9-x86_64_v3/none-none/cuda-13.0.1-ne4hey4ce57lmd34nixeikyfribdqln3/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/tvm_ffi/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/tvm_ffi/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/csrc -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cutlass/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cutlass/tools/util/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/spdlog/include --compiler-options=-fPIC --expt-relaxed-constexpr -static-global-template-stub=false -gencode=arch=compute_90a,code=sm_90a -DFLASHINFER_ENABLE_FP8_E8M0 -DFLASHINFER_ENABLE_FP4_E2M1 -std=c++17 --threads=1 -use_fast_math -DFLASHINFER_ENABLE_F16 -DFLASHINFER_ENABLE_BF16 -DFLASHINFER_ENABLE_FP8_E4M3 -DFLASHINFER_ENABLE_FP8_E5M2 -DNDEBUG -O3 -c /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/csrc/flashinfer_sampling_binding.cu -o /storage/project/r-dmahajan7-0/jkim4112/utils/cache/flashinfer/0.6.11.post2/90a/cached_ops/sampling/csrc_flashinfer_sampling_binding.cuda.o 
+[rank0]: FAILED: [code=1] /storage/project/r-dmahajan7-0/jkim4112/utils/cache/flashinfer/0.6.11.post2/90a/cached_ops/sampling/csrc_flashinfer_sampling_binding.cuda.o 
+[rank0]:  /usr/local/pace-apps/spack/packages/linux-rhel9-x86_64_v3/none-none/cuda-13.0.1-ne4hey4ce57lmd34nixeikyfribdqln3/bin/nvcc --generate-dependencies-with-compile -MF /storage/project/r-dmahajan7-0/jkim4112/utils/cache/flashinfer/0.6.11.post2/90a/cached_ops/sampling/csrc_flashinfer_sampling_binding.cuda.o.d -ccbin /tmp/h200_prefill_controls_3449576_17141110_1/frozen/7f25c1bd412a3797312db9b7035281a1c1963086cb05e0fbbede160c25969750/scripts/h200_host_cc.sh -DPy_LIMITED_API=0x03090000 -D_GLIBCXX_USE_CXX11_ABI=1 -I/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cccl/cub -I/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cccl/libcudacxx/include -I/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cccl/thrust -isystem /usr/local/pace-apps/manual/packages/anaconda3/2023.03/include/python3.10 -isystem /usr/local/pace-apps/spack/packages/linux-rhel9-x86_64_v3/none-none/cuda-13.0.1-ne4hey4ce57lmd34nixeikyfribdqln3/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/tvm_ffi/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/tvm_ffi/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/csrc -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cutlass/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cutlass/tools/util/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/spdlog/include --compiler-options=-fPIC --expt-relaxed-constexpr -static-global-template-stub=false -gencode=arch=compute_90a,code=sm_90a -DFLASHINFER_ENABLE_FP8_E8M0 -DFLASHINFER_ENABLE_FP4_E2M1 -std=c++17 --threads=1 -use_fast_math -DFLASHINFER_ENABLE_F16 -DFLASHINFER_ENABLE_BF16 -DFLASHINFER_ENABLE_FP8_E4M3 -DFLASHINFER_ENABLE_FP8_E5M2 -DNDEBUG -O3 -c /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/csrc/flashinfer_sampling_binding.cu -o /storage/project/r-dmahajan7-0/jkim4112/utils/cache/flashinfer/0.6.11.post2/90a/cached_ops/sampling/csrc_flashinfer_sampling_binding.cuda.o 
+[rank0]: double free or corruption (out)
+[rank0]: nvcc error   : '/tmp/h200_prefill_controls_3449576_17141110_1/frozen/7f25c1bd412a3797312db9b7035281a1c1963086cb05e0fbbede160c25969750/scripts/h200_host_cc.sh' died due to signal 6 
+[rank0]: nvcc fatal   : Host compiler targets unsupported OS.
+[rank0]: [2/4]  /usr/local/pace-apps/spack/packages/linux-rhel9-x86_64_v3/none-none/cuda-13.0.1-ne4hey4ce57lmd34nixeikyfribdqln3/bin/nvcc --generate-dependencies-with-compile -MF /storage/project/r-dmahajan7-0/jkim4112/utils/cache/flashinfer/0.6.11.post2/90a/cached_ops/sampling/csrc_renorm.cuda.o.d -ccbin /tmp/h200_prefill_controls_3449576_17141110_1/frozen/7f25c1bd412a3797312db9b7035281a1c1963086cb05e0fbbede160c25969750/scripts/h200_host_cc.sh -DPy_LIMITED_API=0x03090000 -D_GLIBCXX_USE_CXX11_ABI=1 -I/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cccl/cub -I/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cccl/libcudacxx/include -I/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cccl/thrust -isystem /usr/local/pace-apps/manual/packages/anaconda3/2023.03/include/python3.10 -isystem /usr/local/pace-apps/spack/packages/linux-rhel9-x86_64_v3/none-none/cuda-13.0.1-ne4hey4ce57lmd34nixeikyfribdqln3/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/tvm_ffi/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/tvm_ffi/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/csrc -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cutlass/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cutlass/tools/util/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/spdlog/include --compiler-options=-fPIC --expt-relaxed-constexpr -static-global-template-stub=false -gencode=arch=compute_90a,code=sm_90a -DFLASHINFER_ENABLE_FP8_E8M0 -DFLASHINFER_ENABLE_FP4_E2M1 -std=c++17 --threads=1 -use_fast_math -DFLASHINFER_ENABLE_F16 -DFLASHINFER_ENABLE_BF16 -DFLASHINFER_ENABLE_FP8_E4M3 -DFLASHINFER_ENABLE_FP8_E5M2 -DNDEBUG -O3 -c /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/csrc/renorm.cu -o /storage/project/r-dmahajan7-0/jkim4112/utils/cache/flashinfer/0.6.11.post2/90a/cached_ops/sampling/csrc_renorm.cuda.o 
+[rank0]: [3/4]  /usr/local/pace-apps/spack/packages/linux-rhel9-x86_64_v3/none-none/cuda-13.0.1-ne4hey4ce57lmd34nixeikyfribdqln3/bin/nvcc --generate-dependencies-with-compile -MF /storage/project/r-dmahajan7-0/jkim4112/utils/cache/flashinfer/0.6.11.post2/90a/cached_ops/sampling/csrc_sampling.cuda.o.d -ccbin /tmp/h200_prefill_controls_3449576_17141110_1/frozen/7f25c1bd412a3797312db9b7035281a1c1963086cb05e0fbbede160c25969750/scripts/h200_host_cc.sh -DPy_LIMITED_API=0x03090000 -D_GLIBCXX_USE_CXX11_ABI=1 -I/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cccl/cub -I/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cccl/libcudacxx/include -I/tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cccl/thrust -isystem /usr/local/pace-apps/manual/packages/anaconda3/2023.03/include/python3.10 -isystem /usr/local/pace-apps/spack/packages/linux-rhel9-x86_64_v3/none-none/cuda-13.0.1-ne4hey4ce57lmd34nixeikyfribdqln3/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/tvm_ffi/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/tvm_ffi/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/csrc -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cutlass/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/cutlass/tools/util/include -isystem /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/spdlog/include --compiler-options=-fPIC --expt-relaxed-constexpr -static-global-template-stub=false -gencode=arch=compute_90a,code=sm_90a -DFLASHINFER_ENABLE_FP8_E8M0 -DFLASHINFER_ENABLE_FP4_E2M1 -std=c++17 --threads=1 -use_fast_math -DFLASHINFER_ENABLE_F16 -DFLASHINFER_ENABLE_BF16 -DFLASHINFER_ENABLE_FP8_E4M3 -DFLASHINFER_ENABLE_FP8_E5M2 -DNDEBUG -O3 -c /tmp/h200_assets_3449576_17141110_idcvub2x/runtime/lib/python3.10/site-packages/flashinfer/data/csrc/sampling.cu -o /storage/project/r-dmahajan7-0/jkim4112/utils/cache/flashinfer/0.6.11.post2/90a/cached_ops/sampling/csrc_sampling.cuda.o 
+[rank0]: ninja: build stopped: subcommand failed.
+
+[rank0]:[W1214 21:45:19.133304092 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+==PROF== Disconnected from process 1328020
+==ERROR== The application returned an error code (1).
+==WARNING== See https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#application-range-replay for range-based replay mode requirements and limitations.
