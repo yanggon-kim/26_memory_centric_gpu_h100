@@ -1,0 +1,97 @@
+[
+  {
+    "label": "nvcc_version",
+    "command": [
+      "/usr/local/pace-apps/spack/packages/linux-rhel9-x86_64_v3/none-none/cuda-13.0.1-ne4hey4ce57lmd34nixeikyfribdqln3/bin/nvcc",
+      "--version"
+    ],
+    "timeout_s": 30,
+    "GPU_execution": false,
+    "cleanup": {
+      "pgid": 1605490,
+      "initial_live_pids": [],
+      "signals": [],
+      "remaining_live_pids": [],
+      "cleanup_complete": true,
+      "launcher_returncode": 0,
+      "scope": "Live owned process group stopped before log hashing; not GPU qualification"
+    },
+    "returncode": 0,
+    "log": "h200/20261127_resident_preparation/compiler_cache_diagnosis_17141110/v2/logs/nvcc_version.log",
+    "log_sha256": "fc7ce0c80d28ed925fd490dc4e3915ce620fcf115f965189688c6f049243aad5"
+  },
+  {
+    "label": "host_target",
+    "command": [
+      "/tmp/h200_cache_diagnostic_3449576__lr0jo5p/h200_host_cc.sh",
+      "-dumpmachine"
+    ],
+    "timeout_s": 30,
+    "GPU_execution": false,
+    "cleanup": {
+      "pgid": 1605803,
+      "initial_live_pids": [],
+      "signals": [],
+      "remaining_live_pids": [],
+      "cleanup_complete": true,
+      "launcher_returncode": 0,
+      "scope": "Live owned process group stopped before log hashing; not GPU qualification"
+    },
+    "returncode": 0,
+    "log": "h200/20261127_resident_preparation/compiler_cache_diagnosis_17141110/v2/logs/host_target.log",
+    "log_sha256": "1c7da408e283702561a445e700b61c0f55a082230a3cfe323208841221274a6a"
+  },
+  {
+    "label": "host_macros",
+    "command": [
+      "/tmp/h200_cache_diagnostic_3449576__lr0jo5p/h200_host_cc.sh",
+      "-dM",
+      "-E",
+      "-x",
+      "c++",
+      "/dev/null"
+    ],
+    "timeout_s": 30,
+    "GPU_execution": false,
+    "cleanup": {
+      "pgid": 1606057,
+      "initial_live_pids": [],
+      "signals": [],
+      "remaining_live_pids": [],
+      "cleanup_complete": true,
+      "launcher_returncode": 0,
+      "scope": "Live owned process group stopped before log hashing; not GPU qualification"
+    },
+    "returncode": 0,
+    "log": "h200/20261127_resident_preparation/compiler_cache_diagnosis_17141110/v2/logs/host_macros.log",
+    "log_sha256": "e2defdeea860934096237b81d0e1f32c7c3db7258477bc150acd6a4fc279c5c5"
+  },
+  {
+    "label": "installed_namespace_0",
+    "command": [
+      "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/bin/python",
+      "-B",
+      "-c",
+      "import json, pathlib; import flashinfer.jit.env as e; print(json.dumps(dict(base=str(e.FLASHINFER_BASE_DIR), cache=str(e.FLASHINFER_CACHE_DIR), workspace=str(e.FLASHINFER_WORKSPACE_DIR))))"
+    ],
+    "timeout_s": 120,
+    "GPU_execution": false,
+    "timeout": true,
+    "cleanup": {
+      "pgid": 1606265,
+      "initial_live_pids": [
+        1606265
+      ],
+      "signals": [
+        15
+      ],
+      "remaining_live_pids": [],
+      "cleanup_complete": true,
+      "launcher_returncode": -15,
+      "scope": "Live owned process group stopped before log hashing; not GPU qualification"
+    },
+    "returncode": -15,
+    "log": "h200/20261127_resident_preparation/compiler_cache_diagnosis_17141110/v2/logs/installed_namespace_0.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

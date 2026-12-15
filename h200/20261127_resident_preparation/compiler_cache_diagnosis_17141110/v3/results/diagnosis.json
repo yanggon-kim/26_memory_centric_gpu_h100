@@ -1,0 +1,74 @@
+{
+  "status": "source_cache_contract_and_two_minimal_sm90a_CPU_compiles_passed",
+  "observed_utc": "2026-12-15T03:08:29.137571+00:00",
+  "workspace": "/tmp/h200_nvcc_cpu_3449576_zj3dferm",
+  "source_sha256": {
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/scripts/h200_host_cc.sh": "22c8f9de78dda061607dfaadba3faebb115d66b44b5b79408a43c338be0decaf",
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/flashinfer/compilation_context.py": "e55c7f58a83810590e18686954527cc62735a6e91c3fa67286a5e7f00afc9be5",
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/flashinfer/jit/env.py": "09d2e6d6d03770d765acb8d89db2b58cd9600babacf6fbaad9dde0002a7d2cb9",
+    "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125/lib/python3.10/site-packages/flashinfer/_build_meta.py": "225da3bc39fddfb06d1699aadbfccb7b4f74cafe36512f86dbd8bccf8a8add59"
+  },
+  "isolated_JIT_paths": [
+    "/tmp/h200_nvcc_cpu_3449576_zj3dferm/slot0/.cache/flashinfer/0.6.11.post2/90a/cached_ops",
+    "/tmp/h200_nvcc_cpu_3449576_zj3dferm/slot1/.cache/flashinfer/0.6.11.post2/90a/cached_ops"
+  ],
+  "processes": [
+    {
+      "command": [
+        "/usr/local/pace-apps/spack/packages/linux-rhel9-x86_64_v3/none-none/cuda-13.0.1-ne4hey4ce57lmd34nixeikyfribdqln3/bin/nvcc",
+        "-arch=sm_90a",
+        "-ccbin",
+        "/tmp/h200_nvcc_cpu_3449576_zj3dferm/h200_host_cc.sh",
+        "-c",
+        "/tmp/h200_nvcc_cpu_3449576_zj3dferm/probe.cu",
+        "-o",
+        "/tmp/h200_nvcc_cpu_3449576_zj3dferm/slot0/probe.o"
+      ],
+      "returncode": 0,
+      "timeout": false,
+      "cleanup": {
+        "pgid": 1632401,
+        "initial_live_pids": [],
+        "signals": [],
+        "remaining_live_pids": [],
+        "cleanup_complete": true,
+        "launcher_returncode": 0,
+        "scope": "Live owned process group stopped before log hashing; not GPU qualification"
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "6c97ff55685546d73cab42b0b7b926aa05d6f911ec2bd20f1ec36637852adf9f",
+      "output_bytes": 10840
+    },
+    {
+      "command": [
+        "/usr/local/pace-apps/spack/packages/linux-rhel9-x86_64_v3/none-none/cuda-13.0.1-ne4hey4ce57lmd34nixeikyfribdqln3/bin/nvcc",
+        "-arch=sm_90a",
+        "-ccbin",
+        "/tmp/h200_nvcc_cpu_3449576_zj3dferm/h200_host_cc.sh",
+        "-c",
+        "/tmp/h200_nvcc_cpu_3449576_zj3dferm/probe.cu",
+        "-o",
+        "/tmp/h200_nvcc_cpu_3449576_zj3dferm/slot1/probe.o"
+      ],
+      "returncode": 0,
+      "timeout": false,
+      "cleanup": {
+        "pgid": 1632891,
+        "initial_live_pids": [],
+        "signals": [],
+        "remaining_live_pids": [],
+        "cleanup_complete": true,
+        "launcher_returncode": 0,
+        "scope": "Live owned process group stopped before log hashing; not GPU qualification"
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "c3107228d7d038b92323147d9624766d347623946675644ecd1376befe214a62",
+      "output_bytes": 10840
+    }
+  ],
+  "GPU_execution": false,
+  "GPU_repair_qualified": false,
+  "full_FlashInfer_import_qualified": false,
+  "original_compute_node_failure_reproduced": false,
+  "scope": "Executes unchanged selected installed-source AST statements and actual pinned NVCC with exact-byte wrapper0700. No Torch import, GPU discovery, model, shared-cache mutation or original-wrapper chmod. This is a cache-path contract and minimal compiler check, not complete FlashInfer/runtime or GPU qualification."
+}
