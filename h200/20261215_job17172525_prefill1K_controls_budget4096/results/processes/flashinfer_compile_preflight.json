@@ -1,0 +1,23 @@
+{
+  "status": "complete",
+  "command": [
+    "/tmp/h200_assets_3449576_17172525_7amo9dyh/runtime/bin/python",
+    "-c",
+    "import os,sys,json,hashlib\nfrom pathlib import Path\nos.environ['CUDA_VISIBLE_DEVICES']=''\nos.environ['FLASHINFER_CUDA_ARCH_LIST']='9.0a'\nos.environ['MAX_JOBS']='2'\nfrom flashinfer.jit import env as e\nfrom flashinfer.jit.sampling import gen_sampling_module\nbase=Path(os.environ['FLASHINFER_WORKSPACE_BASE']).resolve()\nassert e.FLASHINFER_JIT_DIR.resolve().is_relative_to(base)\nspec=gen_sampling_module()\nassert not spec.is_aot, 'Explicit fresh sampling-extension compilation required'\nspec.build(verbose=True)\nlibrary=spec.jit_library_path\nassert library.is_file() and library.stat().st_size>0\nassert os.environ['CC'] in spec.ninja_path.read_text()\nrecord=dict(status='isolated_sampling_extension_CPU_compile_passed',base=str(base),\n  JIT_directory=str(e.FLASHINFER_JIT_DIR),library=str(library),library_bytes=library.stat().st_size,\n  library_sha256=hashlib.sha256(library.read_bytes()).hexdigest(),\n  ninja=str(spec.ninja_path),ninja_sha256=hashlib.sha256(spec.ninja_path.read_bytes()).hexdigest(),\n  host_compiler=os.environ['CC'],CUDA_visible_devices=os.environ['CUDA_VISIBLE_DEVICES'],\n  compiler_arch_list=os.environ['FLASHINFER_CUDA_ARCH_LIST'],GPU_execution=False,\n  scope='Allocated staged-runtime CPU extension compile only; no GPU/model/replay qualification')\nPath(sys.argv[1]).write_text(json.dumps(record,indent=2)+'\\n')\nprint(json.dumps(record))\n",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261215_job17172525_prefill1K_controls_budget4096/results/flashinfer_compile_preflight.json"
+  ],
+  "GPU_execution": false,
+  "private_driver_sha256": "1e48df7027397777c70b4f5e88a3863a1724d7941c884e10bdb24ad2775e3bf9",
+  "pid": 6317,
+  "returncode": 0,
+  "cleanup": {
+    "pgid": 6317,
+    "initial_live_pids": [],
+    "signals": [],
+    "remaining_live_pids": [],
+    "cleanup_complete": true,
+    "launcher_returncode": 0,
+    "scope": "Live owned process group stopped before log hashing; not GPU qualification"
+  },
+  "log_sha256": "bd77f83f4410a5c1bcd30b82cc7909167990a04e481eabd00e6ecabc6de52c0d"
+}
