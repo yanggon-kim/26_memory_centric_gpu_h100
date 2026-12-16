@@ -1,0 +1,56 @@
+{
+  "checked_utc": "20261216T000921Z",
+  "job_id": "17187495",
+  "scope": "Read-only live observer. No performance qualification or active-run metadata mutation.",
+  "observations": [
+    {
+      "command": [
+        "timeout",
+        "25s",
+        "scontrol",
+        "show",
+        "job",
+        "-o",
+        "17187495"
+      ],
+      "returncode": 0,
+      "stdout": "JobId=17187495 JobName=yg-h200-consumer UserId=jkim4112(3449576) GroupId=pace-dmahajan7(450745) MCS_label=N/A Priority=20 Nice=0 Account=gts-dmahajan7 QOS=embers JobState=RUNNING Reason=None Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:11:13 TimeLimit=04:00:00 TimeMin=03:00:00 SubmitTime=2026-12-15T07:00:41 EligibleTime=2026-12-15T07:00:41 AccrueTime=2026-12-15T07:00:42 StartTime=2026-12-15T18:58:08 EndTime=2026-12-15T22:58:11 Deadline=N/A PreemptEligibleTime=2026-12-15T19:58:08 PreemptTime=None SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-15T18:58:08 Scheduler=Backfill Partition=gpu-h200 AllocNode:Sid=login-phoenix-gnr-3.pace.gatech.edu:447310 ReqNodeList=(null) ExcNodeList=atl1-1-02-012-2-0,atl1-1-02-012-23-0,atl1-1-02-014-9-0 NodeList=atl1-1-02-014-2-0 BatchHost=atl1-1-02-014-2-0 NumNodes=1 NumCPUs=16 NumTasks=1 CPUs/Task=16 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=16,mem=392G,node=1,billing=104762,gres/gpu=2,gres/gpu:h200=2 AllocTRES=cpu=16,mem=392G,node=1,billing=104762,gres/gpu=2,gres/gpu:h200=2 Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=16 MinMemoryNode=392G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=NO Exclusive=NO Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/consumer_owner_preparation_17172525/private/paired_pipeline.sbatch.sh SubmitLine=sbatch --parsable --export=ALL,H200_LOCAL_ASSET_PLAN=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_locality_launch_preparation/results/node_asset_plan.json /storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261127_resident_preparation/consumer_owner_preparation_17172525/private/paired_pipeline.sbatch.sh --preceding-job 17172525 WorkDir=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100 StdErr= StdIn=/dev/null StdOut=/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200-clean-17187495.out TresPerNode=gres/gpu:h200:2 TresPerTask=cpu=16\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "timeout",
+        "25s",
+        "ssh",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=10",
+        "atl1-1-02-014-2-0",
+        "ps -p 1937419 -o pid=,etime=,pcpu=,stat=,args=; cat /proc/1937419/io"
+      ],
+      "returncode": 0,
+      "stdout": "1937419       07:42 75.7 R    /usr/local/pace-apps/manual/packages/anaconda3/2023.03/bin/python3 -B scripts/h200_locality_bootstrap.py stage --plan /storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_locality_launch_preparation/results/node_asset_plan.json --root /storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261215_job17187495_locality_stage\nrchar: 138907163162\nwchar: 71274563851\nsyscr: 265097\nsyscw: 70914\nread_bytes: 71407628288\nwrite_bytes: 71419674624\ncancelled_write_bytes: 0\n",
+      "stderr": ""
+    }
+  ],
+  "locality_receipt": {
+    "status": "staging",
+    "slurm_job_id": "17187495",
+    "hostname": "atl1-1-02-014-2-0.pace.gatech.edu",
+    "uid": 3449576,
+    "plan": "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261129_locality_launch_preparation/results/node_asset_plan.json",
+    "started_utc": "2026-12-16T00:01:47.362509+00:00",
+    "plan_sha256": "8a4e0f95d39a288a4d4a4d15ddfcdd83e77138dd809c6565cba1ae6fade0e380",
+    "local_root": "/tmp/h200_assets_3449576_17187495_bybozmvj",
+    "runtime": {
+      "status": "asset_extraction_verified",
+      "destination": "/tmp/h200_assets_3449576_17187495_bybozmvj/runtime",
+      "archive_sha256": "6efe721aa9a2a8d5d5b62076b65959c33080152a01d52589ee1f837ea202f545",
+      "file_bytes": 8971282254,
+      "entries": 63579,
+      "kind": "runtime",
+      "source": "/storage/scratch1/6/jkim4112/envs/h200_priority_20261125"
+    }
+  }
+}
