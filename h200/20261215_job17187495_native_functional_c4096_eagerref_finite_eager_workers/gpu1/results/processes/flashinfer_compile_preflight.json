@@ -1,0 +1,25 @@
+{
+  "status": "complete",
+  "command": [
+    "/tmp/h200_assets_3449576_17187495_bybozmvj/runtime/bin/python",
+    "-c",
+    "import sys;sys.path.insert(0,'/tmp/h200_native_3449576_17187495_1/frozen/786d7071fb72b75652a8ba7a660fe5936f82df7f37a6b7f4199a9c8e465b8f77/scripts');\nimport os,sys,json,hashlib\nfrom pathlib import Path\nos.environ['CUDA_VISIBLE_DEVICES']=''\nos.environ['FLASHINFER_CUDA_ARCH_LIST']='9.0a'\nos.environ['MAX_JOBS']='2'\nfrom h200_session import environment\nchild=environment(); child.update(CUDA_VISIBLE_DEVICES='',FLASHINFER_CUDA_ARCH_LIST='9.0a',MAX_JOBS='2')\nos.environ.update(child)\nfrom flashinfer.jit import env as e\nfrom flashinfer.jit.sampling import gen_sampling_module\nbase=Path(os.environ['FLASHINFER_WORKSPACE_BASE']).resolve()\nassert e.FLASHINFER_JIT_DIR.resolve().is_relative_to(base)\nspec=gen_sampling_module()\nassert not spec.is_aot, 'Explicit fresh sampling-extension compilation required'\nspec.build(verbose=True)\nlibrary=spec.jit_library_path\nassert library.is_file() and library.stat().st_size>0\nassert os.environ['CC'] in spec.ninja_path.read_text()\nrecord=dict(status='isolated_sampling_extension_CPU_compile_passed',base=str(base),\n  JIT_directory=str(e.FLASHINFER_JIT_DIR),library=str(library),library_bytes=library.stat().st_size,\n  library_sha256=hashlib.sha256(library.read_bytes()).hexdigest(),\n  ninja=str(spec.ninja_path),ninja_sha256=hashlib.sha256(spec.ninja_path.read_bytes()).hexdigest(),\n  host_compiler=os.environ['CC'],CUDA_visible_devices=os.environ['CUDA_VISIBLE_DEVICES'],\n  compiler_arch_list=os.environ['FLASHINFER_CUDA_ARCH_LIST'],GPU_execution=False,\n  scope='Allocated staged-runtime CPU extension compile only; no GPU/model/replay qualification')\nPath(sys.argv[1]).write_text(json.dumps(record,indent=2)+'\\n')\nprint(json.dumps(record))\n",
+    "/storage/scratch1/6/jkim4112/gpullm/02_mem_centric/26_memory_centric_gpu_h100/h200/20261215_job17187495_native_functional_c4096_eagerref_finite_eager_workers/gpu1/results/flashinfer_compile_preflight.json"
+  ],
+  "timeout_s": 300,
+  "GPU_execution": false,
+  "numerical_identity": "786d7071fb72b75652a8ba7a660fe5936f82df7f37a6b7f4199a9c8e465b8f77",
+  "gpu_uuid": "GPU-684b360a-c09c-7ad0-77e4-cb2c37e57922",
+  "pid": 2100077,
+  "returncode": 0,
+  "cleanup": {
+    "pgid": 2100077,
+    "initial_live_pids": [],
+    "signals": [],
+    "remaining_live_pids": [],
+    "cleanup_complete": true,
+    "launcher_returncode": 0,
+    "scope": "Live owned process group stopped before log hashing; not GPU qualification"
+  },
+  "log_sha256": "edc5b362708632dcc4d1f0476850f21b7a87daa6bd9f85261c4d549b32551487"
+}
