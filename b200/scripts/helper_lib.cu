@@ -9,11 +9,14 @@ static char err[200];
 #define CU(x) do{CUresult r=(x);if(r){const char*n;cuGetErrorName(r,&n);snprintf(err,200,"%s %s",n,#x);return -1;}}while(0)
 #define RT(x) do{cudaError_t r=(x);if(r){snprintf(err,200,"%s %s",cudaGetErrorName(r),#x);return -1;}}while(0)
 extern "C" const char*helper_error(){return err;}
-static CUgreenCtx gv,gh;static CUstream sv,sh;static u32*buf,*bits,*sink;static u64*moved;static volatile u32*stop;static u32*stopd;static size_t N=(size_t)8<<30;static int hs,vs;
-__global__ void loadK(const uint4*a,u32 chunks,int mode,u32 delay,volatile u32*stop,u64*moved,u32*bits,u32*sink){
+static CUgreenCtx gv,gh;static CUstream sv,sh;static u32*buf,*bits,*sink;static u64*moved;static volatile u32*stop;static u32*stopd,*dstop;static size_t N=(size_t)8<<30;static int hs,vs;
+__global__ void loadK(const uint4*a,u32 chunks,int mode,u32 delay,volatile u32*stop,volatile u32*dstop,u64*moved,u32*bits,u32*sink){
   if(threadIdx.x==0){u32 id;asm volatile("mov.u32 %0, %%smid;":"=r"(id));atomicOr(&bits[id>>5],1u<<(id&31));}
   u32 s=0,c=blockIdx.x;u64 n=0;float f=threadIdx.x,g=1.0001f;
-  while(!*stop){
+  // Only block 0 / thread 0 reads the host flag, at most every ~50 us; all others poll its copy in device memory.
+  bool poll=blockIdx.x==0&&threadIdx.x==0;long long tp=0;
+  while(!*dstop){
+    if(poll&&clock64()-tp>100000){tp=clock64();if(*stop)*dstop=1;}
     for(int it=0;it<16;it++){
       if(mode==1){for(int i=0;i<256;i++){f=fmaf(f,g,.5f);g=fmaf(g,.999f,.001f);}}
       else{const uint4*p=a+(size_t)(c%chunks)*1024+threadIdx.x;uint4 v0=p[0],v1=p[256],v2=p[512],v3=p[768];s+=v0.x^v1.y^v2.z^v3.w^v0.w^v1.x^v2.y^v3.z;c+=gridDim.x;n+=16384;}
@@ -32,13 +35,13 @@ extern "C" int helper_init(int victim,void**vstream,void**vctx,int*granted){
   CUdevResourceDesc a,b;CU(cuDevResourceGenerateDesc(&a,&p,1));CU(cuGreenCtxCreate(&gv,a,d,CU_GREEN_CTX_DEFAULT_STREAM));
   CU(cuDevResourceGenerateDesc(&b,&rem,1));CU(cuGreenCtxCreate(&gh,b,d,CU_GREEN_CTX_DEFAULT_STREAM));
   CU(cuGreenCtxStreamCreate(&sv,gv,CU_STREAM_NON_BLOCKING,0));CU(cuGreenCtxStreamCreate(&sh,gh,CU_STREAM_NON_BLOCKING,0));
-  RT(cudaMalloc(&buf,N));RT(cudaMalloc(&bits,512));RT(cudaMalloc(&moved,8));RT(cudaMalloc(&sink,64));RT(cudaMemset(buf,1,N));RT(cudaMemset(bits,0,512));
+  RT(cudaMalloc(&buf,N));RT(cudaMalloc(&bits,512));RT(cudaMalloc(&moved,8));RT(cudaMalloc(&sink,64));RT(cudaMalloc(&dstop,4));RT(cudaMemset(buf,1,N));RT(cudaMemset(bits,0,512));
   RT(cudaHostAlloc((void**)&stop,4,cudaHostAllocMapped));RT(cudaHostGetDevicePointer((void**)&stopd,(void*)stop,0));
   smidK<<<148*32,256,0,(cudaStream_t)sv>>>(bits+32);RT(cudaGetLastError());CU(cuStreamSynchronize(sv));
   CUcontext c;CU(cuCtxFromGreenCtx(&c,gv));*vstream=(void*)sv;*vctx=(void*)c;*granted=vs=p.sm.smCount;hs=rem.sm.smCount;return hs;
 }
-extern "C" int helper_start(int mode,u32 delay){*stop=0;RT(cudaMemsetAsync(moved,0,8,(cudaStream_t)sh));
-  loadK<<<hs*4,256,0,(cudaStream_t)sh>>>((uint4*)buf,(mode==2?(size_t)16<<20:N)/16384,mode,delay,stopd,moved,bits,sink);RT(cudaGetLastError());return 0;}
+extern "C" int helper_start(int mode,u32 delay){*stop=0;RT(cudaMemsetAsync(moved,0,8,(cudaStream_t)sh));RT(cudaMemsetAsync(dstop,0,4,(cudaStream_t)sh));
+  loadK<<<hs*4,256,0,(cudaStream_t)sh>>>((uint4*)buf,(mode==2?(size_t)16<<20:N)/16384,mode,delay,stopd,dstop,moved,bits,sink);RT(cudaGetLastError());return 0;}
 extern "C" long long helper_stop(){*stop=1;CU(cuStreamSynchronize(sh));u64 m;RT(cudaMemcpyAsync(&m,moved,8,cudaMemcpyDeviceToHost,(cudaStream_t)sh));CU(cuStreamSynchronize(sh));return (long long)m;}
 // Victim-side ceilings under the present load. Returns TB/s (HBM read) or TFLOP/s (scalar FMA).
 extern "C" double victim_ceiling(int kind){cudaStream_t s=(cudaStream_t)sv;cudaEvent_t a,b;cudaEventCreate(&a);cudaEventCreate(&b);float ms;double w;
