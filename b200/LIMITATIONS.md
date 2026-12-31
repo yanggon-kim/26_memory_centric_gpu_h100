@@ -39,3 +39,7 @@
 - 7B B64 at 88 SMs passes with a 95% upper bound of 4.99%, and 112 SMs with 4.96%; 96 SMs fails (upper 5.48%, lower 5.09%). The curve is flat and non-monotonic from 112 to 88 SMs, so treat batch 64 as "about 5% from 112 down to 88 SMs", not as a clean boundary at 88. Keeping the excluded trials gives +4.84 [4.68, 4.93] at 88.
 - 19 trials were excluded there, 13 of them T148 baselines (starts 0/1/2: 5/1/7 of 10).
 - The host-noise guard (GPU-side fastest-trial ratio) is now applied to every P6 case. It voids 14B B8 at 96 SMs (+5.1% in start 0). The smallest passing count for 14B B8 stays 88. For 7B B64 the guard passes; the same ratio on host wall time instead reaches +5.3% (88) and +5.2% (112) in start 0.
+
+## 7B B32: strongest counterexample
+
+All reduced counts fail 5% (112: +9.69 [9.31, 9.80]; 88: +9.16; 72: +10.33), with no excluded trials in three starts. The loss appears as a step between 148 and 112 SMs (counts in between were not measured) and is then flat to 72 SMs. Isolated matmul screens explain about 55 of 410 us at 112 SMs. The remaining cause is not yet identified; a kernel trace is queued (`scripts/p6_trace.sh`). The attention SM-count setting has almost no effect at this batch size, so the "tuned" configuration has no effective attention knob here.

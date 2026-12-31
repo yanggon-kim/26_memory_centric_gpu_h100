@@ -16,7 +16,7 @@ def intervals_union(iv):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("--model", required=True); p.add_argument("--B", type=int, required=True); p.add_argument("--L", type=int, default=4096)
     p.add_argument("--lock", required=True); p.add_argument("--sms", default="112,96,72,56"); p.add_argument("--out", required=True); p.add_argument("--gemm", action="store_true"); a = p.parse_args()
-    b = Bench(f"Qwen/Qwen2.5-{a.model}-Instruct", max_batch=a.B, capture_sizes=[a.B], mem=0.75); ws = tuned.model_weights(b); lock = json.load(open(a.lock)); f = open(a.out, "x")
+    b = Bench(f"Qwen/Qwen2.5-{a.model}-Instruct", max_batch=a.B, capture_sizes=[a.B], mem=0.75, **(dict(max_num_batched_tokens=a.B * a.L) if a.B * a.L > 32768 else {})); ws = tuned.model_weights(b); lock = json.load(open(a.lock)); f = open(a.out, "x")
     layers = b.eng.vllm_config.model_config.hf_config.num_hidden_layers
     def cfg(n, s, l):
         d = materialize(l["proj"], a.model, a.B); tuned.prepare(ws, [d], a.B); return b.add(Variant(n, s, patch=lambda: tuned.use(b, d, sm_target=l["attn"][1])))
