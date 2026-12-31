@@ -38,3 +38,220 @@
 (MainProcess pid=171995) INFO 12-31 18:25:20 [torch_utils.py:302] Reducing Torch threads from 144 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
 (MainProcess pid=171995) INFO 12-31 18:25:23 [utils.py:496] Using LBHNC KV cache layout.
 (MainProcess pid=171995) INFO 12-31 18:25:23 [monitor.py:48] [backbone] Starting torch.compile
+(MainProcess pid=171995) INFO 12-31 18:25:28 [backends.py:1063] [backbone] vLLM's torch.compile cache is disabled.
+(MainProcess pid=171995) INFO 12-31 18:25:28 [backends.py:1122] [backbone] Dynamo bytecode transform time: 4.69 s
+(MainProcess pid=171995) INFO 12-31 18:25:28 [backends.py:378] [backbone] Compiling a graph for compile range (1, 32768) takes 0.23 s
+(MainProcess pid=171995) INFO 12-31 18:25:28 [monitor.py:72] [backbone] torch.compile and initial profiling/warmup run together took 5.49 s in total
+(MainProcess pid=171995) INFO 12-31 18:25:29 [gpu_worker.py:905] Available KV cache memory: 124.23 GiB
+(MainProcess pid=171995) INFO 12-31 18:25:29 [flashinfer.py:1346] FlashInfer resolved query dtypes: prefill=torch.bfloat16, decode=torch.bfloat16, decode_backend=trtllm-gen, kv_cache_dtype=torch.bfloat16, arch=sm100
+(MainProcess pid=171995) INFO 12-31 18:25:29 [kernel_warmup.py:298] JIT kernel warmup starting.
+JIT kernel warmup (2 compile keys):   0%|          | 0/2 [00:00<?, ?kernel/s]JIT kernel warmup (2 compile keys): 100%|██████████| 2/2 [00:00<00:00, 132.74kernel/s, _DecoratedTritonJitKernel (1 keys)]
+(MainProcess pid=171995) INFO 12-31 18:25:29 [kernel_warmup.py:308] JIT kernel warmup finished in 0.03s.
+(MainProcess pid=171995) INFO 12-31 18:25:29 [kernel_warmup.py:657] Skipping FlashInfer autotuning for ops ('trtllm_batch_decode_mla',)
+(MainProcess pid=171995) INFO 12-31 18:25:29 [kernel_warmup.py:670] Using FlashInfer managed autotune cache (root=flashinfer default). Pass --disable-flashinfer-autotune to skip autotuning.
+2026-12-31 18:25:29,477 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2026-12-31 18:25:29,538 - INFO - autotune_cache.py:616 - flashinfer.jit: [Autotuner]: Managed autotune cache attached for this process: ManagedAutotuneCache(env_dir='/root/.cache/flashinfer/autotune/v2/7b82af3aa580fd71', hits=0, misses=0)
+(MainProcess pid=171995) INFO 12-31 18:25:29 [kernel_warmup.py:555] Running FlashInfer autotune with 32768 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192, 16384, 32768).
+(MainProcess pid=171995) WARNING 12-31 18:25:29 [flashinfer.py:1014] Using TRTLLM prefill attention (auto-detected).
+2026-12-31 18:25:29,718 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(MainProcess pid=171995) INFO 12-31 18:25:30 [kernel_warmup.py:123] Warming up FlashInfer attention.
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 40.72it/s]
+(MainProcess pid=171995) INFO 12-31 18:25:31 [model_runner.py:1295] Graph capturing finished in 0 secs, took 0.04 GiB
+(MainProcess pid=171995) INFO 12-31 18:25:31 [gpu_worker.py:1277] Free memory on device (177.47/178.34 GiB) on startup. Desired GPU memory utilization is (0.8, 142.68 GiB). Actual usage is 14.31 GiB for consumed memory (weights + non-torch), 4.14 GiB for peak activation, and 0.04 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=133194787636` (124.05 GiB) to fit into requested memory, or `--kv-cache-memory=170554685440` (158.84 GiB) to fully utilize gpu memory. Current kv cache memory in use is 124.23 GiB.
+(MainProcess pid=171995) INFO 12-31 18:25:32 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(MainProcess pid=171995) WARNING 12-31 18:25:32 [extensible_kv_cache.py:703] gpu_memory_utilization=0.8 caps this instance at 142.68 GiB, keeping 31.69 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.
+(MainProcess pid=171995) INFO 12-31 18:25:32 [extensible_kv_cache.py:734] Memory after warmup: 160.94 GiB free, 0.05 GiB committed to the KV cache, 4.46 GiB kept for transient activations (4.14 GiB allocated at peak, 4.46 GiB of torch reservation growth); 35616 KV cache blocks (121.73 GiB) fit within the requested 142.68 GiB. Torch may reserve up to 55.26 GiB.
+(MainProcess pid=171995) INFO 12-31 18:25:32 [kv_cache_utils.py:1200] GPU KV cache size: 2,279,424 tokens, Maximum concurrency for 8,192 tokens per request: 278.25x
+(MainProcess pid=171995) INFO 12-31 18:25:32 [extensible_kv_cache.py:577] Extended KV cache to 35616 blocks (121.73 GiB).
+(MainProcess pid=171995) INFO 12-31 18:25:32 [core.py:433] init engine (profile, create kv cache, warmup model) took 12.70 s (compilation: 5.49 s)
+(MainProcess pid=171995) INFO 12-31 18:25:33 [hf.py:772] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 50.82it/s]
+(MainProcess pid=171995) INFO 12-31 18:25:33 [model_runner.py:1295] Graph capturing finished in 0 secs, took 0.03 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 39.34it/s]
+(MainProcess pid=171995) INFO 12-31 18:25:34 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 46.82it/s]
+(MainProcess pid=171995) INFO 12-31 18:25:34 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 47.88it/s]
+(MainProcess pid=171995) INFO 12-31 18:25:35 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 46.51it/s]
+(MainProcess pid=171995) INFO 12-31 18:25:36 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.01 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 48.22it/s]
+(MainProcess pid=171995) INFO 12-31 18:25:37 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 47.48it/s]
+(MainProcess pid=171995) INFO 12-31 18:25:37 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 48.48it/s]
+(MainProcess pid=171995) INFO 12-31 18:25:38 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 46.99it/s]
+(MainProcess pid=171995) INFO 12-31 18:25:39 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 52.17it/s]
+(MainProcess pid=171995) INFO 12-31 18:25:40 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 51.12it/s]
+(MainProcess pid=171995) INFO 12-31 18:25:40 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 51.09it/s]
+(MainProcess pid=171995) INFO 12-31 18:25:41 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 51.97it/s]
+(MainProcess pid=171995) INFO 12-31 18:25:42 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 48.46it/s]
+(MainProcess pid=171995) INFO 12-31 18:25:42 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 50.45it/s]
+(MainProcess pid=171995) INFO 12-31 18:25:43 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 51.28it/s]
+(MainProcess pid=171995) INFO 12-31 18:25:44 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+(MainProcess pid=171995) WARNING 12-31 18:25:44 [input_processor.py:433] Passing raw prompts to InputProcessor is deprecated and will be removed in the future. You should instead pass the outputs of Renderer.render_cmpl() or Renderer.render_chat().
+LOCK 7B 8 148 {'A148-trtllm-gen-32': 3.5917, 'A148-trtllm-gen-56': 3.5908, 'A148-trtllm-gen-64': 3.4171, 'A148-trtllm-gen-72': 3.4238, 'A148-trtllm-gen-96': 3.3719, 'A148-trtllm-gen-112': 3.3704, 'A148-trtllm-gen-128': 3.3752, 'A148-trtllm-gen-148': 3.3838, 'A148-gqa:4:2:1-8': 4.5127, 'A148-gqa:4:3:1-8': 4.4101, 'A148-gqa:8:2:1-8': 3.8431, 'A148-gqa:8:3:1-8': 3.8435, 'A148-gqa:16:2:1-8': 3.5767, 'A148-gqa:8:2:2-8': 3.5727, 'A148-gqa:16:2:2-8': 3.4786}
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 47.41it/s]
+(MainProcess pid=171995) INFO 12-31 18:27:09 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 51.88it/s]
+(MainProcess pid=171995) INFO 12-31 18:27:10 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 45.97it/s]
+(MainProcess pid=171995) INFO 12-31 18:27:11 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 51.62it/s]
+(MainProcess pid=171995) INFO 12-31 18:27:16 [model_runner.py:1295] Graph capturing finished in 5 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 46.69it/s]
+(MainProcess pid=171995) INFO 12-31 18:27:21 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 48.13it/s]
+(MainProcess pid=171995) INFO 12-31 18:27:21 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 48.77it/s]
+(MainProcess pid=171995) INFO 12-31 18:27:22 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 49.29it/s]
+(MainProcess pid=171995) INFO 12-31 18:27:23 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 53.22it/s]
+(MainProcess pid=171995) INFO 12-31 18:27:24 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 51.88it/s]
+(MainProcess pid=171995) INFO 12-31 18:27:24 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 51.28it/s]
+(MainProcess pid=171995) INFO 12-31 18:27:25 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 53.06it/s]
+(MainProcess pid=171995) INFO 12-31 18:27:26 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 52.21it/s]
+(MainProcess pid=171995) INFO 12-31 18:27:26 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 50.71it/s]
+(MainProcess pid=171995) INFO 12-31 18:27:27 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 48.58it/s]
+(MainProcess pid=171995) INFO 12-31 18:27:28 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+LOCK 7B 8 112 {'A112-trtllm-gen-32': 3.56, 'A112-trtllm-gen-56': 3.5668, 'A112-trtllm-gen-64': 3.3859, 'A112-trtllm-gen-72': 3.3957, 'A112-trtllm-gen-96': 3.3826, 'A112-trtllm-gen-112': 3.3717, 'A112-trtllm-gen-128': 3.5391, 'A112-trtllm-gen-148': 3.5392, 'A112-gqa:4:2:1-8': 4.48, 'A112-gqa:4:3:1-8': 4.3792, 'A112-gqa:8:2:1-8': 3.7989, 'A112-gqa:8:3:1-8': 3.8303, 'A112-gqa:16:2:1-8': 3.5391, 'A112-gqa:8:2:2-8': 3.5304, 'A112-gqa:16:2:2-8': 3.4454}
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 45.52it/s]
+(MainProcess pid=171995) INFO 12-31 18:29:13 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 51.32it/s]
+(MainProcess pid=171995) INFO 12-31 18:29:14 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 51.48it/s]
+(MainProcess pid=171995) INFO 12-31 18:29:15 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 51.40it/s]
+(MainProcess pid=171995) INFO 12-31 18:29:15 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 50.95it/s]
+(MainProcess pid=171995) INFO 12-31 18:29:16 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 50.48it/s]
+(MainProcess pid=171995) INFO 12-31 18:29:17 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 49.68it/s]
+(MainProcess pid=171995) INFO 12-31 18:29:18 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 48.84it/s]
+(MainProcess pid=171995) INFO 12-31 18:29:18 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 53.10it/s]
+(MainProcess pid=171995) INFO 12-31 18:29:19 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 53.27it/s]
+(MainProcess pid=171995) INFO 12-31 18:29:20 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 53.44it/s]
+(MainProcess pid=171995) INFO 12-31 18:29:20 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 52.31it/s]
+(MainProcess pid=171995) INFO 12-31 18:29:21 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 53.39it/s]
+(MainProcess pid=171995) INFO 12-31 18:29:22 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 52.85it/s]
+(MainProcess pid=171995) INFO 12-31 18:29:22 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 52.12it/s]
+(MainProcess pid=171995) INFO 12-31 18:29:23 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+LOCK 7B 8 96 {'A96-trtllm-gen-32': 3.6667, 'A96-trtllm-gen-56': 3.6665, 'A96-trtllm-gen-64': 3.4943, 'A96-trtllm-gen-72': 3.4896, 'A96-trtllm-gen-96': 3.4778, 'A96-trtllm-gen-112': 3.4772, 'A96-trtllm-gen-128': 3.6442, 'A96-trtllm-gen-148': 3.6451, 'A96-gqa:4:2:1-8': 4.5775, 'A96-gqa:4:3:1-8': 4.4818, 'A96-gqa:8:2:1-8': 3.9126, 'A96-gqa:8:3:1-8': 3.9262, 'A96-gqa:16:2:1-8': 3.6459, 'A96-gqa:8:2:2-8': 3.6431, 'A96-gqa:16:2:2-8': 3.5423}
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 48.53it/s]
+(MainProcess pid=171995) INFO 12-31 18:32:46 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 49.82it/s]
+(MainProcess pid=171995) INFO 12-31 18:32:47 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 48.96it/s]
+(MainProcess pid=171995) INFO 12-31 18:32:47 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 48.81it/s]
+(MainProcess pid=171995) INFO 12-31 18:32:48 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 46.21it/s]
+(MainProcess pid=171995) INFO 12-31 18:32:49 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 50.90it/s]
+(MainProcess pid=171995) INFO 12-31 18:32:50 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 49.18it/s]
+(MainProcess pid=171995) INFO 12-31 18:32:50 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 47.51it/s]
+(MainProcess pid=171995) INFO 12-31 18:32:51 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 51.72it/s]
+(MainProcess pid=171995) INFO 12-31 18:32:52 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 53.19it/s]
+(MainProcess pid=171995) INFO 12-31 18:32:53 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 52.34it/s]
+(MainProcess pid=171995) INFO 12-31 18:32:53 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 51.55it/s]
+(MainProcess pid=171995) INFO 12-31 18:32:54 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 52.04it/s]
+(MainProcess pid=171995) INFO 12-31 18:32:55 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 49.69it/s]
+(MainProcess pid=171995) INFO 12-31 18:32:56 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 50.69it/s]
+(MainProcess pid=171995) INFO 12-31 18:32:56 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+LOCK 7B 8 88 {'A88-trtllm-gen-32': 3.6337, 'A88-trtllm-gen-56': 3.6323, 'A88-trtllm-gen-64': 3.4632, 'A88-trtllm-gen-72': 3.4585, 'A88-trtllm-gen-96': 3.6698, 'A88-trtllm-gen-112': 3.6742, 'A88-trtllm-gen-128': 3.6142, 'A88-trtllm-gen-148': 3.6104, 'A88-gqa:4:2:1-8': 4.5453, 'A88-gqa:4:3:1-8': 4.4504, 'A88-gqa:8:2:1-8': 3.8787, 'A88-gqa:8:3:1-8': 3.8894, 'A88-gqa:16:2:1-8': 3.612, 'A88-gqa:8:2:2-8': 3.6136, 'A88-gqa:16:2:2-8': 3.5039}
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 44.96it/s]
+(MainProcess pid=171995) INFO 12-31 18:34:42 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 49.95it/s]
+(MainProcess pid=171995) INFO 12-31 18:34:42 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 49.49it/s]
+(MainProcess pid=171995) INFO 12-31 18:34:43 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 49.32it/s]
+(MainProcess pid=171995) INFO 12-31 18:34:44 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 49.35it/s]
+(MainProcess pid=171995) INFO 12-31 18:34:44 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 49.20it/s]
+(MainProcess pid=171995) INFO 12-31 18:34:45 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 48.98it/s]
+(MainProcess pid=171995) INFO 12-31 18:34:46 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 47.59it/s]
+(MainProcess pid=171995) INFO 12-31 18:34:47 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 52.29it/s]
+(MainProcess pid=171995) INFO 12-31 18:34:47 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 52.47it/s]
+(MainProcess pid=171995) INFO 12-31 18:34:48 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 51.29it/s]
+(MainProcess pid=171995) INFO 12-31 18:34:49 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 53.08it/s]
+(MainProcess pid=171995) INFO 12-31 18:34:50 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 51.99it/s]
+(MainProcess pid=171995) INFO 12-31 18:34:50 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 52.03it/s]
+(MainProcess pid=171995) INFO 12-31 18:34:51 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 51.30it/s]
+(MainProcess pid=171995) INFO 12-31 18:34:52 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+LOCK 7B 8 80 {'A80-trtllm-gen-32': 3.6145, 'A80-trtllm-gen-56': 3.6193, 'A80-trtllm-gen-64': 3.442, 'A80-trtllm-gen-72': 3.4456, 'A80-trtllm-gen-96': 3.6572, 'A80-trtllm-gen-112': 3.6568, 'A80-trtllm-gen-128': 3.5987, 'A80-trtllm-gen-148': 3.5957, 'A80-gqa:4:2:1-8': 4.524, 'A80-gqa:4:3:1-8': 4.433, 'A80-gqa:8:2:1-8': 3.8637, 'A80-gqa:8:3:1-8': 3.8706, 'A80-gqa:16:2:1-8': 3.5968, 'A80-gqa:8:2:2-8': 3.595, 'A80-gqa:16:2:2-8': 3.4813}
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 42.33it/s]
+(MainProcess pid=171995) INFO 12-31 18:36:44 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 49.26it/s]
+(MainProcess pid=171995) INFO 12-31 18:36:44 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 47.83it/s]
+(MainProcess pid=171995) INFO 12-31 18:36:45 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 48.93it/s]
+(MainProcess pid=171995) INFO 12-31 18:36:46 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 49.12it/s]
+(MainProcess pid=171995) INFO 12-31 18:36:47 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 49.19it/s]
+(MainProcess pid=171995) INFO 12-31 18:36:47 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 48.63it/s]
+(MainProcess pid=171995) INFO 12-31 18:36:48 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 47.21it/s]
+(MainProcess pid=171995) INFO 12-31 18:36:49 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 52.90it/s]
+(MainProcess pid=171995) INFO 12-31 18:36:50 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 52.00it/s]
+(MainProcess pid=171995) INFO 12-31 18:36:50 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 52.11it/s]
+(MainProcess pid=171995) INFO 12-31 18:36:51 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 53.23it/s]
+(MainProcess pid=171995) INFO 12-31 18:36:52 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 52.74it/s]
+(MainProcess pid=171995) INFO 12-31 18:36:52 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 51.85it/s]
+(MainProcess pid=171995) INFO 12-31 18:36:53 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 51.34it/s]
+(MainProcess pid=171995) INFO 12-31 18:36:54 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+LOCK 7B 8 72 {'A72-trtllm-gen-32': 3.7092, 'A72-trtllm-gen-56': 3.7139, 'A72-trtllm-gen-64': 3.5353, 'A72-trtllm-gen-72': 3.534, 'A72-trtllm-gen-96': 3.7456, 'A72-trtllm-gen-112': 3.7459, 'A72-trtllm-gen-128': 3.7001, 'A72-trtllm-gen-148': 3.6964, 'A72-gqa:4:2:1-8': 4.6176, 'A72-gqa:4:3:1-8': 4.5189, 'A72-gqa:8:2:1-8': 3.9556, 'A72-gqa:8:3:1-8': 3.9697, 'A72-gqa:16:2:1-8': 3.6873, 'A72-gqa:8:2:2-8': 3.6869, 'A72-gqa:16:2:2-8': 3.5796}
+DONE
