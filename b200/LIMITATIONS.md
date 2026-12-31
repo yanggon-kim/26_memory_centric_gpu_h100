@@ -33,3 +33,9 @@
 - **P7 1.5B baseline.** Tuned 1.5B B8 on 148 SMs runs slower per step (1.595 ms) than on 96 or 72 (1.574, 1.586) in the energy run, the opposite of P2 starts 0-1. The 1.5B full-GPU baseline varies between engine starts, so its energy differences of about 1% are not meaningful.
 - **7B B32 attempt 1 failed.** 32 x 4,096 prompt tokens exceed the 32,768-token prefill budget, so requests started in different steps and the barrier check rejected the run ("batch drift"). The budget is now B x L for these cases, and the case is requeued. No timing came from the failed lock.
 - **32B B1 baseline hits the power cap.** 26 of 30 tuned 148-SM trials ended with the software power-cap flag set and are excluded by the preregistered rule, leaving 4 clean baseline trials. The conclusion does not depend on this: clean trials are 10.741-10.791 ms, flagged ones 10.764-10.808, and 88 SMs is +3.0% against clean trials, +3.0% against all, and +3.4% against the fastest. No P2 or 32B B8 trial was excluded.
+
+## P6 borderline cases (7B B64, 14B B8)
+
+- 7B B64 at 88 SMs passes with a 95% upper bound of 4.99%, and 112 SMs with 4.96%; 96 SMs fails (upper 5.48%, lower 5.09%). The curve is flat and non-monotonic from 112 to 88 SMs, so treat batch 64 as "about 5% from 112 down to 88 SMs", not as a clean boundary at 88. Keeping the excluded trials gives +4.84 [4.68, 4.93] at 88.
+- 19 trials were excluded there, 13 of them T148 baselines (starts 0/1/2: 5/1/7 of 10).
+- The host-noise guard (GPU-side fastest-trial ratio) is now applied to every P6 case. It voids 14B B8 at 96 SMs (+5.1% in start 0). The smallest passing count for 14B B8 stays 88. For 7B B64 the guard passes; the same ratio on host wall time instead reaches +5.3% (88) and +5.2% (112) in start 0.

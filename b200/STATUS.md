@@ -10,7 +10,7 @@ Campaign started 2026-12-31. P0 and P1 complete; P2 confirmation running; P3 str
 | P3 | Complete: ceilings, breakdown, useful-byte roofline proxy (physical HBM NA) | `analysis/p3_roofline.md`, `runs/*-p3/` |
 | P4 | Complete, one start per case | `runs/*-p4/`, `analysis/p4_bandwidth.md` |
 | P5 | Complete: request-pattern sweep and decoder recovery | `analysis/p5_requests.md` |
-| P6 | Complete (3 starts each): 32B B8, 32B B1, 14B B8, all smallest passing at 88 SMs (accuracy checks queued). 7B B64 confirming; then 7B B32 redo, accuracy checks, serving, long contexts | `runs/*-p6/`, `analysis/p6_*.md` |
+| P6 | Complete (3 starts): 32B B8, 32B B1, 14B B8 at 88 SMs; 7B B64 88 SMs borderline (upper bound 4.99%, 96 fails). Running: 7B B32 redo; then accuracy checks, serving, long contexts | `runs/*-p6/`, `analysis/p6_*.md` |
 | P7 | Energy complete, one start per case; report and plots pending | `runs/*-p7/`, `analysis/p7_energy.md` |
 
 One sequential queue, `scripts/queue.sh`, runs `p2_logits`, `p34_all`, `p6_scale` (FP32 logits control, energy, larger models), then `p6_rest`. P2 confirmations are complete: `analysis/p2_tuned.md`. 14B/32B weights live in `/dev/shm/hf` and vanish on reboot.
