@@ -1,0 +1,92 @@
+{
+ "schema": 1,
+ "registered_before_decode_timing": true,
+ "seed": 20261013,
+ "device_sm": 148,
+ "sm_alignment": 8,
+ "sm_counts": {
+  "first_pass": [
+   148,
+   112,
+   72
+  ],
+  "extend": [
+   128,
+   96,
+   88,
+   80,
+   56,
+   40
+  ],
+  "note": "72/148=48.6% is the nearest valid count to 50%; 88/148=59.5% is nearest to the RTX 57.1% point"
+ },
+ "hypothesis": "A verified SM reduction keeps tuned whole-step decode latency within 5% of the best full-GPU configuration.",
+ "primary_metric": "T(s)/T(F)-1, wall ms per pure-decode step",
+ "decision": {
+  "threshold": 0.05,
+  "also_report": [
+   0.01,
+   0.03,
+   0.1
+  ],
+  "rule": "upper bound of two-sided 95% paired bootstrap interval <= threshold, unrounded",
+  "bootstrap_draws": 10000,
+  "inconclusive": "interval straddles the threshold",
+  "intervals": "pointwise"
+ },
+ "replication": {
+  "pilot": "1 engine start, >=3 untimed warmup trials, provisional",
+  "final": "3 engine starts x >=10 randomized paired blocks"
+ },
+ "trial": {
+  "untimed_ticks": 2,
+  "timed_steps": 20,
+  "outputs": 23,
+  "prompt": "(i+3*j)%10000",
+  "ignore_eos": true,
+  "sampling": "greedy",
+  "prefix_cache": false
+ },
+ "correctness": {
+  "tokens": "greedy IDs compared with native full stock; exact match rate reported",
+  "logits": "identical-prefix comparison, all finite, same argmax unless reference top-2 gap <= 0.25, max abs difference <= 0.5 (BF16)",
+  "unresolved_failure": "excluded from equivalence claims"
+ },
+ "tuning_budget": "same candidate families and same number of screened candidates at full and reduced; choices locked before confirmation",
+ "models": [
+  "Qwen/Qwen2.5-1.5B-Instruct",
+  "Qwen/Qwen2.5-7B-Instruct"
+ ],
+ "case_order": [
+  [
+   "1.5B",
+   8,
+   4096
+  ],
+  [
+   "1.5B",
+   1,
+   4096
+  ],
+  [
+   "7B",
+   8,
+   4096
+  ],
+  [
+   "7B",
+   1,
+   4096
+  ],
+  [
+   "1.5B",
+   8,
+   1024
+  ],
+  [
+   "1.5B",
+   1,
+   1024
+  ]
+ ]
+}
