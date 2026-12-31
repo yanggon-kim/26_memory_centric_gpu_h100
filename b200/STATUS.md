@@ -1,26 +1,23 @@
 # B200 status
 
-Campaign started 2026-12-31. Current run: `b200/runs/20261231T051129Z-p0`. **P0 in progress; no decode timing exists yet.**
+Campaign started 2026-12-31. P0 and P1 complete; P2 confirmation running; P3 streaming ceilings measured.
 
-| Item | State |
-|---|---|
-| Inventory | Recorded in `env/` of the run |
-| Hypothesis, cases, thresholds | Locked in `b200/configs/preregistration.json` before decode timing |
-| SM restriction, plain CUDA streams | Granted count equals distinct `%smid` count at every tested point; 8-SM granularity, 148 max |
-| SM restriction inside vLLM CUDA Graphs | **Not tested yet** |
-| Nsight Compute counters | Denied (`ERR_NVGPUCTRPERM`), one attempt |
-| Nsight Systems CUDA trace | Works |
-| vLLM 0.36.0 / Torch 2.14.0 environment | Installing at `/workspace/envs/vllm036` |
+| Priority | State | Evidence |
+|---|---|---|
+| P0 | Complete. SM restriction `verified-whole-step` through CUDA Graphs; NCU denied | `runs/*-p0/` |
+| P1 | Complete for Qwen2.5 1.5B/7B, B1/B8, 1K/4K, 3 engine starts | `analysis/p1_stock.md`, `runs/*-p1/final-*` |
+| P2 | Projection screens done; locks and fresh-start confirmations running | `runs/*-p2/` |
+| P3 | Useful-byte streaming ceilings done; GEMM roofs and step breakdown pending | `runs/*-p3/stream.jsonl` |
+| P4-P7 | Not started | |
 
-The Nsight Systems check displayed two probe-kernel durations. They are not calibrated bandwidth results and set no threshold.
-
-## Next commands
+## Resume
 
 ```bash
-nvcc -O3 -arch=sm_100 b200/scripts/sm_probe.cu -lcuda -o build/sm_probe
-./build/sm_probe 148 112 72
-uv venv --python python3.12 /workspace/envs/vllm036
-VIRTUAL_ENV=/workspace/envs/vllm036 uv pip install vllm==0.36.0
+. b200/scripts/env.sh
+nvcc -O3 -std=c++17 -arch=sm_100 b200/scripts/stream_ceiling.cu -lcuda -o build/stream_ceiling
+L=$VENV/lib/python3.12/site-packages/nvidia/cu13/lib
+nvcc -O3 -std=c++17 -arch=sm_100 -shared -Xcompiler -fPIC b200/scripts/proj_lib.cu -Xlinker $L/libcublasLt.so.13 -Xlinker -rpath=$L -o build/libproj.so
+./b200/scripts/p1_final.sh "$(ls -d b200/runs/*-p1)"   # skips finished cells
+./b200/scripts/p2_all.sh "$(ls -d b200/runs/*-p2)"     # skips finished cells; delete a partial .jsonl first
+python b200/analysis/curves.py b200/runs/*-p1/final-*.jsonl
 ```
-
-Then: one vLLM generation, SM proof inside graph replay, and the P1 case 1.5B B8/4096 at 148, 112 and 72 SMs.

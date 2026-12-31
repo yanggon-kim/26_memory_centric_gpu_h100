@@ -13,7 +13,7 @@ if __name__ == "__main__":
     ws = torch.empty(32 << 20, dtype=torch.uint8, device=dev); d0 = torch.cuda.default_stream().cuda_stream
     acc = torch.zeros(2000 * 1024, device=dev); cnt = torch.zeros(2000, dtype=torch.int32, device=dev)
     for name, (inn, o, hb) in SHAPES[model].items():
-        nb = inn * o * 2; N = max(3, -(-(768 << 20) // nb))
+        nb = inn * o * 2; N = max(4, -(-(768 << 20) // nb))
         Ws = [torch.randn(o, inn, device=dev, dtype=torch.float32).mul_(0.02).to(torch.bfloat16) for _ in range(N)]
         Fs = [Frag(W, d0) for W in Ws]; x = torch.randn(B, inn, device=dev).to(torch.bfloat16)
         bias = torch.randn(o, device=dev).to(torch.bfloat16) if hb else None; bp = bias.data_ptr() if hb else None
@@ -45,15 +45,19 @@ if __name__ == "__main__":
             f.write(json.dumps(dict(kind="check", proj=name, cand=k, max_err=e, torch_err=base_err, ok=k not in bad)) + "\n")
         for s in sms:
             st = streams[s]; keys = [k for k in cands if k not in bad]; res = {k: [] for k in keys}
+            graphs = {}; pool = torch.cuda.graph_pool_handle()
+            for k in keys:   # replay from a CUDA graph, as the decoder does; removes host launch cost
+                graphs[k] = torch.cuda.CUDAGraph()
+                with torch.cuda.graph(graphs[k], pool=pool, stream=st):
+                    for j in range(N): go(k, cands[k], j, st.cuda_stream)
             with torch.cuda.stream(st):
-                for rep in range(6):
+                for rep in range(8):
                     random.Random(rep).shuffle(keys)
                     for k in keys:
                         a, b = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
-                        a.record()
-                        for j in range(N): go(k, cands[k], j, st.cuda_stream)
-                        b.record(); b.synchronize(); res[k].append(a.elapsed_time(b) * 1e3 / N)
-            med = {k: sorted(v[1:])[2] for k, v in res.items()}
+                        a.record(); graphs[k].replay(); b.record(); b.synchronize(); res[k].append(a.elapsed_time(b) * 1e3 / N)
+            del graphs
+            med = {k: sorted(v[1:])[3] for k, v in res.items()}
             for k, v in med.items(): f.write(json.dumps(dict(kind="time", model=model, proj=name, B=B, sms=s, cand=k, us=v, raw=res[k], bytes=nb)) + "\n")
             bl = min((v, k) for k, v in med.items() if k[0] == "lt"); bf = min((v, k) for k, v in med.items() if k[0] == "frag"); bs_ = min([(v, k) for k, v in med.items() if k[0] == "skinny"] or [(float("nan"), ("", "-"))]); t = med["torch", "stock"]
             print(f"{model} B{B} {name:8s} sm{s:3d} stock {t:7.2f}us ({nb/t/1e6:.2f} TB/s) | lt {bl[0]:7.2f} {bl[1][1]} | frag {bf[0]:7.2f} {bf[1][1]} ({nb/bf[0]/1e6:.2f} TB/s) | skinny {bs_[0]:7.2f} {bs_[1][1]} bad={len(bad)}", flush=True)

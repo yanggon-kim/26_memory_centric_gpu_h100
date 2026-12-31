@@ -5,7 +5,7 @@ P, I, Z = ctypes.c_void_p, ctypes.c_int, ctypes.c_size_t
 lib = ctypes.CDLL("build/libproj.so")
 for n, a, r in (("proj_error", [], ctypes.c_char_p), ("lt_enumerate", [I, I, I, I, P, I, I], I), ("lt_total", [], I), ("lt_name", [I], ctypes.c_char_p),
                 ("lt_run", [I, P, P, P, P, P, P, Z], I), ("frag_packed_bytes", [I, I], Z), ("frag_pack", [P, P, I, I, P], I),
-                ("frag_run", [P] * 7 + [I] * 6, I)):
+                ("frag_run", [P] * 7 + [I] * 5, I)):
     f = getattr(lib, n); f.argtypes, f.restype = a, r
 
 def ck(r):

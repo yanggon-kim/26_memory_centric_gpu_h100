@@ -31,7 +31,7 @@ def prepare(weights, configs, B):
                     _lt[key, B, ch[1]] = _lt[key, B, ch[1].split("@")[0]]
         torch.cuda.synchronize()
 
-def linear_impl(x, weight, bias=None):
+def linear_impl(x: torch.Tensor, weight: torch.Tensor, bias: torch.Tensor | None = None) -> torch.Tensor:
     key = (weight.shape[1], weight.shape[0]); ch = ACTIVE["proj"].get(key)
     if ch is not None and x.dim() == 2 and x.shape[0] == ch[-1]:
         B = x.shape[0]; b = _buf; st = torch.cuda.current_stream().cuda_stream
@@ -48,7 +48,7 @@ def linear_impl(x, weight, bias=None):
         return y
     return torch.nn.functional.linear(x, weight, bias)
 
-def _fake(x, weight, bias=None):
+def _fake(x: torch.Tensor, weight: torch.Tensor, bias: torch.Tensor | None = None) -> torch.Tensor:
     return x.new_empty((*x.shape[:-1], weight.shape[0]))
 
 def install():
