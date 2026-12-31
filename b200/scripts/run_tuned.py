@@ -37,7 +37,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("stage"); p.add_argument("--model", required=True); p.add_argument("--B", type=int, required=True)
     p.add_argument("--sms", default="148,112,96,88,72,56"); p.add_argument("--L", default="4096"); p.add_argument("--screen"); p.add_argument("--lock", required=True)
     p.add_argument("--start", type=int, default=0); p.add_argument("--blocks", type=int, default=10); p.add_argument("--out", required=True)
-    p.add_argument("--corpus", default="bridge"); p.add_argument("--steps", type=int, default=20); p.add_argument("--max-len", type=int, default=8192); p.add_argument("--mem", type=float, default=0.8); p.add_argument("--mnbt", type=int, default=0); p.add_argument("--attn", default="", help="lock: attention sm_targets to try, replacing ATTN; same list at every SM count"); p.add_argument("--proj-lock", default="", help="lock: take projections from this lock file instead of the screen")
+    p.add_argument("--corpus", default="bridge"); p.add_argument("--steps", type=int, default=20); p.add_argument("--max-len", type=int, default=8192); p.add_argument("--mem", type=float, default=0.8); p.add_argument("--mnbt", type=int, default=0); p.add_argument("--attn", default="", help="lock: attention sm_targets to try, replacing ATTN; same list at every SM count"); p.add_argument("--base-attn", default="", help="confirm: also measure E148, the full GPU with the same projections and this TRTLLM attention sm_target"); p.add_argument("--proj-lock", default="", help="lock: take projections from this lock file instead of the screen")
     a = p.parse_args(); sms = [int(s) for s in a.sms.split(",")]; Ls = [int(x) for x in a.L.split(",")]
     pynvml.nvmlInit(); h = pynvml.nvmlDeviceGetHandleByIndex(0); probe = lambda: telemetry(h)
     a.mnbt = a.mnbt or (need if (need := a.B * max(map(int, str(a.L).split(',')))) > 32768 else 0)   # whole batch in one prefill step
@@ -83,6 +83,7 @@ if __name__ == "__main__":
     else:
         lock = json.load(open(a.lock)); names = ["S148"]; F = lock["148"]
         cfgvar("T148", 148, F["proj"], F["attn"]); names.append("T148")
+        if a.base_attn: cfgvar("E148", 148, F["proj"], ("trtllm-gen", int(a.base_attn))); names.append("E148")
         for s in sms:
             if s == 148: continue
             b.add(Variant(f"S{s}", s)); cfgvar(f"X{s}", s, F["proj"], F["attn"]); cfgvar(f"T{s}", s, lock[str(s)]["proj"], lock[str(s)]["attn"]); names += [f"S{s}", f"X{s}", f"T{s}"]
