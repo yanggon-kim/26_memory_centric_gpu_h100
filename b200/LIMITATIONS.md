@@ -20,3 +20,5 @@
 - **1.5B B8 baseline shift.** T(148) is about 3% slower in starts 2-3 than in starts 0-1, which flatters reduced counts there. Starts 0-1 are the conservative reading.
 - **Logits check: preregistered limit exceeded.** At 7B B8, 12 of 28 tuned cells exceed the 0.5 maximum difference, including tuned kernels on the full GPU. Every token divergence is at a stock top-2 gap of at most 0.125. The limit is not relaxed. An FP32-GEMM control (`scripts/p2_logits_ref.py`) was added afterwards to tell rounding noise from lost accuracy.
 - **Double-registration crash.** The first P3, P4 and P7 launches crashed on import with no data; logs are kept in `failed_import/` and `*-failed-import/`.
+- **P3 GEMM segfault.** `p3_trace.py --gemm` crashed (exit 139) after the 7B B8 breakdown was fully written. The likely cause is a green context freed while its stream was in use; not proven. `p3_gemm.py` replaces it.
+- **P3 breakdown is one instrumented trial per variant.** 7B B8 T148 shows about 586 us/step of GPU idle gap, unlike every other variant (34-44 us). Compare kernel busy time there, not span.

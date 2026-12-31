@@ -6,7 +6,7 @@ Campaign started 2026-12-31. P0 and P1 complete; P2 confirmation running; P3 str
 |---|---|---|
 | P0 | Complete. SM restriction `verified-whole-step` through CUDA Graphs; NCU denied | `runs/*-p0/` |
 | P1 | Complete for Qwen2.5 1.5B/7B, B1/B8, 1K/4K, 3 engine starts | `analysis/p1_stock.md`, `runs/*-p1/final-*` |
-| P2 | Projection screens done; locks and fresh-start confirmations running | `runs/*-p2/` |
+| P2 | Confirmations complete (4 starts per case); output-equivalence control queued | `runs/*-p2/`, `analysis/p2_tuned.md` |
 | P3 | Useful-byte streaming ceilings done; GEMM roofs and step breakdown pending | `runs/*-p3/stream.jsonl` |
 | P4 | Runner built, queued (`scripts/p34_all.sh`) | |
 | P5 | Streaming patterns measured; decoder recovery comes from the P2 attention SM-count setting | `runs/*-p3/stream.jsonl` |
