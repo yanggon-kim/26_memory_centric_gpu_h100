@@ -5,7 +5,9 @@ import torch
 from proj import *
 from vllm.model_executor.kernels.linear.cute_dsl.skinny_gemm import SkinnyGemmConfig, shape_dynamic_skinny_gemm
 SHAPES = {"1.5B": dict(qkv=(1536, 2048, 1), o=(1536, 1536, 0), gate_up=(1536, 17920, 0), down=(8960, 1536, 0), lm_head=(1536, 151936, 0)),
-          "7B": dict(qkv=(3584, 4608, 1), o=(3584, 3584, 0), gate_up=(3584, 37888, 0), down=(18944, 3584, 0), lm_head=(3584, 152064, 0))}
+          "7B": dict(qkv=(3584, 4608, 1), o=(3584, 3584, 0), gate_up=(3584, 37888, 0), down=(18944, 3584, 0), lm_head=(3584, 152064, 0)),
+          "14B": dict(qkv=(5120, 7168, 1), o=(5120, 5120, 0), gate_up=(5120, 27648, 0), down=(13824, 5120, 0), lm_head=(5120, 152064, 0)),
+          "32B": dict(qkv=(5120, 7168, 1), o=(5120, 5120, 0), gate_up=(5120, 55296, 0), down=(27648, 5120, 0), lm_head=(5120, 152064, 0))}
 if __name__ == "__main__":
     out, model, B, sms = sys.argv[1], sys.argv[2], int(sys.argv[3]), [int(s) for s in sys.argv[4].split(",")]
     f = open(out, "x"); torch.manual_seed(0); dev = "cuda"; torch.zeros(1, device=dev)
@@ -21,7 +23,7 @@ if __name__ == "__main__":
         ref = (x.double() @ Ws[0].double().T + (bias.double() if hb else 0)); tol = None
         cands = {("lt", n): i for n, i in lt_candidates(inn, o, B, hb, [0] + sorted(set(sms))).items()}
         KT = inn // 16; G = -(-o // 128)
-        for S in sorted({s for s in (1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 16, 18, 24, 32) if s <= KT // 4 and G * s <= 148 * 12 and -(-KT // s) * 256 <= 100000}):
+        for S in [] if B > 8 else sorted({s for s in (1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 16, 18, 24, 32) if s <= KT // 4 and G * s <= 148 * 12 and -(-KT // s) * 256 <= 100000}):
             for U in (4, 8): cands["frag", f"S{S}U{U}"] = (S, U)
         if not hb:
             for bs in (128, 256):
@@ -59,6 +61,6 @@ if __name__ == "__main__":
             del graphs
             med = {k: sorted(v[1:])[3] for k, v in res.items()}
             for k, v in med.items(): f.write(json.dumps(dict(kind="time", model=model, proj=name, B=B, sms=s, cand=k, us=v, raw=res[k], bytes=nb)) + "\n")
-            bl = min((v, k) for k, v in med.items() if k[0] == "lt"); bf = min((v, k) for k, v in med.items() if k[0] == "frag"); bs_ = min([(v, k) for k, v in med.items() if k[0] == "skinny"] or [(float("nan"), ("", "-"))]); t = med["torch", "stock"]
+            bl = min((v, k) for k, v in med.items() if k[0] == "lt"); bf = min([(v, k) for k, v in med.items() if k[0] == "frag"] or [(float("nan"), ("", "-"))]); bs_ = min([(v, k) for k, v in med.items() if k[0] == "skinny"] or [(float("nan"), ("", "-"))]); t = med["torch", "stock"]
             print(f"{model} B{B} {name:8s} sm{s:3d} stock {t:7.2f}us ({nb/t/1e6:.2f} TB/s) | lt {bl[0]:7.2f} {bl[1][1]} | frag {bf[0]:7.2f} {bf[1][1]} ({nb/bf[0]/1e6:.2f} TB/s) | skinny {bs_[0]:7.2f} {bs_[1][1]} bad={len(bad)}", flush=True)
         f.flush(); del Ws, Fs

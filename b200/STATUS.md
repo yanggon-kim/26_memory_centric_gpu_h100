@@ -8,7 +8,12 @@ Campaign started 2026-12-31. P0 and P1 complete; P2 confirmation running; P3 str
 | P1 | Complete for Qwen2.5 1.5B/7B, B1/B8, 1K/4K, 3 engine starts | `analysis/p1_stock.md`, `runs/*-p1/final-*` |
 | P2 | Projection screens done; locks and fresh-start confirmations running | `runs/*-p2/` |
 | P3 | Useful-byte streaming ceilings done; GEMM roofs and step breakdown pending | `runs/*-p3/stream.jsonl` |
-| P4-P7 | Not started | |
+| P4 | Runner built, queued (`scripts/p34_all.sh`) | |
+| P5 | Streaming patterns measured; decoder recovery comes from the P2 attention SM-count setting | `runs/*-p3/stream.jsonl` |
+| P6 | 14B/32B, larger batches, long contexts, serving queued (`scripts/p6_scale.sh`, `scripts/p6_rest.sh`) | |
+| P7 | Energy runner queued (`scripts/p6_scale.sh`) | |
+
+The queue scripts wait for one another in this order: `p2_all.sh`, `p34_all.sh`, `p6_scale.sh`, `p6_rest.sh`. 14B/32B weights live in `/dev/shm/hf` and vanish on reboot.
 
 ## Resume
 

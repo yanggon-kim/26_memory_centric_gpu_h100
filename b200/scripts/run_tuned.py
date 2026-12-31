@@ -37,10 +37,10 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("stage"); p.add_argument("--model", required=True); p.add_argument("--B", type=int, required=True)
     p.add_argument("--sms", default="148,112,96,88,72,56"); p.add_argument("--L", default="4096"); p.add_argument("--screen"); p.add_argument("--lock", required=True)
     p.add_argument("--start", type=int, default=0); p.add_argument("--blocks", type=int, default=10); p.add_argument("--out", required=True)
-    p.add_argument("--corpus", default="bridge"); p.add_argument("--steps", type=int, default=20); p.add_argument("--max-len", type=int, default=8192); p.add_argument("--mem", type=float, default=0.8)
+    p.add_argument("--corpus", default="bridge"); p.add_argument("--steps", type=int, default=20); p.add_argument("--max-len", type=int, default=8192); p.add_argument("--mem", type=float, default=0.8); p.add_argument("--mnbt", type=int, default=0)
     a = p.parse_args(); sms = [int(s) for s in a.sms.split(",")]; Ls = [int(x) for x in a.L.split(",")]
     pynvml.nvmlInit(); h = pynvml.nvmlDeviceGetHandleByIndex(0); probe = lambda: telemetry(h)
-    b = Bench(f"Qwen/Qwen2.5-{a.model}-Instruct", max_batch=a.B, max_len=a.max_len, capture_sizes=[a.B], mem=a.mem)
+    b = Bench(f"Qwen/Qwen2.5-{a.model}-Instruct", max_batch=a.B, max_len=a.max_len, capture_sizes=[a.B], mem=a.mem, **(dict(max_num_batched_tokens=a.mnbt) if a.mnbt else {}))
     ws = tuned.model_weights(b); f = open(a.out, "x")
     def w(d): f.write(json.dumps(d) + "\n"); f.flush()
     w(dict(kind="header", model=a.model, args=vars(a), async_scheduling=b.async_scheduling, commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(), utc=time.strftime("%FT%TZ", time.gmtime())))

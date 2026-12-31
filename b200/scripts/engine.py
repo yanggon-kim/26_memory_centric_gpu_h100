@@ -129,7 +129,8 @@ class Bench:
         g = torch.Generator().manual_seed(SEED + 1)
         return torch.randint(0, min(self.vocab, 150000), (B, L), generator=g).tolist()
 
-    def trial(self, B, L, *, steps=20, skip=4, corpus="bridge", events=True, settle=0.3, probe=None):
+    def trial(self, B, L, *, steps=20, skip=4, corpus="bridge", events=True, settle=0.3, probe=None, post=None):
+        post_probe = post or probe
         from vllm import SamplingParams
         n_out = 1 + skip + steps
         sp = SamplingParams(temperature=0, max_tokens=n_out + 1, ignore_eos=True, detokenize=False)
@@ -156,7 +157,7 @@ class Bench:
                 time.sleep(settle)          # let the prefill power excursion and its clock drop decay
                 pre = probe() if probe else None
             if len(stamps) == skip + steps + 1:
-                post = probe() if probe else None
+                post = post_probe() if post_probe else None
         torch.cuda.synchronize()
         ev, self._ev = self._ev, None
         assert len(stamps) == n_out + 1, len(stamps)
