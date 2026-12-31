@@ -13,12 +13,12 @@ With kernels chosen for the smaller SM count, **about half of the B200's SMs can
 | 7B | 32 | **72 (49%)** | +4.59 [4.15, 4.81] | @64@ | none | +18.2 | [p8](p8_7B_b32.md) |
 | 14B | 8 | **72 (49%)** | +3.76 [3.37, 4.07] | @64@ | 88 | +14.4 | [p8](p8_14B_b8.md) |
 | 32B | 8 | **72 (49%)** | +4.10 [3.83, 4.13] | @64@ | 88 | +9.4 | [p8](p8_32B_b8.md) |
-| 1.5B | 8 | **72 (49%)** | +3.22 [1.12, 3.34] | 56: fail | 72 | +26.0 | [p2](p2_tuned.md) |
+| 1.5B | 8 | **72 (49%)** | +3.22 [1.12, 3.34] | 56: +10.4, fail | 72 | +26.0 | [p2](p2_tuned.md) |
 | 7B | 8 | 80 (54%) | +2.30 [2.22, 2.79] | 72: +5.12, fail | 88 | +11.5 | [p8](p8_7B_b8.md) |
 | 7B | 64 | 88 (59%) | +3.48 [3.15, 3.55] | 80: +5.39, fail | 88 | +10.6 | [p8](p8_7B_b64.md) |
 | 7B | 1 | 88 (59%) | +4.47 [4.00, 4.74] | 72: +8.7, fail | 88 | +5.4 | [p2](p2_tuned.md) |
 | 32B | 1 | 88 (59%) | +3.00 [2.90, 3.26] | 72: +8.3, fail | 88 | +4.7 | [p6](p6_32B_b1.md) |
-| 1.5B | 1 | 112 (76%) | +3.92 [2.99, 4.76] | 96: fail | 112 | +9.79 | [p2](p2_tuned.md) |
+| 1.5B | 1 | 112 (76%) | +3.92 [2.99, 4.76] | 96: +5.3, inconclusive | 112 | +9.79 | [p2](p2_tuned.md) |
 
 Batch-1 cases and 1.5B were not re-measured: the new attention kernel is slower in isolation at 7B batch 1 and 1.5B batch 8. 32B batch 1 was not screened. Their 80-SM point is untested.
 
