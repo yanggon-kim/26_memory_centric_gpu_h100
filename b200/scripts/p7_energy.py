@@ -12,7 +12,7 @@ if __name__ == "__main__":
     b = Bench(f"Qwen/Qwen2.5-{a.model}-Instruct", max_batch=a.B, capture_sizes=[a.B], mem=0.75); ws = tuned.model_weights(b); lock = json.load(open(a.lock)); f = open(a.out, "x")
     w = lambda r: (f.write(json.dumps(r) + "\n"), f.flush())
     def cfg(n, s, l):
-        d = materialize(l["proj"], a.model, a.B); tuned.prepare(ws, [d], a.B); b.add(Variant(n, s, patch=lambda: tuned.use(b, d, sm_target=l["attn"][1])))
+        d = materialize(l["proj"], a.model, a.B); tuned.prepare(ws, [d], a.B); b.add(Variant(n, s, patch=lambda: tuned.use(b, d, sm_target=l["attn"][1], paged_backend=l["attn"][0])))
     b.add(Variant("S148", None)); cfg("T148", 148, lock["148"]); names = ["S148", "T148"]
     for s in map(int, a.sms.split(",")): b.add(Variant(f"S{s}", s)); cfg(f"T{s}", s, lock[str(s)]); names += [f"S{s}", f"T{s}"]
     for n in names: b.activate(n); b.trial(a.B, a.L, settle=0)

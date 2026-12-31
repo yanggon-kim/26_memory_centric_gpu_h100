@@ -71,7 +71,7 @@ if __name__ == "__main__":
         lock = {}
         for s in sms:
             proj = json.load(open(a.proj_lock))[str(s)]["proj"] if a.proj_lock else load_proj(a.screen, a.model, a.B, s); names = []
-            for be, t in [("trtllm-gen", int(x)) for x in a.attn.split(",")] if a.attn else ATTN:
+            for be, t in [(x, a.B) if x.startswith("gqa:") else ("trtllm-gen", int(x)) for x in a.attn.split(",")] if a.attn else ATTN:
                 n = f"A{s}-{be}-{t}"
                 try: cfgvar(n, s, proj, (be, t)); names.append(n)
                 except Exception as e: w(dict(kind="error", name=n, error=repr(e)[:400])); print("ERR", n, repr(e)[:200])

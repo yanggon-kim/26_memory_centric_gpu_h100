@@ -16,7 +16,7 @@ if __name__ == "__main__":
     assert sum(n for (k, c), n in tuned.ACTIVE["count"].items() if c == "fp32") > 0, "FP32 reference was never used"
     for s, l in lock.items():
         d = materialize(l["proj"], a.model, a.B); tuned.prepare(ws, [d], a.B)
-        b.add(Variant(f"T{s}", None if s == "148" else int(s), patch=lambda d=d, l=l: tuned.use(b, d, sm_target=l["attn"][1]))); names.append(f"T{s}")
+        b.add(Variant(f"T{s}", None if s == "148" else int(s), patch=lambda d=d, l=l: tuned.use(b, d, sm_target=l["attn"][1], paged_backend=l["attn"][0]))); names.append(f"T{s}")
     for L in (4096, 1024):
         for corpus in ("bridge", "heldout"):
             ref = None

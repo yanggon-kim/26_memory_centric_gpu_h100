@@ -1,3 +1,5 @@
+#include <cstdlib>
+#include <cstdio>
 // P2 projection kernels: y[B,out] = x[B,in] * W[out,in]^T + bias, BF16, B<=8.
 // Family A: cuBLASLt algorithms enumerated per SM-count target. Family B: "frag", a custom kernel that
 // streams weights pre-packed in mma fragment order, so weight reads need no shared-memory staging.
@@ -40,9 +42,9 @@ extern "C" int lt_enumerate(int in,int out,int batch,int bias,const int*targets,
   }
   return added;
 }
-// Exact configuration: heuristic seed's algorithm id with explicit fields, validated by cublasLtMatmulAlgoCheck.
+// Exact configuration: copy of heuristic result `seed` with explicit fields, validated by cublasLtMatmulAlgoCheck.
 // f = {id,tile,splitK,reduction,swizzle,custom,stages,inner,cluster}. Returns index, or -2 when unsupported.
-extern "C" int lt_exact(int in,int out,int batch,int bias,int target,const int*f){
+extern "C" int lt_exact(int seed,int in,int out,int batch,int bias,int target,const int*f){
   if(!H)LT(cublasLtCreate(&H));
   cublasLtMatmulDesc_t d;LT(cublasLtMatmulDescCreate(&d,CUBLAS_COMPUTE_32F,CUDA_R_32F));
   cublasOperation_t T=CUBLAS_OP_T;LT(cublasLtMatmulDescSetAttribute(d,CUBLASLT_MATMUL_DESC_TRANSA,&T,sizeof T));
@@ -52,12 +54,15 @@ extern "C" int lt_exact(int in,int out,int batch,int bias,int target,const int*f
   cublasLtMatrixLayout_t A,B,C;LT(cublasLtMatrixLayoutCreate(&A,CUDA_R_16BF,in,out,in));LT(cublasLtMatrixLayoutCreate(&B,CUDA_R_16BF,in,batch,in));LT(cublasLtMatrixLayoutCreate(&C,CUDA_R_16BF,out,batch,out));
   cublasLtMatmulAlgo_t a;
   auto drop=[&](){cublasLtMatrixLayoutDestroy(A);cublasLtMatrixLayoutDestroy(B);cublasLtMatrixLayoutDestroy(C);cublasLtMatmulDescDestroy(d);return -2;};
-  if(cublasLtMatmulAlgoInit(H,CUBLAS_COMPUTE_32F,CUDA_R_32F,CUDA_R_16BF,CUDA_R_16BF,CUDA_R_16BF,CUDA_R_16BF,f[0],&a)!=CUBLAS_STATUS_SUCCESS)return drop();
+  a=lts[seed].algo;
   const cublasLtMatmulAlgoConfigAttributes_t at[9]={CUBLASLT_ALGO_CONFIG_ID,CUBLASLT_ALGO_CONFIG_TILE_ID,CUBLASLT_ALGO_CONFIG_SPLITK_NUM,CUBLASLT_ALGO_CONFIG_REDUCTION_SCHEME,CUBLASLT_ALGO_CONFIG_CTA_SWIZZLING,CUBLASLT_ALGO_CONFIG_CUSTOM_OPTION,CUBLASLT_ALGO_CONFIG_STAGES_ID,CUBLASLT_ALGO_CONFIG_INNER_SHAPE_ID,CUBLASLT_ALGO_CONFIG_CLUSTER_SHAPE_ID};
   std::string s="ltx";for(int j=0;j<9;j++)s+=(j?".":":")+std::to_string(f[j]);
-  for(int j=1;j<9;j++)if(cublasLtMatmulAlgoConfigSetAttribute(&a,at[j],&f[j],sizeof(int))!=CUBLAS_STATUS_SUCCESS)return drop();
-  cublasLtMatmulHeuristicResult_t r;if(cublasLtMatmulAlgoCheck(H,d,A,B,C,C,&a,&r)!=CUBLAS_STATUS_SUCCESS)return drop();
-  lts.push_back({d,A,B,C,r.algo,r.workspaceSize,s+"@"+std::to_string(target)});return (int)lts.size()-1;
+  for(int j=1;j<9;j++){int cur=-1;size_t w;   // some fields are read-only for some algorithms: set only what differs
+    bool got=cublasLtMatmulAlgoConfigGetAttribute(&a,at[j],&cur,sizeof(int),&w)==CUBLAS_STATUS_SUCCESS;
+    if(got?cur==f[j]:f[j]==0)continue;   // lt_enumerate prints 0 for fields the library does not expose
+    if(cublasLtMatmulAlgoConfigSetAttribute(&a,at[j],&f[j],sizeof(int))!=CUBLAS_STATUS_SUCCESS){if(getenv("LTX_DEBUG"))printf("set %d=%d (is %d) failed\n",j,f[j],cur);return drop();}}
+  cublasLtMatmulHeuristicResult_t r;if(cublasLtMatmulAlgoCheck(H,d,A,B,C,C,&a,&r)!=CUBLAS_STATUS_SUCCESS){if(getenv("LTX_DEBUG"))printf("check failed\n");return drop();}
+  lts.push_back({d,A,B,C,a,r.workspaceSize,s+"@"+std::to_string(target)});return (int)lts.size()-1;
 }
 extern "C" size_t lt_workspace(int i){return lts[i].ws;}
 extern "C" int lt_total(){return (int)lts.size();}

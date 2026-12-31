@@ -47,8 +47,8 @@ if __name__ == "__main__":
         med = lambda v: v[len(v) // 2]
         seeds = {}
         for t in TARGETS:
-            for n in lt_candidates(inn, o, B, hb, [t], 200): x = n.split("#")[0].replace("lt:", "ltx:"); add(x) and seeds.setdefault(x.split("@")[0], x)
-        inc = {s: lock[str(s)]["proj"][name] for s in sms}; incn = {s: (c[1].split("#")[0].replace("lt:", "ltx:") if c[0] == "lt" else None) for s, c in inc.items()}
+            for n in lt_candidates(inn, o, B, hb, [t], 200): q = n.split("#")[0][3:]; x = f"ltx:{q}|{q}"; add(x) and seeds.setdefault(x.split("@")[0], x)
+        inc = {s: lock.get(str(s), lock["72"])["proj"][name] for s in sms}   # a count without a P2/P6 lock (80) uses the 72-SM choice as incumbent; incn = {s: ("ltx:{0}|{0}".format(c[1].split("#")[0][3:]) if c[0] == "lt" else None) for s, c in inc.items()}
         bad = {n for n in seeds.values() if not ok(n, streams[sms[0]])}; good = [n for n in seeds.values() if n not in bad]
         w(kind="round1", proj=name, distinct_with_target=len(idx), distinct_fields=len(seeds), bad=len(bad)); fields = [[int(v) for v in n.split(":")[1].split("@")[0].split(".")] for n in good]
         r1 = {s: timing(good, s, 3) for s in sms}
@@ -57,19 +57,19 @@ if __name__ == "__main__":
             vals = [sorted({v[j] for v in fields}) for j in range(9)]; vals[2] = list(range(1, 13)) + [16]; vals[3] = sorted(set(vals[3]) | {0, 1, 2}); vals[4] = [0, 1]; vals[5] = sorted(set(vals[5]) | {0, 1, 2, 3})
             pool = []
             for n in lead:
-                v = [int(q) for q in n.split(":")[1].split("@")[0].split(".")]
-                for j in (1, 2, 3, 4, 5, 6, 8): pool += [v[:j] + [q] + v[j + 1:] for q in vals[j] if q != v[j]]
-                pool += [v[:1] + [t, k] + v[3:] for t in vals[1] for k in vals[2] if v[2] > 1]
+                sd = n.split("|")[1]; v = [int(q) for q in n.split(":")[1].split("@")[0].split(".")]
+                for j in (1, 2, 3, 4, 5, 6, 8): pool += [(v[:j] + [q] + v[j + 1:], sd) for q in vals[j] if q != v[j]]
+                pool += [(v[:1] + [t, k] + v[3:], sd) for t in vals[1] for k in vals[2] if v[2] > 1]
             rnd.shuffle(pool); tried = 0
-            for v in pool:
-                n = "ltx:" + ".".join(map(str, v)) + f"@{s}"
+            for v, sd in pool:
+                n = "ltx:" + ".".join(map(str, v)) + f"@{s}|{sd}"
                 if n in idx: mut.append(n); continue
                 tried += 1
                 if add(n) and ok(n, streams[s]): mut.append(n)
                 if len(mut) >= 120: break
             mut = list(dict.fromkeys(mut)); r2 = timing(mut, s, 3) if mut else {}
             allr = {**r1[s], **r2}; fin = sorted(allr, key=lambda n: med(allr[n]))[:8]
-            fin += [n.split("@")[0] + f"@{t}" for n in fin[:2] for t in (0, s, 72, 148)]; fin += [incn[s]] if incn[s] else []
+            fin += [n.split("@")[0] + f"@{t}|" + n.split("|")[1] for n in fin[:2] for t in (0, s, 72, 148)]; fin += [incn[s]] if incn[s] else []
             fin = [n for n in dict.fromkeys(fin) if (n in idx or add(n)) and ok(n, streams[s])]; r3 = timing(fin, s, 15)
             for n, v in r3.items(): w(kind="time", model=model, proj=name, B=B, sms=s, cand=["lt", n], us=med(v), raw=v, bytes=nb, incumbent=n == incn[s])
             best = min(r3, key=lambda n: med(r3[n])); iu = med(r3[incn[s]]) if incn[s] in r3 else float("nan")
