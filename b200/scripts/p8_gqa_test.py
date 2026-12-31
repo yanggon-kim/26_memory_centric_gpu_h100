@@ -5,7 +5,7 @@ import torch, flashinfer.decode as fd
 from flashinfer.utils import get_trtllm_gen_multi_ctas_kv_counter_bytes as cbytes
 P, I, LL = ctypes.c_void_p, ctypes.c_int, ctypes.c_longlong
 lib = ctypes.CDLL("build/libgqa4096.so"); lib.gqa_run.argtypes = [P, P, P, P, P, P, I, I, LL, LL, LL, ctypes.c_float, I]
-lib2 = ctypes.CDLL("build/libgqa.so"); lib2.gqa2_run.argtypes = [P] * 7 + [I, I, I, I, LL, LL, LL, ctypes.c_float, I, I]
+lib2 = ctypes.CDLL("build/libgqa.so"); lib2.gqa2_run.argtypes = [P] * 7 + [I, I, I, I, LL, LL, LL, ctypes.c_float, I, I, I, P, P]
 if __name__ == "__main__":
     out, B, sms = sys.argv[1], int(sys.argv[2]), [int(s) for s in sys.argv[3].split(",")]; f = open(out, "x"); dev = "cuda"; torch.manual_seed(0)
     A = sys.argv[4:] + ["7B", "4096", ""][len(sys.argv) - 4:]; HQ, HK = {"1.5B": (12, 2), "7B": (28, 4), "14B": (40, 8), "32B": (40, 8)}[A[0]]; D, PG = 128, 64; L = 4160 if A[1] == "mixed" else int(A[1]); N = max(4, 4194304 // (B * HK * L) + 1); np_ = B * L // PG; torch.zeros(1, device=dev)
@@ -15,16 +15,16 @@ if __name__ == "__main__":
     scale = D ** -.5; ws = torch.zeros(394 << 20, dtype=torch.uint8, device=dev); o = torch.empty(B, HQ, D, device=dev, dtype=torch.bfloat16); cnt = torch.zeros(cbytes(max(B, 64), HQ, 4096) // 4, dtype=torch.int32, device=dev)
     def gather(X): return X[pages.long()].permute(0, 2, 1, 3, 4).reshape(B, HK, L, D).double().repeat_interleave(HQ // HK, 1)
     ref = torch.softmax(torch.einsum("bhd,bhld->bhl", q.double(), gather(K[0])) * scale + torch.where(torch.arange(L, device=dev)[None, None] < sl[:, None, None], 0., -torch.inf), -1); ref = torch.einsum("bhl,bhld->bhd", ref, gather(V[0]))
-    lib.gqa_prepare(8); assert lib2.gqa2_prepare() == 0; tgt = [0]; sm0 = fd.get_device_sm_count
+    lib.gqa_prepare(8); assert lib2.gqa2_prepare() == 0; gp = torch.empty(B * HK * 16 * (HQ // HK) * 130, device=dev); gc = torch.zeros(B * HK, dtype=torch.int32, device=dev); sm0 = fd.get_device_sm_count
     def go(c, j, st):
         if c[0] == "gqa": r = lib.gqa_run(st.cuda_stream, q.data_ptr(), K[j].data_ptr(), V[j].data_ptr(), pages.data_ptr(), o.data_ptr(), B, L // PG, HK * PG * D, D, PG * D, scale, c[1]); assert r == 0, r
-        elif c[0] == "g2": r = lib2.gqa2_run(st.cuda_stream, q.data_ptr(), K[j].data_ptr(), V[j].data_ptr(), pages.data_ptr(), sl.data_ptr(), o.data_ptr(), B, HK, HQ // HK, L // PG, HK * PG * D, D, PG * D, scale, c[1], c[2]); assert r == 0, r
+        elif c[0] == "g2": r = lib2.gqa2_run(st.cuda_stream, q.data_ptr(), K[j].data_ptr(), V[j].data_ptr(), pages.data_ptr(), sl.data_ptr(), o.data_ptr(), B, HK, HQ // HK, L // PG, HK * PG * D, D, PG * D, scale, c[1], c[2], c[3], gp.data_ptr(), gc.data_ptr()); assert r == 0, r
         else:
             fd.get_device_sm_count = lambda d: c[1] * B * HK if c[1] else sm0(d)
             fd.trtllm_batch_decode_with_kv_cache(q, (K[j], V[j]), ws, pages, sl, max(8192, L), bmm1_scale=scale, bmm2_scale=1.0, out=o, kv_layout="HND", backend="trtllm-gen", multi_ctas_kv_counter_buffer=cnt)
     C = [("gqa", 4), ("gqa", 8)] + [("trt", k) for k in (1, 2, 3, 4, 5, 6, 7, 8, 12, 16)]
     ctx = {s: torch.cuda.GreenContext(num_sms=s) for s in sms}   # must outlive every stream and graph made from it
-    if A[2] != "old": C = [("g2", w, k) for w, k in ((4, 2), (4, 3), (4, 4), (8, 2), (8, 3), (8, 4), (8, 6), (16, 2), (16, 3))] + [("trt", k) for k in (1, 2, 3, 4)] + ([("gqa", 4), ("gqa", 8)] if A[0] == "7B" and A[1] == "4096" else [])
+    if A[2] != "old": C = [("g2", *map(int, x.split(":"))) for x in (A[2] or "4:2:1,4:3:1,8:2:1,8:3:1,16:2:1,8:2:2,8:2:3,8:2:4,8:2:6,8:2:8,16:2:2,16:2:3,16:2:4").split(",")] + [("trt", k) for k in (1, 2, 3, 4)] + ([("gqa", 4), ("gqa", 8)] if A[0] == "7B" and A[1] == "4096" else [])
     for s in sms:
         st = ctx[s].Stream(); G, T = {}, {c: [] for c in C}; good = []
         with torch.cuda.stream(st):

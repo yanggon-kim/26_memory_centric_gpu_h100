@@ -11,7 +11,7 @@ ACTIVE = {"proj": {}, "attn": None, "count": {}}          # proj: {(in,out): cho
 _packed, _lt, _buf = {}, {}, {}
 
 def _bufs(dev):
-    if not _buf:
+    if "acc" not in _buf:
         _buf["acc"] = torch.zeros(2000 * 1024, device=dev); _buf["cnt"] = torch.zeros(2000, dtype=torch.int32, device=dev)
         _buf["ws"] = torch.empty(32 << 20, dtype=torch.uint8, device=dev)
     return _buf
@@ -57,20 +57,21 @@ def _gqa_lib():
     global _gqa
     if _gqa is None:
         import ctypes; P, I, LL = ctypes.c_void_p, ctypes.c_int, ctypes.c_longlong
-        _gqa = ctypes.CDLL("build/libgqa.so"); _gqa.gqa2_run.argtypes = [P] * 7 + [I, I, I, I, LL, LL, LL, ctypes.c_float, I, I]; assert _gqa.gqa2_prepare() == 0
+        _gqa = ctypes.CDLL("build/libgqa.so"); _gqa.gqa2_run.argtypes = [P] * 7 + [I, I, I, I, LL, LL, LL, ctypes.c_float, I, I, I, P, P]; assert _gqa.gqa2_prepare() == 0
     return _gqa
 
 def attention(orig):
-    """Decode attention: gqa_lib when ACTIVE["attn"] = (warps, slots, B) and the batch is that decode batch, else FlashInfer unchanged."""
+    """Decode attention: gqa_lib when ACTIVE["attn"] = (warps, slots, split, B) and the batch is that decode batch, else FlashInfer unchanged."""
     def f(**k):
         ch, q = ACTIVE["attn"], k["query"]
-        if ch is None or q.shape[0] != ch[2] or k["q_len_per_req"] != 1: return orig(**k)
+        if ch is None or q.shape[0] != ch[3] or k["q_len_per_req"] != 1: return orig(**k)
         K, V = k["kv_cache"]; pt, sl, out = k["block_tables"], k["seq_lens"], k["out"]; hnd = k["kv_layout"] == "HND"; kv = K.shape[1 if hnd else 2]; pg = K.shape[2 if hnd else 1]
         assert K.shape[-1] == 128 and pg == 64 and q.dtype == K.dtype == out.dtype == torch.bfloat16 and isinstance(k["bmm1_scale"], float) and k["bmm2_scale"] == 1.0
         assert k["window_left"] == -1 and k["sinks"] is None and k["cum_seq_lens_q"] is None and not k["return_lse"] and pt.dtype == sl.dtype == torch.int32
         assert q.is_contiguous() and out.is_contiguous() and pt.stride(1) == 1 and sl.stride(0) == 1 and K.stride() == V.stride() and K.stride(-1) == 1 and pt.shape[0] == q.shape[0]
+        assert q.shape[0] * q.shape[1] * ch[2] * 130 <= _buf["gp"].numel() and q.shape[0] * kv <= 512
         ACTIVE["count"]["attn", "gqa"] = ACTIVE["count"].get(("attn", "gqa"), 0) + 1
-        r = _gqa_lib().gqa2_run(torch.cuda.current_stream().cuda_stream, q.data_ptr(), K.data_ptr(), V.data_ptr(), pt.data_ptr(), sl.data_ptr(), out.data_ptr(), q.shape[0], kv, q.shape[1] // kv, pt.stride(0), K.stride(0), K.stride(2 if hnd else 1), K.stride(1 if hnd else 2), k["bmm1_scale"], ch[0], ch[1]); assert r == 0, r
+        r = _gqa_lib().gqa2_run(torch.cuda.current_stream().cuda_stream, q.data_ptr(), K.data_ptr(), V.data_ptr(), pt.data_ptr(), sl.data_ptr(), out.data_ptr(), q.shape[0], kv, q.shape[1] // kv, pt.stride(0), K.stride(0), K.stride(2 if hnd else 1), K.stride(1 if hnd else 2), k["bmm1_scale"], ch[0], ch[1], ch[2], _buf["gp"].data_ptr(), _buf["gc"].data_ptr()); assert r == 0, r
         return out
     return f
 
@@ -103,8 +104,10 @@ def use(bench, proj, sm_target=None, paged_backend=None):
     """Activate a configuration for capture and eager sampling."""
     import flashinfer.decode as fd
     old, osm, oat = ACTIVE["proj"], fd.get_device_sm_count, ACTIVE["attn"]; impls = []
-    if paged_backend and paged_backend.startswith("gqa:"):   # "gqa:<warps>:<slots>"; everything else in the step keeps the stock backend
-        _gqa_lib(); ACTIVE["attn"] = (*map(int, paged_backend.split(":")[1:]), sm_target); paged_backend = sm_target = None
+    if paged_backend and paged_backend.startswith("gqa:"):   # "gqa:<warps>:<slots>:<split>"; everything else in the step keeps the stock backend
+        _gqa_lib()
+        if "gp" not in _buf: _buf["gp"] = torch.empty(64 * 8 * 16 * 7 * 130 // 2, device="cuda"); _buf["gc"] = torch.zeros(512, dtype=torch.int32, device="cuda")
+        ACTIVE["attn"] = (*map(int, paged_backend.split(":")[1:]), sm_target); paged_backend = sm_target = None
     ACTIVE["proj"] = proj
     if sm_target: fd.get_device_sm_count = lambda dev: sm_target
     if paged_backend:
