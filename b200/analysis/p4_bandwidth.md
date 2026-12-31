@@ -38,6 +38,18 @@ One engine start, 10 paired blocks per case; helper on disjoint SMs in the same 
 | hbm_high | 3.459 | 5.88 | 44.5 | +19.34 [+19.02, +19.44] | 0.76 [0.74, 0.78] |
 | hbm_max | 4.078 | 5.06 | 44.3 | +40.71 [+40.24, +40.80] | 0.89 [0.88, 0.90] |
 
+### 1.5B B8/4096 victim 96 SMs: 70 trials, 0 throttled, 10 complete blocks, tokens match 70/70, disjoint True
+
+| level | step ms | HBM ceiling TB/s | FMA TFLOP/s | step vs compute control % [95% CI] | E_BW [95% CI] |
+|--|--:|--:|--:|--:|--:|
+| idle | 1.625 | 7.43 | 44.7 | +0.14 [-1.95, +1.07] | NA |
+| compute | 1.623 | 7.42 | 44.5 | +0.00 [+0.00, +0.00] | NA |
+| l2 | 1.640 | 6.71 | 44.5 | +1.05 [-1.07, +4.57] | NA |
+| hbm_low | 1.696 | 6.67 | 44.5 | +4.50 [+2.19, +4.68] | 0.41 [0.20, 0.44] |
+| hbm_mid | 1.738 | 6.21 | 44.5 | +7.08 [+4.82, +7.18] | 0.38 [0.26, 0.40] |
+| hbm_high | 1.787 | 5.89 | 44.5 | +10.10 [+7.78, +10.13] | 0.42 [0.33, 0.42] |
+| hbm_max | 2.060 | 5.07 | 44.4 | +26.94 [+24.27, +27.01] | 0.63 [0.57, 0.64] |
+
 ### Conditional break-even: minimum scalable fraction f (assumed, not measured) that recovers r = T(s)/T(148)
 
 | model | B | L | SMs | r [95% CI] | rho 1.10 | 1.25 | 1.50 | 2.00 |
