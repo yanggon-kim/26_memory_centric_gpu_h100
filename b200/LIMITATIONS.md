@@ -43,3 +43,7 @@
 ## 7B B32: strongest counterexample
 
 All reduced counts fail 5% (112: +9.69 [9.31, 9.80]; 88: +9.16; 72: +10.33), with no excluded trials in three starts. The loss appears as a step between 148 and 112 SMs (counts in between were not measured) and is then flat to 72 SMs. Isolated matmul screens explain about 55 of 410 us at 112 SMs. The remaining cause is not yet identified; a kernel trace is queued (`scripts/p6_trace.sh`). The attention SM-count setting has almost no effect at this batch size, so the "tuned" configuration has no effective attention knob here.
+
+## P6 accuracy against FP32
+
+`analysis/p6_accuracy.md`. 32B B1 matches stock error closely. For 14B B8 and 32B B8 the pooled RMS of tuned variants is similar to stock (32B B8 at most 0.044 against 0.031), but isolated single-logit differences are large in both: up to 3.9 for stock 14B, 7.0 for tuned 14B, 2.1 for stock 32B and 6.4 for tuned 32B. These exceed the original 0.5 limit, so these cases do not meet that preregistered rule either. Every first token divergence, stock and tuned, occurs where the FP32 top-2 gap is at most 0.25. The cause of the isolated outliers is not established. No task-quality evaluation was run.
