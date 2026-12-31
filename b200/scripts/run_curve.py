@@ -16,7 +16,7 @@ if __name__ == "__main__":
     p.add_argument("--warm", type=int, default=3); p.add_argument("--start", type=int, default=0)
     p.add_argument("--steps", type=int, default=20); p.add_argument("--sync", action="store_true")
     p.add_argument("--max-len", type=int, default=8192); p.add_argument("--corpus", default="bridge")
-    p.add_argument("--out", required=True)
+    p.add_argument("--settle", type=float, default=0.3); p.add_argument("--out", required=True)
     a = p.parse_args()
     shapes = [tuple(map(int, s.split("x"))) for s in a.shapes.split(",")]
     sizes = sorted({b for b, _ in shapes})
@@ -35,17 +35,17 @@ if __name__ == "__main__":
     for B, L in shapes:
         for n in names:
             b.activate(n)
-            for _ in range(a.warm): b.trial(B, L, steps=a.steps, corpus=a.corpus)
+            for _ in range(a.warm): b.trial(B, L, steps=a.steps, corpus=a.corpus, settle=0)
         for blk in range(a.blocks):
             order = names[:]; rng.shuffle(order)
             for pos, n in enumerate(order):
                 b.activate(n)
                 try:
-                    r = b.trial(B, L, steps=a.steps, corpus=a.corpus)
+                    r = b.trial(B, L, steps=a.steps, corpus=a.corpus, settle=a.settle, probe=lambda: telemetry(h))
                 except RuntimeError as e:
                     w(dict(kind="failed", B=B, L=L, variant=n, block=blk, error=str(e))); raise
                 t = r.pop("tokens")
                 if (B, L) not in refs and n == "native":
                     refs[B, L] = t; w(dict(kind="reference", B=B, L=L, tokens=t))
-                w(dict(kind="trial", start=a.start, block=blk, pos=pos, **r, **telemetry(h)))
+                w(dict(kind="trial", start=a.start, block=blk, pos=pos, clean=r["post"]["sm_mhz"] >= 1950 and not r["post"]["throttle"] & ~1, **r))
     print("DONE", a.out)

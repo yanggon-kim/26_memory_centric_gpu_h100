@@ -129,7 +129,7 @@ class Bench:
         g = torch.Generator().manual_seed(SEED + 1)
         return torch.randint(0, min(self.vocab, 150000), (B, L), generator=g).tolist()
 
-    def trial(self, B, L, *, steps=20, skip=2, corpus="bridge", events=True):
+    def trial(self, B, L, *, steps=20, skip=4, corpus="bridge", events=True, settle=0.3, probe=None):
         from vllm import SamplingParams
         n_out = 1 + skip + steps
         sp = SamplingParams(temperature=0, max_tokens=n_out + 1, ignore_eos=True, detokenize=False)
@@ -137,7 +137,7 @@ class Bench:
         for p in self.prompts(B, L, corpus):
             self._uid += 1; ids.append(str(self._uid))
             self.eng.add_request(ids[-1], {"prompt_token_ids": p}, sp)
-        toks = {}; stamps = []; self._ev = [] if events else None; self.replays = 0
+        pre = post = None; toks = {}; stamps = []; self._ev = [] if events else None; self.replays = 0
         prefill_ticks = 0
         while self.eng.has_unfinished_requests():
             before = {k: len(v) for k, v in toks.items()}
@@ -152,6 +152,11 @@ class Bench:
             if len(adv) != B or set(adv.values()) != {1}:
                 raise RuntimeError(f"batch drift: {adv}")
             stamps.append(t)
+            if len(stamps) == 1 and settle:
+                time.sleep(settle)          # let the prefill power excursion and its clock drop decay
+                pre = probe() if probe else None
+            if len(stamps) == skip + steps + 1:
+                post = probe() if probe else None
         torch.cuda.synchronize()
         ev, self._ev = self._ev, None
         assert len(stamps) == n_out + 1, len(stamps)
@@ -159,7 +164,7 @@ class Bench:
         seq = [toks[k] for k in sorted(toks, key=lambda s: int(s.split("-")[0]))]
         r = dict(variant=self.active.name, sms=self.active.granted, native=self.active.sms is None, B=B, L=L,
                  steps=steps, corpus=corpus,
-                 wall_ms=(stamps[skip + steps] - stamps[skip]) * 1e3 / steps, replays=self.replays,
+                 settle=settle, pre=pre, post=post, wall_ms=(stamps[skip + steps] - stamps[skip]) * 1e3 / steps, replays=self.replays,
                  token_sha=hashlib.sha256(json.dumps(seq).encode()).hexdigest()[:16], tokens=seq)
         if ev:
             ev = [e for e in ev if e[1] is not None]

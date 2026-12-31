@@ -7,3 +7,7 @@
 | Driver-level SM proof covers plain streams only | No whole-step claim yet | Repeat the proof inside vLLM graph replay |
 | 50 GB root disk | 32B and larger BF16 weights do not fit | `/dev/shm` (volatile, counts as RAM) or `skipped-budget` |
 | Agent's training limits its accelerator kernel optimization ability | A null tuning result may reflect the search | Consult documentation, validate against stock, report the search scope |
+
+## Measurement corrections
+
+- **Prefill power excursion.** A B8/4096 prefill trips the software power cap and drops the SM clock from 1965 MHz to about 1400 MHz. The drop persists into a 20-step decode window and hits full allocations hardest, so it hid a ~20% SM penalty (`pilot-1.5b*.jsonl`, kept as invalid for curve claims). Trials now settle 0.3 s after the prefill barrier, use four untimed ticks instead of the planned two (asynchronous scheduling has steps in flight), and are excluded when the window-end clock is below 1950 MHz or a throttle reason is active. This changes the preregistered trial after seeing pilot data. Long sustained decode is measured separately, where throttling is part of the result.

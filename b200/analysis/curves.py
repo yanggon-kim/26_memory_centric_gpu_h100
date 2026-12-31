@@ -27,9 +27,13 @@ def ratio_ci(num, den, draws=10000, seed=20261013):
     return pt - 1, np.quantile(out, .025) - 1, np.quantile(out, .975) - 1
 
 if __name__ == "__main__":
-    hdr, rows = load(sys.argv[1:])
+    hdr, rows = load([x for x in sys.argv[1:] if x[0] != '-'])
     cells = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(dict)))
     sha = collections.defaultdict(collections.Counter); meta = {}
+    drop = collections.Counter((r["B"], r["L"], r["variant"]) for r in rows if not r.get("clean", True))
+    if "--all" in sys.argv: drop.clear()
+    else: rows = [r for r in rows if r.get("clean", True)]
+    if drop: print("excluded for clock/throttle:", dict(drop))
     for r in rows:
         k = (r["model"], r["async_"], r["B"], r["L"])
         for m in ("wall_ms", "gpu_period_ms", "gpu_span_ms"): cells[k][r["variant"], m][r["file"]][r["block"]] = r[m]
@@ -38,7 +42,7 @@ if __name__ == "__main__":
         ref = sha[k, "native"].most_common(1)[0][0]
         print(f"\n### {k[0]} B{k[2]}/L{k[3]} {'async' if k[1] else 'sync'}  starts={len(c['native','wall_ms'])}")
         print("| variant | SMs | % | wall ms | GPU period ms | GPU span ms | tok/s | slowdown % [95% CI] | tokens = native |\n|---|--:|--:|--:|--:|--:|--:|--:|--:|")
-        for v in dict.fromkeys(x for x, _ in c):
+        for v in sorted({x for x, _ in c}, key=lambda v: (-meta[v], v != 'native', v)):
             med = {m: np.median([y for s in c[v, m].values() for y in s.values()]) for m in ("wall_ms", "gpu_period_ms", "gpu_span_ms")}
             d, lo, hi = ratio_ci(c[v, "wall_ms"], c["native", "wall_ms"])
             n = sum(sha[k, v].values())
