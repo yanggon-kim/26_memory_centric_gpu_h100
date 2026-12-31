@@ -12,7 +12,7 @@ Campaign started 2026-12-31. P0 to P7 are complete. P8, a second kernel round af
 | P5 | Complete: request-pattern sweep and decoder recovery | `analysis/p5_requests.md` |
 | P6 | Complete: timing, accuracy, long contexts, B32/B64 trace, serving (three passes) | `runs/*-p6/`, `analysis/p6_*.md` |
 | P7 | Complete: energy (one start per case), report, plots | `runs/*-p7/`, `analysis/p7_energy.md` |
-| P8 | Second kernel round: external text-only review (Codex), custom attention kernel, wider cuBLASLt search, re-measurement of 5 cases running. 7B B32 done: 72 SMs passes at +4.59 [4.15, 4.81] (was +10.3), 80 SMs +3.18. 7B B8 done: 80 SMs passes at +2.30 [2.22, 2.79], 72 fails at +5.12 [5.04, 5.62]. Accuracy checks queued | `external_review/`, `scripts/p8_confirm.sh`, `runs/*-p8/` |
+| P8 | Second kernel round: external text-only review (Codex), custom attention kernel, wider cuBLASLt search, re-measurement of 5 cases running. 7B B32 done: 72 SMs passes at +4.59 [4.15, 4.81] (was +10.3), 80 SMs +3.18. 7B B8 done: 80 SMs passes at +2.30 [2.22, 2.79], 72 fails at +5.12 [5.04, 5.62]. 7B B64 done: 88 SMs passes clearly at +3.48 [3.15, 3.55], 80 fails at +5.39. Accuracy checks queued | `external_review/`, `scripts/p8_confirm.sh`, `runs/*-p8/` |
 
 14B/32B weights live in `/dev/shm/hf` and vanish on reboot.
 
