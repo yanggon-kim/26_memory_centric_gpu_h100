@@ -2,6 +2,10 @@
 import collections, json, sys
 import numpy as np
 from curves import ratio_ci
+def verdict(ci, limit=.05):
+    """ci = (point, low, high), unrounded."""
+    return "pass" if ci[2] <= limit else "fail" if ci[1] > limit else "inconclusive"
+
 if __name__ == "__main__":
     C = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(dict))); A = collections.defaultdict(list); drop = collections.Counter()
     for i, p in enumerate(sys.argv[1:]):
@@ -24,7 +28,7 @@ if __name__ == "__main__":
             S, X, T = f"S{s}", f"X{s}", f"T{s}"
             if not (c.get(S) and c.get(X) and c.get(T)): print(f"| {s} | incomplete |"); continue
             fair = ratio_ci(c[T], c["T148"])
-            v = "pass" if fair[2] <= .05 else "fail" if fair[1] > .05 else "inconclusive"
+            v = verdict(fair)
             print(f"| {s} | {100*s/148:.1f} | {med[S]:.4f} | {med[X]:.4f} | {med[T]:.4f} | {f(ratio_ci(c[S], c['S148']))} | {f(ratio_ci(c[T], c['S148']))} | **{f(fair)}** | {f(ratio_ci(c[X], c['T148']))} | {f(ratio_ci(c[T], c[X]))} | {100*np.mean(A[k, T]):.1f}% | {v} |")
             out.append(dict(model=k[0], B=k[1], L=k[2], corpus=k[3], sms=s, fair=fair, stock=ratio_ci(c[S], c["S148"]), practical=ratio_ci(c[T], c["S148"]), ms={x: med[x] for x in ("S148", "T148", S, X, T)}, verdict=v))
     json.dump(out, open("b200/analysis/p2_ratios.json", "w"), indent=1)
