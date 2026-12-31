@@ -6,7 +6,7 @@ from run_tuned import materialize
 import torch
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("--model", required=True); p.add_argument("--B", type=int, required=True); p.add_argument("--lock", required=True); p.add_argument("--out", required=True); a = p.parse_args()
-    b = Bench(f"Qwen/Qwen2.5-{a.model}-Instruct", max_batch=a.B, capture_sizes=[a.B], mem=0.6); ws = tuned.model_weights(b); lock = json.load(open(a.lock)); f = open(a.out, "x")
+    b = Bench(f"Qwen/Qwen2.5-{a.model}-Instruct", max_batch=a.B, capture_sizes=[a.B], mem=0.6, **(dict(max_num_batched_tokens=a.B * 4096) if a.B > 8 else {})); ws = tuned.model_weights(b); lock = json.load(open(a.lock)); f = open(a.out, "x")
     rec = []; ms = b.runner.model_state; o = ms.compute_sample_logits
     def hook(*x, **k):
         r = o(*x, **k); rec.append(r.float().cpu()); return r
