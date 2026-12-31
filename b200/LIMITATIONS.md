@@ -47,3 +47,9 @@ All reduced counts fail 5% (112: +9.69 [9.31, 9.80]; 88: +9.16; 72: +10.33), wit
 ## P6 accuracy against FP32
 
 `analysis/p6_accuracy.md`. 32B B1 matches stock error closely. For 14B B8 and 32B B8 the pooled RMS of tuned variants is similar to stock (32B B8 at most 0.044 against 0.031), but isolated single-logit differences are large in both: up to 3.9 for stock 14B, 7.0 for tuned 14B, 2.1 for stock 32B and 6.4 for tuned 32B. These exceed the original 0.5 limit, so these cases do not meet that preregistered rule either. Every first token divergence, stock and tuned, occurs where the FP32 top-2 gap is at most 0.25. The cause of the isolated outliers is not established. No task-quality evaluation was run.
+
+## P8 second kernel round
+
+- **Added after seeing P6 results.** It targets cases that failed or were borderline, so treat it as follow-up, not as part of the preregistered plan. The 5% rule, interval, noise guard and tuned-148 baseline are unchanged, every kernel is offered at 148 SMs too, and confirmations use fresh engine starts.
+- **Script failures, no timing used.** The first isolated attention run crashed or errored because its green context was freed while in use. Three matmul searches ended without candidates or crashed on script errors. Files: `*-failed1.*`, `*-failed2.*`. In-decoder split pilots were stopped (`*-stopped1.*`) because isolated tests showed splits above 1 never win at batch 32 or 64; splits still compete in the final selection.
+- **Custom attention scope.** `gqa_lib.cu` handles BF16, head dimension 128, 64-token pages and one query token per request. It is checked against FP64 on random data, including uneven lengths around tile and page edges. It loses to FlashInfer at batch 1 and 8.

@@ -48,7 +48,8 @@ if __name__ == "__main__":
         seeds = {}
         for t in TARGETS:
             for n in lt_candidates(inn, o, B, hb, [t], 200): q = n.split("#")[0][3:]; x = f"ltx:{q}|{q}"; add(x) and seeds.setdefault(x.split("@")[0], x)
-        inc = {s: lock.get(str(s), lock["72"])["proj"][name] for s in sms}   # a count without a P2/P6 lock (80) uses the 72-SM choice as incumbent; incn = {s: ("ltx:{0}|{0}".format(c[1].split("#")[0][3:]) if c[0] == "lt" else None) for s, c in inc.items()}
+        # a count without a P2/P6 lock (80) uses the 72-SM choice as incumbent
+        inc = {s: lock.get(str(s), lock["72"])["proj"][name] for s in sms}; incn = {s: ("ltx:{0}|{0}".format(c[1].split("#")[0][3:]) if c[0] == "lt" else None) for s, c in inc.items()}
         bad = {n for n in seeds.values() if not ok(n, streams[sms[0]])}; good = [n for n in seeds.values() if n not in bad]
         w(kind="round1", proj=name, distinct_with_target=len(idx), distinct_fields=len(seeds), bad=len(bad)); fields = [[int(v) for v in n.split(":")[1].split("@")[0].split(".")] for n in good]
         r1 = {s: timing(good, s, 3) for s in sms}

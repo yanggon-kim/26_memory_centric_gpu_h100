@@ -1,6 +1,6 @@
 # B200 decode with fewer SMs: report
 
-**Status: draft.** Long contexts, the B32/B64 kernel trace, serving repeats and an external kernel review are still running; affected parts say *pending*.
+**Status: first pass (P0 to P7) complete.** A second kernel round (P8), prompted by the batch-32 trace and an external code review, is being measured; its results will replace the affected rows. First-pass numbers stay in the linked tables.
 
 Qwen2.5 Instruct in BF16 on one NVIDIA B200 (148 SMs), vLLM 0.36.0 with full-decode CUDA graphs. SM limits use CUDA Green Contexts. "Tuned" means the matmul algorithm per projection and the attention SM-count setting were selected separately for each SM count, including the full GPU. Slowdown is T(s)/T(148) − 1, tuned against tuned. A count passes when the upper end of its 95% paired bootstrap interval is at most 5%.
 
@@ -30,15 +30,15 @@ At batch 1 and 8 with 4K prompts, tuned decode on 7B, 14B and 32B stays within 5
 
 **3. Can software recover the loss?** In most cases, partly. Reusing the full-GPU kernels at 88 SMs costs 13 to 17% for 14B B8, 32B B1 and 32B B8; reselecting them for 88 SMs costs 3 to 5%. The exceptions are batch 1 on 7B and 1.5B, where the full-GPU choice is already about right down to 88 SMs, and 7B B32, where retuning recovers only 1 to 4 points. Tuning also speeds up the full GPU by 3 to 16%, so part of any gain over stock has nothing to do with SM count.
 
-**4. What breaks first?** Request parallelism is the best-supported explanation at batch 8. Streaming reads hold about 7.3 TB/s from 148 to 72 SMs with 8 blocks per SM, but lose 41% with 2 blocks per SM. In the 7B B8 trace at 72 SMs, attention delivers 2.60 TB/s with the full-GPU setting and 3.65 when retuned. This does not isolate a hardware unit, and other causes remain open. [Request patterns](p5_requests.md). The cause at batch 32 is *pending* a kernel trace.
+**4. What breaks first?** Request parallelism is the best-supported explanation at batch 8. Streaming reads hold about 7.3 TB/s from 148 to 72 SMs with 8 blocks per SM, but lose 41% with 2 blocks per SM. In the 7B B8 trace at 72 SMs, attention delivers 2.60 TB/s with the full-GPU setting and 3.65 when retuned. This does not isolate a hardware unit, and other causes remain open. [Request patterns](p5_requests.md). At batch 32 the cause is attention: it accounts for 386 of the 414 us per step added at 112 SMs, in one instrumented trial. It launches 128 blocks, which fit one wave on 148 SMs but probably not on fewer. [Trace](p6_trace.md).
 
 **5. Would more bandwidth help?** Probably, conditionally. When a helper on other SMs took bandwidth away, a 1% bandwidth loss cost 0.6 to 0.8% step time at 7B B8 and 0.7 to 0.9% at 7B B1; a compute-only helper cost almost nothing. Going above installed bandwidth is extrapolation: about 7% more delivered bandwidth would offset the 96-SM loss and about 11% the 72-SM loss at 7B B8. One engine start per case. [Sensitivity](p4_bandwidth.md).
 
 ## Strongest counterexamples
 
 - **7B at batch 32** loses 9 to 10% at every count from 112 to 72 SMs, in three starts with no excluded trials.
-- **Prefill** on stock kernels: a 4K prompt takes 25% longer at 96 SMs and 57% longer at 72. In mixed serving at 80% load with 1K prompts and 128-token answers, median time per output token rises from 6.7 to 11.2 and 12.6 ms (first pass; repeats *pending*). [Serving](p6_serving.md).
-- **Long contexts**: *pending*. First start at 16K, 7B B8: 88 SMs +6.1% with kernels tuned at 4K.
+- **Prefill** on stock kernels: a 4K prompt takes 25% longer at 96 SMs and 57% longer at 72. In mixed serving at 80% load with 1K prompts and 128-token answers, median time per output token rises from 6.7 to 11.2 and 12.6 ms (medians of three passes). [Serving](p6_serving.md).
+- **Long contexts**, 7B with kernels tuned at 4K: at batch 8, 88 SMs fails at 16K (+6.2%) and 32K (+7.7%) while 96 SMs passes (+3.2%, +2.5%). At batch 1, 88 SMs still passes (+3.7%, +3.2%). [Batch 8](p6_longctx_b8.md), [batch 1](p6_longctx_b1.md).
 - **Energy**: at 7B B8, tuned decode uses 0.354 J/token on 148 SMs and 0.360 on 72. Savings of 1.5 to 7% come from tuning, not from using fewer SMs; unused SMs stay powered. [Energy](p7_energy.md).
 
 ## Accuracy
@@ -48,7 +48,7 @@ Greedy tokens change only at near ties (FP32 top-2 gap at most 0.25), for stock 
 ## What remains unknown
 
 - Physical HBM traffic, cache hit rates and stall reasons (counters denied).
-- Whether better kernels exist. The search covers cuBLASLt heuristic candidates, a custom fragment-order kernel and vLLM's CuTe skinny GEMM. External review is *pending*.
+- Whether better kernels exist. The search covers cuBLASLt heuristic candidates, a custom fragment-order kernel and vLLM's CuTe skinny GEMM. An external text-only review and a wider search are in [external_review](../external_review/README.md) and P8.
 - Clean boundaries: counts between 72 and 88, and between 112 and 148, were not measured with tuned kernels.
 - Die area, stack count, package feasibility, or energy of a chip built with fewer SMs. This experiment turns SMs off; it does not remove them.
 
