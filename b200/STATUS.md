@@ -10,7 +10,7 @@ Campaign started 2026-12-31. P0 and P1 complete; P2 confirmation running; P3 str
 | P3 | Useful-byte streaming ceilings done; GEMM roofs and step breakdown pending | `runs/*-p3/stream.jsonl` |
 | P4 | Complete, one start per case | `runs/*-p4/`, `analysis/p4_bandwidth.md` |
 | P5 | Streaming patterns measured; decoder recovery comes from the P2 attention SM-count setting | `runs/*-p3/stream.jsonl` |
-| P6 | 32B B8 complete (3 starts); 32B B1, 14B B8, 7B B64, then 7B B32 redo, accuracy checks, serving, long contexts queued | `runs/*-p6/`, `analysis/p6_32B_b8.md` |
+| P6 | Complete (3 starts each): 32B B8, 32B B1, 14B B8, all smallest passing at 88 SMs (accuracy checks queued). 7B B64 confirming; then 7B B32 redo, accuracy checks, serving, long contexts | `runs/*-p6/`, `analysis/p6_*.md` |
 | P7 | Energy complete, one start per case; report and plots pending | `runs/*-p7/`, `analysis/p7_energy.md` |
 
 One sequential queue, `scripts/queue.sh`, runs `p2_logits`, `p34_all`, `p6_scale` (FP32 logits control, energy, larger models), then `p6_rest`. P2 confirmations are complete: `analysis/p2_tuned.md`. 14B/32B weights live in `/dev/shm/hf` and vanish on reboot.
