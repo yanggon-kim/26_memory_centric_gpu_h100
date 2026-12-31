@@ -16,7 +16,7 @@ One instrumented trial per variant (`runs/*-p6/breakdown-7B-b32.jsonl`); kernel 
 | X72 | 4867 | 1478 | 2961 | 1x4x32 = 128 CTAs |
 | T72 | 4672 | 1469 | 2788 | 1x4x32 = 128 CTAs |
 
-Attention launches one CTA per request and KV head: 32 x 4 = 128. That fits one wave on 148 SMs and needs two on 72 to 112, which matches the flat loss. Attention accounts for 386 of the 414 us added from T148 to T112. The attention settings tried in P2/P6 (`sm_target` up to 222) cannot split this case; at least 256 is needed. Occupancy (one CTA per SM) is inferred, not measured. Larger splits are tested in P8.
+Attention launches one CTA per request and KV head: 32 x 4 = 128. That fits one wave on 148 SMs and needs two on 72 to 112, which matches the flat loss. Attention accounts for 386 of the 414 us added from T148 to T112. The attention settings tried in P2/P6 (`sm_target` up to 222) cannot split this case; at least 256 is needed. Occupancy (one CTA per SM) is inferred, not measured. Component times are sums of kernel durations and exceed the busy time (a union) by about 2%, because some kernels overlap. Larger splits are tested in P8.
 
 ## Batch 64
 

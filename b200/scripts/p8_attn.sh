@@ -6,7 +6,7 @@ m=$1; B=$2; n=$(($2*$3)); O=$4; L=${5:-4096}
 case $m in 14B|32B) export HF_HUB_CACHE=/dev/shm/hf;; esac
 lock=$(ls b200/runs/*-p2/lock-$m-b$B.json b200/runs/*-p6/lock-$m-b$B.json 2>/dev/null | head -1)
 base=$(python -c "import json;print(','.join(str(x) for x in sorted({v['attn'][1] for v in json.load(open('$lock')).values()})))")
-t=$base; for k in 1 2 3 4 6 8 12 16; do t=$t,$((n*k)); done; t=$(echo $t | tr , '\n' | sort -nu | paste -sd,)
+t=$base; for k in 1 2 3 4 5 6 7 8 12 16; do t=$t,$((n*k)); done; t=$(echo $t | tr , '\n' | sort -nu | paste -sd,)
 k=$O/attn-$m-b$B-L$L
 python b200/scripts/run_tuned.py lock --model $m --B $B --L $L --blocks 5 --attn $t --proj-lock $lock --lock $k.json --out $k.jsonl $([ $L -gt 4096 ] && echo --max-len 32768 --mnbt 262144) > $k.log 2>&1
 echo "attn $m:$B L$L exit $? targets $t"; grep ^LOCK $k.log

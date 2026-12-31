@@ -5,7 +5,7 @@ whose runtime behaviour is chosen per Variant; with no active choice it calls to
 """
 import contextlib
 import torch
-from proj import Frag, ck, lib, lt_candidates
+from proj import Frag, ck, lib, lt_candidates, lt_exact
 
 ACTIVE = {"proj": {}, "count": {}}          # proj: {(in,out): choice}; count: tuned launches at capture/eager
 _packed, _lt, _buf = {}, {}, {}
@@ -26,6 +26,8 @@ def prepare(weights, configs, B):
                 ch = c.get(key)
                 if ch and ch[0] == "frag" and W.data_ptr() not in _packed: _packed[W.data_ptr()] = Frag(W, d)
                 if ch and ch[0] == "lt" and (key, B, ch[1]) not in _lt:
+                    if ch[1].startswith("ltx:"):
+                        i = _lt[key, B, ch[1]] = lt_exact(ch[1], *key, B, bias); assert i is not None, ch; continue
                     tgt = int(ch[1].split("@")[1].split("#")[0])
                     for n, i in lt_candidates(*key, B, bias, [tgt]).items(): _lt[key, B, n.split("@")[0]] = i
                     _lt[key, B, ch[1]] = _lt[key, B, ch[1].split("@")[0]]

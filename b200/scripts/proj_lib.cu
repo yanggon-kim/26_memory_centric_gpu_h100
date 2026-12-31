@@ -40,6 +40,26 @@ extern "C" int lt_enumerate(int in,int out,int batch,int bias,const int*targets,
   }
   return added;
 }
+// Exact configuration: heuristic seed's algorithm id with explicit fields, validated by cublasLtMatmulAlgoCheck.
+// f = {id,tile,splitK,reduction,swizzle,custom,stages,inner,cluster}. Returns index, or -2 when unsupported.
+extern "C" int lt_exact(int in,int out,int batch,int bias,int target,const int*f){
+  if(!H)LT(cublasLtCreate(&H));
+  cublasLtMatmulDesc_t d;LT(cublasLtMatmulDescCreate(&d,CUBLAS_COMPUTE_32F,CUDA_R_32F));
+  cublasOperation_t T=CUBLAS_OP_T;LT(cublasLtMatmulDescSetAttribute(d,CUBLASLT_MATMUL_DESC_TRANSA,&T,sizeof T));
+  if(target>0)LT(cublasLtMatmulDescSetAttribute(d,CUBLASLT_MATMUL_DESC_SM_COUNT_TARGET,&target,sizeof target));
+  if(bias){cublasLtEpilogue_t e=CUBLASLT_EPILOGUE_BIAS;LT(cublasLtMatmulDescSetAttribute(d,CUBLASLT_MATMUL_DESC_EPILOGUE,&e,sizeof e));
+    cudaDataType_t bt=CUDA_R_16BF;LT(cublasLtMatmulDescSetAttribute(d,CUBLASLT_MATMUL_DESC_BIAS_DATA_TYPE,&bt,sizeof bt));}
+  cublasLtMatrixLayout_t A,B,C;LT(cublasLtMatrixLayoutCreate(&A,CUDA_R_16BF,in,out,in));LT(cublasLtMatrixLayoutCreate(&B,CUDA_R_16BF,in,batch,in));LT(cublasLtMatrixLayoutCreate(&C,CUDA_R_16BF,out,batch,out));
+  cublasLtMatmulAlgo_t a;
+  auto drop=[&](){cublasLtMatrixLayoutDestroy(A);cublasLtMatrixLayoutDestroy(B);cublasLtMatrixLayoutDestroy(C);cublasLtMatmulDescDestroy(d);return -2;};
+  if(cublasLtMatmulAlgoInit(H,CUBLAS_COMPUTE_32F,CUDA_R_32F,CUDA_R_16BF,CUDA_R_16BF,CUDA_R_16BF,CUDA_R_16BF,f[0],&a)!=CUBLAS_STATUS_SUCCESS)return drop();
+  const cublasLtMatmulAlgoConfigAttributes_t at[9]={CUBLASLT_ALGO_CONFIG_ID,CUBLASLT_ALGO_CONFIG_TILE_ID,CUBLASLT_ALGO_CONFIG_SPLITK_NUM,CUBLASLT_ALGO_CONFIG_REDUCTION_SCHEME,CUBLASLT_ALGO_CONFIG_CTA_SWIZZLING,CUBLASLT_ALGO_CONFIG_CUSTOM_OPTION,CUBLASLT_ALGO_CONFIG_STAGES_ID,CUBLASLT_ALGO_CONFIG_INNER_SHAPE_ID,CUBLASLT_ALGO_CONFIG_CLUSTER_SHAPE_ID};
+  std::string s="ltx";for(int j=0;j<9;j++)s+=(j?".":":")+std::to_string(f[j]);
+  for(int j=1;j<9;j++)if(cublasLtMatmulAlgoConfigSetAttribute(&a,at[j],&f[j],sizeof(int))!=CUBLAS_STATUS_SUCCESS)return drop();
+  cublasLtMatmulHeuristicResult_t r;if(cublasLtMatmulAlgoCheck(H,d,A,B,C,C,&a,&r)!=CUBLAS_STATUS_SUCCESS)return drop();
+  lts.push_back({d,A,B,C,r.algo,r.workspaceSize,s+"@"+std::to_string(target)});return (int)lts.size()-1;
+}
+extern "C" size_t lt_workspace(int i){return lts[i].ws;}
 extern "C" int lt_total(){return (int)lts.size();}
 extern "C" const char*lt_name(int i){return lts[i].name.c_str();}
 extern "C" int lt_run(int i,void*st,const void*W,const void*x,const void*bias,void*y,void*ws,size_t wsb){
