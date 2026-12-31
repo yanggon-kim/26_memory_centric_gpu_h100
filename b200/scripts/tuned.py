@@ -37,6 +37,8 @@ def linear_impl(x: torch.Tensor, weight: torch.Tensor, bias: torch.Tensor | None
         B = x.shape[0]; b = _buf; st = torch.cuda.current_stream().cuda_stream
         ACTIVE["count"][key, ch[0]] = ACTIVE["count"].get((key, ch[0]), 0) + 1
         bp = bias.data_ptr() if bias is not None else None
+        if ch[0] == "fp32":  # accuracy reference only, never timed
+            return torch.nn.functional.linear(x.float(), weight.float(), bias.float() if bias is not None else None).to(x.dtype)
         if ch[0] == "skinny":
             from vllm.model_executor.kernels.linear.cute_dsl.skinny_gemm import shape_dynamic_skinny_gemm
             assert bias is None; return shape_dynamic_skinny_gemm(x, weight, ch[1])
@@ -51,7 +53,11 @@ def linear_impl(x: torch.Tensor, weight: torch.Tensor, bias: torch.Tensor | None
 def _fake(x: torch.Tensor, weight: torch.Tensor, bias: torch.Tensor | None = None) -> torch.Tensor:
     return x.new_empty((*x.shape[:-1], weight.shape[0]))
 
+_installed = False
 def install():
+    global _installed
+    if _installed: return
+    _installed = True
     from vllm.model_executor.layers import utils as U
     from vllm.utils.torch_utils import direct_register_custom_op
     direct_register_custom_op(op_name="b200_linear", op_func=linear_impl, fake_impl=_fake)

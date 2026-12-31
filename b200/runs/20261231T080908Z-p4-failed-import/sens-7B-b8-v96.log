@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/26_memory_centric_gpu_h100/b200/scripts/p4_sensitivity.py", line 5, in <module>
+    from run_tuned import materialize
+  File "/workspace/26_memory_centric_gpu_h100/b200/scripts/run_tuned.py", line 5, in <module>
+    import tuned; tuned.install()
+                  ^^^^^^^^^^^^^^^
+  File "/workspace/26_memory_centric_gpu_h100/b200/scripts/tuned.py", line 57, in install
+    direct_register_custom_op(op_name="b200_linear", op_func=linear_impl, fake_impl=_fake)
+  File "/workspace/envs/vllm036/lib/python3.12/site-packages/vllm/utils/torch_utils.py", line 1016, in direct_register_custom_op
+    my_lib.define(op_name + schema_str, tags=tags)
+  File "/workspace/envs/vllm036/lib/python3.12/site-packages/torch/library.py", line 313, in define
+    result = self.m.define(schema, alias_analysis, tuple(tags))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Tried to register an operator (vllm::b200_linear(Tensor x, Tensor weight, Tensor? bias=None) -> Tensor) with the same name and overload name multiple times. Each overload's schema should only be registered with a single call to def(). Duplicate registration: registered at /workspace/envs/vllm036/lib/python3.12/site-packages/vllm/utils/torch_utils.py:979. Original registration: registered at /workspace/envs/vllm036/lib/python3.12/site-packages/vllm/utils/torch_utils.py:979

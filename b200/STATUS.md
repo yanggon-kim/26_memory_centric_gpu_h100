@@ -13,7 +13,7 @@ Campaign started 2026-12-31. P0 and P1 complete; P2 confirmation running; P3 str
 | P6 | 14B/32B, larger batches, long contexts, serving queued (`scripts/p6_scale.sh`, `scripts/p6_rest.sh`) | |
 | P7 | Energy runner queued (`scripts/p6_scale.sh`) | |
 
-The queue scripts wait for one another in this order: `p2_all.sh`, `p34_all.sh`, `p6_scale.sh`, `p6_rest.sh`. 14B/32B weights live in `/dev/shm/hf` and vanish on reboot.
+One sequential queue, `scripts/queue.sh`, runs `p2_logits`, `p34_all`, `p6_scale` (FP32 logits control, energy, larger models), then `p6_rest`. P2 confirmations are complete: `analysis/p2_tuned.md`. 14B/32B weights live in `/dev/shm/hf` and vanish on reboot.
 
 ## Resume
 
