@@ -15,3 +15,4 @@
 - **FlashInfer `cake` attention** ran at ~230 ms per step in this decoder at the four counts tried (`lock_attempt1/`). The cause was not isolated; it is excluded, not judged.
 - **Custom `frag` projection kernel** (weights pre-packed in tensor-core fragment order) passed correctness checks but lost to retuned cuBLASLt on nearly every shape and count.
 - **cuBLASLt search** covers algorithms returned by the heuristic for several SM-count targets, not every configuration the library supports.
+- **Tuned token divergence (open).** At 7B B8/4096, tuned variants agree with native stock on about 91-92% of greedy tokens (stock reduced counts: 100%). Equivalence claims for affected cells wait for the preregistered logits check (`scripts/p2_logits.sh`, queued).
