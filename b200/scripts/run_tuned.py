@@ -37,7 +37,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("stage"); p.add_argument("--model", required=True); p.add_argument("--B", type=int, required=True)
     p.add_argument("--sms", default="148,112,96,88,72,56"); p.add_argument("--L", default="4096"); p.add_argument("--screen"); p.add_argument("--lock", required=True)
     p.add_argument("--start", type=int, default=0); p.add_argument("--blocks", type=int, default=10); p.add_argument("--out", required=True)
-    p.add_argument("--corpus", default="bridge"); p.add_argument("--steps", type=int, default=20); p.add_argument("--max-len", type=int, default=8192); p.add_argument("--mem", type=float, default=0.8); p.add_argument("--mnbt", type=int, default=0)
+    p.add_argument("--corpus", default="bridge"); p.add_argument("--steps", type=int, default=20); p.add_argument("--max-len", type=int, default=8192); p.add_argument("--mem", type=float, default=0.8); p.add_argument("--mnbt", type=int, default=0); p.add_argument("--attn", default="", help="lock: attention sm_targets to try, replacing ATTN; same list at every SM count"); p.add_argument("--proj-lock", default="", help="lock: take projections from this lock file instead of the screen")
     a = p.parse_args(); sms = [int(s) for s in a.sms.split(",")]; Ls = [int(x) for x in a.L.split(",")]
     pynvml.nvmlInit(); h = pynvml.nvmlDeviceGetHandleByIndex(0); probe = lambda: telemetry(h)
     a.mnbt = a.mnbt or (need if (need := a.B * max(map(int, str(a.L).split(',')))) > 32768 else 0)   # whole batch in one prefill step
@@ -70,8 +70,8 @@ if __name__ == "__main__":
     if a.stage == "lock":
         lock = {}
         for s in sms:
-            proj = load_proj(a.screen, a.model, a.B, s); names = []
-            for be, t in ATTN:
+            proj = json.load(open(a.proj_lock))[str(s)]["proj"] if a.proj_lock else load_proj(a.screen, a.model, a.B, s); names = []
+            for be, t in [("trtllm-gen", int(x)) for x in a.attn.split(",")] if a.attn else ATTN:
                 n = f"A{s}-{be}-{t}"
                 try: cfgvar(n, s, proj, (be, t)); names.append(n)
                 except Exception as e: w(dict(kind="error", name=n, error=repr(e)[:400])); print("ERR", n, repr(e)[:200])

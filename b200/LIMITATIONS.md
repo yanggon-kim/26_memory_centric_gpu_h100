@@ -42,7 +42,7 @@
 
 ## 7B B32: strongest counterexample
 
-All reduced counts fail 5% (112: +9.69 [9.31, 9.80]; 88: +9.16; 72: +10.33), with no excluded trials in three starts. The loss appears as a step between 148 and 112 SMs (counts in between were not measured) and is then flat to 72 SMs. Isolated matmul screens explain about 55 of 410 us at 112 SMs. The remaining cause is not yet identified; a kernel trace is queued (`scripts/p6_trace.sh`). The attention SM-count setting has almost no effect at this batch size, so the "tuned" configuration has no effective attention knob here.
+All reduced counts fail 5% (112: +9.69 [9.31, 9.80]; 88: +9.16; 72: +10.33), with no excluded trials in three starts. The loss appears as a step between 148 and 112 SMs (counts in between were not measured) and is then flat to 72 SMs. Isolated matmul screens explain about 55 of 410 us at 112 SMs. A kernel trace attributes 386 of 414 us to attention, consistent with 128 CTAs needing two waves below 128 SMs (`analysis/p6_trace.md`). The attention SM-count setting has almost no effect at this batch size, so the "tuned" configuration has no effective attention knob here.
 
 ## P6 accuracy against FP32
 
