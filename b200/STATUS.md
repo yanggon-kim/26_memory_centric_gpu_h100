@@ -8,10 +8,10 @@ Campaign started 2026-12-31. P0 and P1 complete; P2 confirmation running; P3 str
 | P1 | Complete for Qwen2.5 1.5B/7B, B1/B8, 1K/4K, 3 engine starts | `analysis/p1_stock.md`, `runs/*-p1/final-*` |
 | P2 | Confirmations complete (4 starts per case); output-equivalence control queued | `runs/*-p2/`, `analysis/p2_tuned.md` |
 | P3 | Useful-byte streaming ceilings done; GEMM roofs and step breakdown pending | `runs/*-p3/stream.jsonl` |
-| P4 | 7B B8 (96, 72 SMs) and B1 (96) complete with separate buffers; 1.5B B8 running | `runs/*-p4/`, `analysis/p4_bandwidth.md` |
+| P4 | Complete, one start per case | `runs/*-p4/`, `analysis/p4_bandwidth.md` |
 | P5 | Streaming patterns measured; decoder recovery comes from the P2 attention SM-count setting | `runs/*-p3/stream.jsonl` |
 | P6 | 14B/32B, larger batches, long contexts, serving queued (`scripts/p6_scale.sh`, `scripts/p6_rest.sh`) | |
-| P7 | Energy runner queued (`scripts/p6_scale.sh`) | |
+| P7 | 7B B8 and B1 energy complete, one engine start; 1.5B B8 running; report and plots pending | `runs/*-p7/`, `analysis/p7_energy.md` |
 
 One sequential queue, `scripts/queue.sh`, runs `p2_logits`, `p34_all`, `p6_scale` (FP32 logits control, energy, larger models), then `p6_rest`. P2 confirmations are complete: `analysis/p2_tuned.md`. 14B/32B weights live in `/dev/shm/hf` and vanish on reboot.
 
