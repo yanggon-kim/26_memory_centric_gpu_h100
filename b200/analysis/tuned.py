@@ -1,4 +1,4 @@
-"""P2 ratios with paired hierarchical bootstrap. Usage: tuned.py confirm*.jsonl"""
+"""P2 ratios with paired hierarchical bootstrap. Usage: tuned.py [--json=out.json] confirm*.jsonl"""
 import collections, json, sys
 import numpy as np
 from curves import ratio_ci
@@ -8,7 +8,8 @@ def verdict(ci, limit=.05):
 
 if __name__ == "__main__":
     C = collections.defaultdict(lambda: collections.defaultdict(lambda: collections.defaultdict(dict))); A = collections.defaultdict(list); drop = collections.Counter()
-    for i, p in enumerate(sys.argv[1:]):
+    dst = [a[7:] for a in sys.argv[1:] if a.startswith("--json=")] or ["b200/analysis/p2_ratios.json"]
+    for i, p in enumerate(a for a in sys.argv[1:] if not a.startswith("--json=")):
         for l in open(p):
             r = json.loads(l)
             if r["kind"] == "header": m = r["model"]
@@ -31,4 +32,4 @@ if __name__ == "__main__":
             v = verdict(fair)
             print(f"| {s} | {100*s/148:.1f} | {med[S]:.4f} | {med[X]:.4f} | {med[T]:.4f} | {f(ratio_ci(c[S], c['S148']))} | {f(ratio_ci(c[T], c['S148']))} | **{f(fair)}** | {f(ratio_ci(c[X], c['T148']))} | {f(ratio_ci(c[T], c[X]))} | {100*np.mean(A[k, T]):.1f}% | {v} |")
             out.append(dict(model=k[0], B=k[1], L=k[2], corpus=k[3], sms=s, fair=fair, stock=ratio_ci(c[S], c["S148"]), practical=ratio_ci(c[T], c["S148"]), ms={x: med[x] for x in ("S148", "T148", S, X, T)}, verdict=v))
-    json.dump(out, open("b200/analysis/p2_ratios.json", "w"), indent=1)
+    json.dump(out, open(dst[0], "w"), indent=1)
