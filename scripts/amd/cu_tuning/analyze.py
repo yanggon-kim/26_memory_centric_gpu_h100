@@ -93,9 +93,10 @@ def cell(runs, nb=NB):
         c = [x['clk'] for x in t if x.get('clk')]
         med[a] = dict(ms=S.median(x['wall_ms'] for x in t), tok_s=S.median(x['tok_s'] for x in t), gfx=S.median(x['gmed'] for x in c) if c else None,
                       power=S.median(x['p'] for x in c) if c else None, **exact(runs, a))
-    q = {'tuning_full': ('T_F', 'S_F'), 'mask_control': ('M_F', 'S_F'), 'shipped_stream': ('N_F', 'S_F')}
+    q = {'tuning_full': ('T_F', 'S_F'), 'mask_control': ('M_F', 'S_F'), 'shipped_stream': ('N_F', 'S_F'), 'custom_full': ('T_F', 'L_F'), 'proj_only_full': ('P_F', 'T_F'), 'attn_only_full': ('A_F', 'T_F')}
     for n in counts:
         q.update({f'stock_{n}': (f'S_{n}', 'S_F'), f'practical_{n}': (f'T_{n}', 'S_F'), f'fair_{n}': (f'T_{n}', 'T_F'), f'frozen_{n}': (f'X_{n}', 'T_F'),
+                  f'lib_fair_{n}': (f'L_{n}', 'L_F'), f'custom_{n}': (f'T_{n}', f'L_{n}'), f'proj_only_{n}': (f'P_{n}', 'T_F'), f'attn_only_{n}': (f'A_{n}', 'T_F'),
                   f'retune_{n}': (f'T_{n}', f'X_{n}'), f'grid_{n}': (f'G_{n}', 'S_F')})
     out = {}
     for k, (a, b) in q.items():

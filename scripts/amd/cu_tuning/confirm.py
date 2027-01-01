@@ -20,6 +20,14 @@ def choice(lock, n):
     return common.proj_load(c['proj']), common.tup(c['attn'])
 
 
+def variants_of(lock, n):
+    """Round-one (library only) choice and the two ablations of the final choice."""
+    pr, at = choice(lock, n)
+    e = lock['counts'][str(n)]
+    lib = common.proj_load(e['lib_proj']) if e.get('lib_is', 'PSAS') == 'LIB' else {}
+    return {'L': (lib, None), 'P': (pr, None), 'A': ({}, at)}
+
+
 def main(a):
     w = common.Out(a.out)
     full, cmap, tel = common.setup(w, a.out)
@@ -44,6 +52,9 @@ def main(a):
         add('S_F', None)
         add('M_F', full, idx=culib.balanced(full, full, cmap))
         add('T_F', None, *tf)
+        abl = [x for x in a.ablate.split(',') if x]
+        for k in abl:
+            add(f'{k}_F', None, *variants_of(lock, full)[k])
         for n in counts:
             idx = culib.balanced(n, full, cmap, alt=True) if a.alt else culib.balanced(n, full, cmap)
             keep = a.arms.split(',') if a.arms else ['S', 'X', 'T', 'G']
@@ -53,6 +64,8 @@ def main(a):
                 add(f'X_{n}', n, *tf, idx=idx)
             if 'T' in keep:
                 add(f'T_{n}', n, *choice(lock, n), idx=idx)
+            for k in abl:
+                add(f'{k}_{n}', n, *variants_of(lock, n)[k], idx=idx)
             if 'G' in keep:
                 add(f'G_{n}', n, idx=idx, cus=n)
         b.variants['N_F'] = b.variants['startup']
@@ -96,6 +109,7 @@ if __name__ == '__main__':
     p.add_argument('--steps', type=int, default=20)
     p.add_argument('--settle', type=float, default=0.3)
     p.add_argument('--arms', default='', help='comma list of arm letters to keep, e.g. S,T (full arms always run)')
+    p.add_argument('--ablate', default='', help='extra arms: L library-only round one, P projections only, A attention only')
     p.add_argument('--max-len', type=int, default=8192)
     p.add_argument('--mem', type=float, default=0.75)
     p.add_argument('--alt', action='store_true', help='second balanced placement')

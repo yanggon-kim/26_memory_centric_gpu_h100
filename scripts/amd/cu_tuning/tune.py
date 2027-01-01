@@ -19,6 +19,9 @@ import kernels
 from engine import Bench, Variant
 
 
+LIB = ('stock', 'wv', 'lt')      # round one: what the installed libraries offer. Round two adds the custom kernels
+
+
 def graph_ms(stream, fn, reps):
     """Median ms per replay of fn captured on stream."""
     g = torch.cuda.CUDAGraph()
@@ -88,7 +91,7 @@ def main(a):
                     except Exception as ex:
                         w('gemm_error', shape=[i, o], n=n, cand=c, error=str(ex)[:300])
                 res.sort(key=lambda r: r[0])
-                short = [c for _, c in res[:6]] + [('stock',)]
+                short = [c for _, c in res[:6]] + [c for _, c in res if c[0] in LIB][:2] + [('stock',)]
                 fin = {c: [] for c in dict.fromkeys(short)}
                 for _ in range(3):
                     for c in fin:
@@ -183,7 +186,10 @@ def main(a):
             p1 = {k: r[0] for k, r in best[n].items()}
             p2 = {k: r[min(1, len(r) - 1)] for k, r in best[n].items()}
             st = {k: ('stock',) for k in best[n]}
-            combos = {'P1A1': (p1, abest[n][0]), 'P1A2': (p1, abest[n][1]), 'P1AS': (p1, ('stock',)), 'P2A1': (p2, abest[n][0]), 'PSA1': (st, abest[n][0]), 'PSAS': (st, ('stock',))}
+            lb = {k: next(c for c in r if c[0] in LIB) for k, r in best[n].items()}
+            a1 = next((c for c in abest[n] if c[0] != 'stock'), ('stock',))
+            a2 = next((c for c in abest[n] if c[0] != 'stock' and c != a1), a1)
+            combos = {'P1A1': (p1, a1), 'P1A2': (p1, a2), 'P1AS': (p1, ('stock',)), 'P2A1': (p2, a1), 'LIB': (lb, ('stock',)), 'PSAS': (st, ('stock',))}
             names = []
             for nm, (pr, at_) in combos.items():
                 try:
@@ -204,7 +210,7 @@ def main(a):
                         ms[nm].append(r['wall_ms'])
             med = {nm: S.median(v) for nm, v in ms.items()}
             pick = min(med, key=med.get)
-            lock[str(n)] = dict(combo=pick, proj=common.proj_json(combos[pick][0]), attn=list(combos[pick][1]), ms=med)
+            lock[str(n)] = dict(combo=pick, proj=common.proj_json(combos[pick][0]), attn=list(combos[pick][1]), ms=med, lib_proj=common.proj_json(lb), lib_is=min(('LIB', 'PSAS'), key=lambda c: med.get(c, 1e9)))
             w('lock', n=n, **lock[str(n)])
             print('LOCK', a.model, B, n, pick, {k: round(v, 3) for k, v in med.items()}, flush=True)
             for nm in names:
