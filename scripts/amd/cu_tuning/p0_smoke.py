@@ -37,7 +37,7 @@ def main(a):
         w('native_placement', cus=len(culib.probe(torch.cuda.current_stream().cuda_stream, rec)))
         cmap, bad = culib.cu_map(full, rec)
         w('cu_map', ok=len(set(cmap.values())) == full, mapped=len(cmap), bad=bad, keys=cmap)
-        half, tq = full // 2, full * 3 // 4
+        half, tq = full // 2, full * 3 // 4 // 8 * 8
         for n in (half, tq):
             for alt in (False, True):
                 if len(cmap) != full:
