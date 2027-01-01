@@ -17,6 +17,7 @@ typedef __attribute__((__vector_size__(4 * sizeof(float)))) float f4;
 struct k16 { h4 h[2]; };
 #define F __device__ __forceinline__
 F f4 mf(h4 a, h4 b, f4 c) { return __builtin_amdgcn_mfma_f32_16x16x16bf16_1k(a, b, c, 0, 0, 0); }
+F void __atomic_thread_fence_wg() { __scoped_atomic_thread_fence(__ATOMIC_SEQ_CST, __MEMORY_SCOPE_WRKGRP); }
 constexpr float NINF = -3.0e38f;
 constexpr int REC = 132;   // 128 sums, max, denominator, pad to 16 bytes
 typedef float2 f2;
@@ -111,15 +112,15 @@ __global__ __launch_bounds__(W * 64) void k_gqa(const u16* __restrict__ q, const
     }
   }
   if (split == 1) return;
-  // One fence per workgroup. On these multi-die parts an agent-scope fence writes back / invalidates L2; issued by every
-  // wave (first version) it cost ~0.035 us per wave, serialized, and dominated every split > 1.
+  // gp and cnt are uncached device memory, so a completed store is visible to every die and no L2 write-back or invalidate is
+  // needed. Only completion is ordered: a workgroup-scope release waits for this workgroup's stores, then one atomic. (Agent
+  // fences cost ~0.07 us per workgroup, serialized, and cancelled the gain from more splits.)
   __syncthreads();
   if (threadIdx.x == 0) {
-    __threadfence();
+    __atomic_thread_fence_wg();
     const int o = atomicAdd(cnt + grp, 1);
     last = o == split - 1;
     if (last) cnt[grp] = 0;
-    __threadfence();
   }
   __syncthreads();
   if (!last) return;
@@ -166,3 +167,5 @@ extern "C" int gqa_run(void* st, const void* q, const void* K, const void* V, co
   GW(4) GW(8) GW(16)
   return -3;
 }
+extern "C" int gqa_alloc(size_t bytes, void** p) { return (int)hipExtMallocWithFlags(p, bytes, hipDeviceMallocUncached); }
+extern "C" int gqa_zero(void* p, size_t n) { hipError_t e = hipMemset(p, 0, n); return e ? (int)e : (int)hipDeviceSynchronize(); }

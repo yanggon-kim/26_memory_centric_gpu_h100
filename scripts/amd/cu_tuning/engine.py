@@ -197,6 +197,8 @@ class Bench:
             self._uid += 1
             self.eng.add_request(str(self._uid), {'prompt_token_ids': p}, sp)
         toks, stamps, walls = {}, [], []
+        torch.cuda.synchronize()
+        t_in = time.perf_counter()
         self._ev, self.replays, silent = ([] if events else None), 0, 0
         while self.eng.has_unfinished_requests():
             before = {k: len(v) for k, v in toks.items()}
@@ -233,6 +235,7 @@ class Bench:
             r['gpu_period_ms'] = a[1].elapsed_time(b[1]) / steps
             r['gpu_span_ms'] = sum(e[0].elapsed_time(e[1]) for e in ev[skip + 1: skip + steps + 1]) / steps
         r['tok_s'] = 1e3 * B / r['wall_ms']
+        r['prefill_ms'] = (stamps[0] - t_in) * 1e3          # whole-batch prompt processing to the first token of every request
         return r
 
     def placement(self, L):

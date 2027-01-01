@@ -58,7 +58,7 @@ def main(a):
         from vllm.model_executor.layers import utils as U
         best = {n: {} for n in counts}
         t_start = time.time()
-        for (i, o), g in groups.items():
+        for (i, o), g in ({} if a.attn_only else groups).items():
             g = g[:a.layers] if len(g) > 1 else g * 4
             X = torch.randn(B, i, device='cuda', dtype=torch.bfloat16, generator=gen)
             cands = kernels.gemm_candidates(i, o, B, biased[i, o], [n for n in counts])
@@ -173,6 +173,10 @@ def main(a):
         torch.cuda.empty_cache()
         w('phase', name='attn', s=time.time() - t_start)
 
+        if a.attn_only:
+            w('done', s=time.time() - t_start)
+            return
+
         # selection in the complete decoder
         lock = {}
         for n in counts:
@@ -224,6 +228,7 @@ if __name__ == '__main__':
     p.add_argument('--trials', type=int, default=4)
     p.add_argument('--max-len', type=int, default=8192)
     p.add_argument('--mem', type=float, default=0.75)
+    p.add_argument('--attn-only', action='store_true')
     p.add_argument('--out', required=True)
     p.add_argument('--lock', required=True)
     main(p.parse_args())

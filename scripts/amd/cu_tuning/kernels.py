@@ -22,7 +22,7 @@ sg = ctypes.CDLL(f'{culib.BIN}/libsg_lib.so')
 at = ctypes.CDLL(f'{culib.BIN}/libat_lib.so')
 for _f, _a, _r in ((lt.lt_error, [], ctypes.c_char_p), (lt.lt_total, [], I), (lt.lt_name, [I], ctypes.c_char_p), (lt.lt_kernel, [I], ctypes.c_char_p),
                    (lt.lt_workspace, [I], Z), (lt.lt_enumerate, [I, I, I, I, I, I, I, Z], I), (lt.lt_run, [I] + [P] * 6 + [Z], I),
-                   (sg.sg_run, [P] * 5 + [I] * 7, I), (at.gqa_run, [P] * 7 + [I] * 4 + [L, L, ctypes.c_float, I, I, I, P, P], I)):
+                   (sg.sg_run, [P] * 5 + [I] * 7, I), (at.gqa_alloc, [Z, P], I), (at.gqa_zero, [P, Z], I), (at.gqa_run, [P] * 7 + [I] * 4 + [L, L, ctypes.c_float, I, I, I, P, P], I)):
     _f.argtypes, _f.restype = _a, _r
 WS_BYTES = 256 << 20
 PER = 12            # heuristic results kept per (target, sched) query
@@ -33,9 +33,11 @@ def buffers(B, hkv=8, max_split=64, g=7):
     if 'ws' not in _buf:
         _buf['ws'] = torch.zeros(WS_BYTES, dtype=torch.uint8, device='cuda')
     need = B * hkv * max_split * g * 132
-    if 'gp' not in _buf or _buf['gp'].numel() < need:
-        _buf['gp'] = torch.empty(need, device='cuda')
-        _buf['cnt'] = torch.zeros(B * hkv, dtype=torch.int32, device='cuda')
+    if 'gp' not in _buf or _buf['n'] < need:
+        h = ctypes.c_void_p()
+        culib.ck(at.gqa_alloc(4 * need + 65536, ctypes.byref(h)), 'gqa_alloc')      # uncached: no L2 flush needed between dies
+        _buf['gp'], _buf['cnt'], _buf['n'], _buf['groups'] = h.value + 65536, h.value, need, B * hkv
+        culib.ck(at.gqa_zero(h.value, 65536), 'gqa_zero')
 
 
 def lt_query(inn, out, B, bias, target, sched):
@@ -100,9 +102,9 @@ def a_gqa(orig, a, k, p):
     B, H = q.shape[0], q.shape[1]
     assert q.shape[2] == 128 and K.shape[3] == 16 and q.dtype == K.dtype == out.dtype == torch.bfloat16 and k['alibi_slopes'] is None and k['fp8_out_scale'] is None
     assert q.is_contiguous() and out.is_contiguous() and pt.stride(1) == 1 and pt.dtype == sl.dtype == torch.int32 and K.stride() [0]== V.stride()[0]
-    assert B * hkv * split * (H // hkv) * 132 <= _buf['gp'].numel() and B * hkv <= _buf['cnt'].numel()
+    assert B * hkv * split * (H // hkv) * 132 <= _buf['n'] and B * hkv <= 16384
     r = at.gqa_run(torch.cuda.current_stream().cuda_stream, q.data_ptr(), K.data_ptr(), V.data_ptr(), pt.data_ptr(), sl.data_ptr(), out.data_ptr(), B, hkv, H // hkv,
-                   pt.stride(0), K.stride(0), K.stride(1), k['scale'], W, U, split, _buf['gp'].data_ptr(), _buf['cnt'].data_ptr())
+                   pt.stride(0), K.stride(0), K.stride(1), k['scale'], W, U, split, _buf['gp'], _buf['cnt'])
     if r:
         raise RuntimeError(f'gqa_run {r}')
 

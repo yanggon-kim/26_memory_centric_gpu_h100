@@ -46,29 +46,33 @@ def main(a):
         add('T_F', None, *tf)
         for n in counts:
             idx = culib.balanced(n, full, cmap, alt=True) if a.alt else culib.balanced(n, full, cmap)
-            add(f'S_{n}', n, idx=idx)
-            add(f'X_{n}', n, *tf, idx=idx)
-            add(f'T_{n}', n, *choice(lock, n), idx=idx)
-            if a.grid:
+            keep = a.arms.split(',') if a.arms else ['S', 'X', 'T', 'G']
+            if 'S' in keep:
+                add(f'S_{n}', n, idx=idx)
+            if 'X' in keep:
+                add(f'X_{n}', n, *tf, idx=idx)
+            if 'T' in keep:
+                add(f'T_{n}', n, *choice(lock, n), idx=idx)
+            if 'G' in keep:
                 add(f'G_{n}', n, idx=idx, cus=n)
         b.variants['N_F'] = b.variants['startup']
         names.append('N_F')
         for x in names:
             b.activate(x)
             for _ in range(3):
-                r = b.trial(a.L, settle=0, steps=a.steps)
+                r = b.trial(a.L, settle=0)
             r.pop('tokens')
             w('warmup', arm=x, **r)
         rng, ref = random.Random(SEED + 1000 * a.start + a.L), None
         b.activate('S_F')
-        ref = b.trial(a.L, steps=a.steps)['tokens']
+        ref = b.trial(a.L, steps=a.steps, settle=a.settle)['tokens']
         w('reference', tokens=ref)
         for blk in range(a.blocks):
             o = names[:]
             rng.shuffle(o)
             for pos, x in enumerate(o):
                 b.activate(x)
-                r = b.trial(a.L, steps=a.steps)
+                r = b.trial(a.L, steps=a.steps, settle=a.settle)
                 t = r.pop('tokens')
                 div = [next((i for i, (p, q) in enumerate(zip(s, u)) if p != q), None) for s, u in zip(t, ref)]
                 w('trial', arm=x, start=a.start, block=blk, pos=pos, exact=t == ref, first_div=div, **r)
@@ -90,9 +94,10 @@ if __name__ == '__main__':
     p.add_argument('--start', type=int, required=True)
     p.add_argument('--blocks', type=int, default=10)
     p.add_argument('--steps', type=int, default=20)
+    p.add_argument('--settle', type=float, default=0.3)
+    p.add_argument('--arms', default='', help='comma list of arm letters to keep, e.g. S,T (full arms always run)')
     p.add_argument('--max-len', type=int, default=8192)
     p.add_argument('--mem', type=float, default=0.75)
-    p.add_argument('--grid', type=int, default=1)
     p.add_argument('--alt', action='store_true', help='second balanced placement')
     p.add_argument('--lock', required=True)
     p.add_argument('--out', required=True)
