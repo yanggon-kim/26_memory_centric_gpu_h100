@@ -6,7 +6,7 @@ Qwen2.5 Instruct in BF16 on one NVIDIA B200 (148 SMs), vLLM 0.36.0 with full-dec
 
 ## Answer
 
-With kernels chosen for the smaller SM count, **about half of the B200's SMs can be switched off** for 14B and 32B at batch 8 while 4K-prompt decode stays within 5% of the tuned full GPU (72 of 148 SMs). 7B needs 80 SMs at batch 8 and 32, and 88 at batch 1 and 64. At batch 32, 72 SMs passed in the first three starts but is borderline over six. Stock kernels never pass at 88 SMs or fewer in the re-measured cases. Prefill does not keep up: a 4K prompt takes 57% longer at 72 SMs.
+With kernels chosen for the smaller SM count, **about half of the B200's SMs can be switched off** for 14B and 32B at batch 8 while 4K-prompt decode stays within 5% of the tuned full GPU (72 of 148 SMs). 7B needs 80 SMs at batch 8 and 32, and 88 at batch 1 and 64. At batch 32, 72 SMs passed in the first three starts but is borderline over nine. Stock kernels never pass at 88 SMs or fewer in the re-measured cases. Prefill does not keep up: a 4K prompt takes 57% longer at 72 SMs.
 
 | Model | Batch | Smallest passing SMs tested | Slowdown there % [95% CI] | Next lower count tested % | First round: smallest passing SMs | Stock kernels at the passing count, vs stock full GPU % | Data |
 |---|--:|--:|--:|--:|--:|--:|---|
@@ -14,7 +14,7 @@ With kernels chosen for the smaller SM count, **about half of the B200's SMs can
 | 32B | 8 | **72 (49%)** | +4.10 [3.83, 4.13] | 64: *running* | 88 | +9.4 | [p8](p8_32B_b8.md) |
 | 1.5B | 8 | **72 (49%)** | +3.22 [1.12, 3.34] | 56: +10.4, fail | 72 | +26.0 | [p2](p2_tuned.md) |
 | 7B | 8 | 80 (54%) | +2.30 [2.22, 2.79] | 72: +5.12, fail | 88 | +11.5 | [p8](p8_7B_b8.md) |
-| 7B | 32 | 80 (54%) | +3.36 [3.06, 4.04], six starts | 72: +4.76 [4.44, 5.52], borderline | none | +12.4 | [p8](p8_7B_b32.md), [pooled](p8_pooled.md) |
+| 7B | 32 | 80 (54%) | +3.36 [3.06, 4.04], six starts | 72: +4.81 [4.58, 5.52], borderline over nine starts; 64: +6.54, fail | none | +12.4 | [p8](p8_7B_b32.md), [pooled](p8_pooled.md) |
 | 7B | 64 | 88 (59%) | +3.48 [3.15, 3.55] | 80: +5.39, fail | 88 | +10.6 | [p8](p8_7B_b64.md) |
 | 7B | 1 | 88 (59%) | +4.47 [4.00, 4.74] | 72: +8.7, fail | 88 | +5.4 | [p2](p2_tuned.md) |
 | 32B | 1 | 88 (59%) | +3.00 [2.90, 3.26] | 72: +8.3, fail | 88 | +4.7 | [p6](p6_32B_b1.md) |
