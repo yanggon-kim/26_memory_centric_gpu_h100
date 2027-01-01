@@ -11,7 +11,7 @@ tune = lambda c: f'{{py}}/tune.py {arg(c)} --out {{root}}/tune_{name(c)}.jsonl'
 conf = lambda c, s: f'{{py}}/confirm.py {arg(c)} --start {s} --out {{root}}/confirm_{name(c)}_s{s}.jsonl'
 w = lambda f, l: open(f'lanes/{gpu}_{tag}_{f}.txt', 'w').write('\n'.join(l) + '\n')
 if gpu == 'mi325x':      # one 8-GPU node: each lane carries a whole cell
-    w('all', [' && '.join([tune(c)] + [conf(c, s) for s in range(3)]) for c in CELLS])
+    w('all', [' && '.join([tune(c)] + [conf(c, s) for s in range(3)]) for c in [CELLS[6], CELLS[0], CELLS[4], CELLS[2], CELLS[1], *CELLS[3:4], CELLS[5], *CELLS[7:]]])     # longest first
 else:
     big, small = CELLS[:2], CELLS[2:]
     w('tuneA', [tune(c) for c in big])
