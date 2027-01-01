@@ -1,0 +1,85 @@
+# CU tuning campaign: design and preregistration
+
+Governing assignment: [b200_parity_kernel_tuning.md](b200_parity_kernel_tuning.md) (commit `e3be34dd`). Code: `scripts/amd/cu_tuning/`.
+Written 2027-01-01, **before any confirmation data**. What had been seen by then: P0 smokes 643726/643727/643728 (stock and grid arms,
+1.5B and 32B, B8), queue and pipe tests 643737/643743/643745. Those are pilots and support no verdict. Changes go in "Amendments".
+
+**Question.** How few CUs keep *tuned* whole-decoder latency within 5% of the best full-GPU implementation, per GPU type?
+
+**Scope (owner, 2027-01-01):** MI300X, MI325X, MI350X. MI210 and MI250 are accessible but excluded by the owner.
+Budget ceiling for the campaign: 150 charged units; ask the owner before exceeding it.
+
+## Arms
+
+| Arm | Kernels | CUs |
+|---|---|---|
+| S_F | stock vLLM | native stream, all CUs, not sharing a hardware pipe with vLLM's async-copy stream |
+| N_F | stock vLLM | vLLM's own default stream, as shipped (diagnostic) |
+| M_F | stock vLLM | full-count mask (wrapper control) |
+| T_F | tuned at F | as S_F |
+| S_n, X_n, T_n | stock, T_F's choices, tuned at n | n, balanced mask |
+| G_n | stock with the historical compute-unit grid override | n (diagnostic) |
+
+**Why S_F is not simply vLLM's default stream.** With async scheduling, vLLM's output-copy stream holds a pending wait during every step.
+A queue sharing its hardware pipe launches short kernels about 15x slower (33.5 vs 2.2 µs, period 4 in queue creation order, job 643745).
+In the pilots this changed complete step time by 1.5x (32B) to 4x (1.5B), at random per arm. Every arm therefore gets a stream chosen by
+the same contention test, which never looks at decoder time. This makes S_F the *faster*, stricter baseline. N_F is published beside it.
+
+**Restriction.** `hipExtStreamCreateWithCUMask`, one stream per count, graphs captured per variant. Balanced = n/8 CUs on every XCD and
+shader engines as even as possible. Placement gate: mask readback equal to the request, and physical markers inside the replayed graph
+(entry, interior, exit) and at the eager LM head see exactly the intended CUs.
+
+## Counts
+
+MI300X/MI325X (304): 304, 264, 224, 192, 160, 152, 128, 112, 80. MI350X (256): 256, 224, 192, 160, 128, 96, 64.
+Counts must be multiples of 8. Refinement uses the adjacent multiples of 8 around the 5% crossing, tuned with the same budget.
+
+## Workloads, in order
+
+Qwen2.5-Instruct, BF16, TP1, pinned revisions, greedy, EOS ignored, prefix cache off, `max_model_len` 8192 for the 4K/1K cells.
+1. 32B B8 L4096, 32B B1 L4096. 2. 14B B8; 7B B1/8/32/64; 1.5B B1/8 at 4096; 1.5B and 7B B1/8 at 1024.
+3. Extension: 14B and 32B B1/32/64 at 4096; 16K and 32000 at B1/B8 where KV fits. OOMs are recorded, not replaced.
+
+Timing prompts: token `(i+3j) % 10000`. **Tuning prompts are different** (seeded random, `heldout` corpus), so confirmation prompts are
+never used to select. Text for the quality check: WikiText-2 raw test split, first 32 non-overlapping 3840-token segments.
+
+## Search budget (identical at every count, full included)
+
+For each projection shape: stock; wvSplitK sizes (B ≤ 5); up to 12 hipBLASLt solutions for each CU target in {default, every count} and
+StreamK mode {0, 2}; the custom skinny GEMM (`sg_lib.hip`) over waves, unroll and workgroups per CU for every count. For attention: stock and
+the custom streaming GQA kernel (`at_lib.hip`) over waves {4,8,16}, tiles in flight {1,2,3}, split {1..64}. A candidate must pass an
+isolated FP64 check (projection: max error ≤ max(4x stock, 2%) of the output maximum; attention: ≤ max(2x stock, 0.02)).
+Screen: captured graph under the real mask, real weights; best six plus stock remeasured three times. Then six whole-decoder
+combinations, including stock/stock, four timed trials each; lowest median wins and is frozen in a lock file.
+T_F's choices are a candidate for T_n (amendment 1 adds the explicit cross-check run).
+
+## Timing and statistics
+
+Fresh prompts, all prefills finish, 0.3 s settle, 4 decode ticks skipped, 20 timed steps, one trailing output. ≥3 fresh engine starts,
+3 warmups per arm, 10 blocks per start, every arm once per block in random order. Batch drift or a missing token aborts the run.
+Ratio of medians over paired trials; hierarchical bootstrap (starts, then blocks within start), 10,000 resamples, seed 20261013, pointwise
+95% intervals. **Pass** if the unrounded upper bound ≤ 1.05, **fail** if the lower bound > 1.05, else inconclusive; same at 1, 3, 10%.
+Boundary count and next lower count are repeated in a second session (≥6 starts; ≥9 if the sessions disagree). Nothing is excluded
+for being slow. Exclusions are only runs that abort, and they are listed.
+
+## Gates, reported separately from timing
+
+- **Clock:** pooled in-window graphics *and* memory clock max/min ≤ 1.05 over the pair. Expected to fail where the board is at its power
+  cap: in the pilot, 32B B8 on MI300X ran at 750 W, with about 1310 MHz at 304 CUs and 1750 MHz at 152. Clocks cannot be changed here. Such pairs are
+  **observational**: they answer "what does this board do at its power cap", not "what do fewer CUs do at equal clock".
+- **Sustained check (added because of the above):** the boundary cells are repeated with no settle and 300 steps, when clocks have settled.
+- **Exact tokens** against S_F, every trial.
+- **Logits**, teacher-forced on S_F's tokens: finite, max |Δ| ≤ 0.5, equal argmax unless the reference top-2 gap ≤ 0.25; also against an
+  FP32-matmul control.
+- **Natural text through the tuned decode graphs:** 256 forced tokens after 3584 of context, 32 sequences. Margin: paired mean
+  ΔNLL (variant − stock), 95% bootstrap interval over sequences inside ±0.01 nat/token. Greedy agreement is reported.
+
+A claim of equivalence needs timing, placement, clock and correctness. Any missing gate is named in the verdict.
+
+## Later phases
+
+P3: round one is the library search, round two the custom kernels; ablations projection-only, attention-only, both, same session.
+P4: read/FMA calibration per count, request-generation sweep, per-kernel traces, disjoint-CU bandwidth sensitivity. P5: prefill, serving,
+energy (≥3 windows of ≥5 s, ≥5 accumulator updates, ≤10% disagreement with integrated power). P6: synthesis.
+
+## Amendments

@@ -32,7 +32,7 @@ _lt, _seen, _buf = {}, set(), {}
 def buffers(B, hkv=8, max_split=64, g=7):
     if 'ws' not in _buf:
         _buf['ws'] = torch.zeros(WS_BYTES, dtype=torch.uint8, device='cuda')
-    need = B * hkv * max_split * g * 130
+    need = B * hkv * max_split * g * 132
     if 'gp' not in _buf or _buf['gp'].numel() < need:
         _buf['gp'] = torch.empty(need, device='cuda')
         _buf['cnt'] = torch.zeros(B * hkv, dtype=torch.int32, device='cuda')
@@ -100,7 +100,7 @@ def a_gqa(orig, a, k, p):
     B, H = q.shape[0], q.shape[1]
     assert q.shape[2] == 128 and K.shape[3] == 16 and q.dtype == K.dtype == out.dtype == torch.bfloat16 and k['alibi_slopes'] is None and k['fp8_out_scale'] is None
     assert q.is_contiguous() and out.is_contiguous() and pt.stride(1) == 1 and pt.dtype == sl.dtype == torch.int32 and K.stride() [0]== V.stride()[0]
-    assert B * hkv * split * (H // hkv) * 130 <= _buf['gp'].numel() and B * hkv <= _buf['cnt'].numel()
+    assert B * hkv * split * (H // hkv) * 132 <= _buf['gp'].numel() and B * hkv <= _buf['cnt'].numel()
     r = at.gqa_run(torch.cuda.current_stream().cuda_stream, q.data_ptr(), K.data_ptr(), V.data_ptr(), pt.data_ptr(), sl.data_ptr(), out.data_ptr(), B, hkv, H // hkv,
                    pt.stride(0), K.stride(0), K.stride(1), k['scale'], W, U, split, _buf['gp'].data_ptr(), _buf['cnt'].data_ptr())
     if r:

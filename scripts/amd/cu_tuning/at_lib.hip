@@ -18,7 +18,8 @@ struct k16 { h4 h[2]; };
 #define F __device__ __forceinline__
 F f4 mf(h4 a, h4 b, f4 c) { return __builtin_amdgcn_mfma_f32_16x16x16bf16_1k(a, b, c, 0, 0, 0); }
 constexpr float NINF = -3.0e38f;
-constexpr int REC = 130;   // 128 sums, max, denominator
+constexpr int REC = 132;   // 128 sums, max, denominator, pad to 16 bytes
+typedef float2 f2;
 
 template <int W, int U, int G>
 __global__ __launch_bounds__(W * 64) void k_gqa(const u16* __restrict__ q, const u16* __restrict__ K, const u16* __restrict__ V, const int* __restrict__ pt,
@@ -27,6 +28,7 @@ __global__ __launch_bounds__(W * 64) void k_gqa(const u16* __restrict__ q, const
   __shared__ __align__(16) float part[W * G * 128];
   __shared__ float mx[W * G], den[W * G];
   __shared__ int last;
+  __shared__ float smx[64 * G], sdn[64 * G];            // split <= 64
   const int lane = threadIdx.x & 63, wave = threadIdx.x >> 6, c = lane & 15, r = lane >> 4;
   const int grp = blockIdx.x / split, pi = blockIdx.x % split, b = grp / hkv, kh = grp % hkv;
   const int VW = split * W, vw = pi * W + wave, len = lens[b], T = (len + 15) >> 4;
@@ -119,23 +121,39 @@ __global__ __launch_bounds__(W * 64) void k_gqa(const u16* __restrict__ q, const
   __syncthreads();
   if (!last) return;
   __threadfence();
+  // Merge the workgroups. Partial results sit in other dies' caches or HBM (~1-2 us per dependent load), so every load is
+  // issued before any is used: maxima and denominators go to LDS in parallel, sums are fetched MB at a time.
   const float* all = gp + (long)grp * split * G * REC;
+  const int nrec = split * G;
+  for (int i = threadIdx.x; i < nrec; i += W * 64) {
+    const f2 v = *(const f2*)(all + (long)i * REC + 128);
+    smx[i] = v.x;
+    sdn[i] = v.y;
+  }
+  __syncthreads();
+  constexpr int MB = 16;
   for (int i = threadIdx.x; i < G * 32; i += W * 64) {
     const int h = i >> 5, d = (i & 31) * 4;
     float mm = NINF, zz = 0.f;
     f4 s{0, 0, 0, 0};
-    for (int j = 0; j < split; j++) mm = fmaxf(mm, *(const volatile float*)(all + (j * G + h) * REC + 128));
-    for (int j = 0; j < split; j++) {
-      const volatile float* p = all + (j * G + h) * REC;
-      const float a = __expf(p[128] - mm);
-      zz += a * p[129];
-      s += a * f4{p[d], p[d + 1], p[d + 2], p[d + 3]};
+    for (int j = 0; j < split; j++) mm = fmaxf(mm, smx[j * G + h]);
+    for (int j0 = 0; j0 < split; j0 += MB) {
+      f4 v[MB];
+#pragma unroll
+      for (int j = 0; j < MB; j++) v[j] = *(const f4*)(all + (min(j0 + j, split - 1) * G + h) * REC + d);
+#pragma unroll
+      for (int j = 0; j < MB; j++)
+        if (j0 + j < split) {
+          const float a = __expf(smx[(j0 + j) * G + h] - mm);
+          zz += a * sdn[(j0 + j) * G + h];
+          s += a * v[j];
+        }
     }
     *(h4*)(o0 + h * 128 + d) = __builtin_convertvector(s * (1.f / zz), h4);
   }
 }
 
-// gp: B*hkv*split*G*130 floats. cnt: B*hkv ints, zero before first use.
+// gp: B*hkv*split*G*132 floats. cnt: B*hkv ints, zero before first use.
 extern "C" int gqa_run(void* st, const void* q, const void* K, const void* V, const void* pt, const void* lens, void* out, int B, int hkv, int g, int pts,
                        long bs, long hs, float scale, int w, int u, int split, void* gp, void* cnt) {
 #define GO(W_, U_, G_) if (w == W_ && u == U_ && g == G_) { \
