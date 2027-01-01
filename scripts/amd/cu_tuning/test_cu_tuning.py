@@ -31,6 +31,13 @@ class Stats(unittest.TestCase):
         p = A.pair([run({'a': 1.04, 'b': 1.0}, s) for s in range(3)], 'a', 'b')
         self.assertEqual(A.ratio_ci(p, 300), A.ratio_ci(p, 300))
 
+    def test_unequal_blocks_agree_with_vectorized_path(self):
+        p = A.pair([run({'a': 1.04, 'b': 1.0}, s) for s in range(3)], 'a', 'b')
+        q = {k: v[:9] if k == 0 else v for k, v in p.items()}
+        x, y = A.ratio_ci(p, 2000), A.ratio_ci(q, 2000)
+        self.assertAlmostEqual(x['lo'], y['lo'], 2)
+        self.assertAlmostEqual(x['hi'], y['hi'], 2)
+
     def test_start_variation_widens_interval(self):
         f = lambda v: A.ratio_ci(A.pair([run({'a': x, 'b': 1.0}) for x in v], 'a', 'b'), 500)
         a, b = f([1.04] * 3), f([1.0, 1.04, 1.08])
@@ -60,6 +67,16 @@ class Stats(unittest.TestCase):
         r['variants'] = {'T_F': dict(info=dict(stream_us=[[2.1, 3.9]])), 'T_128': dict(info=dict(stream_us=[[2.7, 33.0], [2.7, 8.4]])), 'S_128': dict(info=dict(stream_us=[[2.7, 30.0], [2.7, 4.0]]))}
         self.assertEqual(list(A.stream_gate(r)), ['T_128'])
         self.assertEqual({x['arm'] for x in r['trials']}, {'T_F', 'S_128'})
+
+    def test_superseded_choice_dropped_only_for_that_count(self):
+        k = lambda p: dict(proj=p, attn=['stock'])
+        r = [run({'T_F': 1, 'T_152': 1, 'X_152': 1, 'T_128': 1, 'S_128': 1}, s) for s in range(2)]
+        for i, x in enumerate(r):
+            x['env']['t'] = i
+            x['eng']['lock'] = dict(counts={'304': k('f'), '152': k('a'), '128': k('old' if i == 0 else 'new')})
+        A.choice_gate(r)
+        self.assertEqual({t['arm'] for t in r[0]['trials']}, {'T_F', 'T_152', 'X_152', 'S_128'})
+        self.assertEqual(len({t['arm'] for t in r[1]['trials']}), 5)
 
     def test_inexact_tokens_are_reported_not_filtered(self):
         c = A.cell([run({'S_F': 1, 'T_F': 1, 'T_152': 1}, s, exact=s != 0) for s in range(3)], 200)

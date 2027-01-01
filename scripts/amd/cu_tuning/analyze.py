@@ -33,7 +33,7 @@ def add_clock(run, telem=None):
         g = [c for x in w for c in x['current_gfxclks'] if isinstance(c, (int, float)) and 0 < c < 10000]
         m = [x['current_uclk'] for x in w if isinstance(x.get('current_uclk'), (int, float))]
         p = [x['current_socket_power'] for x in w if isinstance(x.get('current_socket_power'), (int, float))]
-        r['clk'] = dict(n=len(w), gmin=min(g), gmax=max(g), gmed=S.median(g), umin=min(m), umax=max(m), p=S.mean(p)) if g and m and p else None
+        r['clk'] = dict(n=len(w), gmin=min(g), gmax=max(g), gmed=S.median(g), glo=sorted(g)[len(g) // 20], umin=min(m), umax=max(m), p=S.mean(p)) if g and m and p else None
 
 
 def stream_gate(run, limit=2.5):
@@ -49,6 +49,20 @@ def stream_gate(run, limit=2.5):
         bad['N_F'] = s
     run['trials'] = [t for t in run['trials'] if t['arm'] not in bad]
     return bad
+
+
+def choice_gate(runs):
+    """Later locks may replace single counts (repair). Keep an arm of a run only if its frozen choice equals the newest lock's."""
+    new = max(runs, key=lambda r: r['env']['t'])['eng']['lock']['counts']
+    sig = lambda c, n: json.dumps([c[n]['proj'], c[n]['attn']], sort_keys=True) if n in c else None
+    out = []
+    for r in runs:
+        c, full = r['eng']['lock']['counts'], str(r['env']['cus'])
+        drop = {t['arm'] for t in r['trials'] if t['arm'][0] in 'TXLPA' and (sig(c, full if t['arm'][0] == 'X' else t['arm'][2:].replace('F', full)) != sig(new, full if t['arm'][0] == 'X' else t['arm'][2:].replace('F', full)))}
+        r['trials'] = [t for t in r['trials'] if t['arm'] not in drop]
+        if drop:
+            out.append(dict(path=r['path'], status='superseded choices dropped', arms=sorted(drop)))
+    return out
 
 
 def pair(runs, a, b, key='wall_ms'):
@@ -70,11 +84,17 @@ def ratio_ci(pairs, nb=NB):
     al = np.concatenate(st)
     est = float(np.median(al[:, 0]) / np.median(al[:, 1]))
     rng = np.random.default_rng(SEED)
-    bs = np.empty(nb)
-    for i in range(nb):
-        x = np.concatenate([st[j][rng.integers(0, len(st[j]), len(st[j]))] for j in rng.integers(0, len(st), len(st))])
-        m = np.median(x, 0)
-        bs[i] = m[0] / m[1]
+    if len({len(x) for x in st}) == 1:                     # equal block counts: vectorized
+        x, m = np.stack(st), len(st[0])
+        s = rng.integers(0, len(st), (nb, len(st)))
+        md = np.median(x[s[..., None], rng.integers(0, m, (nb, len(st), m))].reshape(nb, -1, 2), 1)
+        bs = md[:, 0] / md[:, 1]
+    else:
+        bs = np.empty(nb)
+        for i in range(nb):
+            x = np.concatenate([st[j][rng.integers(0, len(st[j]), len(st[j]))] for j in rng.integers(0, len(st), len(st))])
+            m = np.median(x, 0)
+            bs[i] = m[0] / m[1]
     lo, hi = np.percentile(bs, [2.5, 97.5])
     return dict(ratio=est, lo=float(lo), hi=float(hi), starts=len(st), pairs=int(len(al)), start_ratios=[float(np.median(p[:, 0]) / np.median(p[:, 1])) for p in st])
 
@@ -90,7 +110,8 @@ def clock_gate(runs, arms):
     if not c or any(x is None or x['n'] < 3 for x in c):
         return dict(ok=False, reason='missing samples')
     g, u = max(x['gmax'] for x in c) / min(x['gmin'] for x in c), max(x['umax'] for x in c) / min(x['umin'] for x in c)
-    return dict(ok=g <= 1.05 and u <= 1.05, gfx=round(g, 4), mem=round(u, 4))
+    med = [x['gmed'] for x in c]
+    return dict(ok=g <= 1.05 and u <= 1.05, gfx=round(g, 4), mem=round(u, 4), gfx_trial_medians=round(max(med) / min(med), 4))
 
 
 def exact(runs, arm):
@@ -136,7 +157,9 @@ def main(out, paths, nb=NB):
         if b:
             bad.append(dict(path=p, status='arms dropped by the stream gate', arms=b))
         add_clock(r)
-        cells[r['env']['device'], r['env']['cus'], r['eng']['model'], r['eng']['B'], r['eng']['L'], r['trials'][0]['steps'], json.dumps(r['eng']['lock'], sort_keys=True)].append(r)
+        cells[r['env']['device'], r['env']['cus'], r['eng']['model'], r['eng']['B'], r['eng']['L'], r['trials'][0]['steps']].append(r)
+    for v in cells.values():
+        bad += choice_gate(v)
     res = [cell(v, nb) for _, v in sorted(cells.items(), key=lambda kv: str(kv[0][:6]))]
     json.dump(dict(cells=res, excluded=bad), open(out, 'w'), indent=1)
     for c in res:

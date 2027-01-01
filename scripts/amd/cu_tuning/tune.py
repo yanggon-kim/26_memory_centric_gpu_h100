@@ -42,11 +42,40 @@ def graph_ms(stream, fn, reps):
     return S.median(a.elapsed_time(b) for a, b in r)
 
 
+def stalled(path, limit=2.5):
+    """Counts whose stream failed the (stricter) contention test in an earlier tuning run."""
+    bad = set()
+    for l in open(path):
+        if l.startswith('{"kind": "launches"'):
+            x = json.loads(l)
+            s = x['info'].get('stream_us')
+            if s and s[-1][1] > limit * s[-1][0]:
+                bad.add(x['n'])
+    return bad
+
+
 def main(a):
     w = common.Out(a.out)
     full, cmap, tel = common.setup(w, a.out)
     counts = sorted([int(x) for x in a.counts.split(',')] if a.counts else common.COUNTS[full], reverse=True)
     B, L = a.B, a.L
+    lock = {}
+    if a.base_lock and os.path.exists(a.base_lock):        # repair: keep sound choices, retune only counts tuned on a stalled stream
+        import glob
+        base = json.load(open(a.base_lock))
+        assert (base['model'], base['B'], base['L'], base['full']) == (a.model, B, L, full)
+        src = glob.glob(a.base_tune)
+        assert len(src) == 1, src
+        bad = stalled(src[0])
+        assert full not in bad
+        lock = {n: c for n, c in base['counts'].items() if int(n) not in bad}
+        counts = sorted(bad, reverse=True)
+        w('repair', base=a.base_lock, source=src[0], retuned=counts)
+        if not counts:
+            json.dump(dict(base, repaired=[]), open(a.lock, 'w'), indent=1)
+            w('done', s=0)
+            tel.terminate()
+            return
     try:
         b = Bench(a.model, max_batch=B, max_len=a.max_len, mem=a.mem)
         kernels.buffers(B)
@@ -181,7 +210,6 @@ def main(a):
             return
 
         # selection in the complete decoder
-        lock = {}
         for n in counts:
             p1 = {k: r[0] for k, r in best[n].items()}
             p2 = {k: r[min(1, len(r) - 1)] for k, r in best[n].items()}
@@ -237,6 +265,8 @@ if __name__ == '__main__':
     p.add_argument('--trials', type=int, default=4)
     p.add_argument('--max-len', type=int, default=8192)
     p.add_argument('--mem', type=float, default=0.75)
+    p.add_argument('--base-lock', default='')
+    p.add_argument('--base-tune', default='')
     p.add_argument('--attn-only', action='store_true')
     p.add_argument('--out', required=True)
     p.add_argument('--lock', required=True)
