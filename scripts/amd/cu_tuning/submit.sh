@@ -15,5 +15,5 @@ case $part in *8x) n=8;; *) n=1;; esac
 grep -v '^#' "$lanes" | grep . | nl -v0
 [ "${DRY:-0}" = 1 ] && exit 0
 mkdir -p "$WORK/cut_lanes"; cp "$lanes" "$WORK/cut_lanes/${name}_$(date +%Y%m%d_%H%M%S).txt"
-sbatch -p "$part" -N 1 -n $n -t "$tl" -J "cut-$name" --export=ALL,CUT_REL=$rel,CUT_LANES=$WORK/cut_lanes/$(ls -t "$WORK/cut_lanes" | head -1),CUT_NAME=$name,CUT_NGPU=$n "$@" \
+sbatch -p "$part" -N 1 -n $n -t "$tl" -J "cut-$name" --export=ALL,CUT_REL=$rel,CUT_LANES=$WORK/cut_lanes/$(ls -t "$WORK/cut_lanes" | grep "^${name}_" | head -1),CUT_NAME=$name,CUT_NGPU=$n "$@" \
   "$rel/scripts/amd/cu_tuning/cut.sbatch"
