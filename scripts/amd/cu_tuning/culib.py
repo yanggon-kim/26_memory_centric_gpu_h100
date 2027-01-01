@@ -136,7 +136,7 @@ def contention(s, waiter, full, reps=3):
             statistics.median(_burst(s, waiter, buf, full) for _ in range(reps)))
 
 
-def pick_stream(make, waiter, full, tries=8, limit=4.0):
+def pick_stream(make, waiter, full, tries=12, limit=2.5):
     """First stream from make() whose launches are not slowed by the pending waiter (not on the same hardware pipe).
     Returns stream, log. Rejected streams stay open so that the next one lands on another pipe."""
     log = []

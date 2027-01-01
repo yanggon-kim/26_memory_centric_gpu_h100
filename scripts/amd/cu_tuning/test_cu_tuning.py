@@ -55,6 +55,12 @@ class Stats(unittest.TestCase):
         A.add_clock(r, [dict(t=t / 10, current_gfxclks=[1000 + t, 0, 65535], current_uclk=1300, current_socket_power=5) for t in range(-3, 12)])
         self.assertEqual((r['trials'][0]['clk']['gmin'], r['trials'][0]['clk']['gmax'], r['trials'][0]['clk']['n']), (1000, 1005, 6))
 
+    def test_stream_gate_uses_pretest_only(self):
+        r = run({'T_F': 1, 'T_128': 1, 'S_128': 9})
+        r['variants'] = {'T_F': dict(info=dict(stream_us=[[2.1, 3.9]])), 'T_128': dict(info=dict(stream_us=[[2.7, 33.0], [2.7, 8.4]])), 'S_128': dict(info=dict(stream_us=[[2.7, 30.0], [2.7, 4.0]]))}
+        self.assertEqual(list(A.stream_gate(r)), ['T_128'])
+        self.assertEqual({x['arm'] for x in r['trials']}, {'T_F', 'S_128'})
+
     def test_inexact_tokens_are_reported_not_filtered(self):
         c = A.cell([run({'S_F': 1, 'T_F': 1, 'T_152': 1}, s, exact=s != 0) for s in range(3)], 200)
         self.assertEqual((c['arms']['T_152']['exact'], c['arms']['T_152']['trials']), (20, 30))

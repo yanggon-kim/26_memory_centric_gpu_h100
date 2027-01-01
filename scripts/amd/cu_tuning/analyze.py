@@ -36,6 +36,21 @@ def add_clock(run, telem=None):
         r['clk'] = dict(n=len(w), gmin=min(g), gmax=max(g), gmed=S.median(g), umin=min(m), umax=max(m), p=S.mean(p)) if g and m and p else None
 
 
+def stream_gate(run, limit=2.5):
+    """Drop arms whose stream failed the pre-trial contention test (design A3). Uses the recorded test, never step times."""
+    bad = {}
+    for nm, v in run['variants'].items():
+        s = v['info'].get('stream_us')
+        s = s[-1] if s and isinstance(s[0], list) else s
+        if s and s[1] > limit * s[0]:
+            bad[nm] = s
+    s = (run['eng'] or {}).get('native_stream_us')
+    if s and s[1] > limit * s[0]:
+        bad['N_F'] = s
+    run['trials'] = [t for t in run['trials'] if t['arm'] not in bad]
+    return bad
+
+
 def pair(runs, a, b, key='wall_ms'):
     """Per start: [(a_ms, b_ms)] of blocks holding both arms."""
     out = {}
@@ -117,6 +132,9 @@ def main(out, paths, nb=NB):
         if r['status'] != 'done':
             bad.append(dict(path=p, status=r['status'], trials=len(r['trials'])))
             continue
+        b = stream_gate(r)
+        if b:
+            bad.append(dict(path=p, status='arms dropped by the stream gate', arms=b))
         add_clock(r)
         cells[r['env']['device'], r['env']['cus'], r['eng']['model'], r['eng']['B'], r['eng']['L'], r['trials'][0]['steps'], json.dumps(r['eng']['lock'], sort_keys=True)].append(r)
     res = [cell(v, nb) for _, v in sorted(cells.items(), key=lambda kv: str(kv[0][:6]))]

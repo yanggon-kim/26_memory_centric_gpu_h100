@@ -92,3 +92,8 @@ MI350X and 224 on MI300X). Now `DEBUG_HIP_DYNAMIC_QUEUES=0` and the output-copy 
 with this queue setup.
 
 **A2.** The custom attention kernel issued an agent-scope fence from every wave; it now issues one per workgroup. Same candidate list.
+
+**A3 (2027-01-01 17:25, before any confirmation trial was analyzed).** The stream test accepted a loaded/unloaded ratio up to 4. On MI325X a shared
+pipe can cost only 3x (8.0-8.4 us), so two tuning cells at 128 CUs (7B B1, 1.5B B8) ran on a stalled stream. All clean streams on all three types are
+below 1.9. The limit is now 2.5. Analysis drops an arm of a start when its *recorded pre-trial test* exceeds 2.5; step times play no part. The two
+affected locks are retuned at 128 CUs and reconfirmed. No MI300X or MI350X stream accepted so far is above the new limit.

@@ -21,3 +21,9 @@ else:
         w(f'confA{s}', [conf(c, s) for c in big])
         w(f'confB{s}', [conf(c, s) for c in (CELLS[3], CELLS[2], CELLS[5], CELLS[7], CELLS[8], *CELLS[9:])])
         w(f'confC{s}', [conf(c, s) for c in (CELLS[4], CELLS[6])])
+if gpu != 'mi325x':
+    full = 304 if gpu == 'mi300x' else 256
+    T = '/work1/proj_blaisetine/yanggon/cut_text/wt2_test_qwen25.json'
+    Q = {304: '264,224,192,160,152,128', 256: '224,192,160,128'}[full]
+    w('qual', [f'{{py}}/quality.py {arg(c).replace("--L 4096 ", "")} --counts {Q} --batches {max(1, 32 // c[1]) if c[1] >= 8 else 4} --text {T} --out {{root}}/quality_{name(c)}.jsonl' for c in (CELLS[3], CELLS[0], CELLS[1], CELLS[2], CELLS[5])])
+    w('sens', [f'{{py}}/sens.py {arg(c)} --counts {",".join(map(str, (full * 3 // 4 // 32 * 32, full // 2)))} --start {s} --out {{root}}/sens_{name(c)}_s{s}.jsonl' for s in range(3) for c in (CELLS[3], CELLS[0])])
