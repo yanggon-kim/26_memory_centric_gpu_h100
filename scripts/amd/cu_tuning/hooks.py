@@ -7,7 +7,7 @@ Everything is chosen at graph-capture time, so a replayed graph carries no wrapp
 import contextlib
 import torch
 
-ACTIVE = {'proj': {}, 'attn': None, 'cus': None, 'mark': None, 'B': None, 'launches': {}}
+ACTIVE = {'proj': {}, 'attn': None, 'cus': None, 'mark': None, 'B': None, 'by_B': {}, 'launches': {}}
 GEMM = {}   # family -> f(x, weight, bias, params) -> y, filled by kernels.py
 ATTN = {}   # family -> f(original, args, kwargs, params) -> None
 
@@ -18,9 +18,10 @@ def count(*key):
 
 def linear_impl(x: torch.Tensor, weight: torch.Tensor, bias: torch.Tensor | None = None) -> torch.Tensor:
     from vllm.model_executor.layers import utils as U
-    decode = x.dim() == 2 and x.shape[0] == ACTIVE['B']
+    dyn = ACTIVE['by_B'].get(x.shape[0]) if x.dim() == 2 else None      # serving: choices per captured batch size
+    decode = x.dim() == 2 and (x.shape[0] == ACTIVE['B'] or dyn is not None)
     k = (weight.shape[1], weight.shape[0])
-    ch = ACTIVE['proj'].get(k) if decode else None
+    ch = (dyn[0] if dyn else ACTIVE['proj']).get(k) if decode else None
     if ch is not None and ch[0] != 'stock':
         y = GEMM[ch[0]](x, weight, bias, ch[1:])
         count('linear', k, *ch)
@@ -63,7 +64,11 @@ def install():
 
     def paged(*a, **k):
         ch, q = ACTIVE['attn'], a[4]
-        decode = q.shape[0] == ACTIVE['B'] and k['block_tables'].shape[0] == ACTIVE['B']
+        nb = k['block_tables'].shape[0]
+        dyn = ACTIVE['by_B'].get(nb) if q.shape[0] == nb else None
+        if dyn:
+            ch = dyn[1]
+        decode = q.shape[0] == nb and (nb == ACTIVE['B'] or dyn is not None)
         if decode and ch is not None and ch[0] != 'stock':
             ATTN[ch[0]](orig, a, k, ch[1:])
             count('attn', *ch)
@@ -75,10 +80,10 @@ def install():
 
 
 @contextlib.contextmanager
-def use(B, proj=None, attn=None, cus=None, mark=None):
+def use(B, proj=None, attn=None, cus=None, mark=None, by_B=None):
     old = dict(ACTIVE)
-    ACTIVE.update(B=B, proj=proj or {}, attn=attn, cus=cus, mark=mark)
+    ACTIVE.update(B=B, proj=proj or {}, attn=attn, cus=cus, mark=mark, by_B=by_B or {})
     try:
         yield
     finally:
-        ACTIVE.update({k: old[k] for k in ('B', 'proj', 'attn', 'cus', 'mark')})
+        ACTIVE.update({k: old[k] for k in ('B', 'proj', 'attn', 'cus', 'mark', 'by_B')})

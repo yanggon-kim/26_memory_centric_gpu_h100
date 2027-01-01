@@ -34,6 +34,7 @@ class Variant:
     attn: tuple | None = None
     cus: int | None = None            # grid-only override of num_compute_units
     mark: bool = False
+    by_B: dict = field(default_factory=dict)      # {batch: (proj, attn)} for dynamic serving
     stream: Any = None
     graphs: dict = field(default_factory=dict)
     recs: dict = field(default_factory=dict)
@@ -126,7 +127,7 @@ class Bench:
 
     def patch(self, v):
         mark = {'at': {w: r for w, r in v.recs.values()}} if v.mark else None
-        return hooks.use(self.B, v.proj, v.attn, v.cus, mark)
+        return hooks.use(self.B, v.proj, v.attn, v.cus, mark, v.by_B)
 
     def stream_for(self, v):
         """One stream per restriction, shared by every variant that uses it, and never one that is slowed by the pending
