@@ -42,3 +42,65 @@
 (MainProcess pid=201881) INFO 01-01 00:04:04 [torch_utils.py:302] Reducing Torch threads from 144 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
 (MainProcess pid=201881) INFO 01-01 00:04:04 [utils.py:496] Using LBHNC KV cache layout.
 (MainProcess pid=201881) INFO 01-01 00:04:04 [monitor.py:48] [backbone] Starting torch.compile
+(MainProcess pid=201881) INFO 01-01 00:04:11 [backends.py:1063] [backbone] vLLM's torch.compile cache is disabled.
+(MainProcess pid=201881) INFO 01-01 00:04:11 [backends.py:1122] [backbone] Dynamo bytecode transform time: 7.63 s
+(MainProcess pid=201881) INFO 01-01 00:04:12 [backends.py:378] [backbone] Compiling a graph for compile range (1, 32768) takes 0.34 s
+(MainProcess pid=201881) INFO 01-01 00:04:13 [monitor.py:72] [backbone] torch.compile and initial profiling/warmup run together took 9.48 s in total
+(MainProcess pid=201881) INFO 01-01 00:04:13 [gpu_worker.py:905] Available KV cache memory: 111.62 GiB
+(MainProcess pid=201881) INFO 01-01 00:04:13 [flashinfer.py:1346] FlashInfer resolved query dtypes: prefill=torch.bfloat16, decode=torch.bfloat16, decode_backend=trtllm-gen, kv_cache_dtype=torch.bfloat16, arch=sm100
+(MainProcess pid=201881) INFO 01-01 00:04:13 [kernel_warmup.py:298] JIT kernel warmup starting.
+JIT kernel warmup (2 compile keys):   0%|          | 0/2 [00:00<?, ?kernel/s]JIT kernel warmup (2 compile keys): 100%|██████████| 2/2 [00:00<00:00, 122.69kernel/s, _DecoratedTritonJitKernel (1 keys)]
+(MainProcess pid=201881) INFO 01-01 00:04:13 [kernel_warmup.py:308] JIT kernel warmup finished in 0.03s.
+(MainProcess pid=201881) INFO 01-01 00:04:13 [cutedsl_warmup.py:107] Warming up CuTeDSL compile_units=3 names=('shape-dynamic skinny GEMM',).
+Compiling CuTeDSL kernels:   0%|          | 0/3 [00:00<?, ?it/s]Compiling CuTeDSL kernels:  33%|███▎      | 1/3 [00:00<00:01,  1.98it/s]Compiling CuTeDSL kernels:  67%|██████▋   | 2/3 [00:00<00:00,  2.58it/s]Compiling CuTeDSL kernels: 100%|██████████| 3/3 [00:02<00:00,  1.12s/it]Compiling CuTeDSL kernels: 100%|██████████| 3/3 [00:02<00:00,  1.07it/s]
+(MainProcess pid=201881) INFO 01-01 00:04:16 [kernel_warmup.py:657] Skipping FlashInfer autotuning for ops ('trtllm_batch_decode_mla',)
+(MainProcess pid=201881) INFO 01-01 00:04:16 [kernel_warmup.py:670] Using FlashInfer managed autotune cache (root=flashinfer default). Pass --disable-flashinfer-autotune to skip autotuning.
+2027-01-01 00:04:16,811 - INFO - autotuner.py:1260 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+2027-01-01 00:04:16,868 - INFO - autotune_cache.py:616 - flashinfer.jit: [Autotuner]: Managed autotune cache attached for this process: ManagedAutotuneCache(env_dir='/root/.cache/flashinfer/autotune/v2/7b82af3aa580fd71', hits=0, misses=0)
+(MainProcess pid=201881) INFO 01-01 00:04:16 [kernel_warmup.py:555] Running FlashInfer autotune with 32768 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192, 16384, 32768).
+(MainProcess pid=201881) WARNING 01-01 00:04:16 [flashinfer.py:1014] Using TRTLLM prefill attention (auto-detected).
+2027-01-01 00:04:18,540 - INFO - autotuner.py:1286 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(MainProcess pid=201881) INFO 01-01 00:04:19 [kernel_warmup.py:123] Warming up FlashInfer attention.
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 31.30it/s]
+(MainProcess pid=201881) INFO 01-01 00:04:29 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.04 GiB
+(MainProcess pid=201881) INFO 01-01 00:04:29 [gpu_worker.py:1277] Free memory on device (177.47/178.34 GiB) on startup. Desired GPU memory utilization is (0.8, 142.68 GiB). Actual usage is 27.58 GiB for consumed memory (weights + non-torch), 3.48 GiB for peak activation, and 0.04 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=119651380020` (111.43 GiB) to fit into requested memory, or `--kv-cache-memory=157011277824` (146.23 GiB) to fully utilize gpu memory. Current kv cache memory in use is 111.62 GiB.
+(MainProcess pid=201881) INFO 01-01 00:04:29 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(MainProcess pid=201881) WARNING 01-01 00:04:30 [extensible_kv_cache.py:703] gpu_memory_utilization=0.8 caps this instance at 142.68 GiB, keeping 32.18 GiB of free device memory out of the KV cache. The extensible KV cache is sized from the memory measured after warmup and CUDA graph capture, so vLLM's own use needs no headroom below 1.0. Leave gpu_memory_utilization unset unless it leaves room for memory vLLM does not measure: other processes sharing the GPU (including ones that allocate on it later), the CPU on a unified-memory device, weight transfer buffers for weight updates, or a KV connector's own device buffers.
+(MainProcess pid=201881) INFO 01-01 00:04:30 [extensible_kv_cache.py:734] Memory after warmup: 146.88 GiB free, 0.09 GiB committed to the KV cache, 3.99 GiB kept for transient activations (3.48 GiB allocated at peak, 3.99 GiB of torch reservation growth); 9232 KV cache blocks (108.19 GiB) fit within the requested 142.68 GiB. Torch may reserve up to 68.81 GiB.
+(MainProcess pid=201881) INFO 01-01 00:04:30 [kv_cache_utils.py:1200] GPU KV cache size: 590,848 tokens, Maximum concurrency for 8,192 tokens per request: 72.12x
+(MainProcess pid=201881) INFO 01-01 00:04:30 [extensible_kv_cache.py:577] Extended KV cache to 9232 blocks (108.19 GiB).
+(MainProcess pid=201881) INFO 01-01 00:04:30 [core.py:433] init engine (profile, create kv cache, warmup model) took 25.99 s (compilation: 9.48 s)
+(MainProcess pid=201881) INFO 01-01 00:04:30 [hf.py:772] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 30.16it/s]
+(MainProcess pid=201881) INFO 01-01 00:04:30 [model_runner.py:1295] Graph capturing finished in 0 secs, took 0.03 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 25.72it/s]
+(MainProcess pid=201881) INFO 01-01 00:04:31 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 29.03it/s]
+(MainProcess pid=201881) INFO 01-01 00:04:32 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.01 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 29.24it/s]
+(MainProcess pid=201881) INFO 01-01 00:04:32 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 27.32it/s]
+(MainProcess pid=201881) INFO 01-01 00:04:33 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 27.74it/s]
+(MainProcess pid=201881) INFO 01-01 00:04:34 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 27.16it/s]
+(MainProcess pid=201881) INFO 01-01 00:04:35 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 26.79it/s]
+(MainProcess pid=201881) INFO 01-01 00:04:35 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.01 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 30.11it/s]
+(MainProcess pid=201881) INFO 01-01 00:04:36 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 30.69it/s]
+(MainProcess pid=201881) INFO 01-01 00:04:37 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 30.80it/s]
+(MainProcess pid=201881) INFO 01-01 00:04:38 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 26.49it/s]
+(MainProcess pid=201881) INFO 01-01 00:04:38 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 30.53it/s]
+(MainProcess pid=201881) INFO 01-01 00:04:39 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 29.60it/s]
+(MainProcess pid=201881) INFO 01-01 00:04:40 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.01 GiB
+Capturing CUDA graphs (FULL):   0%|          | 0/1 [00:00<?, ?it/s]Capturing CUDA graphs (FULL): 100%|██████████| 1/1 [00:00<00:00, 30.75it/s]
+(MainProcess pid=201881) INFO 01-01 00:04:41 [model_runner.py:1295] Graph capturing finished in 1 secs, took 0.00 GiB
+(MainProcess pid=201881) WARNING 01-01 00:04:41 [input_processor.py:433] Passing raw prompts to InputProcessor is deprecated and will be removed in the future. You should instead pass the outputs of Renderer.render_cmpl() or Renderer.render_chat().
+LOCK 14B 8 64 {'A64-trtllm-gen-40': 7.2923, 'A64-trtllm-gen-56': 7.2884, 'A64-trtllm-gen-64': 7.292, 'A64-trtllm-gen-128': 7.6375, 'A64-trtllm-gen-148': 7.6426, 'A64-trtllm-gen-192': 7.8418, 'A64-trtllm-gen-256': 8.0897, 'A64-gqa:4:2:1-8': 8.6977, 'A64-gqa:4:3:1-8': 8.4742, 'A64-gqa:8:2:1-8': 7.5895, 'A64-gqa:8:3:1-8': 7.5209, 'A64-gqa:16:2:1-8': 7.1711, 'A64-gqa:8:2:2-8': 7.3174, 'A64-gqa:16:2:2-8': 7.6359}
+DONE

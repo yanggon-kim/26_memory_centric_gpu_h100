@@ -10,7 +10,7 @@ With kernels chosen for the smaller SM count, **about half of the B200's SMs can
 
 | Model | Batch | Smallest passing SMs tested | Slowdown there % [95% CI] | Next lower count tested % | First round: smallest passing SMs | Stock kernels at the passing count, vs stock full GPU % | Data |
 |---|--:|--:|--:|--:|--:|--:|---|
-| 14B | 8 | **72 (49%)** | +3.76 [3.37, 4.07] | 64: *running* | 88 | +14.4 | [p8](p8_14B_b8.md) |
+| 14B | 8 | **72 (49%)** | +3.66 [3.29, 3.77], six starts | 64: +6.15, fail | 88 | +14.4 | [p8](p8_14B_b8.md), [pooled](p8_pooled.md) |
 | 32B | 8 | **72 (49%)** | +4.10 [3.83, 4.13] | 64: *running* | 88 | +9.4 | [p8](p8_32B_b8.md) |
 | 1.5B | 8 | **72 (49%)** | +3.22 [1.12, 3.34] | 56: +10.4, fail | 72 | +26.0 | [p2](p2_tuned.md) |
 | 7B | 8 | 80 (54%) | +2.30 [2.22, 2.79] | 72: +5.12, fail | 88 | +11.5 | [p8](p8_7B_b8.md) |
