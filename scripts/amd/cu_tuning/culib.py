@@ -108,3 +108,46 @@ def layout(indices, cmap):
     """CUs per (XCD, shader engine) of an index set."""
     c = collections.Counter((cmap[i] >> 8, cmap[i] >> 5 & 7) for i in indices)
     return {f'x{a}s{b}': v for (a, b), v in sorted(c.items())}
+
+
+def _burst(s, waiter, buf, full, k=200):
+    """us per short launch on stream s; waiter (if any) holds a pending wait on s's last event meanwhile, which is what
+    vLLM's async output copy stream does during every decode step."""
+    torch.cuda.synchronize()
+    e0, e1 = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
+    ck(lib.cu_fma(s.cuda_stream, buf.data_ptr(), full, 256, 200000))      # ~1 ms head start so the wait is queued first
+    e0.record(s)
+    for _ in range(k):
+        ck(lib.cu_fma(s.cuda_stream, buf.data_ptr(), full, 256, 50))
+    e1.record(s)
+    if waiter is not None:
+        waiter.wait_event(e1)
+        ck(lib.cu_fma(waiter.cuda_stream, buf.data_ptr(), 1, 64, 1))
+    torch.cuda.synchronize()
+    return e0.elapsed_time(e1) * 1e3 / k
+
+
+def contention(s, waiter, full, reps=3):
+    """(median us alone, median us with the waiter pending)."""
+    import statistics
+    buf = torch.zeros(1024, device='cuda')
+    _burst(s, None, buf, full)
+    return (statistics.median(_burst(s, None, buf, full) for _ in range(reps)),
+            statistics.median(_burst(s, waiter, buf, full) for _ in range(reps)))
+
+
+def pick_stream(make, waiter, full, tries=8, limit=1.3):
+    """First stream from make() whose launches are not slowed by the pending waiter (not on the same hardware pipe).
+    Returns stream, log. Rejected streams stay open so that the next one lands on another pipe."""
+    log = []
+    for _ in range(tries):
+        s = make()
+        a, b = contention(s, waiter, full)
+        log.append((round(a, 2), round(b, 2)))
+        if b <= limit * a:
+            return s, log
+        _keep.append(s)
+    raise RuntimeError(f'every stream is slowed by the waiter: {log}')
+
+
+_keep = []
