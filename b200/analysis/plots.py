@@ -13,6 +13,10 @@ R = [r for f in [A + "p2_ratios.json"] + sorted(glob.glob(A + "p6_ratios_*.json"
 P8 = {(r["model"], r["B"]): [] for f in glob.glob(A + "p8_ratios_*.json") for r in json.load(open(f))}
 for f in sorted(glob.glob(A + "p8_ratios_*.json")):
     for r in json.load(open(f)): P8[r["model"], r["B"]].append(r)
+for f in sorted(glob.glob(A + "p8sm64_ratios_*.json")):   # 64 SMs came from separate starts: rescale to the main session's full GPU
+    for r in json.load(open(f)):
+        q = P8[r["model"], r["B"]]; k = q[0]["ms"]["T148"] / r["ms"]["T148"]
+        if r["sms"] == 64: q.append({**r, "ms": {n: v * k if "148" not in n else q[0]["ms"][n] for n, v in r["ms"].items()}})
 cases = sorted({(float(r["model"][:-1]), r["B"], r["model"]) for r in R})
 # 1. step time against the tuned full GPU
 nc = 4; nr = -(-len(cases) // nc); fig, ax = plt.subplots(nr, nc, figsize=(12, 2.9 * nr), sharex=True, sharey=True, squeeze=False)

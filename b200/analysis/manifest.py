@@ -4,7 +4,7 @@ M = json.load(open("b200/manifest.json")); C = {c["id"]: c for c in M["cases"] i
 rows = lambda p: [json.loads(l) for l in open(p) if l.strip()]
 def put(i, pr, ev, **k): C[i] = dict(id=i, priority=pr, status=k.pop("status", "complete"), evidence=sorted(ev), **k)
 g = collections.defaultdict(lambda: dict(t=0, ex=0, ev=set(), starts=set()))
-for pr, pat in (("P1", "b200/runs/*-p1/**/*.jsonl"), ("P2", "b200/runs/*-p2/confirm-*.jsonl"), ("P6", "b200/runs/*-p6/confirm-*.jsonl"), ("P6", "b200/runs/*-p6/longctx-*.jsonl")):
+for pr, pat in (("P1", "b200/runs/*-p1/**/*.jsonl"), ("P2", "b200/runs/*-p2/confirm-*.jsonl"), ("P6", "b200/runs/*-p6/confirm-*.jsonl"), ("P6", "b200/runs/*-p6/longctx-*.jsonl"), ("P8", "b200/runs/*-p8/**/confirm-*.jsonl")):
     for p in sorted(glob.glob(pat, recursive=True)):
         if any(x in p for x in ("pilot", "invalid", "failed", "superseded")): continue
         R = rows(p); h = next((r for r in R if r["kind"] == "header"), None)
@@ -20,7 +20,10 @@ for n in ("stream", "gemm"):
 for p in glob.glob("b200/runs/*-p4/sens-*.jsonl"): put("p4-" + os.path.basename(p)[:-6], "P4", [p], status="complete" if any(r["kind"] == "proof" for r in rows(p)) else "failed")
 for p in glob.glob("b200/runs/*-p7/energy-*.jsonl"):
     ok = collections.Counter(r["variant"] for r in rows(p) if r["gate_ok"]); vs = {r["variant"] for r in rows(p)}; put("p7-" + os.path.basename(p)[:-6], "P7", [p], status="complete" if min(ok[v] for v in vs) >= 3 else "failed", valid_windows=dict(ok))
-for p in glob.glob("b200/runs/*-p[26]/logits*.jsonl"): put(("p2-" if "-p2/" in p else "p6-") + os.path.basename(p)[:-6], "P2" if "-p2/" in p else "P6", [p])
+for p in glob.glob("b200/runs/*-p[268]/logits*.jsonl"): k = p.split("-p")[1][0]; put(f"p{k}-" + os.path.basename(p)[:-6], f"P{k}", [p])
+for p in glob.glob("b200/runs/*-p8/*.jsonl"):
+    if os.path.basename(p).startswith(("g2-", "g3-", "g4-", "gqa-", "ltwide")): put("p8-screen-" + os.path.basename(p)[:-6], "P8", [p], status="failed" if "failed" in p or "stopped" in p else "complete")
+for p in glob.glob("b200/runs/*-p6/serving-*.jsonl"): put("p6-" + os.path.basename(p)[:-6], "P6", [p])
 for d in glob.glob("b200/runs/*failed*") + glob.glob("b200/runs/*/failed_*") + glob.glob("b200/runs/*/superseded_*"): put("attempt-" + d.split("runs/")[1].replace("/", "-"), "attempt", [d], status="failed", reason="see b200/LIMITATIONS.md")
 for i, c in plan.items(): C.setdefault(i, c)
 M["cases"] = list(C.values()); json.dump(M, open("b200/manifest.json", "w"), indent=1); print(collections.Counter((c["priority"], c["status"]) for c in M["cases"]))
