@@ -83,3 +83,12 @@ P4: read/FMA calibration per count, request-generation sweep, per-kernel traces,
 energy (≥3 windows of ≥5 s, ≥5 accumulator updates, ≤10% disagreement with integrated power). P6: synthesis.
 
 ## Amendments
+
+**A1 (2027-01-01, before any confirmation data).** Stream selection was unsound in the first tuning jobs (643748, 643749, 643753, 643754, 643756,
+643757): HIP may move a pooled native stream to another hardware queue, so a stream tested as clean could stall later (seen at 192 CUs on
+MI350X and 224 on MI300X). Now `DEBUG_HIP_DYNAMIC_QUEUES=0` and the output-copy stream owns a dedicated full-mask queue, for every arm. Jobs
+643762/643763: over every stream tried on both GPUs the test separated stalled (>30 us per launch, 1.6-4.7x step time) from clean
+(about 4 us) without error. Those tuning runs are kept as failed acquisitions; no lock file from them is used. N_F now means vLLM's default stream
+with this queue setup.
+
+**A2.** The custom attention kernel issued an agent-scope fence from every wave; it now issues one per workgroup. Same candidate list.
