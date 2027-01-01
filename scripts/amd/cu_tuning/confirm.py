@@ -66,7 +66,7 @@ def main(a):
                 add(f'T_{n}', n, *choice(lock, n), idx=idx)
             for k in abl:
                 add(f'{k}_{n}', n, *variants_of(lock, n)[k], idx=idx)
-            if 'G' in keep:
+            if 'G' in keep and n in common.GRID[full]:
                 add(f'G_{n}', n, idx=idx, cus=n)
         b.variants['N_F'] = b.variants['startup']
         names.append('N_F')

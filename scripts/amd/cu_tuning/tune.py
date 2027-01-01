@@ -45,7 +45,7 @@ def graph_ms(stream, fn, reps):
 def main(a):
     w = common.Out(a.out)
     full, cmap, tel = common.setup(w, a.out)
-    counts = [int(x) for x in a.counts.split(',')] if a.counts else common.COUNTS[full]
+    counts = sorted([int(x) for x in a.counts.split(',')] if a.counts else common.COUNTS[full], reverse=True)
     B, L = a.B, a.L
     try:
         b = Bench(a.model, max_batch=B, max_len=a.max_len, mem=a.mem)
@@ -190,6 +190,8 @@ def main(a):
             a1 = next((c for c in abest[n] if c[0] != 'stock'), ('stock',))
             a2 = next((c for c in abest[n] if c[0] != 'stock' and c != a1), a1)
             combos = {'P1A1': (p1, a1), 'P1A2': (p1, a2), 'P1AS': (p1, ('stock',)), 'P2A1': (p2, a1), 'LIB': (lb, ('stock',)), 'PSAS': (st, ('stock',))}
+            if str(full) in lock and n != full:           # the full GPU's winner is always a candidate
+                combos['XF'] = (common.proj_load(lock[str(full)]['proj']), common.tup(lock[str(full)]['attn']))
             names = []
             for nm, (pr, at_) in combos.items():
                 try:
@@ -215,7 +217,8 @@ def main(a):
             print('LOCK', a.model, B, n, pick, {k: round(v, 3) for k, v in med.items()}, flush=True)
             for nm in names:
                 b.drop(f'{nm}_{n}')
-            json.dump(dict(model=a.model, B=B, L=L, full=full, job=os.environ.get('SLURM_JOB_ID'), counts=lock), open(a.lock, 'w'), indent=1)
+            json.dump(dict(model=a.model, B=B, L=L, full=full, job=os.environ.get('SLURM_JOB_ID'), counts=lock), open(a.lock + '.part', 'w'), indent=1)
+        os.replace(a.lock + '.part', a.lock)
         w('done', s=time.time() - t_start)
     except Exception:
         w('fatal', error=traceback.format_exc()[-3000:])

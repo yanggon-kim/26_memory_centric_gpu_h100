@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # retained fractions 87.5, 75, 62.5, 50, 37.5, 25 % (attainable multiples of 8; 160 and 128 add shader-engine-even points and
 # the historical 128-CU anchor on the 304-CU parts)
 COUNTS = {304: [304, 264, 224, 192, 160, 152, 128, 112, 80], 256: [256, 224, 192, 160, 128, 96, 64]}
+GRID = {304: (224, 152, 128), 256: (192, 128)}      # counts that also run the historical grid-only arm
 HEADS = {'1.5B': (12, 2), '7B': (28, 4), '14B': (40, 8), '32B': (40, 8)}
 
 
