@@ -34,7 +34,8 @@ def main(a):
                             '--out', a.out.replace('.jsonl', '.telem.jsonl')])
     try:
         rec = culib.rec_buffer()
-        w('native_placement', cus=len(culib.probe(torch.cuda.current_stream().cuda_stream, rec)))
+        NATIVE = torch.cuda.Stream()      # a real handle: the default-stream handle is not the stream events record on
+        w('native_placement', cus=len(culib.probe(NATIVE.cuda_stream, rec)))
         cmap, bad = culib.cu_map(full, rec)
         w('cu_map', ok=len(set(cmap.values())) == full, mapped=len(cmap), bad=bad, keys=cmap)
         half, tq = full // 2, full * 3 // 4 // 8 * 8
@@ -60,7 +61,7 @@ def main(a):
         buf = torch.randint(0, 1000, (1 << 30,), dtype=torch.int32, device='cuda')
         out = torch.zeros(1 << 22, dtype=torch.int32, device='cuda')
         for n in (None, full, tq, half):
-            st = torch.cuda.current_stream().cuda_stream if n is None else culib.raw_stream(culib.balanced(n, full, cmap) if cmap else range(n), full)
+            st = NATIVE.cuda_stream if n is None else culib.raw_stream(culib.balanced(n, full, cmap) if cmap else range(n), full)
             s = torch.cuda.ExternalStream(st)
             for wg in (1, 4, 8):
                 ts = []

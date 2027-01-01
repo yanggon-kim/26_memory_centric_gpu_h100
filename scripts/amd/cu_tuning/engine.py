@@ -69,8 +69,15 @@ class Bench:
         self.default_stream = torch.cuda.current_stream()
         v = Variant('startup', stream=self.default_stream, graphs=self.wrap.concrete_cudagraph_entries)
         self.variants, self.active = {'startup': v}, v
+        self.streams = {}
+        get = getattr(self.runner, '_get_or_create_async_output_copy_stream', None)
+        self.waiter = get() if get and self.async_scheduling else None
+        v.info['stream_us'] = culib.contention(self.default_stream_ext(), self.waiter, self.full) if self.waiter is not None else None
         self._cm, self._uid, self._ev, self.replays = None, 0, None, 0
         self._hook()
+
+    def default_stream_ext(self):
+        return self.default_stream
 
     def attn_backend(self):
         for m in self.runner.model.modules():
@@ -121,19 +128,27 @@ class Bench:
         mark = {'at': {w: r for w, r in v.recs.values()}} if v.mark else None
         return hooks.use(self.B, v.proj, v.attn, v.cus, mark)
 
+    def stream_for(self, v):
+        """One stream per restriction, shared by every variant that uses it, and never one that is slowed by the pending
+        wait of vLLM's async output copy stream (same hardware pipe; jobs 643727/643728)."""
+        idx = None if v.n is None and v.idx is None else tuple(v.idx if v.idx is not None else range(v.n))
+        key = (v.mech, v.n if v.mech == 'ctx' else idx)
+        if key not in self.streams:
+            def make():
+                if idx is None:
+                    return torch.cuda.Stream()
+                if v.mech == 'mask':
+                    raw = culib.raw_stream(idx, self.full)
+                    assert culib.get_mask(raw, self.full) == sorted(idx), 'mask readback differs'
+                    return torch.cuda.ExternalStream(raw)
+                ctx, st, info = ctypes.c_void_p(), ctypes.c_void_p(), (ctypes.c_uint * 5)()
+                culib.ck(culib.lib.cu_ctx_stream(v.n, ctypes.byref(ctx), ctypes.byref(st), info), f'context call {info[4]}')
+                return torch.cuda.ExternalStream(st.value)
+            self.streams[key] = culib.pick_stream(make, self.waiter, self.full)
+        return self.streams[key]
+
     def add(self, v: Variant):
-        if v.n is None and v.idx is None:
-            v.stream = torch.cuda.Stream()
-        elif v.mech == 'mask':
-            idx = v.idx if v.idx is not None else list(range(v.n))
-            raw = culib.raw_stream(idx, self.full)
-            v.stream = torch.cuda.ExternalStream(raw)
-            v.info['mask_readback_ok'] = culib.get_mask(raw, self.full) == sorted(idx)
-        else:
-            ctx, st, info = ctypes.c_void_p(), ctypes.c_void_p(), (ctypes.c_uint * 5)()
-            culib.ck(culib.lib.cu_ctx_stream(v.n, ctypes.byref(ctx), ctypes.byref(st), info), f'context call {info[4]}')
-            v.info['ctx'] = list(info)
-            v.stream = torch.cuda.ExternalStream(st.value)
+        v.stream, v.info['stream_us'] = self.stream_for(v)
         if v.mark:
             ws = self.weights()
             pick = {'entry': ws[0], 'interior': ws[len(ws) // 2], 'exit': ws[-2], 'lm_head': ws[-1]}
