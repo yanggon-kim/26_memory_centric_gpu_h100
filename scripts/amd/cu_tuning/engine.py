@@ -41,7 +41,7 @@ class Variant:
 
 
 class Bench:
-    def __init__(self, model, *, max_batch=8, max_len=8192, mem=0.85, install=True, **kw):
+    def __init__(self, model, *, max_batch=8, max_len=8192, mem=0.85, install=True, dedicated_copy=True, **kw):
         if install:
             hooks.install()
         from vllm import LLM
@@ -70,14 +70,14 @@ class Bench:
         v = Variant('startup', stream=self.default_stream, graphs=self.wrap.concrete_cudagraph_entries)
         self.variants, self.active = {'startup': v}, v
         self.streams = {}
-        get = getattr(self.runner, '_get_or_create_async_output_copy_stream', None)
-        self.waiter = get() if get and self.async_scheduling else None
-        v.info['stream_us'] = culib.contention(self.default_stream_ext(), self.waiter, self.full) if self.waiter is not None else None
+        # The output-copy stream waits on the decode stream in every step. Give it a dedicated hardware queue, so that the
+        # contention test in stream_for stays valid: a pooled native stream can move to another queue (and pipe) later.
+        self.waiter = None
+        if self.async_scheduling and dedicated_copy:
+            self.waiter = self.runner.async_output_copy_stream = torch.cuda.ExternalStream(culib.raw_stream(range(self.full), self.full))
+            v.info['stream_us'] = culib.contention(self.default_stream, self.waiter, self.full)
         self._cm, self._uid, self._ev, self.replays = None, 0, None, 0
         self._hook()
-
-    def default_stream_ext(self):
-        return self.default_stream
 
     def attn_backend(self):
         for m in self.runner.model.modules():

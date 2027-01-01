@@ -111,16 +111,18 @@ __global__ __launch_bounds__(W * 64) void k_gqa(const u16* __restrict__ q, const
     }
   }
   if (split == 1) return;
-  __threadfence();
+  // One fence per workgroup. On these multi-die parts an agent-scope fence writes back / invalidates L2; issued by every
+  // wave (first version) it cost ~0.035 us per wave, serialized, and dominated every split > 1.
   __syncthreads();
   if (threadIdx.x == 0) {
+    __threadfence();
     const int o = atomicAdd(cnt + grp, 1);
     last = o == split - 1;
     if (last) cnt[grp] = 0;
+    __threadfence();
   }
   __syncthreads();
   if (!last) return;
-  __threadfence();
   // Merge the workgroups. Partial results sit in other dies' caches or HBM (~1-2 us per dependent load), so every load is
   // issued before any is used: maxima and denominators go to LDS in parallel, sums are fetched MB at a time.
   const float* all = gp + (long)grp * split * G * REC;
