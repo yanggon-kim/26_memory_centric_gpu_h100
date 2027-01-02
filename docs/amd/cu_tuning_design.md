@@ -317,3 +317,10 @@ The raw file `quality_7B_B8.jsonl` of job 644966 was overwritten after the run b
 - **ckWideB (644978), all correct,** at 128 CUs against the best other kernel: 3584x37888 58.9 (64.8) and 67.9 (70.9) at B=32 and B=64; 18944x3584 32.7 (34.5) and 40.0 (41.0); LM head 222.6 (238.6) and 249.4 (278.3). At 256 CUs it also wins the LM head (165.3 against 180.4, 188.9 against 202.3), so the full GPU gains there too.
 - **ckLean2 (644959), B=8:** small gains (3584x37888 51.9 against 52.2 at 128; 43.2 against 44.3 at 256). The wide-K shapes do not improve at 128 CUs (27648x5120 57.2 with ckTeam2, 58.1 with ckLean2).
 - ckLeanB (644970) is not the fastest on MI350X either, except for 3584x3584 at B=64, where it ties with ckBig.
+
+### A38 (added 2027-01-02 09:53, before any r5 data): round 18 and cohort r5
+
+- **Round 18 (644983, MI300X), all outputs correct.** ckWideB2 (balanced rows) is faster than ckWideB only for the LM head at 160 CUs (297.9 against 306.9 us at B=32, 354.2 against 363.1 at B=64) and about equal for 18944x3584. It loses for 3584x37888. ckLean3 (B=8) does not beat ckPre or ckLean2. All stay in the candidate list.
+- **Cohort r5:** fresh tuning and three starts, arms S and T, 4096 tokens, every kernel offered at every count including the full GPU. Cells: 7B B8, B32, B64; 14B B8, B32; 32B B8, B32; MI325X also 1.5B B8. Counts as in r4. Statistics and pass rule unchanged.
+- r4 stays published as its own cohort and is not pooled with r5. The r5 result is the headline where both exist.
+- **MI325X:** the r4 job (644944, never started) is cancelled and replaced by r5, because the single node is not free before 2027-01-03 and r5 includes the newer kernels.
