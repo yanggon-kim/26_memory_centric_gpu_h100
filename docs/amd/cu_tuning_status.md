@@ -215,4 +215,11 @@ Final cohorts, 50% of the CUs against full: MI300X r3d 1.5B B8 +4.0% [3.2, 4.3] 
 
 - FAILED steps: 7B B8 at 16384 (644375, 644401) and 32000 tokens (644394, 644402), cause and fix in A17. The other cells of these jobs continue.
 - 50% of the CUs against full: MI300X r3d 14B B8 +5.4% [4.2, 6.9] (1; 160: +1.9%), 7B B32 +9.4% [8.9, 10.1] (2; 160: +1.2%). MI325X r3d 7B B64 +20.1% (1; 160: +11.9%), 7B B32 +16.8% (2; 160: +6.5%).
-  MI350X r3e 32B B8 +20.2% [20.0, 20.5] (2), 7B B32 +21.5% [20.8, 22.8] (3). Extension, 7B B1 at 1K and 16K: MI300X +1.7% and +1.6%, MI350X +11.8% and +11.8%.
+  MI350X r3e 32B B8 +20.2% [20.0, 20.5] (2), 7B B32 +21.5% [20.8, 22.8] (3). Extension, 7B B1 at 16K and 32000 tokens: MI300X +1.7% and +1.6%, MI350X +11.8% and +11.8%.
+
+## Checkpoint 2027-01-02 00:51
+
+- No new failures. Extension a and b finished on MI300X and MI350X except the two long-prompt B8 cells (rerun as `ext2`, 644439 and 644440, queued).
+- 50% against full: MI350X r3e 32B B8 +20.3% [20.1, 20.6] (3). MI300X r3d 32B B8 +5.9% [5.1, 6.4] (1; 160: +2.4%), 14B B8 +4.9% [4.3, 6.7] (2; 160: +1.3%). MI325X r3d 32B B8 +8.7% [8.5, 9.0] (2; 160: +6.4%), 7B B32 +16.8%
+  [16.1, 17.5] (3; 160: +6.2%). B1, three starts: 14B +0.2% MI300X, +13.9% MI350X; 7B at 1K, 16K and 32000 tokens +1.9%, +1.7%, +1.2% on MI300X and
+  +13.7%, +11.8%, +11.8% on MI350X.
