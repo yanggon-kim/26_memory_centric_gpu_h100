@@ -31,3 +31,11 @@ Design: [cu_tuning_design.md](cu_tuning_design.md). Results will be in `cu_tunin
 ## Resume
 
     cd scripts/amd/cu_tuning && ./submit.sh <name> <partition> <HH:MM:SS> lanes/<file>.txt
+
+## Checkpoint 2027-01-01 18:55
+
+- Half-CU delay is now the main target (A6). Three Codex kernels (`ckWave`, `ckStage`, `ckSlice`) are built and queued for `kbench.py` (jobs 643937-643940).
+- MI350X has three starts on 11 cells. MI325X v1 has 10 cells with three starts; its repair session (643915) follows. MI300X has one or two starts on three cells.
+- Held on purpose until the new kernels are judged: serving, sustained and second-session jobs, and four MI300X confirmation/quality jobs (queue space).
+- Sensitivity helper fixed and checked on both architectures (A5). On MI300X the arithmetic control costs about 8%, so memory levels are read relative to it.
+- MI350X streaming reads: 6.17 TB/s at 256 CUs, 5.68 at 128, 4.37 at 96.
