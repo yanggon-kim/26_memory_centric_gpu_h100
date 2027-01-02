@@ -68,8 +68,9 @@ def main(a):
                 add(f'{k}_{n}', n, *variants_of(lock, n)[k], idx=idx)
             if 'G' in keep and n in common.GRID[full]:
                 add(f'G_{n}', n, idx=idx, cus=n)
-        b.variants['N_F'] = b.variants['startup']
-        names.append('N_F')
+        if not a.no_native:
+            b.variants['N_F'] = b.variants['startup']
+            names.append('N_F')
         for x in names:
             b.activate(x)
             for _ in range(3):
@@ -112,6 +113,7 @@ if __name__ == '__main__':
     p.add_argument('--ablate', default='', help='extra arms: L library-only round one, P projections only, A attention only')
     p.add_argument('--max-len', type=int, default=8192)
     p.add_argument('--mem', type=float, default=0.75)
+    p.add_argument('--no-native', action='store_true', help='leave out the diagnostic N_F arm (A23)')
     p.add_argument('--alt', action='store_true', help='second balanced placement')
     p.add_argument('--lock', required=True)
     p.add_argument('--out', required=True)

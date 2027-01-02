@@ -197,3 +197,12 @@ Every T, X and A arm so far (v1 to r3e, ext) used this kernel; S, L, P, M, N and
 
 In three of six MI325X sensitivity starts (7B starts 0 and 1, 32B start 2, at 152 and 160 CUs) every helper level slows the decoder, the arithmetic helper most (2 to 3.3 times); the other starts are clean. This is the signature of two queues on one hardware pipe.
 `stream_for` only guarantees that the helper and the decoder do not share a pipe with the async-copy stream, not with each other. Rule, applied to all GPUs: reject a (start, count) whose arithmetic level is at least 1.5 times its no-helper level. Rejected starts stay in the data and are listed in `sensitivity.json`.
+
+### A23 (added 2027-01-02 05:51)
+
+Both second attempts of A21 failed at the same point as the first, on other nodes, so the failures are deterministic.
+- 14B B32 (644775): the fault comes when the run first replays vLLM's own startup graph (arm N_F, diagnostic only), after the warmups of all other arms. Hypothesis: the startup graph points at memory that was released. Alternative: one of our kernels wrote outside its buffers.
+- 14B B64 (644774): hang while screening 5120x5120 B64 candidates at 128 CUs, after the same candidates ran at 256 and 192. Hypothesis: one candidate deadlocks at that count.
+
+`diag14b.py` tests both, with a time limit per step: the startup graph with stock kernels only (a fault there clears our kernels), and every B64 candidate alone with its name printed first. The same job runs 14B B32 start 0 without N_F (`confirm.py --no-native`).
+This is a diagnosis, not a third attempt of the same step; no arm that enters a reported number changes.

@@ -295,3 +295,9 @@ Final cohorts, 50% of the CUs against full: MI300X r3d 1.5B B8 +4.0% [3.2, 4.3] 
 - Energy (r3f sustained, 9 windows per arm; MI300X 7B 6 so far), J per token, tuned half against tuned full: MI325X 32B +7.3%, 7B +3.3%; MI350X 32B +10.7%, 7B +5.1%; MI300X 32B +7.0%, 7B +11.3%.
   Against stock full: MI325X -10.7%, -10.0%; MI350X +5.9%, -0.2%; MI300X -6.9%, -9.0%. MI300X draws 749 W (the 750 W limit) in every tuned arm, so half the CUs does not lower power there.
 - Sensitivity: three MI325X starts rejected for pipe sharing (A22).
+
+## Checkpoint 2027-01-02 05:51
+
+- FAILED twice at the same point: MI350X ext 14B B32 and 14B B64 (644775, 644774, cancelled after `stall.py` flagged them). Diagnosis job `mi350x_14b_diag` (A23).
+- r3f with six starts (both sessions): MI350X at 128 / 192 CUs: 7B B8 +17.7 / +9.4%, 14B B8 +18.5 / +5.6%, 32B B8 +20.0 / +4.7%, 7B B32 +21.8 / +5.3%, 7B B64 +25.9 / +8.7%. MI300X at 152 / 160: 32B B8 +6.4 / +3.4%, 7B B32 +11.0 / +2.5%, 7B B64 +13.4 / +7.7%.
+- Ext: MI300X 32B B32 third start +16.8% at 152, +10.4% at 160 (fixed kernel; the first two starts with the old kernel gave +14.7 and +9.4%). MI325X, fixed kernel: 7B B8 at 1024 tokens +13.4 / +6.8% (3), 7B B1 at 1024 tokens +2.6%, at 16384 tokens +3.3% (3), 14B B1 +1.1% (2).
