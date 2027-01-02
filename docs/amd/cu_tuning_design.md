@@ -284,3 +284,11 @@ Next: Codex round 13 (ckLean): less X traffic, no pipeline restart between block
 - **ckLean on MI350X (644932), all correct:** 5120x55296 101.4 us at 128 (before 104.5), 93.1 at 160, 87.5 at 192; LM head 274 at 128. No gain on the wide-K shapes, where ckTeam2 stays best.
 - The r4 output quality check at 160, 152 and 128 CUs runs on 7B and 32B B8 with the same pass rule as before.
 - Codex round 15 (ckLeanB) applies the ckLean design to B=32 and B=64, which now have the largest losses.
+
+### A33 (added 2027-01-02 09:12): MI300X r4 at B=8 is complete; B=32 and B=64 need a diagnosis
+
+- **MI300X r4, 3 starts per cell, at 160 / 152 / 128 CUs:** 32B B8 +1.4 / +3.3 / +3.2%; 14B B8 +1.8 / +2.8 / +2.5%; 7B B8 +5.9 / +7.5 / +8.2%; 1.5B B8 +1.0 / +2.3 / +2.3%; 7B B32 +3.6 / +10.8 / +10.6% (intervals in the analysis files when published). B200 at 72 of 148 SMs: 32B +4.0, 14B +3.7, 7B +5.1, 7B B32 +4.8.
+- **MI350X r4 so far, at 192 / 160 / 128:** 32B B8 +2.6 / +8.8 / +17.7% (2 starts; r3f +4.7 and +20.0 at 192 and 128); 7B B8 +4.7 / +8.1 / +16.1% (3 starts; r3f +9.4 and +17.7).
+- **Where the delay is:** the sum of tuned projection times explains all of it on MI300X (7B B8: +0.38 of +0.42 ms; 32B B8: +1.05 ms against +0.80 ms measured). Attention and the rest of the step do not change with the CU count. On MI350X attention adds 0.24 ms of the 2.4 ms for 32B.
+- **ckLean2 (644957, 644958), correct:** 27648x5120 73.8 us at 128 and 73.1 at 304; best or equal for 5120x5120, 5120x7168 and 3584x37888 at 160. It joins the candidates in the next cohort (r5).
+- **ckLeanB (644969), correct but rejected on speed:** slower than the existing kernels in every main B32 and B64 case. Round 16 is an ingredient removal study for B32 and B64.
