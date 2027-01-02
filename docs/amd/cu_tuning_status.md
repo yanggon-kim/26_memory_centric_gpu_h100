@@ -246,3 +246,12 @@ Final cohorts, 50% of the CUs against full: MI300X r3d 1.5B B8 +4.0% [3.2, 4.3] 
   +18.3% and at 16384 tokens +17.9%. At 75% of the CUs (192) every MI350X cell is between -2.3% and +9.7%.
 - MI300X ext: 14B B64 +11.3% (1; 160: +9.2%), 32B B32 +14.9% (1; 160: +9.6%), 7B B8 at 16384 tokens +6.4% [5.2, 7.3] (3; 160: +2.8%).
 - MI350X quality run started (644298).
+
+## Checkpoint 2027-01-02 02:52
+
+- MI325X r3d complete (644206, 04:31:47) and published in `results_published/amd_20270102_mi325x_cut_r3d`. 7B B64 +20.7% [20.0, 21.6] at 152, +12.2% at 160 (3). Its B8 cells at 1024 tokens use round-one choices and are not results; ext replaces them.
+- MI300X r3d 32B B8 complete: +6.0% [5.6, 6.6] at 152, +3.1% at 160 (3). 7B B64 +12.8% at 152, +7.3% at 160 (1).
+- MI350X quality (644298), final kernels: NLL check passes for 7B B8, 7B B32, 14B B8 and 32B B8 at 256, 192 and 128 CUs; |change in mean NLL| at most 0.0006, top-1 agreement with stock 98.8-99.1%, the same as the FP32 reference arm
+  (98.9-99.0%). Strict token identity with stock fails (0/4 to 2/4 batches), also for FP32.
+- MI350X serving (644299), sustained (644300) and sensitivity (644301) are running; numbers are reported when the jobs end.
+- MI325X follow-ups (644278, 644388, 644441) wait for a 12 h job of another user on the only MI325X node; estimated start 14:50 today.
