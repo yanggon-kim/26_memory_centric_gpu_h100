@@ -71,3 +71,10 @@ The `reqgen` sweep is a lower bound on attainable bandwidth: `ckDiag` reads fast
 Arithmetic is nearly free. Re-reading the activations X for each small group of rows is the largest removable cost, so the next kernels share one X load
 among many more rows and split wide matrices over K across workgroups.
 Integration smoke (r3a, 7B B8, tuning trials only): MI300X 5.34 ms full and 5.90 ms at 152 CUs (round two confirmed: 5.85 and 6.87); MI350X 3.90 and 4.89 ms.
+
+## Checkpoint 2027-01-01 19:35
+
+- Round four (`ckX`, X shared by 128-256 rows; MI300X jobs 643980, 643982) is correct but does not beat round two at 152 CUs (5120x55296: 160 against 156 us;
+  3584x37888: 83 against 75). Lower X traffic alone is not enough. Coarse work blocks per CU and serial stalls are the next suspects, both unproven.
+- B=32 and B=64 (jobs 643984, 643985): at 152 CUs `ckX` beats the library on 5120x55296 (184 against 195 us, 252 against 288), the library keeps every wide shape.
+- r3a full-model smoke (7B B8, one start each) finished on MI300X and MI350X; see the queue file. MI350X round-four runs wait behind other users' jobs.
