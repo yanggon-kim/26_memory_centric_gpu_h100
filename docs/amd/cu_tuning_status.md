@@ -39,3 +39,20 @@ Design: [cu_tuning_design.md](cu_tuning_design.md). Results will be in `cu_tunin
 - Held on purpose until the new kernels are judged: serving, sustained and second-session jobs, and four MI300X confirmation/quality jobs (queue space).
 - Sensitivity helper fixed and checked on both architectures (A5). On MI300X the arithmetic control costs about 8%, so memory levels are read relative to it.
 - MI350X streaming reads: 6.17 TB/s at 256 CUs, 5.68 at 128, 4.37 at 96.
+
+## Finding 2027-01-01 19:00: lane-to-address mapping sets the half-CU projection cost
+
+`ckDiag` reads W with the traversal of a projection kernel and no arithmetic (jobs 643944 MI300X, 643945 MI350X; TB/s, best grid and window).
+
+| mapping of one 16-byte vector load | MI300X 304 / 152, 5120x55296 | 27648x5120 | MI350X 256 / 128, 5120x55296 | 27648x5120 |
+|---|---|---|---|---|
+| one row, 1 KB contiguous | 4.93 / 4.44 | 4.51 / 4.45 | 7.00 / 6.20 | 6.49 / 5.83 |
+| 4 rows, 256 B runs | 4.87 / 4.61 | 4.78 / 4.15 | 6.93 / 5.50 | 6.39 / 4.02 |
+| 4 rows, neighbouring lanes on different rows | 4.75 / 3.59 | 4.29 / 2.57 | 6.86 / 4.17 | 5.25 / 2.74 |
+| 16 rows, neighbouring lanes on different rows | 3.64 / 2.35 | 1.00 / 1.01 | 4.45 / 2.49 | 1.08 / 1.09 |
+| best library kernel, with arithmetic | 3.85 / 3.52 | 3.73 / 3.39 | 6.69 / 4.70 | 6.11 / 4.63 |
+
+The MFMA operand layout wants neighbouring lanes on different rows, which is the slow mapping; a full GPU hides it, half the CUs cannot.
+Round three therefore loads contiguously and transposes inside the CU. First Codex round (`kb_r1`, jobs 643937-643940): all outputs pass the FP64 check;
+`ckStage` beats the library at full CUs on MI300X (5120x55296: 131.0 against 149.3 us) but not at half, and nothing beats it on MI350X.
+The `reqgen` sweep is a lower bound on attainable bandwidth: `ckDiag` reads faster at several counts.
