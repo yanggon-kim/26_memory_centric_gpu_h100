@@ -301,3 +301,9 @@ Final cohorts, 50% of the CUs against full: MI300X r3d 1.5B B8 +4.0% [3.2, 4.3] 
 - FAILED twice at the same point: MI350X ext 14B B32 and 14B B64 (644775, 644774, cancelled after `stall.py` flagged them). Diagnosis job `mi350x_14b_diag` (A23).
 - r3f with six starts (both sessions): MI350X at 128 / 192 CUs: 7B B8 +17.7 / +9.4%, 14B B8 +18.5 / +5.6%, 32B B8 +20.0 / +4.7%, 7B B32 +21.8 / +5.3%, 7B B64 +25.9 / +8.7%. MI300X at 152 / 160: 32B B8 +6.4 / +3.4%, 7B B32 +11.0 / +2.5%, 7B B64 +13.4 / +7.7%.
 - Ext: MI300X 32B B32 third start +16.8% at 152, +10.4% at 160 (fixed kernel; the first two starts with the old kernel gave +14.7 and +9.4%). MI325X, fixed kernel: 7B B8 at 1024 tokens +13.4 / +6.8% (3), 7B B1 at 1024 tokens +2.6%, at 16384 tokens +3.3% (3), 14B B1 +1.1% (2).
+
+## Kernel work reopened (2027-01-02 06:19, design A24)
+
+- User request: explain why half the compute costs more than on the B200 and close the gap at 50 to 53% of the CUs.
+- Running: read-limit and L2-prefetch probes (644867 MI350X, 644868 MI300X); Codex round 10 (`ckPre.hip`, brief in `$WORK/codex_kern/ROUND10.md`).
+- Then: benchmark ckPre with `bench_codex.sh r10`, retune the half and near-half counts in the full model (cohort r4), confirm.
