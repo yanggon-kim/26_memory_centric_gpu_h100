@@ -56,3 +56,18 @@ The MFMA operand layout wants neighbouring lanes on different rows, which is the
 Round three therefore loads contiguously and transposes inside the CU. First Codex round (`kb_r1`, jobs 643937-643940): all outputs pass the FP64 check;
 `ckStage` beats the library at full CUs on MI300X (5120x55296: 131.0 against 149.3 us) but not at half, and nothing beats it on MI350X.
 The `reqgen` sweep is a lower bound on attainable bandwidth: `ckDiag` reads faster at several counts.
+
+## Finding 2027-01-01 19:20: what the remaining projection time is made of
+
+`ckDiagF` removes one piece of the round-three kernels at a time (jobs 643961 MI300X, 643962 MI350X, B=8, us):
+
+| kernel, shape, CUs | complete | no MFMA | no transpose | no X loads | weight read only | best library |
+|---|---|---|---|---|---|---|
+| F1, 5120x55296, MI300X 152 | 152.8 | 143.2 | 142.2 | 136.3 | 129.6 | 161.3 |
+| K32, 27648x5120, MI300X 152 | 86.3 | 84.4 | 77.4 | 70.2 | 63.5 | 84.3 |
+| Fpair, 5120x55296, MI350X 128 | 117.3 | 117.9 | 114.4 | 105.5 | 102.6 | 120.0 |
+| K16, 27648x5120, MI350X 128 | 77.7 | 78.5 | 77.4 | 58.7 | 57.7 | 61.4 |
+
+Arithmetic is nearly free. Re-reading the activations X for each small group of rows is the largest removable cost, so the next kernels share one X load
+among many more rows and split wide matrices over K across workgroups.
+Integration smoke (r3a, 7B B8, tuning trials only): MI300X 5.34 ms full and 5.90 ms at 152 CUs (round two confirmed: 5.85 and 6.87); MI350X 3.90 and 4.89 ms.

@@ -21,6 +21,8 @@ SHAPES = [(5120, 55296), (27648, 5120), (5120, 7168), (5120, 5120), (3584, 37888
 def load(name):
     l = ctypes.CDLL(f'{culib.BIN}/lib{name}.so')
     l.ck_candidates.argtypes, l.ck_candidates.restype = [I, I, I, I, I, ctypes.c_char_p, I], I
+    if hasattr(l, 'ck_setup'):           # own buffers and counters, allocated outside graph capture
+        culib.ck(l.ck_setup(), 'ck_setup')
     l.ck_run.argtypes, l.ck_run.restype = [P, ctypes.c_char_p] + [P] * 4 + [I, I, I, P, ctypes.c_size_t], I
     return l
 

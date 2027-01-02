@@ -27,7 +27,7 @@ for _f, _a, _r in ((lt.lt_error, [], ctypes.c_char_p), (lt.lt_total, [], I), (lt
     _f.argtypes, _f.restype = _a, _r
 WS_BYTES = 256 << 20
 CK = {}
-for _n in ('ckStage', 'ckFlow', 'ckFlowK'):
+for _n in ('ckStage', 'ckFlow', 'ckFlowK', 'ckX'):
     if os.path.exists(f'{culib.BIN}/lib{_n}.so'):
         CK[_n] = ctypes.CDLL(f'{culib.BIN}/lib{_n}.so')
         CK[_n].ck_candidates.argtypes, CK[_n].ck_candidates.restype = [I, I, I, I, I, ctypes.c_char_p, I], I
@@ -37,6 +37,10 @@ _lt, _seen, _buf = {}, set(), {}
 
 
 def buffers(B, hkv=8, max_split=64, g=7):
+    for l in CK.values():
+        if hasattr(l, 'ck_setup') and not hasattr(l, 'ready'):
+            culib.ck(l.ck_setup(), 'ck_setup')
+            l.ready = True
     if 'ws' not in _buf:
         _buf['ws'] = torch.zeros(WS_BYTES, dtype=torch.uint8, device='cuda')
     need = B * hkv * max_split * g * 132
