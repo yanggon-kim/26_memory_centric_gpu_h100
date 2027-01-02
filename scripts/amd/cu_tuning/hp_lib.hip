@@ -4,7 +4,11 @@
 // mode 0: stream through the whole buffer. 1: arithmetic only. 2: re-read a private 64 KB span (stays in L2).
 // Each iteration touches 16 KB per workgroup, then spins `gap` ticks. done[wg] counts iterations (host-visible).
 __global__ void k_help(const uint4* __restrict__ p, size_t n16, int mode, int gap, const volatile int* stop, unsigned long long* done, long long limit, uint32_t* out) {
+  // Host memory (stop flag, counters) is touched by one lane per workgroup every 50 us. The first version polled it from every
+  // lane each 16 iterations; that alone saturated the host link and slowed the victim 30x with no device memory traffic.
+  __shared__ int quit;
   const long long t0 = wall_clock64();
+  long long last = t0;
   uint4 s = make_uint4(0, 0, 0, 0);
   float a = threadIdx.x * 1e-3f, b = a + 1, c = a + 2, d = a + 3;
   const size_t step = 1024, tiles = n16 / step;            // 1024 uint4 = 16 KB
@@ -19,9 +23,15 @@ __global__ void k_help(const uint4* __restrict__ p, size_t n16, int mode, int ga
     }
     __syncthreads();
     const long long now = wall_clock64();
-    if (threadIdx.x == 0 && (it & 15) == 15) done[blockIdx.x] = it + 1;
+    if (threadIdx.x == 0) {
+      quit = 0;
+      if (now - last > 5000) { last = now; done[blockIdx.x] = it + 1; quit = *stop || now - t0 > limit; }
+    }
     if (gap) while (wall_clock64() - now < gap) {}
-    if ((it & 15) == 15 && (*stop || now - t0 > limit)) break;
+    __syncthreads();
+    const int q = quit;
+    __syncthreads();
+    if (q) break;
   }
   out[(blockIdx.x * 256 + threadIdx.x) & 1023] = s.x ^ s.y ^ s.z ^ s.w ^ (a + b + c + d == 1.25f);
 }

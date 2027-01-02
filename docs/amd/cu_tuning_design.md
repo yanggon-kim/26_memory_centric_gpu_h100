@@ -102,3 +102,7 @@ affected locks are retuned at 128 CUs and reconfirmed. No MI300X or MI350X strea
 the next lower tested count are tuned with the same budget, then measured with both of those counts in three new starts (6-8), on new engine processes.
 The same session adds L (library-only, round one), P (custom and library projections, stock attention) and A (stock projections, chosen attention).
 MI325X gets starts 3-5 on every cell first (repair session, A3). The boundary is read from all starts together and per session.
+
+**A5 (2027-01-01 18:35).** Sensitivity job 643870 is invalid and kept: its helper polled host memory from every lane, so the arithmetic control (no
+device memory traffic) slowed the victim 30x. The helper now polls from one lane every 50 us. The `arith` level is the acceptance control: if it
+slows the victim by more than 5%, memory levels are reported relative to `arith`, and above 20% the cell is NA.
