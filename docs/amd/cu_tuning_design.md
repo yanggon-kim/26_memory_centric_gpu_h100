@@ -175,3 +175,13 @@ Every T, X and A arm so far (v1 to r3e, ext) used this kernel; S, L, P, M, N and
   The fix is accepted if the new kernel gives one token sequence at every count and level.
 - After acceptance, the reported half-CU cells, quality, serving, sustained and sensitivity runs are repeated with the fixed kernel under the same locks (kernel choices do not change), as tag-suffixed new steps, and the fixed-kernel data are the reported data. The old data stay published as superseded.
 - Pending jobs that would use the old kernel are cancelled before they start.
+
+### A20 (added 2027-01-02 03:50, after the first results of the A19 test, before any repeat data)
+
+- A19 result so far (MI300X and MI350X 7B at every count, MI300X 32B full): the new kernel gives one token sequence in 20 of 20 trials at every level. The old one gives up to 18 (MI350X, 128 CUs, arithmetic helper) and 2 (MI300X, 160 and 152).
+  Paired cost of the wait without load: 0.00% to +0.35%; the cost at the half count minus the cost at full is at most 0.1 points.
+- Reported cohort: tag `r3f` (`gen_fix.py`). Same locks, fixed kernel, arms S and T, starts 3-5 (session one) and 6-8 (session two), each start of MI300X and MI350X in its own job. Cells: 4096 tokens; 7B B1/8/32/64, 32B B1/8, 14B B8, 1.5B B8.
+  A cell is reported from all six starts. If the sessions give different 5% verdicts, three more starts are added.
+- Serving (now also chunk budgets 256 and 1024), quality, sustained (longer windows, A18) and sensitivity are repeated. Sensitivity is read against the no-helper level as well, because the arithmetic helper is not a stable baseline at 128 CUs on MI350X.
+- The MI300X and MI350X extension and the L, P and A ablation arms keep the old kernel; the measured cost bounds the effect. MI325X extension runs with the fixed kernel.
+- Running old-kernel jobs whose data this replaces are stopped: 644208-644210, 644278, 644299, 644384; pending 644388 and 644441 are replaced.
