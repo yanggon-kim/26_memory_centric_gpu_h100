@@ -143,3 +143,19 @@ r3c runs on MI300X (A, B). Round seven (`ckBig`, B=32/64) is queued for `kbench.
 - r3c: round-six kernels do not improve 32B or 7B B8 on MI300X in the full model (+6.6%, one start; +10.0%, three starts). In-model the 5120x55296 best is 149 us against 140 isolated.
   `mi300x_env1` / `mi350x_env1` (644225, 644226) repeat the isolated benchmark with 40 GB of weights and with a 512-byte offset.
 - r3d, tuning only, 7B B8 MI300X: 5.24 ms full, 5.56 at 160 CUs (+6.1%).
+
+## Checkpoint 2027-01-01 22:53
+
+Delay against the full GPU with the same kernels:
+
+| cell | GPU | cohort | 53% (160) | 50% | 42% (128; MI350X: 96 = 38%) | starts |
+|---|---|---|---|---|---|---|
+| 1.5B B8 | MI325X | r3d | +3.0% [2.5, 3.3] | +6.7% [6.2, 7.0] | +5.4% [5.1, 6.0] | 3 |
+| 7B B8 | MI325X | r3d | +7.7% [6.8, 8.1] | +12.2% [11.0, 12.5] | +12.6% [11.5, 13.0] | 1 |
+| 7B B8 | MI300X | r3d | +5.6% [4.3, 6.2] | +10.3% [9.0, 10.9] | +11.0% [9.7, 11.5] | 1 |
+| 14B B8 | MI300X | r3c | - | +5.4% [5.1, 6.1] | +3.7% [3.3, 4.1] | 1 |
+| 32B B8 | MI300X | r3c | - | +6.6% [6.5, 7.1] | +7.4% [7.1, 7.7] | 2 |
+| 7B B32 | MI300X | r3c | - | +15.0% [14.3, 15.4] | +15.2% [14.7, 15.8] | 1 |
+| 1.5B B8 | MI350X | r3c | - | +6.1% [5.3, 6.4] | +14.1% [13.2, 14.5] | 2 |
+| 7B B8 | MI350X | r3c | - | +20.7% [20.5, 21.3] | +42.3% [41.9, 43.1] | 3 |
+| 14B B8 | MI350X | r3c | - | +24.2% [24.0, 24.5] | +51.4% [50.9, 52.0] | 3 |

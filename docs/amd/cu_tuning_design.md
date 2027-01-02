@@ -140,3 +140,5 @@ job, which had not started. The MI300X quality and serving runs take B=32 choice
 counts left 160 out. `r3d` therefore becomes the full round-three cohort for both gfx942 GPUs, all half-CU cells, at 304, 224, 160, 152 and 128 CUs; 160 and 152 are both reported as "about half",
 always with the count named. This was fixed before any `r3d` data existed, but after seeing v1, r3b and the first r3c starts. MI300X r3b and r3c stay published as separate cohorts. Quality, sensitivity,
 serving (224, 160, 152) and sustained runs (160, 152) use `r3d` choices on MI300X. This replaces A11's split. MI350X is unchanged (`r3c`).
+
+**A13 (2027-01-01 22:53).** MI325X gets the same quality, serving, sensitivity and sustained-energy lanes as MI300X (A12), in one 8-GPU job after its `r3d` run, with `r3d` choices and batch-1 choices from its v2 session.
