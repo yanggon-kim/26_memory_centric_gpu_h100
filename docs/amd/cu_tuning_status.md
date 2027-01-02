@@ -78,3 +78,9 @@ Integration smoke (r3a, 7B B8, tuning trials only): MI300X 5.34 ms full and 5.90
   3584x37888: 83 against 75). Lower X traffic alone is not enough. Coarse work blocks per CU and serial stalls are the next suspects, both unproven.
 - B=32 and B=64 (jobs 643984, 643985): at 152 CUs `ckX` beats the library on 5120x55296 (184 against 195 us, 252 against 288), the library keeps every wide shape.
 - r3a full-model smoke (7B B8, one start each) finished on MI300X and MI350X; see the queue file. MI350X round-four runs wait behind other users' jobs.
+
+## Checkpoint 2027-01-01 19:52
+
+- `ckTeam` (round five, MI300X jobs 643991, 643993; B=8, FP64 check passed): 5120x55296 144.7 us and 27648x5120 79.8 us at 152 CUs (library 164.7 and 84.6).
+- Cohort r3b: MI300X A and B running (643998, 644000), C queued; MI325X 644004 after v1; MI350X 643999, 644001, 644003 queued behind other users' jobs.
+- v1 three-start cells: MI325X 10, MI350X 13, MI300X 3 (its remaining confirmations are running).
