@@ -170,3 +170,23 @@ Delay against the full GPU with the same kernels:
   the 4% gap of 5120x55296 at 128 CUs (112.4 isolated, 116.8 in the 32B model). 7B shapes match (57.1 and 57.2). On MI300X the library also runs slower inside 32B (173-175 against 165 us at 152 CUs,
   164-167 against 148-150 at 304), so the gap is not specific to our kernels. The MI300X test (644225) is queued.
 - Round six on 32B MI300X: in-model 5120x55296 at 152 CUs went from 153.5 to 149.4 us, about 0.26 ms per step. Stock was also 1.3% slower in that run (25.15 against 24.83 ms), which is as large as the gain.
+
+## Checkpoint 2027-01-01 23:22
+
+Delay against the full GPU with the same kernels (95% interval, starts):
+
+| cell | GPU | cohort | 53% (160) | 50% | starts |
+|---|---|---|---|---|---|
+| 7B B8 | MI300X | r3d | +5.5% [3.8, 5.9] | +10.4% [8.6, 10.8] | 3 |
+| 7B B8 | MI325X | r3d | +8.0% [7.2, 8.4] | +12.1% [11.5, 12.4] | 3 |
+| 14B B8 | MI325X | r3d | +2.0% [1.6, 2.5] | +8.7% [8.6, 9.8] | 1 |
+| 7B B32 | MI325X | r3d | +6.6% [5.4, 7.2] | +16.4% [15.6, 17.2] | 1 |
+| 7B B8 | MI350X | r3e | - | +17.9% [17.5, 18.1] | 2 |
+| 14B B8 | MI350X | r3e | - | +17.6% [17.1, 17.9] | 1 |
+| 32B B1 | MI350X | r3c | - | +14.4% [14.3, 14.7] | 2 |
+
+- Tuning only: 7B B32 MI300X r3d 7.63 ms full, 7.67 at 160 CUs (+0.6%), 8.29 at 152 (+8.7%); its full-GPU time is 2.8% slower than in r3c (7.42), so part of the lower delay is not a faster half. 7B B32 MI350X r3e
+  5.24 full, 6.25 at 128 (+19.2%).
+- Round nine (`ckWide`), MI350X 644318, 128 CUs: 27648x5120 56.9 us (ckTeam2 57.8), 18944x3584 31.5 (31.3). Too small for another full-model cohort; not registered. MI300X test 644317 queued.
+- Caution: the MI325X v2 cells at 1K context retuned only the repaired counts (192, 112) and did so with the newer kernels, while the full GPU and other counts keep v1 choices. Their delays at 192 and 112 mix kernel
+  sets (they come out negative or near zero) and must not be reported as CU-scaling results.
