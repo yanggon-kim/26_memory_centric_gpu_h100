@@ -292,3 +292,10 @@ Next: Codex round 13 (ckLean): less X traffic, no pipeline restart between block
 - **Where the delay is:** the sum of tuned projection times explains all of it on MI300X (7B B8: +0.38 of +0.42 ms; 32B B8: +1.05 ms against +0.80 ms measured). Attention and the rest of the step do not change with the CU count. On MI350X attention adds 0.24 ms of the 2.4 ms for 32B.
 - **ckLean2 (644957, 644958), correct:** 27648x5120 73.8 us at 128 and 73.1 at 304; best or equal for 5120x5120, 5120x7168 and 3584x37888 at 160. It joins the candidates in the next cohort (r5).
 - **ckLeanB (644969), correct but rejected on speed:** slower than the existing kernels in every main B32 and B64 case. Round 16 is an ingredient removal study for B32 and B64.
+
+### A34 (added 2027-01-02 09:20): the B=32 and B=64 loss on MI300X is the delivery of X
+
+Ingredient removal (644973), 7B shape 3584x37888, from 304 to 128 CUs:
+- Reads of W alone: 65 to 75 us at B=32, 67 to 70 us at B=64. Arithmetic alone: 23 and 44 us at 128 CUs, and it overlaps with the reads.
+- The full kernel: 69 to 101 us (B=32) and 87 to 133 us (B=64). Without the reads of X: 81 and 94 us at 128 CUs. X therefore costs 20 and 40 us at 128 CUs, and 0 and 12 us at 304.
+- Likely cause: these kernels read 32 or 64 lines of X for every 128 lines of W. Reusing each X window over 1024 or more rows would cut that to 3 to 6%. Codex round 17 (ckWideB) builds this.
