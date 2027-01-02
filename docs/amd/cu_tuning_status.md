@@ -230,3 +230,11 @@ Final cohorts, 50% of the CUs against full: MI300X r3d 1.5B B8 +4.0% [3.2, 4.3] 
 - MI350X r3e 7B B64 +26.9% [25.7, 28.1] (1), against +25.3% in v1: half 8.48 ms (v1 8.56), full 6.68 (6.83). MI350X ext 32B B32 +25.6% [25.4, 26.0] (1).
 - MI300X long-prompt rerun (`ext2`, 644439) passed the point where it failed before.
 - `plot_half.py` and `report.py` produce the result figure and table from `analyze.py` output.
+
+## Checkpoint 2027-01-02 01:51
+
+- No new failures. 644203 `mi300x_r3d_C` will reach its limit at about 02:15 in 7B B64 start 0. Its tuning lock and 7B B32 starts are complete; B64 is confirmed in 644411-644416 (A16), which start when it ends.
+- 50% against full: MI300X r3d 32B B8 +6.2% [5.3, 6.6] (2; 160: +3.3%); ext 14B B32 +8.0% (2; 160: +4.3%); 7B B8 at 16384 tokens +7.1% (1; 160: +3.3%). MI325X r3d 7B B64 +20.4% (2; 160: +12.1%).
+  MI350X r3e 7B B64 +27.5% (2); ext 32B B32 +26.0% (2); 7B B8 at 16384 tokens +17.8% (1).
+- Prefill (`prefill.py`; stock kernels, CU mask only, from the same trials), time at 50% of the CUs over full, across the finished cells at 4096 tokens: MI300X 1.56-1.74, MI325X 1.68-2.12, MI350X 1.42-1.47 (B32 32B: 1.39).
+  At 160 CUs 1.43-1.54 on MI300X. Prefill is compute-bound, so the decode result does not carry over to it. This is the strongest counterexample to running a whole server on half the CUs.
