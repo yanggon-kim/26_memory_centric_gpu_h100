@@ -168,7 +168,7 @@ Its data stay, rejected by the rule. New step `mi350x_r3e_sust2`: same arms, sta
 
 Found while reading the MI350X sensitivity runs: with a background load, T arms gave changing tokens. Cause: `at_lib.hip` with split > 1 publishes partial results and then increments a counter, and relied on a workgroup-scope fence to order the two.
 The disassembly has no `s_waitcnt vmcnt(0)` between the stores and the atomic (gfx942 and gfx950), so the last workgroup can merge stale partials. The Codex projection kernels have the explicit wait.
-Every T, X, A and N cohort so far (v1 to r3e, ext) used this kernel. Without background load, 7595 of 7622 (arm, start) pairs repeat their tokens exactly; NLL passes. The effect on time is unknown until measured.
+Every T, X and A arm so far (v1 to r3e, ext) used this kernel; S, L, P, M, N and G arms use the stock attention. Without background load, 7574 of 7601 (arm, start) pairs over all arms repeat their tokens exactly; NLL passes. The effect on time is unknown until measured.
 
 - Fix: one wait per wave before the barrier. `at0_lib.hip` keeps the old kernel for the comparison only.
 - Test `racefix.py` (jobs `mi300x_race`, `mi350x_race`; 7B and 32B, B8): old and new kernel in one engine, random blocks (20), 60 steps, with no helper, arithmetic, cache and heavy memory helpers.

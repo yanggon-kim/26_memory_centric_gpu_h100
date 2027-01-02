@@ -255,3 +255,12 @@ Final cohorts, 50% of the CUs against full: MI300X r3d 1.5B B8 +4.0% [3.2, 4.3] 
   (98.9-99.0%). Strict token identity with stock fails (0/4 to 2/4 batches), also for FP32.
 - MI350X serving (644299), sustained (644300) and sensitivity (644301) are running; numbers are reported when the jobs end.
 - MI325X follow-ups (644278, 644388, 644441) wait for a 12 h job of another user on the only MI325X node; estimated start 14:50 today.
+
+## Checkpoint 2027-01-02 03:23
+
+- Correctness bug in the attention kernel found and fixed (A19). Test jobs: 644665 (MI300X), 644666 (MI350X). Cancelled before start, to be resubmitted with the fix: 644408-644410, 644400, 644386, 644664.
+  MI325X 644278, 644388 and 644441 (earliest start 14:50) still point at the old release and must be replaced when the fix is accepted.
+- Finished with the old kernel: MI300X ext 14B B32 +7.7% at 152, +4.1% at 160 (3); 14B B64 +11.2%, +9.3% (3); 7B B8 1K +12.9%, +5.0% (3); 32B B32 +14.7%, +9.4% (2 at the time of reading); 7B B64 +13.0%, +7.3% (5).
+  MI350X ext 7B B8 at 32000 tokens +18.5% (3); second session 32B B8 +20.1% (1).
+- MI350X serving, 7B, chunk budget 8192, T_128 against T_256 on the same traces: tokens/s 0.98 at low load, 0.86 at 0.8, 0.57 at overload; median TPOT 1.41, 2.11 and 2.21 times.
+- MI350X energy (644300): no valid full-GPU window for T_F (A18); longer windows are part of the repeat.
