@@ -262,3 +262,10 @@ Ingredient removal on the two dominant 32B shapes (644916 MI350X, 644917 MI300X)
 - The plain-read ceiling used in A26 to A28 (6.47 TB/s, 87.5 us) came from one long launch over 4 GB. Inside a graph, with one launch per projection, the same reads reach 5.9 TB/s (95.9 us). The latter is the relevant bound.
 - ckDyn (dynamic tickets) is correct but slower than ckTeam2 and ckPre at 128 to 160 CUs. It wins only for 5120x55296 and the LM head on the full MI300X. It stays in the candidate list for every count.
 Next: Codex round 13 (ckLean): less X traffic, no pipeline restart between blocks. Then cohort r4.
+
+### A30 (added 2027-01-02 07:53, before any r4 data): cohort r4
+
+- **Round 13 (ckLean), MI300X (644930, 644931), all outputs correct.** At 128 CUs: 5120x55296 148.4 us (before 151.7), 3584x37888 72.2 (77.0), 5120x5120 16.6 (17.1), LM head 393 (404). At 160: 144.5 (148.5) and 382 (393) for 5120x55296 and the LM head. The full GPU gains less: 139.8 (140.6) and 376 (392). ckPre stays best for the wide-K shapes.
+- **Cohort r4:** fresh tuning of 7B B8/B32/B64, 14B B8, 32B B8 and 1.5B B8 at 4096 tokens with every kernel offered at every count, the full GPU included. Counts: full, 160, 152, 128 on MI300X and MI325X; full, 192, 160, 128 on MI350X. Three starts per cell, 10 randomized blocks, arms S and T, no N_F arm.
+- Primary result: tuned delay T_n/T_F at 160 and 128 (MI300X, MI325X) and at 128 (MI350X). Also reported: absolute T_n against the r3f value, because a faster full GPU can hide a faster half.
+- The statistics and pass rule are unchanged. If a kernel from a later round improves a dominant shape by more than 2%, a further cohort follows; r4 is published either way.
