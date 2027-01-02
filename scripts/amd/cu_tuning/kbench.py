@@ -42,12 +42,12 @@ def main(a):
     kernels.buffers(8)
     libs = {n: load(n) for n in a.libs.split(',') if n}
     gen = torch.Generator(device='cuda').manual_seed(3)
-    pool = torch.randn(3 << 29, device='cuda', dtype=torch.bfloat16, generator=gen) * 0.02       # 3 GB of weights
+    pool = (torch.randn(a.pool << 29, device='cuda', dtype=torch.bfloat16, generator=gen).mul_(0.02))[a.offset // 2:]       # weights
     scratch = torch.zeros(256 << 20, dtype=torch.uint8, device='cuda')
     st = {n: torch.cuda.ExternalStream(culib.raw_stream(culib.balanced(n, full, cmap), full)) for n in (full, half)}
     for B in map(int, a.B.split(',')):
         for K, M in SHAPES if not a.shapes else [tuple(map(int, s.split('x'))) for s in a.shapes.split(',')]:
-            reps = max(2, min(24, pool.numel() // (K * M)))
+            reps = max(2, min(a.reps, pool.numel() // (K * M)))
             Ws = [pool[i * K * M:(i + 1) * K * M].view(M, K) for i in range(reps)]
             X = torch.randn(B, K, device='cuda', dtype=torch.bfloat16, generator=gen)
             bias = torch.randn(M, device='cuda', dtype=torch.bfloat16, generator=gen) if M in (7168, 4608) else None
@@ -103,6 +103,9 @@ def main(a):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
+    p.add_argument('--pool', type=int, default=3, help='GB of distinct weights')
+    p.add_argument('--offset', type=int, default=0, help='byte offset of the weight base address')
+    p.add_argument('--reps', type=int, default=24)
     p.add_argument('--libs', required=True)
     p.add_argument('--B', default='8')
     p.add_argument('--shapes', default='')
