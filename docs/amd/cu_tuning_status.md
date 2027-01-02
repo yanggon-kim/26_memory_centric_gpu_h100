@@ -134,3 +134,12 @@ r3c runs on MI300X (A, B). Round seven (`ckBig`, B=32/64) is queued for `kbench.
 - Full analysis (10,000 bootstrap draws, devel job 644198) of v1: MI300X 13 cells and MI350X 13 cells, all with three starts; published in `results_published/amd_20270101_*_cut_v1/`.
   MI325X v1 is still running (7B B64 at two starts, some refinement counts at one or two).
 - A12: 160 CUs added for gfx942, cohort `r3d` widened, MI300X follow-up jobs replaced before they started.
+
+## Checkpoint 2027-01-01 22:23
+
+- MI325X v1 (643800) COMPLETED, 05:17:20; analysis in `results_published/amd_20270101_mi325x_cut_v1/`. MI325X r3d (644206) running.
+- MI300X r3b, three starts, 152 CUs against full: 1.5B B8 +3.7% [3.5, 3.8], 32B B8 +6.2% [5.6, 6.7], 14B B8 +7.4% [6.2, 7.9], 7B B8 +10.6% [9.9, 11.4], 7B B32 +16.1% [15.5, 16.8].
+  Published; 7B B64 (644002) is still running and is missing from that analysis.
+- r3c: round-six kernels do not improve 32B or 7B B8 on MI300X in the full model (+6.6%, one start; +10.0%, three starts). In-model the 5120x55296 best is 149 us against 140 isolated.
+  `mi300x_env1` / `mi350x_env1` (644225, 644226) repeat the isolated benchmark with 40 GB of weights and with a 512-byte offset.
+- r3d, tuning only, 7B B8 MI300X: 5.24 ms full, 5.56 at 160 CUs (+6.1%).
