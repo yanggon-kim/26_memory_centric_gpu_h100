@@ -198,7 +198,7 @@ Delay against the full GPU with the same kernels (95% interval, starts):
   (address translation reach is a plausible cause, not tested). A 512-byte offset costs our kernels 11% on 5120x55296 at 152 CUs with 3 GB and nothing with 40 GB. Nodes differ by about 3% on the same test.
 - `kbench.py` now defaults to 40 GB. Earlier MI300X isolated numbers (rounds two to eight) are for 3 GB and are only comparable with each other.
 
-## Checkpoint 2027-01-01 23:53
+## Checkpoint 2027-01-01 23:48
 
 Final cohorts, 50% of the CUs against full: MI300X r3d 1.5B B8 +4.0% [3.2, 4.3] (3 starts; 160 CUs +2.0%), 7B B8 +10.4% (3; 160: +5.5%), 7B B32 +9.2% [8.5, 9.5] (1; 160: +1.1%). MI350X r3e 1.5B B8 +1.0% [-0.9, 2.1] (3),
 7B B8 +17.7% [17.1, 18.0] (3), 14B B8 +18.1% [17.6, 18.9] (3), 32B B8 +20.1% [19.8, 20.3] (1), 7B B32 +22.2% [21.3, 23.4] (1).

@@ -147,7 +147,7 @@ serving (224, 160, 152) and sustained runs (160, 152) use `r3d` choices on MI300
 at B=8 and 7B at B=32, 64; counts 256, 192, 128, 96; three starts. It becomes the reported MI350X result for these cells; batch 1 stays `r3c`. The MI350X `r3c` jobs A (32B B8) and C (7B B32, B64), 2 and 12
 minutes old, are cancelled as superseded and no result from them is used. The other `r3c` cells stay published separately. Quality, sensitivity, sustained and serving runs take `r3e` choices.
 
-**A15 (2027-01-01 23:53).** (1) Kernel development stops after round nine. With 40 GB of weights `ckWide` gains 1-2% on the two largest-M shapes at 152 CUs on MI300X and as much or more at 304, so it cannot lower the delay; it is not
+**A15 (2027-01-01 23:48).** (1) Kernel development stops after round nine. With 40 GB of weights `ckWide` gains 1-2% on the two largest-M shapes at 152 CUs on MI300X and as much or more at 304, so it cannot lower the delay; it is not
 registered. (2) Second session: starts 3, 4, 5 of the six half-CU cells with unchanged locks (`r3d` at 160 and 152; MI350X `r3e` at 192 and 128), in new jobs after the first session. Sessions are
 analysed separately and together; a cell whose 5% verdict differs gets three more starts. (3) Extension cohort `ext`, same kernel set, counts full, 160 and 152 (MI350X: 192 and 128), three starts: 7B at 1K, 16K and 32000
 tokens for B=1 and 8; 14B at B=1, 32, 64; 32B at B=32, 64. This replaces the mixed-kernel MI325X 1K cells.
