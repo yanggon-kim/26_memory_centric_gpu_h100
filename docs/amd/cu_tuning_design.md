@@ -158,3 +158,8 @@ extension (about 2 h per start by extrapolation from 7B).
 
 **A17 (2027-01-02 00:21).** The 7B B8 cells at 16384 and 32000 tokens failed on MI300X and MI350X before any timing ("batch drift"): the runner capped a scheduler step at 32768 tokens, so the eight prompts were prefilled in groups and decode
 was not at B=8. The cap becomes B x max length when the maximum length is above 8192; cells at 4096 and below keep the same value as before. The two cells rerun as step `ext2`; the failed roots are kept.
+
+### A18 (added 2027-01-02 03:21, after seeing MI350X window lengths and no energy comparison)
+
+The sustained runs use a fixed step count (1200 for 7B, 300 for 32B). On MI350X the full-GPU arms finish in 4.2 to 4.7 s, below the 5 s minimum, so 644300 has no valid T_F window (and no valid 32B full-GPU window at all).
+Its data stay, rejected by the rule. New step `mi350x_r3e_sust2`: same arms, starts and blocks, 1800 and 450 steps. MI300X and MI325X windows are 5.3 s or longer at their measured step times and do not change.
