@@ -238,3 +238,11 @@ Final cohorts, 50% of the CUs against full: MI300X r3d 1.5B B8 +4.0% [3.2, 4.3] 
   MI350X r3e 7B B64 +27.5% (2); ext 32B B32 +26.0% (2); 7B B8 at 16384 tokens +17.8% (1).
 - Prefill (`prefill.py`; stock kernels, CU mask only, from the same trials), time at 50% of the CUs over full, across the finished cells at 4096 tokens: MI300X 1.56-1.74, MI325X 1.68-2.12, MI350X 1.42-1.47 (B32 32B: 1.39).
   At 160 CUs 1.43-1.54 on MI300X. Prefill is compute-bound, so the decode result does not carry over to it. This is the strongest counterexample to running a whole server on half the CUs.
+
+## Checkpoint 2027-01-02 02:22
+
+- TIMEOUT as expected: 644203 `mi300x_r3d_C`, 03:55:11, in 7B B64 start 0 (unused). B64 runs as 644411 onwards.
+- MI350X r3e is complete (six cells, three starts) and published with r3c, r3b and MI300X r3c in `results_published/amd_20270102_*`. 50% against full: 7B B64 +28.0% [26.6, 29.4], ext 32B B32 +26.1% [25.6, 26.5], ext 7B B8 at 1K
+  +18.3% and at 16384 tokens +17.9%. At 75% of the CUs (192) every MI350X cell is between -2.3% and +9.7%.
+- MI300X ext: 14B B64 +11.3% (1; 160: +9.2%), 32B B32 +14.9% (1; 160: +9.6%), 7B B8 at 16384 tokens +6.4% [5.2, 7.3] (3; 160: +2.8%).
+- MI350X quality run started (644298).
