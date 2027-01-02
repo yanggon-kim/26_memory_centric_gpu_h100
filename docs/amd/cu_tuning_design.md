@@ -151,3 +151,7 @@ minutes old, are cancelled as superseded and no result from them is used. The ot
 registered. (2) Second session: starts 3, 4, 5 of the six half-CU cells with unchanged locks (`r3d` at 160 and 152; MI350X `r3e` at 192 and 128), in new jobs after the first session. Sessions are
 analysed separately and together; a cell whose 5% verdict differs gets three more starts. (3) Extension cohort `ext`, same kernel set, counts full, 160 and 152 (MI350X: 192 and 128), three starts: 7B at 1K, 16K and 32000
 tokens for B=1 and 8; 14B at B=1, 32, 64; 32B at B=32, 64. This replaces the mixed-kernel MI325X 1K cells.
+
+**A16 (2027-01-01 23:51).** One 7B B64 start takes about 80 min on MI300X with the ablation arms, so `r3b` C timed out and the `r3d` C job cannot finish B64. MI300X 7B B64 is confirmed in six single-start jobs (starts 0-2 first
+session, 3-5 second) with the S and T arms only, using the `r3d` lock. The extension uses S and T arms only and is split so that no job holds more than about 3 h of work. 32B at B=64 is dropped from the
+extension (about 2 h per start by extrapolation from 7B).
