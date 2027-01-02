@@ -252,3 +252,13 @@ Next: (a) 152 CUs as six dies of 20 and two of 16, where each die is even (`culi
 - MI350X, 5120x55296 at 128 CUs: three independent kernels stop at 105 us (5.40 TB/s); the plain read needs 87.5 us.
 
 Next: ckDyn (round 11, dynamic tickets), and an ingredient-removal diagnostic (round 12). Cohort r4 then retunes at full, 160, 152 and 128 (MI300X, MI325X) and at full, 192, 160 and 128 (MI350X) with every kernel offered at every count, the full GPU included.
+
+### A29 (added 2027-01-02 07:35): what limits the half-CU kernels
+
+Ingredient removal on the two dominant 32B shapes (644916 MI350X, 644917 MI300X), with real-size weights in a captured graph:
+- **MI300X: reads alone take the same time at 128 CUs as at 304** (5120x55296: 133.3 and 133.4 us; 27648x5120: 64.8 and 69.9). The best kernels need 151.7 at 128 and 140.6 at 304. The hardware therefore does not impose the loss at 42 to 53% of the CUs for these shapes; the kernels do.
+- **MI350X: reads alone take 95.9 us at 128 CUs against 83.1 at 256 (+15%)**, and 49.4 against 45.2 for 27648x5120 (+9%). The best kernels need 104.5 and 57.4. With perfect kernels at both counts a projection delay of roughly 9 to 15% would remain.
+- The arithmetic (MFMA) is not a limit: removing it saves at most 1 us on MI350X at 128 CUs. Removing the reads of the input vector X saves the most of any single part (2.8 and 5.4 us); all consumer work together 10.1 and 9.1 us.
+- The plain-read ceiling used in A26 to A28 (6.47 TB/s, 87.5 us) came from one long launch over 4 GB. Inside a graph, with one launch per projection, the same reads reach 5.9 TB/s (95.9 us). The latter is the relevant bound.
+- ckDyn (dynamic tickets) is correct but slower than ckTeam2 and ckPre at 128 to 160 CUs. It wins only for 5120x55296 and the LM head on the full MI300X. It stays in the candidate list for every count.
+Next: Codex round 13 (ckLean): less X traffic, no pipeline restart between blocks. Then cohort r4.
