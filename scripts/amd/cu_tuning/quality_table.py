@@ -2,6 +2,8 @@
 import json
 import statistics as S
 import sys
+if len(sys.argv) < 3 or not sys.argv[1].endswith('.json'):        # the first argument is overwritten
+    sys.exit('usage: quality_table.py out.json files...')
 T = {}
 for p in sys.argv[2:]:
     c = T.setdefault('/'.join(p.split('/')[-2:]), {})

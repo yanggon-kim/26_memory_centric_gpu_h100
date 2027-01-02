@@ -299,3 +299,7 @@ Ingredient removal (644973), 7B shape 3584x37888, from 304 to 128 CUs:
 - Reads of W alone: 65 to 75 us at B=32, 67 to 70 us at B=64. Arithmetic alone: 23 and 44 us at 128 CUs, and it overlaps with the reads.
 - The full kernel: 69 to 101 us (B=32) and 87 to 133 us (B=64). Without the reads of X: 81 and 94 us at 128 CUs. X therefore costs 20 and 40 us at 128 CUs, and 0 and 12 us at 304.
 - Likely cause: these kernels read 32 or 64 lines of X for every 128 lines of W. Reusing each X window over 1024 or more rows would cut that to 3 to 6%. Codex round 17 (ckWideB) builds this.
+
+### A35 (added 2027-01-02 09:24): r4 quality data for 7B lost and repeated
+
+The raw file `quality_7B_B8.jsonl` of job 644966 was overwritten after the run by a wrong call of `quality_table.py` (the raw file was given as the output path). No number from it was used. The check is repeated unchanged as `mi300x_r4_qual7`. The script now refuses an output path that does not end in `.json`. The 32B file of the same job is not affected.
