@@ -97,3 +97,17 @@ Integration smoke (r3a, 7B B8, tuning trials only): MI300X 5.34 ms full and 5.90
 - Round six (`ckTeam2`, `ckOne`; MI300X jobs 644033, 644035, 644037; all outputs pass the FP64 check). B=8 at 152 CUs, us: 5120x55296 140.3 (library 165.4),
   27648x5120 77.5 (84.1), 3584x37888 72.9 (94.7), 18944x3584 40.9 (45.6; `ckFlowK` 38.2). `ckOne` does not help MI300X, where batch 1 loses nothing at half.
 - r3b, 7B B8 MI300X, three starts: 5.30 ms full, 5.86 at 152 CUs, +10.6% [9.9, 11.4]; greedy tokens equal stock in 30/30 trials.
+
+## Checkpoint 2027-01-01 21:22
+
+r3b confirmation, half against the full GPU with the same kernels (hierarchical 95% interval; starts):
+
+| cell | GPU | full ms | half ms | delay | starts |
+|---|---|---|---|---|---|
+| 7B B8 | MI300X | 5.30 | 5.86 | +10.6% [9.9, 11.4] | 3 |
+| 14B B8 | MI300X | 11.25 | 11.95 | +6.3% [6.1, 6.7] | 1 |
+| 32B B8 | MI300X | 21.65 | 22.88 | +5.7% [5.4, 6.0] | 1 |
+| 7B B32 | MI300X | 7.69 | 8.92 | +16.0% [15.7, 16.9] | 1 |
+| 32B B8 | MI350X | 14.02 | 17.99 | +28.3% [27.7, 28.6] | 3 |
+
+r3c runs on MI300X (A, B). Round seven (`ckBig`, B=32/64) is queued for `kbench.py` (644152, 644153) and is not in r3c.
