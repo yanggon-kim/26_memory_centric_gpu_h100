@@ -45,6 +45,18 @@ if tag.startswith('r3'):
         w('C', half([CELLS[4], CELLS[6]], (0, 1, 2), tag))
         if gpu == 'mi350x':              # batch 1 loses only here
             w('D', half([CELLS[1], CELLS[5], CELLS[8]], (0, 1, 2), tag))
+        if tag == 'r3c':                     # after the locks exist: quality, sustained energy, sensitivity, serving
+            h, q3 = (128, 192) if gpu == 'mi350x' else (152, 224)
+            la = lambda c: f'--model {c[0]} --B {c[1]} --lock {D}/{gpu}_{tag}_{name(c)}.json'
+            T = '/work1/proj_blaisetine/yanggon/cut_text/wt2_test_qwen25.json'
+            C8 = [CELLS[3], CELLS[0], CELLS[2]]
+            w('qual', [f'{{py}}/quality.py {la(c)} --counts {q3},{h} --batches {max(1, 32 // c[1])} --text {T} --out {{root}}/quality_{name(c)}.jsonl' for c in C8 + [CELLS[4]]])
+            w('sust', [f'{{py}}/confirm.py {la(c)} --L 4096 --counts {q3},{h} --arms S,T --settle 0 --steps {n} --blocks 3 --start {s} --out {{root}}/sustained_{name(c)}_s{s}.jsonl'
+                       for s in range(3) for c, n in ((CELLS[0], 300), (CELLS[3], 1200))])
+            w('sens', [f'{{py}}/sens.py {la(c)} --counts {q3},{h} --start {s} --out {{root}}/sens_{name(c)}_s{s}.jsonl' for s in range(3) for c in (CELLS[3], CELLS[0])])
+            b1 = f'{D}/{gpu}_{"r3c" if gpu == "mi350x" else "v1"}_7B_B1_L4096.json'
+            w('serve', [f'{{py}}/serve.py --model 7B --counts {q3},{h} --start {s} --budget {b} --lock {D}/{gpu}_{tag}_7B_B{{B}}_L4096.json --lock1 {b1} --out {{root}}/serve_7B_b{b}_s{s}.jsonl'
+                        for s, b in ((0, 8192), (1, 8192), (2, 8192), (0, 512), (0, 2048))])
     sys.exit()
 full = 256 if gpu == 'mi350x' else 304
 T = '/work1/proj_blaisetine/yanggon/cut_text/wt2_test_qwen25.json'

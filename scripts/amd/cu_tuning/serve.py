@@ -87,7 +87,7 @@ def replay(b, tr, limit):
 def main(a):
     w = common.Out(a.out)
     full, cmap, tel = common.setup(w, a.out)
-    locks = {B: json.load(open(a.lock.replace('{B}', str(B)))) for B in SIZES}
+    locks = {B: json.load(open((a.lock1 if B == 1 and a.lock1 else a.lock).replace('{B}', str(B)))) for B in SIZES}
     try:
         kw = dict(compilation_config={'cudagraph_mode': 'FULL_DECODE_ONLY', 'cudagraph_capture_sizes': list(SIZES)}, max_num_batched_tokens=a.budget)
         b = Bench(a.model, max_batch=max(SIZES), max_len=a.max_len, mem=a.mem, **kw)
@@ -140,5 +140,6 @@ if __name__ == '__main__':
     p.add_argument('--max-len', type=int, default=8192)
     p.add_argument('--mem', type=float, default=0.75)
     p.add_argument('--lock', required=True, help='lock path with {B}')
+    p.add_argument('--lock1', default='', help='separate lock for batch 1')
     p.add_argument('--out', required=True)
     main(p.parse_args())

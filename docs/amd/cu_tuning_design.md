@@ -127,3 +127,7 @@ B=1 has no round-three kernel yet and keeps its round-two results.
 **A9 (2027-01-01 20:52).** Final round-three cohort `r3c`: A8 plus `ckTeam2` (B=8, 32, 64) and `ckOne` (B=1, 4), same cells, counts and starts, and on MI350X also the
 batch-1 cells (32B, 7B, 1.5B), the only GPU where batch 1 loses at half the CUs. `r3c` is the cohort reported as the result; `r3b` is reported separately and
 never pooled with it. The MI350X r3b jobs B and C and the MI325X r3b job had not started and are replaced by `r3c`.
+
+**A10 (2027-01-01 20:55).** Quality, sustained-power/energy, bandwidth-sensitivity and serving runs use the `r3c` choices, at full, 224/192 and half CUs, and replace the held
+v1 jobs of the same kind, which never started. Serving takes batch-1 choices from v1 on MI300X and from `r3c` on MI350X. Its prefill budget is 8192 tokens (three starts),
+plus one start each at 512 and 2048. An 8 s smoke run with v1 choices checks the serving runner first; it is not evidence.
