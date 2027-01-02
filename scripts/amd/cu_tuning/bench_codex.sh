@@ -12,4 +12,4 @@ echo "{py}/kbench.py --libs $L --B $B --shapes 3584x37888,18944x3584,3584x4608,3
 git add "${@/%/.hip}" bench_codex.sh lanes/kb_${tag}_*.txt
 git commit -qm "cu_tuning: kernel benchmark $tag ($L)" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 for h in a b; do for g in mi300x:mi3001x mi350x:mi3501x; do
-  ./submit.sh "${g%%:*}_kb_${tag}$h" "${g##*:}" 00:30:00 lanes/kb_${tag}_$h.txt | tail -1; done; done
+  ./submit.sh "${g%%:*}_kb_${tag}$h" "${g##*:}" 00:05:00 lanes/kb_${tag}_$h.txt | tail -1; done; done

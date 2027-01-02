@@ -117,3 +117,9 @@ any tuned count is offered at every count, full GPU included. Round-three cells 
 (304,224,152,128 and 256,192,128,96), with the library-only, projection-only and attention-only arms. Two ratios are reported: half against the new full-GPU
 best (the penalty), and half against the earlier full-GPU best (what the same hardware did before this work). Runs tagged `r3a` are smoke runs for the
 integration, tuned on a first version of the kernels; they are not pooled with the final round-three cohort.
+
+**A8 (2027-01-01 19:50).** Round-three cohort `r3b`, offered families: all earlier ones plus `ckStage`, `ckFlow`, `ckFlowK`, `ckX`, `ckTeam` (built from the
+sources committed with this amendment; later kernel versions get new names, so a queued job cannot pick up a changed library). Cells: 32B, 14B, 7B, 1.5B at
+B=8 and 7B at B=32 and 64, 4K context; counts as in A7; three fresh starts per cell in the tuning job, each a new process. The full GPU gets the same candidates.
+The MI325X v2 repair session is replaced: its B>=8 cells at 4K are covered by `r3b`, the batch-1 and 1K-context cells keep the v2 procedure (starts 3-5).
+B=1 has no round-three kernel yet and keeps its round-two results.

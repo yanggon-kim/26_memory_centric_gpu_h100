@@ -30,7 +30,19 @@ def half(cells, starts, t, first=True):
                         [f'{{py}}/confirm.py {a} --counts {HALF.split(",", 1)[1]} --start {s} --ablate L,P,A --out {{root}}/confirm_{name(c)}_s{s}.jsonl' for s in starts])
             for c in cells for a in [f'--model {c[0]} --B {c[1]} --L {c[2]} --lock {D}/{gpu}_{t}_{name(c)}.json']]
 if tag.startswith('r3'):
-    w('smoke', half([('7B', 8, 4096)], (0,), tag))
+    if tag == 'r3a':
+        w('smoke', half([('7B', 8, 4096)], (0,), tag))
+    elif gpu == 'mi325x':                # one 8-GPU node: half-CU cells, then the batch-1 and 1K cells of the v2 repair session
+        rep = [c for c in CELLS if c[1] == 1 or c[2] == 1024]
+        v1 = lambda c: f'--base-lock {D}/mi325x_v1_{name(c)}.json --base-tune "/work1/proj_blaisetine/yanggon/results_amd/*mi325x_v1_job643800/tune_{name(c)}.jsonl"'
+        rlock = lambda c: f'{D}/mi325x_v2_{name(c)}.json'
+        ra = lambda c: f'--model {c[0]} --B {c[1]} --L {c[2]} --lock {rlock(c)}'
+        w('all', half([CELLS[6], CELLS[0], CELLS[4], CELLS[2], CELLS[3], CELLS[7]], (0, 1, 2), tag) +
+          [' && '.join([f'{{py}}/tune.py {ra(c)} {v1(c)} --out {{root}}/tune_{name(c)}.jsonl'] + [f'{{py}}/confirm.py {ra(c)} --start {s} --out {{root}}/confirm_{name(c)}_s{s}.jsonl' for s in (3, 4, 5)]) for c in rep])
+    else:
+        w('A', half([CELLS[0]], (0, 1, 2), tag))
+        w('B', half([CELLS[3], CELLS[2], CELLS[7]], (0, 1, 2), tag))
+        w('C', half([CELLS[4], CELLS[6]], (0, 1, 2), tag))
     sys.exit()
 full = 256 if gpu == 'mi350x' else 304
 T = '/work1/proj_blaisetine/yanggon/cut_text/wt2_test_qwen25.json'
