@@ -270,3 +270,11 @@ Final cohorts, 50% of the CUs against full: MI300X r3d 1.5B B8 +4.0% [3.2, 4.3] 
 - A19 test: the fixed attention kernel gives one token sequence at every count and level measured so far; cost 0.00% to +0.35%. 32B parts of 644665 and 644666 are still running.
 - Repeat cohort r3f submitted (A20). MI325X: 644697 (session one and follow-ups), 644698 (session two and extension). MI300X: 644699-644708, serving split into two jobs to stay inside the limit, 644719 (last 32B B32 start). MI350X: 644709-644718.
 - Old-kernel jobs stopped or replaced: 644208, 644209, 644210, 644278, 644299, 644384, 644388, 644441.
+
+## Checkpoint 2027-01-02 04:21
+
+- A19 test complete for MI350X (644666): one token sequence for the fixed kernel in all cells, cost 0.00% to +0.35%; the old kernel varies at 128 and 192 CUs (7B) and at 128 (32B). MI300X 32B at 152 is still running (644665).
+- r3f session one on MI325X (644697, three starts, fixed kernel), 152 and 160 CUs: 7B B8 +12.1%, +7.3%; 14B B8 +10.7%, +2.2%; 32B B8 +8.6%, +6.5%; 1.5B B8 +7.0%, +3.0%; 7B B32 +18.8%, +6.5%; 7B B64 +20.3%, +12.1%; B1 7B +1.3%, 0.0%; B1 32B +0.6%, -0.4%.
+  Against r3d the 152 values move by -0.4 to +2.0 points. Follow-ups run in the same job.
+- MI350X ext 14B B32 (644404) and 14B B64 (644403) died at 00:48 and 00:23 and were reported as running until now. Second attempts 644774 (B64) and 644775 (B32), A21.
+- MI300X ext2 complete (644439): 7B B8 at 32000 tokens +5.7% [5.1, 6.0] at 152, +2.9% at 160 (3).
