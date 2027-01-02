@@ -307,3 +307,10 @@ Final cohorts, 50% of the CUs against full: MI300X r3d 1.5B B8 +4.0% [3.2, 4.3] 
 - User request: explain why half the compute costs more than on the B200 and close the gap at 50 to 53% of the CUs.
 - Running: read-limit and L2-prefetch probes (644867 MI350X, 644868 MI300X); Codex round 10 (`ckPre.hip`, brief in `$WORK/codex_kern/ROUND10.md`).
 - Then: benchmark ckPre with `bench_codex.sh r10`, retune the half and near-half counts in the full model (cohort r4), confirm.
+
+## Checkpoint 2027-01-02 06:50
+
+- 152 CUs on MI300X/MI325X are an uneven split (A27); 128 CUs give nearly the same tuned delay. `CUT_MIXED=1` selects the placement with six dies of 20 and two of 16.
+- QUEUED: 644889/890 (MI300X) and 644891/892 (MI350X) kernel benchmarks of ckPre; 644893/894 per-die timing; 644895 MI350X 14B B32 without N_F.
+- RUNNING: serving (MI300X, MI350X), MI325X extension and session two; Codex round 11 (dynamic work sharing, `ckDyn.hip`).
+- NOT RUN AGAIN: MI350X 14B B64 (stock hipBLASLt solution 17547 hangs at 128 CUs while screening).

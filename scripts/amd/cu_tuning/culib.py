@@ -90,6 +90,8 @@ def balanced(n, full, cmap, alt=False):
     assert n % 8 == 0
     if n == full:
         return list(range(full))
+    if os.environ.get('CUT_MIXED') == '1' and n // 8 % 4:        # A27: dies may differ, shader engines of one die may not
+        return mixed(n, full, cmap)
     groups = collections.defaultdict(lambda: collections.defaultdict(list))
     for i, k in sorted(cmap.items(), reverse=alt):
         groups[k >> 8][k >> 5 & 7].append(i)

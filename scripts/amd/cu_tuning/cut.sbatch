@@ -24,7 +24,7 @@ lane() {
   while i=$(take); [ "$i" -lt "${#cmds[@]}" ]; do
     c=${cmds[$i]//\{root\}/$root}; c=${c//\{py\}/$REL/scripts/amd/vllm_in_container.sh $REL/scripts/amd/cu_tuning}
     status "lane $g step $i start: $c"
-    HIP_VISIBLE_DEVICES=$g AMD_EXTRA_ENV="CUT_LIB=$REL/lib,HIP_VISIBLE_DEVICES=$g,SLURM_JOB_ID=$SLURM_JOB_ID,DEBUG_HIP_DYNAMIC_QUEUES=${CUT_DYNQ:-0}" \
+    HIP_VISIBLE_DEVICES=$g AMD_EXTRA_ENV="CUT_LIB=$REL/lib,HIP_VISIBLE_DEVICES=$g,SLURM_JOB_ID=$SLURM_JOB_ID,DEBUG_HIP_DYNAMIC_QUEUES=${CUT_DYNQ:-0},CUT_MIXED=${CUT_MIXED:-0}" \
       timeout -k 60 "${CUT_STEP_S:-28800}" bash -c "$c" > "$root/step_$i.log" 2>&1; rc=$?
     echo $rc > "$root/done/step_$i.rc"; status "lane $g step $i rc=$rc"
   done
