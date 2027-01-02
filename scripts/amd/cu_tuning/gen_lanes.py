@@ -24,6 +24,14 @@ else:
         w(f'confA{s}', [conf(c, s) for c in big])
         w(f'confB{s}', [conf(c, s) for c in (CELLS[3], CELLS[2], CELLS[5], CELLS[7], CELLS[8], *CELLS[9:])])
         w(f'confC{s}', [conf(c, s) for c in (CELLS[4], CELLS[6])])
+HALF = '256,192,128,96' if gpu == 'mi350x' else '304,224,152,128'      # round three (A7): the half-CU question
+def half(cells, starts, t, first=True):
+    return [' && '.join(([f'{{py}}/tune.py {a} --counts {HALF} --out {{root}}/tune_{name(c)}.jsonl'] if first else []) +
+                        [f'{{py}}/confirm.py {a} --counts {HALF.split(",", 1)[1]} --start {s} --ablate L,P,A --out {{root}}/confirm_{name(c)}_s{s}.jsonl' for s in starts])
+            for c in cells for a in [f'--model {c[0]} --B {c[1]} --L {c[2]} --lock {D}/{gpu}_{t}_{name(c)}.json']]
+if tag.startswith('r3'):
+    w('smoke', half([('7B', 8, 4096)], (0,), tag))
+    sys.exit()
 full = 256 if gpu == 'mi350x' else 304
 T = '/work1/proj_blaisetine/yanggon/cut_text/wt2_test_qwen25.json'
 Q = {304: '264,224,192,160,152,128', 256: '224,192,160,128'}[full]

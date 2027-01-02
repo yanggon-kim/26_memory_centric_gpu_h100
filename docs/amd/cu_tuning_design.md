@@ -111,3 +111,9 @@ slows the victim by more than 5%, memory levels are reported relative to `arith`
 as a reference, not a target. Kernel work continues as round three, aimed at the dense projections, which carry nearly all of the half-CU delay at B >= 8
 (attention carries almost none). Every new kernel also enters the full-GPU search with the same budget. The owner asked for Codex (gpt-6.3-astra) as a second
 kernel author; it writes code only, and all GPU runs and checks are done by the campaign's own harness (`kbench.py`, then `tune.py`, then `confirm.py`).
+
+**A7 (2027-01-01 19:10).** Round three kernels enter the tuner as family `ck` (`ckStage`, `ckFlow`, `ckFlowK`): the union of configurations suggested for
+any tuned count is offered at every count, full GPU included. Round-three cells are tuned and confirmed at full, 224/192, half and the next lower count
+(304,224,152,128 and 256,192,128,96), with the library-only, projection-only and attention-only arms. Two ratios are reported: half against the new full-GPU
+best (the penalty), and half against the earlier full-GPU best (what the same hardware did before this work). Runs tagged `r3a` are smoke runs for the
+integration, tuned on a first version of the kernels; they are not pooled with the final round-three cohort.

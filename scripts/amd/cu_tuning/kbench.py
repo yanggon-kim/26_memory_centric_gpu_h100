@@ -53,7 +53,7 @@ def main(a):
             for n in (full, half):
                 fs = {}
                 for c in kernels.gemm_candidates(K, M, B, bias is not None, [full, half]):
-                    if c[0] != 'sg':
+                    if c[0] not in ('sg', 'ck'):
                         fs[' '.join(map(str, c))] = (lambda W, c=c: torch.nn.functional.linear(X, W, bias)) if c[0] == 'stock' else (lambda W, c=c: kernels.hooks.GEMM[c[0]](X, W, bias, c[1:]))
                 for ln, l in libs.items():
                     for cfg in cands(l, K, M, B, n, gfx):

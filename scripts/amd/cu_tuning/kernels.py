@@ -5,6 +5,7 @@ GEMM choices (tuples stored in lock files):
   ('wv', cus)                      vLLM wvSplitK sized for `cus` (B <= 5)
   ('lt', 'idx@target/sched')       hipBLASLt solution idx from the heuristic asked for `target` CUs, StreamK mode `sched`
   ('sg', grid, W, U, waves)        custom skinny GEMM (sg_lib.hip), B multiple of 4
+  ('ck', library, config)          round-three kernels with the ck_* interface (ckStage, ckFlow, ckFlowK)
   ('fp32',)                        accuracy reference, never timed
 Attention choices: ('stock',) or ('gqa', W, U, split) (at_lib.hip).
 """
@@ -25,6 +26,12 @@ for _f, _a, _r in ((lt.lt_error, [], ctypes.c_char_p), (lt.lt_total, [], I), (lt
                    (sg.sg_run, [P] * 5 + [I] * 7, I), (at.gqa_alloc, [Z, P], I), (at.gqa_zero, [P, Z], I), (at.gqa_run, [P] * 7 + [I] * 4 + [L, L, ctypes.c_float, I, I, I, P, P], I)):
     _f.argtypes, _f.restype = _a, _r
 WS_BYTES = 256 << 20
+CK = {}
+for _n in ('ckStage', 'ckFlow', 'ckFlowK'):
+    if os.path.exists(f'{culib.BIN}/lib{_n}.so'):
+        CK[_n] = ctypes.CDLL(f'{culib.BIN}/lib{_n}.so')
+        CK[_n].ck_candidates.argtypes, CK[_n].ck_candidates.restype = [I, I, I, I, I, ctypes.c_char_p, I], I
+        CK[_n].ck_run.argtypes, CK[_n].ck_run.restype = [P, ctypes.c_char_p] + [P] * 4 + [I, I, I, P, Z], I
 PER = 12            # heuristic results kept per (target, sched) query
 _lt, _seen, _buf = {}, set(), {}
 
@@ -91,6 +98,16 @@ def f_sg(x, w, bias, p):
     return y
 
 
+def f_ck(x, w, bias, p):
+    y = torch.empty(x.shape[0], w.shape[0], dtype=x.dtype, device=x.device)
+    x = x.contiguous()
+    r = CK[p[0]].ck_run(torch.cuda.current_stream().cuda_stream, p[1].encode(), w.data_ptr(), x.data_ptr(), bias.data_ptr() if bias is not None else None, y.data_ptr(),
+                        w.shape[0], w.shape[1], x.shape[0], _buf['ws'].data_ptr(), WS_BYTES)
+    if r:
+        raise RuntimeError(f'ck_run {p} {r}')
+    return y
+
+
 def f_fp32(x, w, bias, p):
     return torch.nn.functional.linear(x.float(), w.float(), bias.float() if bias is not None else None).to(x.dtype)
 
@@ -109,7 +126,7 @@ def a_gqa(orig, a, k, p):
         raise RuntimeError(f'gqa_run {r}')
 
 
-hooks.GEMM.update(lt=f_lt, wv=f_wv, sg=f_sg, fp32=f_fp32)
+hooks.GEMM.update(lt=f_lt, wv=f_wv, sg=f_sg, ck=f_ck, fp32=f_fp32)
 hooks.ATTN.update(gqa=a_gqa)
 
 
@@ -132,6 +149,12 @@ def gemm_candidates(inn, out, B, bias, counts):
                         c.append(('sg', n * g, W, U, W))
                         if W == 16:
                             c += [('sg', n, W, U, 8), ('sg', n, W, U, 4)]
+    gfx = int(torch.cuda.get_device_properties(0).gcnArchName.split(':')[0][3:])
+    for nm, l in CK.items():                    # union of what the library suggests for every count, offered at every count
+        for n in counts:
+            b = ctypes.create_string_buffer(1 << 16)
+            l.ck_candidates(inn, out, B, n, gfx, b, len(b))
+            c += [('ck', nm, x) for x in b.value.decode().split('\n') if x]
     return list(dict.fromkeys(c))
 
 
