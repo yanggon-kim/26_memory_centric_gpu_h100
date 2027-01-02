@@ -5,7 +5,7 @@ GEMM choices (tuples stored in lock files):
   ('wv', cus)                      vLLM wvSplitK sized for `cus` (B <= 5)
   ('lt', 'idx@target/sched')       hipBLASLt solution idx from the heuristic asked for `target` CUs, StreamK mode `sched`
   ('sg', grid, W, U, waves)        custom skinny GEMM (sg_lib.hip), B multiple of 4
-  ('ck', library, config)          round-three kernels with the ck_* interface (ckStage, ckFlow, ckFlowK, ckX, ckTeam)
+  ('ck', library, config)          round-three kernels with the ck_* interface (ckStage, ckFlow, ckFlowK, ckX, ckTeam, ckTeam2, ckOne)
   ('fp32',)                        accuracy reference, never timed
 Attention choices: ('stock',) or ('gqa', W, U, split) (at_lib.hip).
 """
@@ -27,7 +27,7 @@ for _f, _a, _r in ((lt.lt_error, [], ctypes.c_char_p), (lt.lt_total, [], I), (lt
     _f.argtypes, _f.restype = _a, _r
 WS_BYTES = 256 << 20
 CK = {}
-for _n in ('ckStage', 'ckFlow', 'ckFlowK', 'ckX', 'ckTeam'):
+for _n in ('ckStage', 'ckFlow', 'ckFlowK', 'ckX', 'ckTeam', 'ckTeam2', 'ckOne'):
     if os.path.exists(f'{culib.BIN}/lib{_n}.so'):
         CK[_n] = ctypes.CDLL(f'{culib.BIN}/lib{_n}.so')
         CK[_n].ck_candidates.argtypes, CK[_n].ck_candidates.restype = [I, I, I, I, I, ctypes.c_char_p, I], I

@@ -43,6 +43,8 @@ if tag.startswith('r3'):
         w('A', half([CELLS[0]], (0, 1, 2), tag))
         w('B', half([CELLS[3], CELLS[2], CELLS[7]], (0, 1, 2), tag))
         w('C', half([CELLS[4], CELLS[6]], (0, 1, 2), tag))
+        if gpu == 'mi350x':              # batch 1 loses only here
+            w('D', half([CELLS[1], CELLS[5], CELLS[8]], (0, 1, 2), tag))
     sys.exit()
 full = 256 if gpu == 'mi350x' else 304
 T = '/work1/proj_blaisetine/yanggon/cut_text/wt2_test_qwen25.json'

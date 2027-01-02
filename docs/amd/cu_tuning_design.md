@@ -123,3 +123,7 @@ sources committed with this amendment; later kernel versions get new names, so a
 B=8 and 7B at B=32 and 64, 4K context; counts as in A7; three fresh starts per cell in the tuning job, each a new process. The full GPU gets the same candidates.
 The MI325X v2 repair session is replaced: its B>=8 cells at 4K are covered by `r3b`, the batch-1 and 1K-context cells keep the v2 procedure (starts 3-5).
 B=1 has no round-three kernel yet and keeps its round-two results.
+
+**A9 (2027-01-01 20:52).** Final round-three cohort `r3c`: A8 plus `ckTeam2` (B=8, 32, 64) and `ckOne` (B=1, 4), same cells, counts and starts, and on MI350X also the
+batch-1 cells (32B, 7B, 1.5B), the only GPU where batch 1 loses at half the CUs. `r3c` is the cohort reported as the result; `r3b` is reported separately and
+never pooled with it. The MI350X r3b jobs B and C and the MI325X r3b job had not started and are replaced by `r3c`.

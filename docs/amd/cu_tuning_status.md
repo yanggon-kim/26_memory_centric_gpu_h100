@@ -91,3 +91,9 @@ Integration smoke (r3a, 7B B8, tuning trials only): MI300X 5.34 ms full and 5.90
   0.01), FP32 reference included. The strict logit gate fails for many tuned arms and equally for FP32, so it does not separate kernels from rounding noise.
 - r3b tuning trials, half against full: MI300X 32B B8 22.90 / 21.54 ms, 7B B8 5.80 / 5.14, 7B B32 8.94 / 7.64; MI350X 32B B8 18.04 / 14.11.
 - Added `energy.py` and `quality_table.py`. Round-six kernel benchmarks are queued on MI300X and MI350X (644033-644038).
+
+## Checkpoint 2027-01-01 20:52
+
+- Round six (`ckTeam2`, `ckOne`; MI300X jobs 644033, 644035, 644037; all outputs pass the FP64 check). B=8 at 152 CUs, us: 5120x55296 140.3 (library 165.4),
+  27648x5120 77.5 (84.1), 3584x37888 72.9 (94.7), 18944x3584 40.9 (45.6; `ckFlowK` 38.2). `ckOne` does not help MI300X, where batch 1 loses nothing at half.
+- r3b, 7B B8 MI300X, three starts: 5.30 ms full, 5.86 at 152 CUs, +10.6% [9.9, 11.4]; greedy tokens equal stock in 30/30 trials.
