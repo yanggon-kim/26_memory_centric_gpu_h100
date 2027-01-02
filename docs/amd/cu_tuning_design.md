@@ -223,3 +223,12 @@ Hypothesis H2: a prefetch into L2 that does not hold L1 lines (scalar loads, ato
 152 CUs are 19 per XCD and cannot be split evenly over the shader engines, 160 are 20. Losing 5% of the CUs from 160 to 152 costs 3 to 8 points of delay at 7B, more than the lost compute.
 Hypothesis H3: the dispatcher hands workgroups out per shader engine, so with one group per CU and uneven engines some CUs get two groups and others none.
 `place_probe.py` records where n groups land on n CUs for every way of spreading the uneven CU, and times reads for each. If a placement of 152 is better, it becomes an arm of cohort r4 (the count stays 152, only the chosen CUs change).
+
+### A26 (added 2027-01-02 06:22): read-limit results and the near-memory probe
+
+MI350X probe (644867), best read at 16 / 64 / 128 / 192 / 256 CUs: 1.09 / 3.77 / 6.47 / 7.33 / 7.23 TB/s.
+- H1 supported, not proven: touching 4 bytes of each 128 B line is no faster than reading the line (6.54 against 6.47 at 128), so the limit per CU is the number of lines in flight. That the L1 is the structure that holds them is inferred from its size (32 KB) and the latency, not observed.
+- H2 refuted: the scalar path reaches 18 GB/s per CU at 128 CUs, against 50 for vector loads, and prefetching through it cuts reads to 1.9 TB/s. Atomics do not help either (2.2).
+- The earlier ceiling (6.20 at 128) was low: a deeper window reads 6.47. So reads alone lose about 12% from 192-256 to 128 CUs.
+With a fixed number of lines in flight, bandwidth rises only if latency falls. Hypothesis H4: memory stacks near a die answer faster, and 4 KB pages are spread over the stacks in a fixed pattern.
+`loc_probe.py` maps latency per die and page position, tests whether the map repeats in separate memory, and compares reads of near, far and mixed pages. If near pages are clearly faster at half the CUs, a kernel that gives each die its near pages is worth writing.
