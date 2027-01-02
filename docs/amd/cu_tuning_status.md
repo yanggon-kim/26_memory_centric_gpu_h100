@@ -278,3 +278,12 @@ Final cohorts, 50% of the CUs against full: MI300X r3d 1.5B B8 +4.0% [3.2, 4.3] 
   Against r3d the 152 values move by -0.4 to +2.0 points. Follow-ups run in the same job.
 - MI350X ext 14B B32 (644404) and 14B B64 (644403) died at 00:48 and 00:23 and were reported as running until now. Second attempts 644774 (B64) and 644775 (B32), A21.
 - MI300X ext2 complete (644439): 7B B8 at 32000 tokens +5.7% [5.1, 6.0] at 152, +2.9% at 160 (3).
+
+## Checkpoint 2027-01-02 04:50
+
+- No failures, no stalls. A19 test complete on MI300X: 32B shows no variation with either kernel, cost 0.00%.
+- r3f quality complete on all three GPUs: NLL check passes in 44 of 44 tuned (cell, count) pairs, |change in mean NLL| at most 0.0011, top-1 agreement with stock 98.7-99.2% (FP32 reference 98.8-99.1%). Files: `quality.json` in the r3f publication directories.
+- r3f session one: MI300X 152 / 160 CUs, three starts: 7B B8 +10.8 / +6.7%, 14B B8 +4.6 / +1.2%, 32B B8 +6.5 / +3.4%, 7B B32 +10.6 / +1.9%, 7B B64 +13.5 / +7.9%.
+  MI350X 128 / 192 CUs, three starts: 7B B8 +17.8 / +9.6%, 14B B8 +18.2 / +6.0%, 32B B8 +19.8 / +4.6%, 7B B32 +21.5 / +5.1%, 7B B64 +26.3 / +9.2%; two starts: 1.5B B8 +4.1 / +1.0%, 7B B1 +12.0 / +0.8%.
+- r3f serving on MI325X (7B, budget 8192, three starts, six runs per arm), T_152 against T_304: tokens/s 0.97, 0.69 and 0.57 at loads 0.4, 0.8 and 1.2; median TPOT 1.45, 3.51 and 1.90 times. T_160: 0.98, 0.86, 0.63. T_224: 0.99, 0.95, 0.72.
+  Chunk budgets 256 to 2048 (one start) do not change the picture: at overload T_152 keeps 0.51 to 0.58 of the full throughput.
