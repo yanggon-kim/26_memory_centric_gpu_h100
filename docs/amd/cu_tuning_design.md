@@ -243,3 +243,12 @@ With a fixed number of lines in flight, bandwidth rises only if latency falls. H
 
 Next: (a) 152 CUs as six dies of 20 and two of 16, where each die is even (`culib.mixed`), with kernels that hand out work dynamically; (b) `die_probe.py`: whether the slower die 0 finishes its equal share late, which would hold back every evenly partitioned kernel; (c) Codex round 10 (ckPre). If (a) helps, cohort r4 uses that placement at 152 and adds 128 CUs as a reported count.
 14B B32 on MI350X: start 0 without N_F completed (644841), so the fault comes from replaying vLLM's startup graph after our variants. The cell is rerun with `--no-native`; N_F is a diagnostic arm and enters no reported delay.
+
+### A28 (added 2027-01-02 07:10): round 10 results and a correction
+
+- Per-die timing under load (644893, 644894): with equal shares the dies finish within 0.2% of each other on MI300X and within 3% at 128 CUs on MI350X (up to 10% at 256). **The "slow die 0" of A27 is withdrawn.** It came from an idle-latency probe whose mask covered one die only; the per-die test shows that such a mask does not confine work to that die. All campaign masks cover every die, so no other result depends on this.
+- ckPre (Codex round 10): every output passed the FP64 check. It is the fastest kernel for 27648x5120, 18944x3584, 5120x5120 and 3584x4608 at 128 to 152 CUs on MI300X (27648x5120: 79.4 to 76.6 us at 152), and for six of eight shapes at 128 CUs on MI350X, by 1 to 6%.
+- The mixed placement at 152 CUs (152m) gives no gain with the present kernels: the best ones use 128 groups anyway. 128, 152 and 152m are equal within 2% for every shape.
+- MI350X, 5120x55296 at 128 CUs: three independent kernels stop at 105 us (5.40 TB/s); the plain read needs 87.5 us.
+
+Next: ckDyn (round 11, dynamic tickets), and an ingredient-removal diagnostic (round 12). Cohort r4 then retunes at full, 160, 152 and 128 (MI300X, MI325X) and at full, 192, 160 and 128 (MI350X) with every kernel offered at every count, the full GPU included.
