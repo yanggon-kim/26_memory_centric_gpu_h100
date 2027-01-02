@@ -163,3 +163,15 @@ was not at B=8. The cap becomes B x max length when the maximum length is above 
 
 The sustained runs use a fixed step count (1200 for 7B, 300 for 32B). On MI350X the full-GPU arms finish in 4.2 to 4.7 s, below the 5 s minimum, so 644300 has no valid T_F window (and no valid 32B full-GPU window at all).
 Its data stay, rejected by the rule. New step `mi350x_r3e_sust2`: same arms, starts and blocks, 1800 and 450 steps. MI300X and MI325X windows are 5.3 s or longer at their measured step times and do not change.
+
+### A19 (added 2027-01-02 03:22): missing store wait in the attention kernel
+
+Found while reading the MI350X sensitivity runs: with a background load, T arms gave changing tokens. Cause: `at_lib.hip` with split > 1 publishes partial results and then increments a counter, and relied on a workgroup-scope fence to order the two.
+The disassembly has no `s_waitcnt vmcnt(0)` between the stores and the atomic (gfx942 and gfx950), so the last workgroup can merge stale partials. The Codex projection kernels have the explicit wait.
+Every T, X, A and N cohort so far (v1 to r3e, ext) used this kernel. Without background load, 7595 of 7622 (arm, start) pairs repeat their tokens exactly; NLL passes. The effect on time is unknown until measured.
+
+- Fix: one wait per wave before the barrier. `at0_lib.hip` keeps the old kernel for the comparison only.
+- Test `racefix.py` (jobs `mi300x_race`, `mi350x_race`; 7B and 32B, B8): old and new kernel in one engine, random blocks (20), 60 steps, with no helper, arithmetic, cache and heavy memory helpers.
+  The fix is accepted if the new kernel gives one token sequence at every count and level.
+- After acceptance, the reported half-CU cells, quality, serving, sustained and sensitivity runs are repeated with the fixed kernel under the same locks (kernel choices do not change), as tag-suffixed new steps, and the fixed-kernel data are the reported data. The old data stay published as superseded.
+- Pending jobs that would use the old kernel are cancelled before they start.

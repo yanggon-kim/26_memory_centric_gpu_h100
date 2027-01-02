@@ -113,8 +113,11 @@ __global__ __launch_bounds__(W * 64) void k_gqa(const u16* __restrict__ q, const
   }
   if (split == 1) return;
   // gp and cnt are uncached device memory, so a completed store is visible to every die and no L2 write-back or invalidate is
-  // needed. Only completion is ordered: a workgroup-scope release waits for this workgroup's stores, then one atomic. (Agent
-  // fences cost ~0.07 us per workgroup, serialized, and cancelled the gain from more splits.)
+  // needed. Only completion is ordered: every wave waits for its own stores, then the barrier, then one atomic. The explicit
+  // wait is required: a workgroup-scope fence compiles to no vmcnt wait, so the atomic could pass the stores and the last
+  // workgroup could merge stale partials (seen as changing tokens under memory load, design A19). (Agent fences cost ~0.07 us
+  // per workgroup, serialized, and cancelled the gain from more splits.)
+  asm volatile("s_waitcnt vmcnt(0)" ::: "memory");
   __syncthreads();
   if (threadIdx.x == 0) {
     __atomic_thread_fence_wg();

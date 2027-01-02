@@ -116,7 +116,7 @@ def f_fp32(x, w, bias, p):
     return torch.nn.functional.linear(x.float(), w.float(), bias.float() if bias is not None else None).to(x.dtype)
 
 
-def a_gqa(orig, a, k, p):
+def a_gqa(orig, a, k, p, lib=at):
     out, q, K, V, hkv = a[0], a[4], a[5], a[6], a[7]
     pt, sl = k['block_tables'], k['seq_lens']
     W, U, split = p
@@ -124,7 +124,7 @@ def a_gqa(orig, a, k, p):
     assert q.shape[2] == 128 and K.shape[3] == 16 and q.dtype == K.dtype == out.dtype == torch.bfloat16 and k['alibi_slopes'] is None and k['fp8_out_scale'] is None
     assert q.is_contiguous() and out.is_contiguous() and pt.stride(1) == 1 and pt.dtype == sl.dtype == torch.int32 and K.stride() [0]== V.stride()[0]
     assert B * hkv * split * (H // hkv) * 132 <= _buf['n'] and B * hkv <= 16384
-    r = at.gqa_run(torch.cuda.current_stream().cuda_stream, q.data_ptr(), K.data_ptr(), V.data_ptr(), pt.data_ptr(), sl.data_ptr(), out.data_ptr(), B, hkv, H // hkv,
+    r = lib.gqa_run(torch.cuda.current_stream().cuda_stream, q.data_ptr(), K.data_ptr(), V.data_ptr(), pt.data_ptr(), sl.data_ptr(), out.data_ptr(), B, hkv, H // hkv,
                    pt.stride(0), K.stride(0), K.stride(1), k['scale'], W, U, split, _buf['gp'], _buf['cnt'])
     if r:
         raise RuntimeError(f'gqa_run {r}')
@@ -132,6 +132,10 @@ def a_gqa(orig, a, k, p):
 
 hooks.GEMM.update(lt=f_lt, wv=f_wv, sg=f_sg, ck=f_ck, fp32=f_fp32)
 hooks.ATTN.update(gqa=a_gqa)
+if os.path.exists(f'{culib.BIN}/libat0_lib.so'):        # the kernel before the store-wait fix, for racefix.py only
+    at0 = ctypes.CDLL(f'{culib.BIN}/libat0_lib.so')
+    at0.gqa_run.argtypes, at0.gqa_run.restype = at.gqa_run.argtypes, at.gqa_run.restype
+    hooks.ATTN.update(gqa0=lambda orig, a, k, p: a_gqa(orig, a, k, p, at0))
 
 
 def gemm_candidates(inn, out, B, bias, counts):
