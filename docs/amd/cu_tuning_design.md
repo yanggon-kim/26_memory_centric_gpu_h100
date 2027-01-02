@@ -324,3 +324,9 @@ The raw file `quality_7B_B8.jsonl` of job 644966 was overwritten after the run b
 - **Cohort r5:** fresh tuning and three starts, arms S and T, 4096 tokens, every kernel offered at every count including the full GPU. Cells: 7B B8, B32, B64; 14B B8, B32; 32B B8, B32; MI325X also 1.5B B8. Counts as in r4. Statistics and pass rule unchanged.
 - r4 stays published as its own cohort and is not pooled with r5. The r5 result is the headline where both exist.
 - **MI325X:** the r4 job (644944, never started) is cancelled and replaced by r5, because the single node is not free before 2027-01-03 and r5 includes the newer kernels.
+
+### A39 (added 2027-01-02 10:01): r4 statistics published; clocks
+
+- r4 statistics (`*_cut_r4/analysis.txt`), three starts per cell except 7B B64 (one so far on each GPU type). MI300X passes the 5% reference at 128 CUs (42%) for 14B, 32B and 1.5B at B=8. 7B at B=8 fails at 160 and below.
+- **Clocks on MI300X are not equal between CU counts.** Mean core clock, full against 128 CUs: 1245 and 1300 MHz for 32B B8, 1564 and 1626 for 14B B8, 1766 and 1870 for 7B B8, 1546 and 1744 for 7B B32, 1412 and 1655 for 7B B64. With fewer CUs active the chip runs each CU 4 to 6% faster at B=8 and 13 to 17% faster at B=32 and B=64. This is how the GPU behaves in service (no clock was set), but the delays are not clock-matched, and the clock gate fails on MI300X. On MI350X the clocks are within 1% for B=8 and within 4% for all cells.
+- Round 18 on MI350X (644984), all correct: ckWideB stays the best large-matrix kernel at 128 CUs; ckLean3 is the best for 18944x3584 at B=8 (30.8 us against 31.6).
