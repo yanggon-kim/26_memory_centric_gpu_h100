@@ -24,7 +24,7 @@ else:
         w(f'confA{s}', [conf(c, s) for c in big])
         w(f'confB{s}', [conf(c, s) for c in (CELLS[3], CELLS[2], CELLS[5], CELLS[7], CELLS[8], *CELLS[9:])])
         w(f'confC{s}', [conf(c, s) for c in (CELLS[4], CELLS[6])])
-HALF = '256,192,128,96' if gpu == 'mi350x' else '304,224,152,128'      # round three (A7): the half-CU question
+HALF = '256,192,128,96' if gpu == 'mi350x' else '304,224,160,152,128' if tag == 'r3d' else '304,224,152,128'      # round three (A7): the half-CU question; 160 added in A12
 def half(cells, starts, t, first=True):
     return [' && '.join(([f'{{py}}/tune.py {a} --counts {HALF} --out {{root}}/tune_{name(c)}.jsonl'] if first else []) +
                         [f'{{py}}/confirm.py {a} --counts {HALF.split(",", 1)[1]} --start {s} --ablate L,P,A --out {{root}}/confirm_{name(c)}_s{s}.jsonl' for s in starts])
@@ -41,17 +41,19 @@ if tag.startswith('r3'):
           [' && '.join([f'{{py}}/tune.py {ra(c)} {v1(c)} --out {{root}}/tune_{name(c)}.jsonl'] + [f'{{py}}/confirm.py {ra(c)} --start {s} --out {{root}}/confirm_{name(c)}_s{s}.jsonl' for s in (3, 4, 5)]) for c in rep])
     else:
         w('A', half([CELLS[0]], (0, 1, 2), tag))
-        w('B', half([CELLS[3], CELLS[2], CELLS[7]], (0, 1, 2), tag))
+        w('B', half([CELLS[3], CELLS[7]] if tag == 'r3d' else [CELLS[3], CELLS[2], CELLS[7]], (0, 1, 2), tag))
+        if tag == 'r3d':
+            w('E', half([CELLS[2]], (0, 1, 2), tag))
         w('C', half([CELLS[4], CELLS[6]], (0, 1, 2), tag))
         if gpu == 'mi350x':              # batch 1 loses only here
             w('D', half([CELLS[1], CELLS[5], CELLS[8]], (0, 1, 2), tag))
-        if tag == 'r3c':                     # after the locks exist: quality, sustained energy, sensitivity, serving
-            h, q3 = (128, 192) if gpu == 'mi350x' else (152, 224)
+        if tag in ('r3c', 'r3d'):            # after the locks exist: quality, sustained energy, sensitivity, serving
+            h, q3 = (128, 192) if gpu == 'mi350x' else ('160,152', 224)
             la = lambda c: f'--model {c[0]} --B {c[1]} --lock {D}/{gpu}_{tag}_{name(c)}.json'
             T = '/work1/proj_blaisetine/yanggon/cut_text/wt2_test_qwen25.json'
             C8 = [CELLS[3], CELLS[0], CELLS[2]]
             w('qual', [f'{{py}}/quality.py {la(c)} --counts {q3},{h} --batches {max(1, 32 // c[1])} --text {T} --out {{root}}/quality_{name(c)}.jsonl' for c in C8 + [CELLS[4]]])
-            w('sust', [f'{{py}}/confirm.py {la(c)} --L 4096 --counts {q3},{h} --arms S,T --settle 0 --steps {n} --blocks 3 --start {s} --out {{root}}/sustained_{name(c)}_s{s}.jsonl'
+            w('sust', [f'{{py}}/confirm.py {la(c)} --L 4096 --counts {h} --arms S,T --settle 0 --steps {n} --blocks 3 --start {s} --out {{root}}/sustained_{name(c)}_s{s}.jsonl'
                        for s in range(3) for c, n in ((CELLS[0], 300), (CELLS[3], 1200))])
             w('sens', [f'{{py}}/sens.py {la(c)} --counts {q3},{h} --start {s} --out {{root}}/sens_{name(c)}_s{s}.jsonl' for s in range(3) for c in (CELLS[3], CELLS[0])])
             b1 = f'{D}/{gpu}_{"r3c" if gpu == "mi350x" else "v1"}_7B_B1_L4096.json'

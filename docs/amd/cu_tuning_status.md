@@ -128,3 +128,9 @@ r3c runs on MI300X (A, B). Round seven (`ckBig`, B=32/64) is queued for `kbench.
 - r3c, half against full with the same kernels: 7B B8 MI300X +9.4% [8.9, 9.9] (1 start; greedy tokens differ from stock, quality run queued), 7B B8 MI350X +21.0% [20.5, 21.3] (2 starts).
 - r3b, 2 starts, MI300X: 14B B8 +7.2% [6.2, 7.8], 32B B8 +6.1% [5.5, 6.7], 7B B32 +16.4% [15.9, 16.8].
 - All MI300X v1 confirmation jobs are finished (643809, 643815 last).
+
+## Checkpoint 2027-01-01 22:02
+
+- Full analysis (10,000 bootstrap draws, devel job 644198) of v1: MI300X 13 cells and MI350X 13 cells, all with three starts; published in `results_published/amd_20270101_*_cut_v1/`.
+  MI325X v1 is still running (7B B64 at two starts, some refinement counts at one or two).
+- A12: 160 CUs added for gfx942, cohort `r3d` widened, MI300X follow-up jobs replaced before they started.
