@@ -185,3 +185,10 @@ Every T, X and A arm so far (v1 to r3e, ext) used this kernel; S, L, P, M, N and
 - Serving (now also chunk budgets 256 and 1024), quality, sustained (longer windows, A18) and sensitivity are repeated. Sensitivity is read against the no-helper level as well, because the arithmetic helper is not a stable baseline at 128 CUs on MI350X.
 - The MI300X and MI350X extension and the L, P and A ablation arms keep the old kernel; the measured cost bounds the effect. MI325X extension runs with the fixed kernel.
 - Running old-kernel jobs whose data this replaces are stopped: 644208-644210, 644278, 644299, 644384; pending 644388 and 644441 are replaced.
+
+### A21 (added 2027-01-02 04:21)
+
+- 644404 (MI350X 14B B32): GPU memory fault in vLLM's stock attention kernel (`_fwd_kernel`) at 00:48, after the warmups of all arms. 644403 (MI350X 14B B64): no output after 00:23, while timing 5120x5120 B64 candidates at 128 CUs; no error text. Both stayed RUNNING until the limit or my cancel.
+  Cause unknown for both. No other job of the campaign shows a memory fault. Data kept; no confirmation trial exists in either.
+- Second attempt as `mi350x_ext_c2` (tune and three starts) and `mi350x_ext_d2` (three starts, existing lock), fixed attention kernel, one step per start and a time limit per step, so that a hang costs one step. If a fault or hang repeats, the cell is reported as failed with the evidence.
+- `stall.py` flags running jobs without new output for 15 minutes.
