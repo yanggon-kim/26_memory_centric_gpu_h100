@@ -84,3 +84,10 @@ Integration smoke (r3a, 7B B8, tuning trials only): MI300X 5.34 ms full and 5.90
 - `ckTeam` (round five, MI300X jobs 643991, 643993; B=8, FP64 check passed): 5120x55296 144.7 us and 27648x5120 79.8 us at 152 CUs (library 164.7 and 84.6).
 - Cohort r3b: MI300X A and B running (643998, 644000), C queued; MI325X 644004 after v1; MI350X 643999, 644001, 644003 queued behind other users' jobs.
 - v1 three-start cells: MI325X 10, MI350X 13, MI300X 3 (its remaining confirmations are running).
+
+## Checkpoint 2027-01-01 20:25
+
+- MI350X v1 quality (643866; 14B/32B/7B at B=8, 32B/7B at B=1; 32 WikiText-2 sequences each): every arm passes the NLL rule (|mean change| <= 0.0013 nat/token, limit
+  0.01), FP32 reference included. The strict logit gate fails for many tuned arms and equally for FP32, so it does not separate kernels from rounding noise.
+- r3b tuning trials, half against full: MI300X 32B B8 22.90 / 21.54 ms, 7B B8 5.80 / 5.14, 7B B32 8.94 / 7.64; MI350X 32B B8 18.04 / 14.11.
+- Added `energy.py` and `quality_table.py`. Round-six kernel benchmarks are queued on MI300X and MI350X (644033-644038).

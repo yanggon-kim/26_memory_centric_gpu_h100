@@ -154,5 +154,16 @@ class Hooks(unittest.TestCase):
             self.assertEqual(h.linear_impl(t(9), W), 'stock')      # prefill or another batch never reaches the tuned kernel
 
 
+class Energy(unittest.TestCase):
+    def test_window(self):
+        import energy
+        ts = [i * 0.1 for i in range(101)]
+        en = [int(i // 5 * 5 * 0.1 * 500 / (energy.UJ * 1e-6)) for i in range(101)]      # 500 W, accumulator updates every 0.5 s
+        w = energy.window(ts, en, [500.0] * 101, 0, 10)
+        assert abs(w[0] / w[3] - 500) < 1 and energy.judge(w, 0, 10) == 'ok'
+        assert energy.judge(w, 0, 4) == 'short' and energy.judge(None, 0, 10) == 'no samples'
+        assert energy.judge(energy.window(ts, en, [300.0] * 101, 0, 10), 0, 10) == 'disagree'
+
+
 if __name__ == '__main__':
     unittest.main()
