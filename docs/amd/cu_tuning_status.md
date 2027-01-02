@@ -264,3 +264,9 @@ Final cohorts, 50% of the CUs against full: MI300X r3d 1.5B B8 +4.0% [3.2, 4.3] 
   MI350X ext 7B B8 at 32000 tokens +18.5% (3); second session 32B B8 +20.1% (1).
 - MI350X serving, 7B, chunk budget 8192, T_128 against T_256 on the same traces: tokens/s 0.98 at low load, 0.86 at 0.8, 0.57 at overload; median TPOT 1.41, 2.11 and 2.21 times.
 - MI350X energy (644300): no valid full-GPU window for T_F (A18); longer windows are part of the repeat.
+
+## Checkpoint 2027-01-02 03:51
+
+- A19 test: the fixed attention kernel gives one token sequence at every count and level measured so far; cost 0.00% to +0.35%. 32B parts of 644665 and 644666 are still running.
+- Repeat cohort r3f submitted (A20). MI325X: 644697 (session one and follow-ups), 644698 (session two and extension). MI300X: 644699-644708, serving split into two jobs to stay inside the limit, 644719 (last 32B B32 start). MI350X: 644709-644718.
+- Old-kernel jobs stopped or replaced: 644208, 644209, 644210, 644278, 644299, 644384, 644388, 644441.

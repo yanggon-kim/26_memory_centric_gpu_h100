@@ -22,5 +22,5 @@ for g, (tag, t1, h, q, (s32, s7)) in G.items():
     else:
         for s in range(3, 9):
             w(f'{g}_r3f_s{s}', conf(s))
-        for k, v in dict(serve=serve, qual=qual, sust=sust, sens=sens).items():
+        for k, v in dict(serve=serve[:3], serve2=serve[3:], qual=qual, sust=sust, sens=sens).items():
             w(f'{g}_r3f_{k}', v)
