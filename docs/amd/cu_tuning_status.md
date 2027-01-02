@@ -223,3 +223,10 @@ Final cohorts, 50% of the CUs against full: MI300X r3d 1.5B B8 +4.0% [3.2, 4.3] 
 - 50% against full: MI350X r3e 32B B8 +20.3% [20.1, 20.6] (3). MI300X r3d 32B B8 +5.9% [5.1, 6.4] (1; 160: +2.4%), 14B B8 +4.9% [4.3, 6.7] (2; 160: +1.3%). MI325X r3d 32B B8 +8.7% [8.5, 9.0] (2; 160: +6.4%), 7B B32 +16.8%
   [16.1, 17.5] (3; 160: +6.2%). B1, three starts: 14B +0.2% MI300X, +13.9% MI350X; 7B at 1K, 16K and 32000 tokens +1.9%, +1.7%, +1.2% on MI300X and
   +13.7%, +11.8%, +11.8% on MI350X.
+
+## Checkpoint 2027-01-02 01:21
+
+- No new failures. MI300X r3d 14B B8 complete: +4.7% [4.4, 6.4] at 152, +1.3% at 160 (3 starts). MI300X r3d 7B B32 complete: +9.5% [9.1, 10.0], +1.5% at 160 (3). MI325X r3d 32B B8 complete: +8.8% [8.5, 8.9], +6.3% at 160 (3).
+- MI350X r3e 7B B64 +26.9% [25.7, 28.1] (1), against +25.3% in v1: half 8.48 ms (v1 8.56), full 6.68 (6.83). MI350X ext 32B B32 +25.6% [25.4, 26.0] (1).
+- MI300X long-prompt rerun (`ext2`, 644439) passed the point where it failed before.
+- `plot_half.py` and `report.py` produce the result figure and table from `analyze.py` output.
