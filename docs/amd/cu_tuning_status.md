@@ -114,3 +114,10 @@ r3c runs on MI300X (A, B). Round seven (`ckBig`, B=32/64) is queued for `kbench.
 
 - Round six on MI350X (644034, 644036, 644038; all outputs pass). At 128 CUs, B=8: 5120x55296 112.6 us (library 120.7), 27648x5120 57.8 (61.5), 3584x37888 57.1 (58.8),
   18944x3584 31.3 (34.3). No useful gain at B=1, and the library wins 7 of 8 wide cells at B=32/64. Codex round eight targets MI350X at 128 CUs (`ckHalf`).
+
+## Checkpoint 2027-01-01 21:46
+
+- Round seven (`ckBig`, MI300X job 644152, outputs pass). B=32 at 152 CUs, us, library -> ckBig: 3584x37888 100.3 -> 88.9, 18944x3584 58.6 -> 54.8, 3584x4608 22.6 -> 15.0,
+  3584x3584 17.4 -> 11.4, 5120x55296 191.1 -> 178.2; the library keeps 27648x5120 (88.0 against 91.7). B=64: ckBig wins 5120x55296 (257.8 against 288.7), 27648x5120 (120.3 against 128.1)
+  and both small shapes (26.7 against 31.5, 16.9 against 21.9); the library keeps the two 7B wide shapes (108.1, 69.7).
+- r3c, 7B B8 MI350X, one start: 3.86 ms full, 4.67 at 128 CUs, +21.1% [20.4, 21.4]. Round eight (`ckHalf`) queued as 644177.

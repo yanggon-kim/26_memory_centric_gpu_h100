@@ -131,3 +131,7 @@ never pooled with it. The MI350X r3b jobs B and C and the MI325X r3b job had not
 **A10 (2027-01-01 20:55).** Quality, sustained-power/energy, bandwidth-sensitivity and serving runs use the `r3c` choices, at full, 224/192 and half CUs, and replace the held
 v1 jobs of the same kind, which never started. Serving takes batch-1 choices from v1 on MI300X and from `r3c` on MI350X. Its prefill budget is 8192 tokens (three starts),
 plus one start each at 512 and 2048. An 8 s smoke run with v1 choices checks the serving runner first; it is not evidence.
+
+**A11 (2027-01-01 21:46).** Cohort `r3d`: `r3c` plus `ckBig` (B=32, 64), registered after its isolated kernel result on MI300X and before any full-model data. MI300X: 7B at B=32 and 64, which
+becomes the reported result for those two cells (the `r3c` runs of the same cells are kept and reported separately); B=8 stays `r3c`. MI325X: all cells, replacing its `r3c`
+job, which had not started. The MI300X quality and serving runs take B=32 choices from `r3d`. MI350X joins only if its own `ckBig` or `ckHalf` result wins.
