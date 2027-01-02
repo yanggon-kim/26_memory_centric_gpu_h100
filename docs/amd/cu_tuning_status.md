@@ -190,3 +190,10 @@ Delay against the full GPU with the same kernels (95% interval, starts):
 - Round nine (`ckWide`), MI350X 644318, 128 CUs: 27648x5120 56.9 us (ckTeam2 57.8), 18944x3584 31.5 (31.3). Too small for another full-model cohort; not registered. MI300X test 644317 queued.
 - Caution: the MI325X v2 cells at 1K context retuned only the repaired counts (192, 112) and did so with the newer kernels, while the full GPU and other counts keep v1 choices. Their delays at 192 and 112 mix kernel
   sets (they come out negative or near zero) and must not be reported as CU-scaling results.
+
+## Checkpoint 2027-01-01 23:38
+
+- `mi300x_env1` (644225, four steps rc 0), best custom / library, us, 3 GB -> 40 GB of distinct weights, offset 0: 5120x55296 at 304 CUs 134.3 -> 145.9 / 152.3 -> 163.2, at 152 CUs 144.9 -> 154.2 / 171.1 -> 180.4;
+  27648x5120 at 304 69.9 -> 74.7 / 78.3 -> 85.0, at 152 80.2 -> 84.6 / 88.9 -> 95.5. Every kernel is 5-9% slower with model-sized weights, the full GPU at least as much as half. This matches the in-model gap on MI300X
+  (address translation reach is a plausible cause, not tested). A 512-byte offset costs our kernels 11% on 5120x55296 at 152 CUs with 3 GB and nothing with 40 GB. Nodes differ by about 3% on the same test.
+- `kbench.py` now defaults to 40 GB. Earlier MI300X isolated numbers (rounds two to eight) are for 3 GB and are only comparable with each other.

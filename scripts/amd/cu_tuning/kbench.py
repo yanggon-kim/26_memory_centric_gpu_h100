@@ -103,9 +103,9 @@ def main(a):
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
-    p.add_argument('--pool', type=int, default=3, help='GB of distinct weights')
+    p.add_argument('--pool', type=int, default=40, help='GB of distinct weights; 3 GB understates gfx942 times by 5-9%%')
     p.add_argument('--offset', type=int, default=0, help='byte offset of the weight base address')
-    p.add_argument('--reps', type=int, default=24)
+    p.add_argument('--reps', type=int, default=64)
     p.add_argument('--libs', required=True)
     p.add_argument('--B', default='8')
     p.add_argument('--shapes', default='')
