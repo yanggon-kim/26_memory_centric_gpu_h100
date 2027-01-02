@@ -48,7 +48,7 @@ class Bench:
         from vllm import LLM
         snap = f"{os.environ['HF_HOME']}/hub/models--Qwen--Qwen2.5-{model}-Instruct/snapshots/{REV[model]}"
         args = dict(model=snap, dtype='bfloat16', seed=SEED, max_model_len=max_len, max_num_seqs=max_batch,
-                    max_num_batched_tokens=max(32768, max_len, max_batch * 4096), enable_prefix_caching=False,
+                    max_num_batched_tokens=max(32768, max_batch * (4096 if max_len <= 8192 else max_len)), enable_prefix_caching=False,
                     gpu_memory_utilization=mem, disable_log_stats=True,
                     compilation_config={'cudagraph_mode': 'FULL_DECODE_ONLY', 'cudagraph_capture_sizes': [max_batch]})
         args.update(kw)

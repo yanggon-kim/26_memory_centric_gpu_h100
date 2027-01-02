@@ -210,3 +210,9 @@ Final cohorts, 50% of the CUs against full: MI300X r3d 1.5B B8 +4.0% [3.2, 4.3] 
 
 - 2027-01-01 23:52: MI300X `ext_a` runs as 644375, the version with all arms (it started before it could be replaced); duplicate 644393 cancelled before starting. 644119 `mi300x_r3c_C` cancelled after its three 7B B32
   starts: its 7B B64 part is superseded by `r3d` and could not have finished within the limit.
+
+## Checkpoint 2027-01-02 00:21
+
+- FAILED steps: 7B B8 at 16384 (644375, 644401) and 32000 tokens (644394, 644402), cause and fix in A17. The other cells of these jobs continue.
+- 50% of the CUs against full: MI300X r3d 14B B8 +5.4% [4.2, 6.9] (1; 160: +1.9%), 7B B32 +9.4% [8.9, 10.1] (2; 160: +1.2%). MI325X r3d 7B B64 +20.1% (1; 160: +11.9%), 7B B32 +16.8% (2; 160: +6.5%).
+  MI350X r3e 32B B8 +20.2% [20.0, 20.5] (2), 7B B32 +21.5% [20.8, 22.8] (3). Extension, 7B B1 at 1K and 16K: MI300X +1.7% and +1.6%, MI350X +11.8% and +11.8%.

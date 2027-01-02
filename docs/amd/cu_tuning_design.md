@@ -155,3 +155,6 @@ tokens for B=1 and 8; 14B at B=1, 32, 64; 32B at B=32, 64. This replaces the mix
 **A16 (2027-01-01 23:51).** One 7B B64 start takes about 80 min on MI300X with the ablation arms, so `r3b` C timed out and the `r3d` C job cannot finish B64. MI300X 7B B64 is confirmed in six single-start jobs (starts 0-2 first
 session, 3-5 second) with the S and T arms only, using the `r3d` lock. The extension uses S and T arms only and is split so that no job holds more than about 3 h of work. 32B at B=64 is dropped from the
 extension (about 2 h per start by extrapolation from 7B).
+
+**A17 (2027-01-02 00:21).** The 7B B8 cells at 16384 and 32000 tokens failed on MI300X and MI350X before any timing ("batch drift"): the runner capped a scheduler step at 32768 tokens, so the eight prompts were prefilled in groups and decode
+was not at B=8. The cap becomes B x max length when the maximum length is above 8192; cells at 4096 and below keep the same value as before. The two cells rerun as step `ext2`; the failed roots are kept.
