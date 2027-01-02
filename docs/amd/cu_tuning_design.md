@@ -310,3 +310,10 @@ The raw file `quality_7B_B8.jsonl` of job 644966 was overwritten after the run b
 - The best configuration is set by how the rows divide among the waves: up to 12% of the wave time is idle. Round 18 removes this by splitting the remaining rows along K inside a group.
 - **r4 output quality (MI300X, 7B and 32B at B=8, full, 160, 152, 128 CUs): pass.** Mean loss change at most 0.0012 (limit 0.01). The strict logit gate, which is reported but is not the pass rule, passes 1 or 2 of 4 cases (FP32 control 2 and 3 of 4).
 - Next cohort r5: all kernels including ckLean2, ckWideB and round 18, offered at every count.
+
+### A37 (added 2027-01-02 09:43): MI350X results of rounds 14 to 17
+
+- **Ingredient removal at B=32 and B=64 (644974):** same picture as on MI300X. Delivery of X costs 16 us (B=32, r32l8w8p4) and 21 us (B=64, r16l16w8) of the 128-CU time of 3584x37888. W reads alone take 50.7 us at 128 CUs against 43.6 at 256 (+16%) in the B=32 kernel, 58.2 against 51.1 (+14%) in the B=64 kernel.
+- **ckWideB (644978), all correct,** at 128 CUs against the best other kernel: 3584x37888 58.9 (64.8) and 67.9 (70.9) at B=32 and B=64; 18944x3584 32.7 (34.5) and 40.0 (41.0); LM head 222.6 (238.6) and 249.4 (278.3). At 256 CUs it also wins the LM head (165.3 against 180.4, 188.9 against 202.3), so the full GPU gains there too.
+- **ckLean2 (644959), B=8:** small gains (3584x37888 51.9 against 52.2 at 128; 43.2 against 44.3 at 256). The wide-K shapes do not improve at 128 CUs (27648x5120 57.2 with ckTeam2, 58.1 with ckLean2).
+- ckLeanB (644970) is not the fastest on MI350X either, except for 3584x3584 at B=64, where it ties with ckBig.
