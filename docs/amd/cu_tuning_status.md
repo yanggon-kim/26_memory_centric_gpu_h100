@@ -121,3 +121,10 @@ r3c runs on MI300X (A, B). Round seven (`ckBig`, B=32/64) is queued for `kbench.
   3584x3584 17.4 -> 11.4, 5120x55296 191.1 -> 178.2; the library keeps 27648x5120 (88.0 against 91.7). B=64: ckBig wins 5120x55296 (257.8 against 288.7), 27648x5120 (120.3 against 128.1)
   and both small shapes (26.7 against 31.5, 16.9 against 21.9); the library keeps the two 7B wide shapes (108.1, 69.7).
 - r3c, 7B B8 MI350X, one start: 3.86 ms full, 4.67 at 128 CUs, +21.1% [20.4, 21.4]. Round eight (`ckHalf`) queued as 644177.
+
+## Checkpoint 2027-01-01 21:53
+
+- Serving runner smoke (MI300X 644122) finished in 7 min without error, all four loads and six arms; not evidence. The real serving runs stay queued.
+- r3c, half against full with the same kernels: 7B B8 MI300X +9.4% [8.9, 9.9] (1 start; greedy tokens differ from stock, quality run queued), 7B B8 MI350X +21.0% [20.5, 21.3] (2 starts).
+- r3b, 2 starts, MI300X: 14B B8 +7.2% [6.2, 7.8], 32B B8 +6.1% [5.5, 6.7], 7B B32 +16.4% [15.9, 16.8].
+- All MI300X v1 confirmation jobs are finished (643809, 643815 last).
