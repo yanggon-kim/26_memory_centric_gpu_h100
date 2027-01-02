@@ -27,7 +27,7 @@ for _f, _a, _r in ((lt.lt_error, [], ctypes.c_char_p), (lt.lt_total, [], I), (lt
     _f.argtypes, _f.restype = _a, _r
 WS_BYTES = 256 << 20
 CK = {}
-for _n in ('ckStage', 'ckFlow', 'ckFlowK', 'ckX', 'ckTeam', 'ckTeam2', 'ckOne', 'ckBig', 'ckHalf', 'ckPre', 'ckDyn', 'ckLean'):
+for _n in ('ckStage', 'ckFlow', 'ckFlowK', 'ckX', 'ckTeam', 'ckTeam2', 'ckOne', 'ckBig', 'ckHalf', 'ckPre', 'ckDyn', 'ckLean', 'ckLean2'):
     if os.path.exists(f'{culib.BIN}/lib{_n}.so'):
         CK[_n] = ctypes.CDLL(f'{culib.BIN}/lib{_n}.so')
         CK[_n].ck_candidates.argtypes, CK[_n].ck_candidates.restype = [I, I, I, I, I, ctypes.c_char_p, I], I
