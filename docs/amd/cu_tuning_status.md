@@ -111,3 +111,6 @@ r3b confirmation, half against the full GPU with the same kernels (hierarchical 
 | 32B B8 | MI350X | 14.02 | 17.99 | +28.3% [27.7, 28.6] | 3 |
 
 r3c runs on MI300X (A, B). Round seven (`ckBig`, B=32/64) is queued for `kbench.py` (644152, 644153) and is not in r3c.
+
+- Round six on MI350X (644034, 644036, 644038; all outputs pass). At 128 CUs, B=8: 5120x55296 112.6 us (library 120.7), 27648x5120 57.8 (61.5), 3584x37888 57.1 (58.8),
+  18944x3584 31.3 (34.3). No useful gain at B=1, and the library wins 7 of 8 wide cells at B=32/64. Codex round eight targets MI350X at 128 CUs (`ckHalf`).
