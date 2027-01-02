@@ -106,3 +106,8 @@ MI325X gets starts 3-5 on every cell first (repair session, A3). The boundary is
 **A5 (2027-01-01 18:35).** Sensitivity job 643870 is invalid and kept: its helper polled host memory from every lane, so the arithmetic control (no
 device memory traffic) slowed the victim 30x. The helper now polls from one lane every 50 us. The `arith` level is the acceptance control: if it
 slows the victim by more than 5%, memory levels are reported relative to `arith`, and above 20% the cell is NA.
+
+**A6 (2027-01-01 18:50, owner).** The main question becomes: how small can the delay be at about half the CUs (152 of 304, 128 of 256)? The 5% line stays
+as a reference, not a target. Kernel work continues as round three, aimed at the dense projections, which carry nearly all of the half-CU delay at B >= 8
+(attention carries almost none). Every new kernel also enters the full-GPU search with the same budget. The owner asked for Codex (gpt-6.3-astra) as a second
+kernel author; it writes code only, and all GPU runs and checks are done by the campaign's own harness (`kbench.py`, then `tune.py`, then `confirm.py`).
