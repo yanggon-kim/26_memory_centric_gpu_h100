@@ -277,3 +277,10 @@ Next: Codex round 13 (ckLean): less X traffic, no pipeline restart between block
 - The other extension cells in `*_cut_ext` were measured with the attention kernel from before the fix, except MI350X 14B B32 (fixed kernel).
 - **First r4 cell, MI300X 7B B8, 3 starts:** +5.9% at 160, +7.5% at 152, +8.2% at 128 (r3f: +6.4% and +11.0% at 160 and 152). Tuning data for 32B B8: +1.5%, +3.9%, +3.7%; confirmation is running.
 - Attention takes the same time at 128 and 304 CUs for 7B B8 (25.7 us), so the remaining 7B delay is in the projections. Codex round 14 (ckLean2) targets the wide-K and small shapes.
+
+### A32 (added 2027-01-02 08:51): r4 progress and round 15
+
+- **MI300X r4, tuned half against tuned full, at 160 / 152 / 128 CUs:** 32B B8 +1.3 / +3.3 / +3.2% (2 starts so far; r3f +3.4 / +6.4); 1.5B B8 +1.0 / +2.3 / +2.3% (3 starts; r3f +0.8 / +3.1); 7B B8 +5.9 / +7.5 / +8.2% (3 starts; r3f +6.4 / +11.0); 7B B32 +3.6 / +11.0 / +10.5% (1 start; r3f +2.5 / +11.0, no new kernel for this batch size).
+- **ckLean on MI350X (644932), all correct:** 5120x55296 101.4 us at 128 (before 104.5), 93.1 at 160, 87.5 at 192; LM head 274 at 128. No gain on the wide-K shapes, where ckTeam2 stays best.
+- The r4 output quality check at 160, 152 and 128 CUs runs on 7B and 32B B8 with the same pass rule as before.
+- Codex round 15 (ckLeanB) applies the ckLean design to B=32 and B=64, which now have the largest losses.
