@@ -73,7 +73,7 @@ def main(a):
                         torch.cuda.synchronize()
                         e = float((y.double() - ref).abs().max() / ref.abs().max())
                         tol = max(4 * e, 0.02) if tol is None else tol
-                        if not e <= tol:
+                        if not e <= tol and not nm.startswith('ckDiag'):       # diagnostics compute nothing
                             w('bad', B=B, K=K, M=M, n=n, cand=nm, err=e)
                             continue
                         res.append([graph_ms(st[n], lambda: [f(W) for W in Ws], 3) * 1e3 / reps, nm])
