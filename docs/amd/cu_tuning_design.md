@@ -217,3 +217,9 @@ Hypothesis H2: a prefetch into L2 that does not hold L1 lines (scalar loads, ato
 `pf_probe.py` tests both at 16, 64, half, near-half and all CUs. Atomics may mark weight pages dirty, so they are for diagnosis; a production kernel would use scalar loads.
 
 14B B64 on MI350X: the hang is in stock hipBLASLt solution 17547 (5120x5120, B64) at 128 CUs, the first candidate of the diagnosis (644841). It is in none of our locks and no kernel of ours is involved. 14B B32: the startup graph with stock kernels passed, so the fault needs our variants or the higher number of captures; still open.
+
+### A25 (added 2027-01-02 06:20): placement at 152 CUs
+
+152 CUs are 19 per XCD and cannot be split evenly over the shader engines, 160 are 20. Losing 5% of the CUs from 160 to 152 costs 3 to 8 points of delay at 7B, more than the lost compute.
+Hypothesis H3: the dispatcher hands workgroups out per shader engine, so with one group per CU and uneven engines some CUs get two groups and others none.
+`place_probe.py` records where n groups land on n CUs for every way of spreading the uneven CU, and times reads for each. If a placement of 152 is better, it becomes an arm of cohort r4 (the count stays 152, only the chosen CUs change).
