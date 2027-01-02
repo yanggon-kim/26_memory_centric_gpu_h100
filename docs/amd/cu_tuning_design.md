@@ -206,3 +206,14 @@ Both second attempts of A21 failed at the same point as the first, on other node
 
 `diag14b.py` tests both, with a time limit per step: the startup graph with stock kernels only (a fault there clears our kernels), and every B64 candidate alone with its name printed first. The same job runs 14B B32 start 0 without N_F (`confirm.py --no-native`).
 This is a diagnosis, not a third attempt of the same step; no arm that enters a reported number changes.
+
+### A24 (added 2027-01-02 06:17): kernel work reopened at the user's request
+
+Question: why does half the compute cost more on AMD than on the B200 (+3.7 to +7.4% at 72 of 148 SMs), and can better kernels close the gap? This ends the freeze of A15. New kernels form a new cohort (tag r4); r3f stays as published.
+
+Observation: reads alone, without arithmetic, fall from 7.0 to 6.2 TB/s on MI350X (256 to 128 CUs) and from 4.9 to 4.6 on MI300X (304 to 152); the B200 keeps about 7.3 TB/s at 72 SMs.
+Hypothesis H1: each outstanding miss holds an L1 line, so a CU cannot have more than 32 KB in flight, and bandwidth per CU is at most 32 KB / loaded latency. Prediction: at few CUs the bandwidth per CU saturates near that value however many waves or loads are used.
+Hypothesis H2: a prefetch into L2 that does not hold L1 lines (scalar loads, atomics) raises the reads at half the CUs.
+`pf_probe.py` tests both at 16, 64, half, near-half and all CUs. Atomics may mark weight pages dirty, so they are for diagnosis; a production kernel would use scalar loads.
+
+14B B64 on MI350X: the hang is in stock hipBLASLt solution 17547 (5120x5120, B64) at 128 CUs, the first candidate of the diagnosis (644841). It is in none of our locks and no kernel of ours is involved. 14B B32: the startup graph with stock kernels passed, so the fault needs our variants or the higher number of captures; still open.
