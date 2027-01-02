@@ -64,9 +64,12 @@ def main(a):
         import glob
         base = json.load(open(a.base_lock))
         assert (base['model'], base['B'], base['L'], base['full']) == (a.model, B, L, full)
-        src = glob.glob(a.base_tune)
-        assert len(src) == 1, src
-        bad = stalled(src[0])
+        if a.extra:                                        # boundary refinement: new counts only, everything else unchanged
+            src, bad = ['refinement'], {int(x) for x in a.extra.split(',')} - {int(n) for n in base['counts']}
+        else:
+            src = glob.glob(a.base_tune)
+            assert len(src) == 1, src
+            bad = stalled(src[0])
         assert full not in bad
         lock = {n: c for n, c in base['counts'].items() if int(n) not in bad}
         counts = sorted(bad, reverse=True)
@@ -267,6 +270,7 @@ if __name__ == '__main__':
     p.add_argument('--mem', type=float, default=0.75)
     p.add_argument('--base-lock', default='')
     p.add_argument('--base-tune', default='')
+    p.add_argument('--extra', default='', help='with --base-lock: additional counts to tune')
     p.add_argument('--attn-only', action='store_true')
     p.add_argument('--out', required=True)
     p.add_argument('--lock', required=True)

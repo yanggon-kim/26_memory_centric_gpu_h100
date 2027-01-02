@@ -97,3 +97,8 @@ with this queue setup.
 pipe can cost only 3x (8.0-8.4 us), so two tuning cells at 128 CUs (7B B1, 1.5B B8) ran on a stalled stream. All clean streams on all three types are
 below 1.9. The limit is now 2.5. Analysis drops an arm of a start when its *recorded pre-trial test* exceeds 2.5; step times play no part. The two
 affected locks are retuned at 128 CUs and reconfirmed. No MI300X or MI350X stream accepted so far is above the new limit.
+
+**A4 (2027-01-01 18:30).** Second session (`gen_s2.py`): for each cell with three starts, the untested multiples of 8 between the smallest passing and
+the next lower tested count are tuned with the same budget, then measured with both of those counts in three new starts (6-8), on new engine processes.
+The same session adds L (library-only, round one), P (custom and library projections, stock attention) and A (stock projections, chosen attention).
+MI325X gets starts 3-5 on every cell first (repair session, A3). The boundary is read from all starts together and per session.
