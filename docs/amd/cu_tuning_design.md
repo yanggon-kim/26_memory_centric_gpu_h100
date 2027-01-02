@@ -303,3 +303,10 @@ Ingredient removal (644973), 7B shape 3584x37888, from 304 to 128 CUs:
 ### A35 (added 2027-01-02 09:24): r4 quality data for 7B lost and repeated
 
 The raw file `quality_7B_B8.jsonl` of job 644966 was overwritten after the run by a wrong call of `quality_table.py` (the raw file was given as the output path). No number from it was used. The check is repeated unchanged as `mi300x_r4_qual7`. The script now refuses an output path that does not end in `.json`. The 32B file of the same job is not affected.
+
+### A36 (added 2027-01-02 09:36): ckWideB is the first new-design kernel that helps at B=32 and B=64
+
+- **ckWideB (644977, MI300X), all outputs correct,** holds each X window in registers and sweeps it over the rows of a wave. At 128 CUs against the best other kernel: 3584x37888 89.7 (98.5) at B=32 and 114.9 (116.3) at B=64; 18944x3584 47.9 (49.3) and 62.5 (66.7); LM head 328 (383) and 421 (497). At 160 CUs: 76.7 (84.4) for 3584x37888 at B=32. At 304 CUs it wins only the LM head.
+- The best configuration is set by how the rows divide among the waves: up to 12% of the wave time is idle. Round 18 removes this by splitting the remaining rows along K inside a group.
+- **r4 output quality (MI300X, 7B and 32B at B=8, full, 160, 152, 128 CUs): pass.** Mean loss change at most 0.0012 (limit 0.01). The strict logit gate, which is reported but is not the pass rule, passes 1 or 2 of 4 cases (FP32 control 2 and 3 of 4).
+- Next cohort r5: all kernels including ckLean2, ckWideB and round 18, offered at every count.
