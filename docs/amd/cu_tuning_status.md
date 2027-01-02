@@ -144,7 +144,7 @@ r3c runs on MI300X (A, B). Round seven (`ckBig`, B=32/64) is queued for `kbench.
   `mi300x_env1` / `mi350x_env1` (644225, 644226) repeat the isolated benchmark with 40 GB of weights and with a 512-byte offset.
 - r3d, tuning only, 7B B8 MI300X: 5.24 ms full, 5.56 at 160 CUs (+6.1%).
 
-## Checkpoint 2027-01-01 22:53
+## Checkpoint 2027-01-01 22:51
 
 Delay against the full GPU with the same kernels:
 
@@ -160,9 +160,13 @@ Delay against the full GPU with the same kernels:
 | 7B B8 | MI350X | r3c | - | +20.7% [20.5, 21.3] | +42.3% [41.9, 43.1] | 3 |
 | 14B B8 | MI350X | r3c | - | +24.2% [24.0, 24.5] | +51.4% [50.9, 52.0] | 3 |
 
-## Checkpoint 2027-01-01 22:59
+## Checkpoint 2027-01-01 22:56
 
 - Round eight (`ckHalf`, MI350X 644177, outputs pass), B=8 at 128 CUs, us, library / best earlier / ckHalf: 5120x55296 121.1 / 112 / 105.0; 27648x5120 61.5 / 57.8 / 60.0; 3584x37888 58.7 / 57.1 / 52.5;
   18944x3584 34.2 / 31.3 / 32.5; 5120x7168 19.8 / - / 17.5; 5120x5120 18.7 / - / 13.8; 3584x4608 13.8 / - / 10.4; 3584x3584 9.4 / - / 8.8.
 - Round seven (`ckBig`, MI350X 644153, outputs pass), B=32 at 128 CUs: wins 27648x5120 (63.3 against 68.6), 18944x3584 (34.6 against 36.7) and both small shapes; library keeps 5120x55296 and 3584x37888.
   B=64: wins 3584x4608 only (16.7 against 19.2).
+- Isolated against in-model kernel time (`mi350x_env1`, 644226, all four steps rc 0): on MI350X, 40 GB of weights instead of 3 GB changes the best time by at most 1.3%, a 512-byte offset by at most 1%. Neither explains
+  the 4% gap of 5120x55296 at 128 CUs (112.4 isolated, 116.8 in the 32B model). 7B shapes match (57.1 and 57.2). On MI300X the library also runs slower inside 32B (173-175 against 165 us at 152 CUs,
+  164-167 against 148-150 at 304), so the gap is not specific to our kernels. The MI300X test (644225) is queued.
+- Round six on 32B MI300X: in-model 5120x55296 at 152 CUs went from 153.5 to 149.4 us, about 0.26 ms per step. Stock was also 1.3% slower in that run (25.15 against 24.83 ms), which is as large as the gain.
