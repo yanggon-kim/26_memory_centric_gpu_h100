@@ -41,13 +41,13 @@ if tag.startswith('r3'):
           [' && '.join([f'{{py}}/tune.py {ra(c)} {v1(c)} --out {{root}}/tune_{name(c)}.jsonl'] + [f'{{py}}/confirm.py {ra(c)} --start {s} --out {{root}}/confirm_{name(c)}_s{s}.jsonl' for s in (3, 4, 5)]) for c in rep])
     else:
         w('A', half([CELLS[0]], (0, 1, 2), tag))
-        w('B', half([CELLS[3], CELLS[7]] if tag == 'r3d' else [CELLS[3], CELLS[2], CELLS[7]], (0, 1, 2), tag))
-        if tag == 'r3d':
+        w('B', half([CELLS[3], CELLS[7]] if tag in ('r3d', 'r3e') else [CELLS[3], CELLS[2], CELLS[7]], (0, 1, 2), tag))
+        if tag in ('r3d', 'r3e'):
             w('E', half([CELLS[2]], (0, 1, 2), tag))
         w('C', half([CELLS[4], CELLS[6]], (0, 1, 2), tag))
-        if gpu == 'mi350x':              # batch 1 loses only here
+        if gpu == 'mi350x' and tag != 'r3e':              # batch 1 loses only here
             w('D', half([CELLS[1], CELLS[5], CELLS[8]], (0, 1, 2), tag))
-        if tag in ('r3c', 'r3d'):            # after the locks exist: quality, sustained energy, sensitivity, serving
+        if tag in ('r3c', 'r3d', 'r3e'):            # after the locks exist: quality, sustained energy, sensitivity, serving
             h, q3 = (128, 192) if gpu == 'mi350x' else ('160,152', 224)
             la = lambda c: f'--model {c[0]} --B {c[1]} --lock {D}/{gpu}_{tag}_{name(c)}.json'
             T = '/work1/proj_blaisetine/yanggon/cut_text/wt2_test_qwen25.json'

@@ -142,3 +142,7 @@ always with the count named. This was fixed before any `r3d` data existed, but a
 serving (224, 160, 152) and sustained runs (160, 152) use `r3d` choices on MI300X. This replaces A11's split. MI350X is unchanged (`r3c`).
 
 **A13 (2027-01-01 22:53).** MI325X gets the same quality, serving, sensitivity and sustained-energy lanes as MI300X (A12), in one 8-GPU job after its `r3d` run, with `r3d` choices and batch-1 choices from its v2 session.
+
+**A14 (2027-01-01 22:59).** MI350X cohort `r3e`: `r3c` plus `ckHalf` (B=8, gfx950) and `ckBig` (B=32, 64), registered after their isolated results and before any full-model data with them. Cells: 7B, 14B, 32B, 1.5B
+at B=8 and 7B at B=32, 64; counts 256, 192, 128, 96; three starts. It becomes the reported MI350X result for these cells; batch 1 stays `r3c`. The MI350X `r3c` jobs A (32B B8) and C (7B B32, B64), 2 and 12
+minutes old, are cancelled as superseded and no result from them is used. The other `r3c` cells stay published separately. Quality, sensitivity, sustained and serving runs take `r3e` choices.

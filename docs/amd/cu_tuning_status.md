@@ -159,3 +159,10 @@ Delay against the full GPU with the same kernels:
 | 1.5B B8 | MI350X | r3c | - | +6.1% [5.3, 6.4] | +14.1% [13.2, 14.5] | 2 |
 | 7B B8 | MI350X | r3c | - | +20.7% [20.5, 21.3] | +42.3% [41.9, 43.1] | 3 |
 | 14B B8 | MI350X | r3c | - | +24.2% [24.0, 24.5] | +51.4% [50.9, 52.0] | 3 |
+
+## Checkpoint 2027-01-01 22:59
+
+- Round eight (`ckHalf`, MI350X 644177, outputs pass), B=8 at 128 CUs, us, library / best earlier / ckHalf: 5120x55296 121.1 / 112 / 105.0; 27648x5120 61.5 / 57.8 / 60.0; 3584x37888 58.7 / 57.1 / 52.5;
+  18944x3584 34.2 / 31.3 / 32.5; 5120x7168 19.8 / - / 17.5; 5120x5120 18.7 / - / 13.8; 3584x4608 13.8 / - / 10.4; 3584x3584 9.4 / - / 8.8.
+- Round seven (`ckBig`, MI350X 644153, outputs pass), B=32 at 128 CUs: wins 27648x5120 (63.3 against 68.6), 18944x3584 (34.6 against 36.7) and both small shapes; library keeps 5120x55296 and 3584x37888.
+  B=64: wins 3584x4608 only (16.7 against 19.2).
