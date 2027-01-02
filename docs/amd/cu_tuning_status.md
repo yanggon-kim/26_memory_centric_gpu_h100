@@ -207,3 +207,6 @@ Final cohorts, 50% of the CUs against full: MI300X r3d 1.5B B8 +4.0% [3.2, 4.3] 
 
 - FAILED: 644002 `mi300x_r3b_C` TIMEOUT after 03:45:08, in the first 7B B64 confirmation start (9 of 10 blocks; no `done` record, not used). Its three 7B B32 starts are complete and published. Handled by A16.
 - MI300X r3c A and B complete: 32B B8 +6.5% [6.0, 7.0], 14B B8 +5.2% [4.8, 5.7] at 152 CUs, three starts. MI325X r3d: 14B B8 +1.9% at 160, +9.1% [8.6, 10.5] at 152 (3); 32B B8 +6.4% / +8.8% (1).
+
+- 2027-01-01 23:52: MI300X `ext_a` runs as 644375, the version with all arms (it started before it could be replaced); duplicate 644393 cancelled before starting. 644119 `mi300x_r3c_C` cancelled after its three 7B B32
+  starts: its 7B B64 part is superseded by `r3d` and could not have finished within the limit.
