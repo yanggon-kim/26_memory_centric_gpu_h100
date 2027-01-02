@@ -60,3 +60,35 @@ extern "C" int loc_read(void* st, int u, int grid, int waves, const void* b, con
   if (u == 4) hipLaunchKernelGGL(k_loc<4>, grid, waves * 64, 0, s, (const char*)b, (const int*)list, per, R, shift, chunks, (int*)ctr, (uint32_t*)o);
   return (int)hipGetLastError();
 }
+
+// Every group reads the same number of contiguous KB and records its die and its duration: shows whether one die finishes late.
+__global__ void k_fin(const char* __restrict__ buf, int kb, uint32_t* rec, uint32_t* out) {
+  const long long t0 = wall_clock64();
+  const int lane = threadIdx.x & 63, wave = threadIdx.x >> 6, W = blockDim.x >> 6, steps = kb / (W * 4);
+  const char* p = buf + ((size_t)blockIdx.x * kb << 10);
+  v4 acc = {0, 0, 0, 0}, v[2][4];
+  auto issue = [&](int s, v4* q) __attribute__((always_inline)) {
+#pragma unroll
+    for (int u = 0; u < 4; u++) q[u] = __builtin_nontemporal_load((const v4*)(p + (((size_t)s * W + wave) * 4 + u) * 1024) + lane);
+    __builtin_amdgcn_sched_barrier(0);
+  };
+  issue(0, v[0]);
+  for (int s = 1; s + 1 < steps; s += 2) {
+    issue(s, v[1]);
+#pragma unroll
+    for (int u = 0; u < 4; u++) acc ^= v[0][u];
+    issue(s + 1, v[0]);
+#pragma unroll
+    for (int u = 0; u < 4; u++) acc ^= v[1][u];
+  }
+#pragma unroll
+  for (int u = 0; u < 4; u++) acc ^= v[0][u];
+  unsigned z = acc[0] ^ acc[1] ^ acc[2] ^ acc[3];
+  if (z == 0x12345u) out[lane] = z;
+  __syncthreads();
+  if (threadIdx.x == 0) { rec[2 * blockIdx.x] = (uint32_t)(wall_clock64() - t0); rec[2 * blockIdx.x + 1] = __builtin_amdgcn_s_getreg((31 << 11) | 20) & 15; }
+}
+extern "C" int loc_fin(void* st, int grid, int waves, const void* b, int kb, void* rec, void* o) {
+  hipLaunchKernelGGL(k_fin, grid, waves * 64, 0, (hipStream_t)st, (const char*)b, kb, (uint32_t*)rec, (uint32_t*)o);
+  return (int)hipGetLastError();
+}

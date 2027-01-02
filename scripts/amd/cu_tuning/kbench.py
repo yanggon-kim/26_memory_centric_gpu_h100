@@ -37,14 +37,15 @@ def main(a):
     w = common.Out(a.out)
     full, cmap, tel = common.setup(w, a.out)
     gfx = int(torch.cuda.get_device_properties(0).gcnArchName.split(':')[0][3:])
-    counts = [int(x) for x in a.counts.split(',')] if a.counts else [full, {304: 152, 256: 128}[full]]
+    counts = [x if x.endswith('m') else int(x) for x in a.counts.split(',')] if a.counts else [full, {304: 152, 256: 128}[full]]
     import kernels
     kernels.buffers(8)
     libs = {n: load(n) for n in a.libs.split(',') if n}
     gen = torch.Generator(device='cuda').manual_seed(3)
     pool = (torch.randn(a.pool << 29, device='cuda', dtype=torch.bfloat16, generator=gen).mul_(0.02))[a.offset // 2:]       # weights
     scratch = torch.zeros(256 << 20, dtype=torch.uint8, device='cuda')
-    st = {n: torch.cuda.ExternalStream(culib.raw_stream(culib.balanced(n, full, cmap), full)) for n in counts}
+    st = {n: torch.cuda.ExternalStream(culib.raw_stream(culib.mixed(int(n[:-1]), full, cmap) if isinstance(n, str) else culib.balanced(n, full, cmap), full)) for n in counts}
+    num = lambda n: int(n[:-1]) if isinstance(n, str) else n           # '152m': 152 CUs in the mixed placement (A27)
     for B in map(int, a.B.split(',')):
         for K, M in SHAPES if not a.shapes else [tuple(map(int, s.split('x'))) for s in a.shapes.split(',')]:
             reps = max(2, min(a.reps, pool.numel() // (K * M)))
@@ -54,11 +55,11 @@ def main(a):
             ref = X.double() @ Ws[0].double().T + (bias.double() if bias is not None else 0)
             for n in counts:
                 fs = {}
-                for c in kernels.gemm_candidates(K, M, B, bias is not None, counts):
+                for c in kernels.gemm_candidates(K, M, B, bias is not None, sorted({num(n) for n in counts}, reverse=True)):
                     if c[0] not in ('sg', 'ck'):
                         fs[' '.join(map(str, c))] = (lambda W, c=c: torch.nn.functional.linear(X, W, bias)) if c[0] == 'stock' else (lambda W, c=c: kernels.hooks.GEMM[c[0]](X, W, bias, c[1:]))
                 for ln, l in libs.items():
-                    for cfg in cands(l, K, M, B, n, gfx):
+                    for cfg in dict.fromkeys(c for m in ([num(n), num(n) // 32 * 32 + 32, num(n) // 32 * 32] if num(n) % 32 else [num(n)]) for c in cands(l, K, M, B, m, gfx)):
                         def f(W, l=l, cfg=cfg):
                             y = torch.empty(B, M, dtype=torch.bfloat16, device='cuda')
                             r = l.ck_run(torch.cuda.current_stream().cuda_stream, cfg.encode(), W.data_ptr(), X.data_ptr(), bias.data_ptr() if bias is not None else None, y.data_ptr(), M, K, B,
@@ -108,7 +109,7 @@ if __name__ == '__main__':
     p.add_argument('--reps', type=int, default=64)
     p.add_argument('--libs', required=True)
     p.add_argument('--B', default='8')
-    p.add_argument('--counts', default='', help='CU counts; default full and half')
+    p.add_argument('--counts', default='', help='CU counts; default full and half; 152m = mixed placement')
     p.add_argument('--shapes', default='')
     p.add_argument('--out', required=True)
     main(p.parse_args())

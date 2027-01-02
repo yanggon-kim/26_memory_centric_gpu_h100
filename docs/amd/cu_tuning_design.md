@@ -232,3 +232,14 @@ MI350X probe (644867), best read at 16 / 64 / 128 / 192 / 256 CUs: 1.09 / 3.77 /
 - The earlier ceiling (6.20 at 128) was low: a deeper window reads 6.47. So reads alone lose about 12% from 192-256 to 128 CUs.
 With a fixed number of lines in flight, bandwidth rises only if latency falls. Hypothesis H4: memory stacks near a die answer faster, and 4 KB pages are spread over the stacks in a fixed pattern.
 `loc_probe.py` maps latency per die and page position, tests whether the map repeats in separate memory, and compares reads of near, far and mixed pages. If near pages are clearly faster at half the CUs, a kernel that gives each die its near pages is worth writing.
+
+### A27 (added 2027-01-02 06:48): what the placement probe showed, and the next tests
+
+- **H3 confirmed (MI300X 644871, MI350X 644872).** When the shader engines of a die have unequal numbers of CUs, n groups use fewer than n CUs: 152 groups on 152 CUs (5, 5, 5, 4 per die) land on 144, eight CUs get two groups, in every rotation. Reads with one group per CU then drop to 3.97 TB/s, against 4.99 at 160 and 4.84 at 128 (even). The same happens at 136, 144, 168 and 176, and at 112, 120, 136 and 144 on MI350X. 128 and 192 of MI350X are even and not affected.
+- This explains two older facts: the tuner had chosen kernels for 128 groups at 152 CUs for most MI300X projections, and tuning gave nearly the same delay at 128 CUs as at 152 on MI300X and MI325X at B8 to B64.
+- So the MI300X and MI325X results at 50% describe an uneven split. 128 CUs (42%) and 160 (53%) are the meaningful neighbours.
+- **H4 refuted on MI350X (644876):** near, far and mixed pages read at the same speed, and the page map repeats only weakly (correlation 0.33) between two buffers. Die 0 has about 35% longer idle latency than the others.
+- **H1 on MI300X (644868):** 152 CUs 4.87, 160 5.00, 304 5.03 TB/s for the best pattern; line touches equal full reads again.
+
+Next: (a) 152 CUs as six dies of 20 and two of 16, where each die is even (`culib.mixed`), with kernels that hand out work dynamically; (b) `die_probe.py`: whether the slower die 0 finishes its equal share late, which would hold back every evenly partitioned kernel; (c) Codex round 10 (ckPre). If (a) helps, cohort r4 uses that placement at 152 and adds 128 CUs as a reported count.
+14B B32 on MI350X: start 0 without N_F completed (644841), so the fault comes from replaying vLLM's startup graph after our variants. The cell is rerun with `--no-native`; N_F is a diagnostic arm and enters no reported delay.

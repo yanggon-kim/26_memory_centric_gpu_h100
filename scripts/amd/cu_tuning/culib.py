@@ -104,6 +104,24 @@ def balanced(n, full, cmap, alt=False):
     return sorted(out)
 
 
+def mixed(n, full, cmap):
+    """n indices in which every shader engine of a die has the same number of CUs, although dies differ (A27). 152 on 304 CUs
+    is 6 dies x 20 and 2 dies x 16. Workgroups are dealt evenly over dies, so this needs kernels that hand out work dynamically."""
+    step, lo = 4, n // 8 // 4 * 4
+    big = (n - 8 * lo) // step
+    assert 8 * lo + big * step == n and 0 <= big < 8
+    groups = collections.defaultdict(lambda: collections.defaultdict(list))
+    for i, k in sorted(cmap.items()):
+        groups[k >> 8][k >> 5 & 7].append(i)
+    out = []
+    for j, x in enumerate(sorted(groups)):
+        per = (lo + (step if j < big else 0)) // 4
+        for s in groups[x]:
+            out += groups[x][s][:per]
+    assert len(out) == n
+    return sorted(out)
+
+
 def layout(indices, cmap):
     """CUs per (XCD, shader engine) of an index set."""
     c = collections.Counter((cmap[i] >> 8, cmap[i] >> 5 & 7) for i in indices)
