@@ -287,3 +287,11 @@ Final cohorts, 50% of the CUs against full: MI300X r3d 1.5B B8 +4.0% [3.2, 4.3] 
   MI350X 128 / 192 CUs, three starts: 7B B8 +17.8 / +9.6%, 14B B8 +18.2 / +6.0%, 32B B8 +19.8 / +4.6%, 7B B32 +21.5 / +5.1%, 7B B64 +26.3 / +9.2%; two starts: 1.5B B8 +4.1 / +1.0%, 7B B1 +12.0 / +0.8%.
 - r3f serving on MI325X (7B, budget 8192, three starts, six runs per arm), T_152 against T_304: tokens/s 0.97, 0.69 and 0.57 at loads 0.4, 0.8 and 1.2; median TPOT 1.45, 3.51 and 1.90 times. T_160: 0.98, 0.86, 0.63. T_224: 0.99, 0.95, 0.72.
   Chunk budgets 256 to 2048 (one start) do not change the picture: at overload T_152 keeps 0.51 to 0.58 of the full throughput.
+
+## Checkpoint 2027-01-02 05:20
+
+- No failures, no stalls. Session one is complete on all GPUs; session two is running on MI300X and MI350X.
+- r3f session one, 50% of the CUs, three starts, cells not yet listed: MI300X 1.5B B8 +3.2% (160: +0.8%), 7B B1 +1.0%, 32B B1 -1.0%; MI350X 1.5B B8 +2.6%, 7B B1 +12.6%, 32B B1 +15.3%.
+- Energy (r3f sustained, 9 windows per arm; MI300X 7B 6 so far), J per token, tuned half against tuned full: MI325X 32B +7.3%, 7B +3.3%; MI350X 32B +10.7%, 7B +5.1%; MI300X 32B +7.0%, 7B +11.3%.
+  Against stock full: MI325X -10.7%, -10.0%; MI350X +5.9%, -0.2%; MI300X -6.9%, -9.0%. MI300X draws 749 W (the 750 W limit) in every tuned arm, so half the CUs does not lower power there.
+- Sensitivity: three MI325X starts rejected for pipe sharing (A22).

@@ -192,3 +192,8 @@ Every T, X and A arm so far (v1 to r3e, ext) used this kernel; S, L, P, M, N and
   Cause unknown for both. No other job of the campaign shows a memory fault. Data kept; no confirmation trial exists in either.
 - Second attempt as `mi350x_ext_c2` (tune and three starts) and `mi350x_ext_d2` (three starts, existing lock), fixed attention kernel, one step per start and a time limit per step, so that a hang costs one step. If a fault or hang repeats, the cell is reported as failed with the evidence.
 - `stall.py` flags running jobs without new output for 15 minutes.
+
+### A22 (added 2027-01-02 05:20, after seeing MI325X sensitivity starts 0 to 2)
+
+In three of six MI325X sensitivity starts (7B starts 0 and 1, 32B start 2, at 152 and 160 CUs) every helper level slows the decoder, the arithmetic helper most (2 to 3.3 times); the other starts are clean. This is the signature of two queues on one hardware pipe.
+`stream_for` only guarantees that the helper and the decoder do not share a pipe with the async-copy stream, not with each other. Rule, applied to all GPUs: reject a (start, count) whose arithmetic level is at least 1.5 times its no-helper level. Rejected starts stay in the data and are listed in `sensitivity.json`.
