@@ -314,3 +314,10 @@ Final cohorts, 50% of the CUs against full: MI300X r3d 1.5B B8 +4.0% [3.2, 4.3] 
 - QUEUED: 644889/890 (MI300X) and 644891/892 (MI350X) kernel benchmarks of ckPre; 644893/894 per-die timing; 644895 MI350X 14B B32 without N_F.
 - RUNNING: serving (MI300X, MI350X), MI325X extension and session two; Codex round 11 (dynamic work sharing, `ckDyn.hip`).
 - NOT RUN AGAIN: MI350X 14B B64 (stock hipBLASLt solution 17547 hangs at 128 CUs while screening).
+
+## Checkpoint 2027-01-02 07:20
+
+- PUBLISHED: r3f serving (MI300X budget 8192, 3 starts; MI350X all budgets, 644713) and bandwidth sensitivity (MI300X, MI350X). 644705 (MI300X sensitivity) hit the 2 h limit during its last step: 32B at 152 CUs has two starts, all other points three.
+- Serving at half the CUs (MI300X 7B, tuned 152 against tuned 304): output rate 0.98 / 0.88 / 0.62 at loads 0.4 / 0.8 / 1.2, time per output token 1.32 / 2.18 / 1.82 times.
+- QUEUED: ckDyn benchmarks (644907 to 644909), ckDiagP ingredient removal. RUNNING: MI300X serving budgets (644721), MI325X extension and session two (644698), MI350X 14B B32 without N_F (644895; start 0: +11.6% at 192, +24.9% at 128).
+- NEXT: production kernel from the diagnosis, then cohort r4 (A28).
