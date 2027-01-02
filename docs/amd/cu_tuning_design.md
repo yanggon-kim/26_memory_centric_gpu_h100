@@ -136,7 +136,7 @@ plus one start each at 512 and 2048. An 8 s smoke run with v1 choices checks the
 becomes the reported result for those two cells (the `r3c` runs of the same cells are kept and reported separately); B=8 stays `r3c`. MI325X: all cells, replacing its `r3c`
 job, which had not started. The MI300X quality and serving runs take B=32 choices from `r3d`. MI350X joins only if its own `ckBig` or `ckHalf` result wins.
 
-**A12 (2027-01-01 22:02).** The completed v1 analysis shows 160 CUs (53%, 20 per XCD) beating 152 (50%, 19 per XCD) on MI300X and MI325X in several cells, e.g. 7B B8 4K on MI300X +8.2% against +16.8%. The round-three
+**A12 (2027-01-01 21:54).** The completed v1 analysis shows 160 CUs (53%, 20 per XCD) beating 152 (50%, 19 per XCD) on MI300X and MI325X in several cells, e.g. 7B B8 4K on MI300X +8.2% against +16.8%. The round-three
 counts left 160 out. `r3d` therefore becomes the full round-three cohort for both gfx942 GPUs, all half-CU cells, at 304, 224, 160, 152 and 128 CUs; 160 and 152 are both reported as "about half",
 always with the count named. This was fixed before any `r3d` data existed, but after seeing v1, r3b and the first r3c starts. MI300X r3b and r3c stay published as separate cohorts. Quality, sensitivity,
 serving (224, 160, 152) and sustained runs (160, 152) use `r3d` choices on MI300X. This replaces A11's split. MI350X is unchanged (`r3c`).
