@@ -269,3 +269,11 @@ Next: Codex round 13 (ckLean): less X traffic, no pipeline restart between block
 - **Cohort r4:** fresh tuning of 7B B8/B32/B64, 14B B8, 32B B8 and 1.5B B8 at 4096 tokens with every kernel offered at every count, the full GPU included. Counts: full, 160, 152, 128 on MI300X and MI325X; full, 192, 160, 128 on MI350X. Three starts per cell, 10 randomized blocks, arms S and T, no N_F arm.
 - Primary result: tuned delay T_n/T_F at 160 and 128 (MI300X, MI325X) and at 128 (MI350X). Also reported: absolute T_n against the r3f value, because a faster full GPU can hide a faster half.
 - The statistics and pass rule are unchanged. If a kernel from a later round improves a dominant shape by more than 2%, a further cohort follows; r4 is published either way.
+
+### A31 (added 2027-01-02 08:22): r3f is final; first r4 result
+
+- **r3f statistics are final** on all three GPU types (six starts in two sessions for the 7B B1/B8/B32/B64, 14B B8, 32B B1/B8 and 1.5B B8 cells at 4096 tokens; three starts for the MI325X extension cells). Between the sessions no cell changes from pass to fail or back. Four cells change between inconclusive and pass or fail: MI300X 14B B8 at 152, MI325X 1.5B B8 at 152, MI350X 14B B8 and 32B B8 at 192. The pooled verdict is used and no starts are added. Per-session tables: `session_A.txt`, `session_B.txt`.
+- **MI300X 32B B32** has two starts with the attention kernel from before the A19 fix (+9.4% at 160, +14.7% at 152) and one with the fixed kernel (+10.4%, +16.8%). They are not pooled. Two more starts with the fixed kernel run as `ext_g`.
+- The other extension cells in `*_cut_ext` were measured with the attention kernel from before the fix, except MI350X 14B B32 (fixed kernel).
+- **First r4 cell, MI300X 7B B8, 3 starts:** +5.9% at 160, +7.5% at 152, +8.2% at 128 (r3f: +6.4% and +11.0% at 160 and 152). Tuning data for 32B B8: +1.5%, +3.9%, +3.7%; confirmation is running.
+- Attention takes the same time at 128 and 304 CUs for 7B B8 (25.7 us), so the remaining 7B delay is in the projections. Codex round 14 (ckLean2) targets the wide-K and small shapes.
