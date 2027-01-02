@@ -52,6 +52,9 @@ def main(a):
         add('S_F', None)
         add('M_F', full, idx=culib.balanced(full, full, cmap))
         add('T_F', None, *tf)
+        old = json.load(open(a.also)) if a.also else None
+        if old:
+            add('O_F', None, *choice(old, full))
         abl = [x for x in a.ablate.split(',') if x]
         for k in abl:
             add(f'{k}_F', None, *variants_of(lock, full)[k])
@@ -64,6 +67,8 @@ def main(a):
                 add(f'X_{n}', n, *tf, idx=idx)
             if 'T' in keep:
                 add(f'T_{n}', n, *choice(lock, n), idx=idx)
+            if old and str(n) in old['counts']:
+                add(f'O_{n}', n, *choice(old, n), idx=idx)
             for k in abl:
                 add(f'{k}_{n}', n, *variants_of(lock, n)[k], idx=idx)
             if 'G' in keep and n in common.GRID[full]:
@@ -111,6 +116,7 @@ if __name__ == '__main__':
     p.add_argument('--settle', type=float, default=0.3)
     p.add_argument('--arms', default='', help='comma list of arm letters to keep, e.g. S,T (full arms always run)')
     p.add_argument('--ablate', default='', help='extra arms: L library-only round one, P projections only, A attention only')
+    p.add_argument('--also', default='', help='second lock: adds its choice as arm O_n at every count (selection runs only)')
     p.add_argument('--max-len', type=int, default=8192)
     p.add_argument('--mem', type=float, default=0.75)
     p.add_argument('--no-native', action='store_true', help='leave out the diagnostic N_F arm (A23)')
